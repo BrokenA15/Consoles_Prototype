@@ -10,19 +10,23 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private float bulletSpeed = 10f;
     [SerializeField] private float fireRate = 0.2f;
     [SerializeField] private InputActionReference shootAction;
-    
+    [SerializeField] private float shootPointDistance = 0.5f;
+
     private GameObject boss;
     private float nextShootTime;
+    private bool isShooting;
 
     private void OnEnable()
     {
         shootAction.action.Enable();
-        shootAction.action.performed += OnShoot;
+        shootAction.action.started += OnShootStarted;
+        shootAction.action.canceled += OnShootCanceled;
     }
     
     private void OnDisable()
     {
-        shootAction.action.performed -= OnShoot;
+        shootAction.action.started -= OnShootStarted;
+        shootAction.action.canceled -= OnShootCanceled;
         shootAction.action.Disable();
     }
     
@@ -36,10 +40,44 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
-    private void OnShoot(InputAction.CallbackContext ctx)
+    private void Update()
     {
+       UpdateShootPoint();
+
+        if (isShooting)
+        {
+            Shoot();
+        }
+    }
+
+    private void UpdateShootPoint()
+    {
+        if (boss == null)
+            return;
+
+     
+        Vector2 direction = boss.transform.position - transform.position;
+        direction.Normalize();
+      
+        shootPoint.position = (Vector2)transform.position + direction * shootPointDistance;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        shootPoint.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    private void OnShootStarted(InputAction.CallbackContext ctx)
+    {
+        isShooting = true;
+
+        
         Shoot();
     }
+
+    private void OnShootCanceled(InputAction.CallbackContext ctx)
+    {
+        isShooting = false;
+    }
+
     private void Shoot()
     {
         

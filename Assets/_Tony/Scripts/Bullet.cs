@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+
+    [SerializeField] private float lifetime = 3.5f;
     private Vector2 direction;
     private float speed;
 
@@ -9,6 +11,8 @@ public class Bullet : MonoBehaviour
     {
         this.direction = direction.normalized;
         this.speed = speed;
+
+        Destroy(gameObject, lifetime);
     }
 
     private void Update()
