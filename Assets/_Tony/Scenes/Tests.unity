@@ -224,6 +224,8 @@ GameObject:
   - component: {fileID: 319312584}
   - component: {fileID: 319312588}
   - component: {fileID: 319312589}
+  - component: {fileID: 319312591}
+  - component: {fileID: 319312590}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -331,7 +333,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 319312583}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecb2eebbada48ba41b2681cfeae5aef2, type: 3}
   m_Name: 
@@ -365,6 +367,36 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &319312590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319312583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5538f16ffa5144a8deb8ce0aa35e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
+  velocidadBase: 8
+  puedeMoverse: 1
+--- !u!114 &319312591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319312583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56501c3b5ab74764985c86b06c776e0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HabilidadesJugador
+  idHabilidadEquipada: 1
+  fuerzaDash: 25
+  duracionDash: 0.15
+  tiempoRecargaDash: 1
 --- !u!1 &475945868
 GameObject:
   m_ObjectHideFlags: 0
