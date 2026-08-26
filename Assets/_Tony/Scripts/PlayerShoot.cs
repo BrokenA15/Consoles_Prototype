@@ -5,7 +5,7 @@ public class PlayerShoot : MonoBehaviour
 {
     
     [Header("Shoot")]
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private BulletPool bulletPool;
     [SerializeField] private Transform shootPoint;
     [SerializeField] private float bulletSpeed = 10f;
     [SerializeField] private float fireRate = 0.2f;
@@ -91,24 +91,19 @@ public class PlayerShoot : MonoBehaviour
             if (boss == null)
                 return;
         }
-
         nextShootTime = Time.time + fireRate;
         
         Vector2 direction = boss.transform.position - shootPoint.position;
         direction.Normalize();
         
-        GameObject bullet = Instantiate(
-            bulletPrefab,
-            shootPoint.position,
-            Quaternion.identity
-        );
-        
-        Bullet bulletScript = bullet.GetComponent<Bullet>();
+        Bullet bullet = bulletPool.GetBullet();
 
-        if (bulletScript != null)
+        if (bullet != null)
         {
-            bulletScript.Initialize(direction, bulletSpeed);
+            bullet.transform.position = shootPoint.position;
+            bullet.transform.rotation = Quaternion.identity;
+
+            bullet.Initialize(direction, bulletSpeed);
         }
     }
-    
 }
