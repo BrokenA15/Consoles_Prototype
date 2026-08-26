@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 3177494842518755315}
   - component: {fileID: 1439179534282520756}
   - component: {fileID: 2688454239375510903}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BossBullet
-  m_TagString: Bullet
+  m_TagString: BossBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,6 +107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   team: 1
   lifetime: 3
+  slowDownDuration: 1
+  finalSpeedMultiplier: 0
 --- !u!58 &2688454239375510903
 CircleCollider2D:
   m_ObjectHideFlags: 0
