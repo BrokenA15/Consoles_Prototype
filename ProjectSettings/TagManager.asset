@@ -5,16 +5,19 @@ TagManager:
   serializedVersion: 3
   tags:
   - Boss
+  - Bullet
+  - PlayerBullet
+  - BossBullet
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
-  - 
+  - PlayerBullet
+  - BossBullet
+  - Boss
   - 
   - 
   - 
