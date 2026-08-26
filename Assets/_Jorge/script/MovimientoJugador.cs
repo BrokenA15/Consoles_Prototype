@@ -6,20 +6,16 @@ public class MovimientoJugador : MonoBehaviour
 {
     [Header("Configuración de Velocidad")]
     public float velocidadBase = 8f;
-
-    // Lo hacemos público para que las habilidades puedan pausar el movimiento
     public bool puedeMoverse = true;
+
+    [Header("Inputs (Arrastra aquí desde el asset)")]
+    [SerializeField] private InputActionReference accionMover;
+    [SerializeField] private InputActionReference accionHabilidad;
 
     private Rigidbody2D rb;
     private Vector2 direccionMovimiento;
-
-    // Expone la dirección para que el dash sepa hacia dónde empujarte
     public Vector2 DireccionActual => direccionMovimiento;
 
-    private InputAction accionMover;
-    private InputAction accionHabilidad;
-
-    // Referencia a tu nuevo script único de habilidades
     private HabilidadesJugador habilidades;
 
     void Awake()
@@ -27,37 +23,32 @@ public class MovimientoJugador : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         habilidades = GetComponent<HabilidadesJugador>();
 
-        // 1. Configurar Movimiento
-        accionMover = new InputAction("Mover", binding: "<Gamepad>/leftStick");
-        accionMover.AddCompositeBinding("Dpad")
-            .With("Up", "<Keyboard>/w").With("Up", "<Keyboard>/upArrow")
-            .With("Down", "<Keyboard>/s").With("Down", "<Keyboard>/downArrow")
-            .With("Left", "<Keyboard>/a").With("Left", "<Keyboard>/leftArrow")
-            .With("Right", "<Keyboard>/d").With("Right", "<Keyboard>/rightArrow");
-
-        // 2. Configurar Bumper Derecho (y tecla Espacio como alternativa)
-        accionHabilidad = new InputAction("Habilidad", binding: "<Gamepad>/rightShoulder");
-        accionHabilidad.AddBinding("<Keyboard>/space");
-
-        // 3. Avisar al script de habilidades cuando se presione el botón
-        accionHabilidad.started += ctx => EjecutarHabilidad();
+        // Fíjate que eliminamos todo el bloque largo de configuración.
+        // Ahora Unity leerá todo directamente de tu archivo visual.
     }
 
     void OnEnable()
     {
-        accionMover.Enable();
-        accionHabilidad.Enable();
+        accionMover.action.Enable();
+        accionHabilidad.action.Enable();
+
+        // Suscribimos el evento al presionar el botón de la habilidad
+        accionHabilidad.action.started += EjecutarHabilidad;
     }
 
     void OnDisable()
     {
-        accionMover.Disable();
-        accionHabilidad.Disable();
+        // Es importante desuscribir el evento para evitar errores
+        accionHabilidad.action.started -= EjecutarHabilidad;
+
+        accionMover.action.Disable();
+        accionHabilidad.action.Disable();
     }
 
     void Update()
     {
-        direccionMovimiento = accionMover.ReadValue<Vector2>();
+        // Leemos el valor del Vector2 (Move) de tu Action Map
+        direccionMovimiento = accionMover.action.ReadValue<Vector2>();
     }
 
     void FixedUpdate()
@@ -68,7 +59,8 @@ public class MovimientoJugador : MonoBehaviour
         }
     }
 
-    private void EjecutarHabilidad()
+    // El evento ahora recibe el contexto (ctx) que manda el Input System
+    private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
         if (habilidades != null)
         {
