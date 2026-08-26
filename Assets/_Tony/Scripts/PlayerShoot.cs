@@ -16,6 +16,15 @@ public class PlayerShoot : MonoBehaviour
     private float nextShootTime;
     private bool isShooting;
 
+    private void Awake()
+    {
+        if (shootAction != null && shootAction.action != null)
+        {
+            
+            shootAction.action.AddBinding("<Gamepad>/rightTrigger");
+        }
+    }
+
     private void OnEnable()
     {
         shootAction.action.Enable();
