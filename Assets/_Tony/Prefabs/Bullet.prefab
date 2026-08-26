@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 518e5d4e89ba82346819ef61103b2eed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  lifetime: 3.5
+  lifetime: 3
 --- !u!58 &2688454239375510903
 CircleCollider2D:
   m_ObjectHideFlags: 0
