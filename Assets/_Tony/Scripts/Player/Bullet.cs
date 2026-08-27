@@ -13,6 +13,9 @@ public class Bullet : MonoBehaviour
     [SerializeField] private BulletTeam team;
     [SerializeField] private float lifetime = 3f;
 
+    [Header("Boss Bullet")]
+    [SerializeField] private int hitsRequired = 2;
+    
     [Header("Slow Down")]
     [SerializeField] private float slowDownDuration = 1f;
     [SerializeField] private float finalSpeedMultiplier = 0f;
@@ -24,6 +27,7 @@ public class Bullet : MonoBehaviour
        private BulletPool pool;
        private float deathTime;
        private float slowDownStartTime;
+       private int currentHits;
 
     public void SetPool(BulletPool pool)
     {
@@ -32,6 +36,7 @@ public class Bullet : MonoBehaviour
 
     public void Initialize(Vector2 direction, float speed)
     {
+        
         this.direction = direction.normalized;
 
         this.speed = speed;
@@ -39,7 +44,8 @@ public class Bullet : MonoBehaviour
 
         deathTime = Time.time + lifetime;
         slowDownStartTime = deathTime - slowDownDuration;
-
+        currentHits = 0;
+        
         gameObject.SetActive(true);
     }
 
@@ -89,16 +95,34 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (team == BulletTeam.Player && collision.CompareTag("Boss"))
+        if (team == BulletTeam.Player && collision.CompareTag("Boss") || team == BulletTeam.Player && collision.CompareTag("BossBullet"))
         {
-            
+
             ReturnToPool();
         }
 
-        if (team == BulletTeam.Boss && collision.CompareTag("Player"))
+
+        if (team == BulletTeam.Boss)
         {
-            
+            if (collision.CompareTag("Player"))
+            {
+                ReturnToPool();
+            }
+
+            if (collision.CompareTag("PlayerBullet"))
+            {
+                TakeHit();
+            }
+        }
+    }
+    private void TakeHit()
+    {
+        currentHits++;
+
+        if (currentHits >= hitsRequired)
+        {
             ReturnToPool();
         }
     }
 }
+  

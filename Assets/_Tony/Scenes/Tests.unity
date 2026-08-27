@@ -262,7 +262,7 @@ MonoBehaviour:
   bulletPool: {fileID: 859175337}
   shootPoint: {fileID: 1878802650}
   bulletSpeed: 10
-  fireRate: 0.2
+  fireRate: 0.1
   shootAction: {fileID: 1863442526}
   shootPointDistance: 1
 --- !u!212 &319312586
@@ -673,17 +673,39 @@ MonoBehaviour:
   bulletPool: {fileID: 415079232}
   patterns:
   - attackType: 2
+    weight: 50
+    duration: 2
     fireRate: 0.2
     bulletSpeed: 5
-    rotationPerShot: 120
-    angleBetweenBullets: 1
+    rotationPerShot: 120.3
+    angleBetweenBullets: 25
     startingAngle: 0
-    bulletCount: 10
+    bulletCount: 1
   - attackType: 0
+    weight: 50
+    duration: 1
     fireRate: 1
     bulletSpeed: 5
     rotationPerShot: 10
     angleBetweenBullets: 15
+    startingAngle: 0
+    bulletCount: 1
+  - attackType: 2
+    weight: 50
+    duration: 3
+    fireRate: 0.21
+    bulletSpeed: 5
+    rotationPerShot: -120.3
+    angleBetweenBullets: 25
+    startingAngle: 0
+    bulletCount: 1
+  - attackType: 1
+    weight: 50
+    duration: 6
+    fireRate: 0.01
+    bulletSpeed: 5
+    rotationPerShot: 115.3
+    angleBetweenBullets: 25
     startingAngle: 0
     bulletCount: 1
 --- !u!1 &859175336

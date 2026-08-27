@@ -19,19 +19,19 @@ public class BossShoot : MonoBehaviour
         
         [Header("General")]
         public AttackType attackType;
-        public float fireRate = 0.5f;
-        public float bulletSpeed = 5f;
+        [Min(0f)]public float weight = 1f;
+        [Min(0.1f)]public float duration = 5f;
+        [Range(0.01f,2.5f)]public float fireRate = 0.5f;
+        [Min(1f)]public float bulletSpeed = 5f;
         public float rotationPerShot = 0f;
 
         [Header("Circular")]
-       
         public float angleBetweenBullets = 90f;
+        [HideInInspector]
         public float startingAngle = 0f;
-       
-
-       
+        
         [Header("Spiral")]
-        public int bulletCount = 2;
+        [Min(1f)]public int bulletCount = 2;
         
     }
 
@@ -41,8 +41,9 @@ public class BossShoot : MonoBehaviour
     [Header("Pattern")]
     [SerializeField] private List<AttackPattern> patterns = new List<AttackPattern>();
     
-    private int currentPatternIndex;
+    private int currentPatternIndex = -1;
     private float nextShootTime;
+    private float patternEndTime;
     private float currentAngle;
 
     private void Start()
@@ -53,7 +54,7 @@ public class BossShoot : MonoBehaviour
             return;
         }
 
-        StartPattern(0);
+        SelectNextPattern();
     }
 
     private void Update()
@@ -61,23 +62,81 @@ public class BossShoot : MonoBehaviour
         if (patterns.Count == 0)
             return;
 
+        if (Time.time >= patternEndTime)
+        {
+            SelectNextPattern();
+            return;
+        }
+        
         if (Time.time >= nextShootTime)
         {
             ShootCurrentPattern();
         }
     }
     
-    private void StartPattern(int index)
+    private void SelectNextPattern()
     {
-        currentPatternIndex = index;
+        int nextPatternIndex = GetWeightedRandomPattern();
+
+        if (nextPatternIndex == -1)
+            return;
+
+        currentPatternIndex = nextPatternIndex;
 
         AttackPattern pattern = patterns[currentPatternIndex];
-
+        
         currentAngle = pattern.startingAngle;
-
-        nextShootTime = Time.time + pattern.fireRate;
+        patternEndTime = Time.time + pattern.duration;
+        nextShootTime = Time.time;
+        
     }
 
+    private int GetWeightedRandomPattern()
+    {
+        float totalWeight = 0f;
+        
+        for (int i = 0; i < patterns.Count; i++)
+        {
+            if (patterns[i].weight > 0f)
+            {
+              
+                if (i != currentPatternIndex)
+                {
+                    totalWeight += patterns[i].weight;
+                }
+            }
+        }
+
+     
+        if (totalWeight <= 0f)
+        {
+
+            return -1;
+        }
+
+      
+        float randomValue = Random.Range(0f, totalWeight);
+        
+        for (int i = 0; i < patterns.Count; i++)
+        {
+            if (i == currentPatternIndex)
+                continue;
+
+            if (patterns[i].weight <= 0f)
+                continue;
+
+            if (randomValue < patterns[i].weight)
+            {
+                return i;
+            }
+
+            randomValue -= patterns[i].weight;
+        }
+
+        return -1;
+    }
+
+    
     private void ShootCurrentPattern()
     {
         AttackPattern pattern = patterns[currentPatternIndex];
