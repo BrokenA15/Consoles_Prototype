@@ -180,7 +180,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 15
+  orthographic size: 25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -333,7 +333,7 @@ Transform:
   m_GameObject: {fileID: 319312583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2, y: -2.03, z: 0}
+  m_LocalPosition: {x: -4.2, y: -3.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -579,7 +579,7 @@ Transform:
   m_GameObject: {fileID: 697420838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2400005, y: 5.880001, z: 0}
+  m_LocalPosition: {x: -0.3, y: 10.8, z: 0}
   m_LocalScale: {x: 2.7420104, y: 2.7420104, z: 2.7420104}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -672,19 +672,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossShoot
   bulletPool: {fileID: 415079232}
   patterns:
-  - attackType: 1
-    fireRate: 0.1
+  - attackType: 2
+    fireRate: 0.2
     bulletSpeed: 5
+    rotationPerShot: 120
     angleBetweenBullets: 1
     startingAngle: 0
-    rotationPerShot: 187
     bulletCount: 10
   - attackType: 0
     fireRate: 1
     bulletSpeed: 5
+    rotationPerShot: 10
     angleBetweenBullets: 15
     startingAngle: 0
-    rotationPerShot: 10
     bulletCount: 1
 --- !u!1 &859175336
 GameObject:

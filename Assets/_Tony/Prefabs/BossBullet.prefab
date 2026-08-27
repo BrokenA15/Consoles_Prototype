@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   team: 1
-  lifetime: 3
+  lifetime: 5
   slowDownDuration: 1
   finalSpeedMultiplier: 0
 --- !u!58 &2688454239375510903

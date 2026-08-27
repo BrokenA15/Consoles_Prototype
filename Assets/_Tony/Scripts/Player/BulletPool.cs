@@ -24,13 +24,6 @@ public class BulletPool : MonoBehaviour
 
         Bullet bullet = bulletObject.GetComponent<Bullet>();
 
-        if (bullet == null)
-        {
-            Debug.LogError("El Bullet Prefab no tiene el componente Bullet.");
-            Destroy(bulletObject);
-            return null;
-        }
-
         bullet.SetPool(this);
         bulletObject.SetActive(false);
 
