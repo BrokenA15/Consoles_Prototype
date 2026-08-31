@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+
 
 public class Bullet : MonoBehaviour
 {
@@ -9,34 +11,71 @@ public class Bullet : MonoBehaviour
         Boss
     }
     
+    
+    
     [Header("Bullet")]
     [SerializeField] private BulletTeam team;
-    [SerializeField] private float lifetime = 3f;
-
+    [SerializeField] private float lifetime;
+    [SerializeField] private float damage;
     [Header("Boss Bullet")]
+    [SerializeField] private bool destroyOnBulletCollision = true;
     [SerializeField] private int hitsRequired = 2;
+    
     
     [Header("Slow Down")]
     [SerializeField] private float slowDownDuration = 1f;
     [SerializeField] private float finalSpeedMultiplier = 0f;
-    
-       private Vector2 direction;
-       private float speed;
-       private float originalSpeed;
+
+    private Vector2 direction; 
+    private float speed;
+    private float originalSpeed;
    
-       private BulletPool pool;
-       private float deathTime;
-       private float slowDownStartTime;
-       private int currentHits;
+   
+    private BulletPool pool;
+    private float deathTime;
+    private float slowDownStartTime;
+    private int currentHits;
+    private bool canDestroyBossBullets;
+    private int bossBulletHitsRequired;
+    
+    private List<BulletBehavior> activeBehaviors =
+        new List<BulletBehavior>();
 
     public void SetPool(BulletPool pool)
     {
         this.pool = pool;
     }
 
-    public void Initialize(Vector2 direction, float speed)
+    public void Initialize(Vector2 direction, float speed, float lifetime, float damage, List<BulletBehaviorData> behaviors)
     {
-        
+        this.direction = direction.normalized;
+
+        this.speed = speed;
+        this.originalSpeed = speed;
+
+        this.lifetime = lifetime;
+        this.damage = damage;
+
+        deathTime = Time.time + lifetime;
+        slowDownStartTime = deathTime - slowDownDuration;
+
+        currentHits = 0;
+
+        ResetBehaviors();
+
+        if (behaviors != null)
+        {
+            foreach (BulletBehaviorData behavior in behaviors)
+            {
+                ApplyBehavior(behavior);
+            }
+        }
+
+        gameObject.SetActive(true);
+    }
+    
+    public void InitializeBoss(Vector2 direction, float speed)
+    {
         this.direction = direction.normalized;
 
         this.speed = speed;
@@ -44,16 +83,42 @@ public class Bullet : MonoBehaviour
 
         deathTime = Time.time + lifetime;
         slowDownStartTime = deathTime - slowDownDuration;
+
         currentHits = 0;
-        
+
+        ResetBehaviors();
+
         gameObject.SetActive(true);
     }
+    
+    private void ResetBehaviors()
+    {
+        activeBehaviors.Clear();
+    }
 
+    public void Rotate(float rotationSpeed)
+    {
+        transform.Rotate(
+            0f,
+            0f,
+            rotationSpeed * Time.deltaTime
+        );
+    }
+
+    public void SetDestroyBossBullets(int hitsRequired)
+    {
+        canDestroyBossBullets = true;
+        bossBulletHitsRequired = Mathf.Max(1, hitsRequired);
+    }
 
     private void Update()
     {
         UpdateSpeed();
-
+        foreach (BulletBehavior behavior in activeBehaviors)
+        {
+            behavior.UpdateBehavior(this);
+        }
+        
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
 
         if (Time.time >= deathTime)
@@ -81,6 +146,40 @@ public class Bullet : MonoBehaviour
         );
     }
     
+    public void ApplyBehavior(BulletBehaviorData data)
+    {
+        if (data == null)
+            return;
+
+        BulletBehavior behavior = null;
+
+        switch (data.behaviorType)
+        {
+            case BulletBehaviorData.BehaviorType.Rotate:
+
+                behavior =
+                    new RotateBulletBehavior(data.rotationSpeed);
+
+                break;
+
+            case BulletBehaviorData.BehaviorType.DestroyBossBullets:
+
+                behavior =
+                    new DestroyBossBulletsBehavior(data.hitsRequired);
+
+                break;
+
+            case BulletBehaviorData.BehaviorType.None:
+                return;
+        }
+
+        if (behavior != null)
+        {
+            behavior.Initialize(this);
+            activeBehaviors.Add(behavior);
+        }
+    }
+    
     private void ReturnToPool()
     {
         if (pool != null)
@@ -92,13 +191,26 @@ public class Bullet : MonoBehaviour
             gameObject.SetActive(false);
         }
     }
+    
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (team == BulletTeam.Player && collision.CompareTag("Boss") || team == BulletTeam.Player && collision.CompareTag("BossBullet"))
+        if (team == BulletTeam.Player)
         {
+          
+            if (collision.CompareTag("Boss"))
+            {
+                ReturnToPool();
+            }
 
-            ReturnToPool();
+          
+            if (collision.CompareTag("BossBullet"))
+            {
+                if (destroyOnBulletCollision)
+                {
+                    ReturnToPool();
+                }
+            }
         }
 
 
@@ -111,7 +223,10 @@ public class Bullet : MonoBehaviour
 
             if (collision.CompareTag("PlayerBullet"))
             {
-                TakeHit();
+                if (destroyOnBulletCollision)
+                {
+                    TakeHit();
+                }
             }
         }
     }

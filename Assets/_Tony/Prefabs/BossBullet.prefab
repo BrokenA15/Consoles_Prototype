@@ -107,8 +107,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   team: 1
-  lifetime: 5
-  slowDownDuration: 1
+  lifetime: 9
+  destroyOnBulletCollision: 0
+  hitsRequired: 2
+  slowDownDuration: 5
   finalSpeedMultiplier: 0
 --- !u!58 &2688454239375510903
 CircleCollider2D:

@@ -241,7 +241,7 @@ public class BossShoot : MonoBehaviour
             bullet.transform.position = transform.position;
             bullet.transform.rotation = Quaternion.identity;
 
-            bullet.Initialize(direction, speed);
+            bullet.InitializeBoss(direction, speed);
         }
     }
 

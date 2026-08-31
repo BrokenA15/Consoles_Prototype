@@ -180,7 +180,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 25
+  orthographic size: 18
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -262,7 +262,7 @@ MonoBehaviour:
   bulletPool: {fileID: 859175337}
   shootPoint: {fileID: 1878802650}
   bulletSpeed: 10
-  fireRate: 0.1
+  fireRate: 1
   shootAction: {fileID: 1863442526}
   shootPointDistance: 1
 --- !u!212 &319312586
@@ -674,7 +674,7 @@ MonoBehaviour:
   patterns:
   - attackType: 2
     weight: 50
-    duration: 2
+    duration: 5
     fireRate: 0.2
     bulletSpeed: 5
     rotationPerShot: 120.3
@@ -683,16 +683,16 @@ MonoBehaviour:
     bulletCount: 1
   - attackType: 0
     weight: 50
-    duration: 1
-    fireRate: 1
+    duration: 8
+    fireRate: 0.33
     bulletSpeed: 5
-    rotationPerShot: 10
-    angleBetweenBullets: 15
+    rotationPerShot: 5.3
+    angleBetweenBullets: 10
     startingAngle: 0
     bulletCount: 1
   - attackType: 2
     weight: 50
-    duration: 3
+    duration: 5
     fireRate: 0.21
     bulletSpeed: 5
     rotationPerShot: -120.3
@@ -701,7 +701,7 @@ MonoBehaviour:
     bulletCount: 1
   - attackType: 1
     weight: 50
-    duration: 6
+    duration: 7
     fireRate: 0.01
     bulletSpeed: 5
     rotationPerShot: 115.3
@@ -737,7 +737,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e672779936dab4788e77acee3d9db2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
-  bulletPrefab: {fileID: 8465019526094802961, guid: 69331bf93fb510a4583f47e367aa312c, type: 3}
+  bulletPrefab: {fileID: 8465019526094802961, guid: c4fc4edb08206674186feb8c2962a8fe, type: 3}
   initialPoolSize: 10
 --- !u!4 &859175338
 Transform:
