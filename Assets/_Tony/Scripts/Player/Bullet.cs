@@ -200,6 +200,13 @@ public class Bullet : MonoBehaviour
           
             if (collision.CompareTag("Boss"))
             {
+                BossHealth bossHealth = collision.GetComponent<BossHealth>();
+
+                if (bossHealth != null)
+                {
+                    bossHealth.TakeDamage(damage);
+                }
+                
                 ReturnToPool();
             }
 
@@ -220,7 +227,12 @@ public class Bullet : MonoBehaviour
             {
                 ReturnToPool();
             }
-
+            
+            if (collision.CompareTag("Wall"))
+            {
+                ReturnToPool();
+            }
+            
             if (collision.CompareTag("PlayerBullet"))
             {
                 if (destroyOnBulletCollision)

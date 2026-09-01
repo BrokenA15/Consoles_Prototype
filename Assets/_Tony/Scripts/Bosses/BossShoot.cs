@@ -37,6 +37,7 @@ public class BossShoot : MonoBehaviour
 
     [Header("References")] 
     [SerializeField] private BulletPool bulletPool;
+    [SerializeField] private BossHealth bossHealth;
     
     [Header("Pattern")]
     [SerializeField] private List<AttackPattern> patterns = new List<AttackPattern>();
@@ -59,6 +60,12 @@ public class BossShoot : MonoBehaviour
 
     private void Update()
     {
+        if (bossHealth == null)
+            return;
+
+        if (bossHealth.CurrentState == BossHealth.BossState.Dead)
+            return;
+        
         if (patterns.Count == 0)
             return;
 

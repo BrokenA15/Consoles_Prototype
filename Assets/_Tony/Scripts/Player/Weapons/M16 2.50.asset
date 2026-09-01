@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
-  m_Name: Circular
+  m_Name: M16 2.50
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Circular
-  fireRate: 3.1
+  weaponName: M16
+  fireRate: 1
   bulletSpeed: 10
   bulletLifetime: 3
-  damage: 25
+  damage: 10
   bulletPrefab: {fileID: 8465019526094802961, guid: 69331bf93fb510a4583f47e367aa312c, type: 3}
   shootPattern:
-    patternType: 2
-    bulletCount: 50
-    spread: 41.3
+    patternType: 3
+    bulletCount: 1
+    spread: 0
     startingAngle: 0
     burstCount: 3
-    burstDelay: 0.3
+    burstDelay: 0.1
   bulletBehaviors:
   - behaviorType: 2
     rotationSpeed: 0
