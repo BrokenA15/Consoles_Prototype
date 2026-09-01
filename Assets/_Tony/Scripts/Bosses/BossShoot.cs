@@ -23,6 +23,7 @@ public class BossShoot : MonoBehaviour
         [Min(0.1f)]public float duration = 5f;
         [Range(0.01f,2.5f)]public float fireRate = 0.5f;
         [Min(1f)]public float bulletSpeed = 5f;
+        [SerializeField] private float bulletDamage = 10f;
         public float rotationPerShot = 0f;
 
         [Header("Circular")]

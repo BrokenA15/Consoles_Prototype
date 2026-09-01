@@ -80,6 +80,7 @@ public class Bullet : MonoBehaviour
 
         this.speed = speed;
         this.originalSpeed = speed;
+        
 
         deathTime = Time.time + lifetime;
         slowDownStartTime = deathTime - slowDownDuration;
@@ -197,7 +198,11 @@ public class Bullet : MonoBehaviour
     {
         if (team == BulletTeam.Player)
         {
-          
+            if (collision.CompareTag("Wall"))
+            {
+                ReturnToPool();
+            }
+
             if (collision.CompareTag("Boss"))
             {
                 BossHealth bossHealth = collision.GetComponent<BossHealth>();
@@ -211,6 +216,7 @@ public class Bullet : MonoBehaviour
             }
 
           
+
             if (collision.CompareTag("BossBullet"))
             {
                 if (destroyOnBulletCollision)
@@ -225,6 +231,8 @@ public class Bullet : MonoBehaviour
         {
             if (collision.CompareTag("Player"))
             {
+               
+
                 ReturnToPool();
             }
             
