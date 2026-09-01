@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Rifle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Single
-  fireRate: 1.2
+  fireRate: 0.2
   bulletSpeed: 10
   bulletLifetime: 3.5
   damage: 5

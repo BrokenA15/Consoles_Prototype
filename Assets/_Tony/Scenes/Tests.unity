@@ -474,6 +474,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
+  bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
+  bossInitialPoolSize: 20
 --- !u!4 &415079233
 Transform:
   m_ObjectHideFlags: 0
@@ -736,6 +738,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
+  bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
+  bossInitialPoolSize: 20
 --- !u!4 &859175338
 Transform:
   m_ObjectHideFlags: 0
