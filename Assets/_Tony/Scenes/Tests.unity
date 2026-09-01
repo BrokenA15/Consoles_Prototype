@@ -259,10 +259,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 570e134a81f3d3d4f9b432c696120b19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
+  currentWeapon: {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
   bulletPool: {fileID: 859175337}
   shootPoint: {fileID: 1878802650}
-  bulletSpeed: 10
-  fireRate: 1
   shootAction: {fileID: 1863442526}
   shootPointDistance: 1
 --- !u!212 &319312586
@@ -474,7 +473,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e672779936dab4788e77acee3d9db2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
-  bulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
   initialPoolSize: 10
 --- !u!4 &415079233
 Transform:
@@ -737,7 +735,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e672779936dab4788e77acee3d9db2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
-  bulletPrefab: {fileID: 8465019526094802961, guid: c4fc4edb08206674186feb8c2962a8fe, type: 3}
   initialPoolSize: 10
 --- !u!4 &859175338
 Transform:

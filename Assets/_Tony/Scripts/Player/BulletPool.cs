@@ -14,8 +14,75 @@ public class BulletPool : MonoBehaviour
     [Header("Pool")]
     [SerializeField] private int initialPoolSize = 10;
 
+    [Header("Boss")]
+    [SerializeField] private GameObject bossBulletPrefab;
+    [SerializeField] private int bossInitialPoolSize = 20;
+
+    private List<Bullet> bossBullets = new List<Bullet>();
+
     private List<WeaponBulletPool> weaponPools = new List<WeaponBulletPool>();
     private WeaponData currentWeapon;
+
+
+    private void Awake()
+    {
+        CreateInitialBossPool();
+    }
+
+    private void CreateInitialBossPool()
+    {
+        for (int i = 0; i < bossInitialPoolSize; i++)
+        {
+            CreateBossBullet();
+        }
+    }
+
+    private Bullet CreateBossBullet()
+    {
+        if (bossBulletPrefab == null)
+        {
+            Debug.LogError("No hay un Boss Bullet Prefab asignado en BulletPool.");
+            return null;
+        }
+
+        GameObject bulletObject = Instantiate(
+            bossBulletPrefab,
+            transform
+        );
+
+        Bullet bullet = bulletObject.GetComponent<Bullet>();
+
+        if (bullet == null)
+        {
+            Debug.LogError(
+                "El Boss Bullet Prefab no tiene el componente Bullet."
+            );
+
+            Destroy(bulletObject);
+            return null;
+        }
+
+        bullet.SetPool(this);
+
+        bulletObject.SetActive(false);
+
+        bossBullets.Add(bullet);
+
+        return bullet;
+    }
+
+    public Bullet GetBossBullet()
+    {
+        foreach (Bullet bullet in bossBullets)
+        {
+            if (!bullet.gameObject.activeInHierarchy)
+            {
+                return bullet;
+            }
+        }
+
+        return CreateBossBullet();
+    }
 
     public void SetWeapon(WeaponData weapon)
     {

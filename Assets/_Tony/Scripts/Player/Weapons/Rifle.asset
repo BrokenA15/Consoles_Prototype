@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
+  m_Name: Rifle
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Single
+  fireRate: 1.2
+  bulletSpeed: 10
+  bulletLifetime: 3.5
+  damage: 5
+  bulletPrefab: {fileID: 8465019526094802961, guid: 69331bf93fb510a4583f47e367aa312c, type: 3}
+  shootPattern:
+    patternType: 0
+    bulletCount: 1
+    spread: 0
+    startingAngle: 0
+    burstCount: 1
+    burstDelay: 0.8
+  bulletBehaviors: []

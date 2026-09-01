@@ -234,7 +234,7 @@ public class BossShoot : MonoBehaviour
             Mathf.Sin(radians)
         ).normalized;
 
-        Bullet bullet = bulletPool.GetBullet();
+        Bullet bullet = bulletPool.GetBossBullet();
 
         if (bullet != null)
         {
