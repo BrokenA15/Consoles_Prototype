@@ -103,14 +103,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8465019526094802961}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 518e5d4e89ba82346819ef61103b2eed, type: 3}
+  m_Script: {fileID: 11500000, guid: 8fa9c1029122dd8448d438a3790c3a0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   team: 0
-  lifetime: 3
+  lifetime: 3.5
   damage: 0
   destroyOnBulletCollision: 0
-  hitsRequired: 2
+  hitsRequired: 0
   slowDownDuration: 1
   finalSpeedMultiplier: 0
 --- !u!58 &2688454239375510903

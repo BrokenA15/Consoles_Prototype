@@ -23,7 +23,7 @@ public class BossShoot : MonoBehaviour
         [Min(0.1f)]public float duration = 5f;
         [Range(0.01f,2.5f)]public float fireRate = 0.5f;
         [Min(1f)]public float bulletSpeed = 5f;
-        [SerializeField] private float bulletDamage = 10f;
+        private float bulletDamage = 10f;
         public float rotationPerShot = 0f;
 
         [Header("Circular")]
@@ -233,7 +233,7 @@ public class BossShoot : MonoBehaviour
 
     }
     
-    private void ShootBullet(float angle, float speed)
+    private void ShootBullet(float angle, float speed, float damage)
     {
         float radians = angle * Mathf.Deg2Rad;
 
@@ -244,12 +244,14 @@ public class BossShoot : MonoBehaviour
 
         Bullet bullet = bulletPool.GetBossBullet();
 
+        damage = bulletDamage;
+
         if (bullet != null)
         {
             bullet.transform.position = transform.position;
             bullet.transform.rotation = Quaternion.identity;
 
-            bullet.InitializeBoss(direction, speed);
+            bullet.InitializeBoss(direction, speed, damage);
         }
     }
 

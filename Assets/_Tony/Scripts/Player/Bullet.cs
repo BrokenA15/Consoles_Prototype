@@ -74,12 +74,13 @@ public class Bullet : MonoBehaviour
         gameObject.SetActive(true);
     }
     
-    public void InitializeBoss(Vector2 direction, float speed)
+    public void InitializeBoss(Vector2 direction, float speed, float damage)
     {
         this.direction = direction.normalized;
 
         this.speed = speed;
         this.originalSpeed = speed;
+        this.damage = damage;
         
 
         deathTime = Time.time + lifetime;
@@ -231,7 +232,11 @@ public class Bullet : MonoBehaviour
         {
             if (collision.CompareTag("Player"))
             {
-               
+                PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
+                if (playerHealth != null)
+                {
+                    playerHealth.TakeDamage(damage);
+                }
 
                 ReturnToPool();
             }
