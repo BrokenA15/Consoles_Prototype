@@ -47,16 +47,10 @@ public class BossShoot : MonoBehaviour
     private float patternEndTime;
     private float currentAngle;
 
-    private void Start()
-    {
-        if (patterns.Count == 0)
-        {
-           
-            return;
-        }
+    private bool isAttacking = false;
 
-        SelectNextPattern();
-    }
+    public bool IsAttacking => isAttacking;
+    
 
     private void Update()
     {
@@ -64,6 +58,12 @@ public class BossShoot : MonoBehaviour
             return;
 
         if (bossHealth.CurrentState == BossHealth.BossState.Dead)
+        {
+            StopAttacking();
+            return;
+        }
+        
+        if (!isAttacking)
             return;
         
         if (patterns.Count == 0)
@@ -79,6 +79,45 @@ public class BossShoot : MonoBehaviour
         {
             ShootCurrentPattern();
         }
+    }
+    
+    public void StartAttacking()
+    {
+        if (bossHealth == null)
+            return;
+
+        if (bossHealth.CurrentState == BossHealth.BossState.Dead)
+            return;
+
+        if (patterns.Count == 0)
+        {
+
+            return;
+        }
+
+        if (isAttacking)
+            return;
+
+        isAttacking = true;
+
+        SelectNextPattern();
+
+       
+    }
+
+    public void StopAttacking()
+    {
+        if (!isAttacking)
+            return;
+
+        isAttacking = false;
+
+        currentPatternIndex = -1;
+
+        nextShootTime = 0f;
+        patternEndTime = 0f;
+
+        
     }
     
     private void SelectNextPattern()
@@ -102,16 +141,16 @@ public class BossShoot : MonoBehaviour
     {
         float totalWeight = 0f;
         
+      
         for (int i = 0; i < patterns.Count; i++)
         {
-            if (patterns[i].weight > 0f)
-            {
-              
-                if (i != currentPatternIndex)
-                {
-                    totalWeight += patterns[i].weight;
-                }
-            }
+            if (patterns[i].weight <= 0f)
+                continue;
+
+            if (i == currentPatternIndex)
+                continue;
+
+            totalWeight += patterns[i].weight;
         }
 
      
@@ -146,6 +185,12 @@ public class BossShoot : MonoBehaviour
     
     private void ShootCurrentPattern()
     {
+        if (currentPatternIndex < 0 ||
+            currentPatternIndex >= patterns.Count)
+        {
+            return;
+        }
+        
         AttackPattern pattern = patterns[currentPatternIndex];
 
         switch (pattern.attackType)

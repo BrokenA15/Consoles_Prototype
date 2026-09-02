@@ -28,6 +28,14 @@ public class BossHealth : MonoBehaviour
         currentHealth = maxHealth;
         currentState = BossState.Idle;
     }
+    
+    public void SetState(BossState newState)
+    {
+        if (currentState == BossState.Dead)
+            return;
+
+        currentState = newState;
+    }
 
     public void TakeDamage(float damage)
     {
@@ -46,7 +54,6 @@ public class BossHealth : MonoBehaviour
     private void Die()
     {
         currentState = BossState.Dead;
-
-        Debug.Log("Boss derrotado.");
+        
     }
 }
