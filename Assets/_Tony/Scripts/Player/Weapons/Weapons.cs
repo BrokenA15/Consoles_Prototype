@@ -11,6 +11,9 @@ public class WeaponData : ScriptableObject
     public float bulletLifetime = 3.5f;
     public float damage = 10f;
 
+    [Header("Loot")]
+    public GameObject itemDropPrefab;
+
     [Header("Bullet")]
     public GameObject bulletPrefab;
 
