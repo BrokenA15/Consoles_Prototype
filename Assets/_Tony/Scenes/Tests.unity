@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 319312587}
   - component: {fileID: 319312586}
   - component: {fileID: 319312584}
+  - component: {fileID: 319312593}
   - component: {fileID: 319312589}
   - component: {fileID: 319312591}
   - component: {fileID: 319312590}
@@ -434,6 +435,23 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.4
+--- !u!114 &319312593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319312583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d23fc32222a6864bb9120433ccaa8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
+  currentHealth: 0
+  invulnerabilityDuration: 2
+  blinkInterval: 0.1
+  spriteRenderer: {fileID: 319312586}
 --- !u!1 &415079231
 GameObject:
   m_ObjectHideFlags: 0
