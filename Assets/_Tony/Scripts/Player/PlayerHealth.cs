@@ -17,12 +17,21 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     
     private bool isInvulnerable;
+    //Color pa la bitacora de mientras
+    private Color originalColor;
+
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
 
     private void Start()
     {
         currentHealth = maxHealth;
+
+        //Colorsiño
+        if (spriteRenderer != null)
+        {
+            originalColor = spriteRenderer.color;
+        }
     }
 
     public void TakeDamage(float damage)
@@ -65,7 +74,40 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = false;
     }
 
-    
+    public void EstablecerInvulnerabilidad(bool estado)
+    {
+        isInvulnerable = estado;
+    }
+
+
+
+    public void Curar(float cantidad)
+    {
+        
+        if (currentHealth <= 0f) return;
+
+        currentHealth += cantidad;
+
+        
+        currentHealth = Mathf.Min(currentHealth, maxHealth);
+
+       //Igual color 
+        StartCoroutine(EfectoCuracion());
+    }
+
+    //Color 
+
+    private IEnumerator EfectoCuracion()
+    {
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = Color.green; 
+            yield return new WaitForSeconds(0.2f); 
+            spriteRenderer.color = originalColor; 
+        }
+    }
+
+
     private void Die()
     {
         Debug.Log("Game Over");
