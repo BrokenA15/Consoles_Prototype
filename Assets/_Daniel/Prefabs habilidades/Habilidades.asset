@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b803106840d94a42a5e03ef7205913f, type: 3}
+  m_Name: Habilidades
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  lootEntries:
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 8876413579992363540, guid: 9706c9c5ee36afe4abe3c176c444950e, type: 3}
+    dropWeight: 100
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 7940333580652932656, guid: 8bacc7b2c9a375247bceb5cabda7f914, type: 3}
+    dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 4076431123338743655, guid: c29b066eed6feed4d89516c95e89e3f5, type: 3}
+    dropWeight: 50
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 7324635169360028475, guid: 6632536beaaecb0409d049180f234436, type: 3}
+    dropWeight: 25

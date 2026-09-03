@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   weaponData: {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
-  pickupDelay: 11
+  pickupDelay: 1
 --- !u!61 &8874304230807874547
 BoxCollider2D:
   m_ObjectHideFlags: 0

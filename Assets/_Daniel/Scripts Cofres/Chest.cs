@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Chest : MonoBehaviour
 {
-    [Header("Configuración de Loot")]
+    [Header("Tipo de Loot")]
     public LootTable lootTable;
     public Transform dropSpawnPoint;
 
@@ -17,7 +17,6 @@ public class Chest : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Al colisionar con el jugador (asegúrate de que el jugador tenga el Tag "Player")
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && !isOpened)
@@ -27,32 +26,43 @@ public class Chest : MonoBehaviour
     }
 
     public void OpenChest()
+{
+    isOpened = true;
+
+    if (openChestSprite != null)
     {
-        isOpened = true;
+        spriteRenderer.sprite = openChestSprite;
+    }
 
-        if (openChestSprite != null)
+    if (lootTable != null)
+    {
+        LootEntry selectedDrop = lootTable.GetRandomEntry();
+
+        if (selectedDrop != null)
         {
-            spriteRenderer.sprite = openChestSprite;
-        }
+            Vector3 spawnPos = dropSpawnPoint != null ? dropSpawnPoint.position : transform.position;
+            GameObject spawnedItem = null;
 
-        if (lootTable != null)
-        {
-            WeaponData selectedWeapon = lootTable.GetRandomWeapon();
-
-            if (selectedWeapon != null && selectedWeapon.itemDropPrefab != null)
+            // OPCIÃ“N A: Es un Arma (ScriptableObject)
+            if (selectedDrop.weaponData != null && selectedDrop.weaponData.itemDropPrefab != null)
             {
-                Vector3 spawnPos = dropSpawnPoint != null ? dropSpawnPoint.position : transform.position;
-                GameObject spawnedItem = Instantiate(selectedWeapon.itemDropPrefab, spawnPos, Quaternion.identity);
+                spawnedItem = Instantiate(selectedDrop.weaponData.itemDropPrefab, spawnPos, Quaternion.identity);
 
-                // --- LÍNEAS NUEVAS ---
-                // Le pasamos la información del arma al script del ítem tirado en el suelo
                 ItemPickup pickup = spawnedItem.GetComponent<ItemPickup>();
                 if (pickup != null)
                 {
-                    pickup.Setup(selectedWeapon);
+                    pickup.Setup(selectedDrop.weaponData);
                 }
-                // ---------------------
+            }
+            // OPCIÃ“N B: Es un GameObject directo (PociÃ³n, Monedas, etc.)
+            else if (selectedDrop.gameObjectPrefab != null)
+            {
+                spawnedItem = Instantiate(selectedDrop.gameObjectPrefab, spawnPos, Quaternion.identity);
+            }
 
+            // Aplicar impulso fÃ­sico de caÃ­da al Ã­tem generado
+            if (spawnedItem != null)
+            {
                 Rigidbody2D rb = spawnedItem.GetComponent<Rigidbody2D>();
                 if (rb != null)
                 {
@@ -62,4 +72,5 @@ public class Chest : MonoBehaviour
             }
         }
     }
+}
 }

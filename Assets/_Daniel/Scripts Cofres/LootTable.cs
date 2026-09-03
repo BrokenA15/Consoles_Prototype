@@ -4,8 +4,15 @@ using UnityEngine;
 [System.Serializable]
 public class LootEntry
 {
-    public WeaponData weapon;
-    public float dropWeight;
+    [Header("Tipo de Drop (Llena solo uno de los dos)")]
+    [Tooltip("Usa esto si es un Arma basada en ScriptableObject")]
+    public WeaponData weaponData;
+
+    [Tooltip("Usa esto si es un Prefab directo (Poci√≥n, Moneda, Coraz√≥n, etc.)")]
+    public GameObject gameObjectPrefab;
+
+    [Header("Probabilidad")]
+    public float dropWeight = 10f;
 }
 
 [CreateAssetMenu(fileName = "NewLootTable", menuName = "RogueLoot/Loot Table")]
@@ -13,7 +20,7 @@ public class LootTable : ScriptableObject
 {
     public List<LootEntry> lootEntries = new List<LootEntry>();
 
-    public WeaponData GetRandomWeapon()
+    public LootEntry GetRandomEntry()
     {
         if (lootEntries.Count == 0) return null;
 
@@ -24,20 +31,22 @@ public class LootTable : ScriptableObject
             totalWeight += entry.dropWeight;
         }
 
+        if (totalWeight <= 0f) return null;
+
         // 2. Elegir un punto aleatorio dentro del rango del peso total
         float randomValue = Random.Range(0f, totalWeight);
         float accumulatedWeight = 0f;
 
-        // 3. Evaluar quÈ Ìtem cayÛ en ese rango
+        // 3. Evaluar qu√© √≠tem cay√≥ en ese rango
         foreach (var entry in lootEntries)
         {
             accumulatedWeight += entry.dropWeight;
             if (randomValue <= accumulatedWeight)
             {
-                return entry.weapon;
+                return entry;
             }
         }
 
-        return lootEntries[0].weapon; // Respaldo por seguridad
+        return lootEntries[0]; // Respaldo por seguridad
     }
 }

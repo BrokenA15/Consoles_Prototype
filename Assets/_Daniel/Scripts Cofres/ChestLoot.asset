@@ -13,13 +13,18 @@ MonoBehaviour:
   m_Name: ChestLoot
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   lootEntries:
-  - weapon: {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
+  - weaponData: {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
+    gameObjectPrefab: {fileID: 0}
     dropWeight: 15
-  - weapon: {fileID: 11400000, guid: d744c0a1c06d4be4e93b2d2399d4b97f, type: 2}
+  - weaponData: {fileID: 11400000, guid: d744c0a1c06d4be4e93b2d2399d4b97f, type: 2}
+    gameObjectPrefab: {fileID: 0}
     dropWeight: 35
-  - weapon: {fileID: 11400000, guid: 1a05fcde78e1dda4e8b4cea5cbf12a13, type: 2}
+  - weaponData: {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
+    gameObjectPrefab: {fileID: 0}
     dropWeight: 100
-  - weapon: {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
+  - weaponData: {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
+    gameObjectPrefab: {fileID: 0}
     dropWeight: 45
-  - weapon: {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
+  - weaponData: {fileID: 11400000, guid: 1a05fcde78e1dda4e8b4cea5cbf12a13, type: 2}
+    gameObjectPrefab: {fileID: 0}
     dropWeight: 50

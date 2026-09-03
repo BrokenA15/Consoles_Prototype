@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
+  m_Name: asklfnlsakfjsaf
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Ola q hace
+  fireRate: 1e+14
+  bulletSpeed: 1.2e+9
+  bulletLifetime: 1
+  damage: 2e+9
+  itemDropPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 0}
+  shootPattern:
+    patternType: 0
+    bulletCount: 1
+    spread: 0
+    startingAngle: 0
+    burstCount: 1
+    burstDelay: 0.1
+  bulletBehaviors: []
