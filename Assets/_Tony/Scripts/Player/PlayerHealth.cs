@@ -17,7 +17,6 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     
     private bool isInvulnerable;
-    //Color pa la bitacora de mientras
     private Color originalColor;
 
     public float CurrentHealth => currentHealth;
@@ -27,7 +26,6 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
 
-        //Colorsiño
         if (spriteRenderer != null)
         {
             originalColor = spriteRenderer.color;
@@ -91,11 +89,9 @@ public class PlayerHealth : MonoBehaviour
         
         currentHealth = Mathf.Min(currentHealth, maxHealth);
 
-       //Igual color 
+    
         StartCoroutine(EfectoCuracion());
     }
-
-    //Color 
 
     private IEnumerator EfectoCuracion()
     {

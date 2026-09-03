@@ -151,6 +151,7 @@ MonoBehaviour:
   bossHealth: {fileID: 697420845}
   bossShoot: {fileID: 697420844}
   bossMovement: {fileID: 697420846}
+  wallClose: {fileID: 1803199809}
   combatRadius: 15
   minPlayerDistance: 4
   maxPlayerDistance: 12
@@ -163,7 +164,7 @@ Transform:
   m_GameObject: {fileID: 11656285}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.14713, y: 8.619, z: 0}
+  m_LocalPosition: {x: 0.6, y: 7.54, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -458,7 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 570e134a81f3d3d4f9b432c696120b19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
-  currentWeapon: {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
+  currentWeapon: {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
   bulletPool: {fileID: 859175337}
   shootPoint: {fileID: 1878802650}
   shootAction: {fileID: 1863442526}
@@ -1135,10 +1136,10 @@ MonoBehaviour:
   - {fileID: 1239396371}
   - {fileID: 700132481}
   - {fileID: 559542979}
-  minMoveDistance: 2.9
-  maxMoveDistance: 10.94
-  minPlayerDistance: 6.5
-  idealPlayerDistance: 12
+  minMoveDistance: 4.5
+  maxMoveDistance: 15
+  minPlayerDistance: 9.5
+  idealPlayerDistance: 14
   minMovementSpeed: 2
   maxMovementSpeed: 4
   attackMovementSpeedMultiplier: 0.5
@@ -2320,6 +2321,7 @@ GameObject:
   - component: {fileID: 1803199806}
   - component: {fileID: 1803199807}
   - component: {fileID: 1803199808}
+  - component: {fileID: 1803199809}
   m_Layer: 0
   m_Name: Square (3)
   m_TagString: Wall
@@ -2337,7 +2339,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.70710707, w: 0.7071066}
   m_LocalPosition: {x: -9.799951, y: -5.58154, z: 0}
-  m_LocalScale: {x: 2.0849037, y: 30.907505, z: 1}
+  m_LocalScale: {x: 2.084904, y: 30.907505, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2132550495}
@@ -2447,6 +2449,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!95 &1803199809
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803199805}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a68c186cdda37c24e85ac48dad425d27, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1807098639
 GameObject:
   m_ObjectHideFlags: 0
@@ -2905,8 +2929,8 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 249220964}
   - {fileID: 319312587}
+  - {fileID: 249220964}
   - {fileID: 697420840}
   - {fileID: 859175338}
   - {fileID: 415079233}

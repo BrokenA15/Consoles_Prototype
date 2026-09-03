@@ -6,7 +6,7 @@ public class BossManager : MonoBehaviour
     [SerializeField] private BossHealth bossHealth;
     [SerializeField] private BossShoot bossShoot;
     [SerializeField] private BossMovement bossMovement;
-
+    [SerializeField] private Animator wallClose;
     [Header("Player Detection")]
     [SerializeField] private float combatRadius = 15f;
 
@@ -20,6 +20,8 @@ public class BossManager : MonoBehaviour
     {
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
+
+        wallClose.SetBool("OpenArena",false);
 
         if (playerObject != null)
         {
@@ -80,6 +82,8 @@ public class BossManager : MonoBehaviour
         if (distanceToPlayer <= combatRadius)
         {
             StartAttacking();
+            wallClose.SetBool("OpenArena", true);
+
         }
     }
 
@@ -88,6 +92,24 @@ public class BossManager : MonoBehaviour
         if (player == null)
             return;
 
+        float distanceToPlayer = Vector2.Distance(
+            transform.position,
+            player.position
+        );
+
+        // Player is too far away.
+        if (distanceToPlayer > maxPlayerDistance)
+        {
+            StartMovement();
+            return;
+        }
+
+        // Player is too close.
+        if (distanceToPlayer < minPlayerDistance)
+        {
+            StartMovement();
+            return;
+        }
     }
 
     private void HandleMoving()

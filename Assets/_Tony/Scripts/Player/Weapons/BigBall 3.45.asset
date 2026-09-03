@@ -25,10 +25,4 @@ MonoBehaviour:
     startingAngle: 0
     burstCount: 1
     burstDelay: 0.1
-  bulletBehaviors:
-  - behaviorType: 1
-    rotationSpeed: 90
-    hitsRequired: 0
-  - behaviorType: 2
-    rotationSpeed: 0
-    hitsRequired: 1
+  bulletBehaviors: []
