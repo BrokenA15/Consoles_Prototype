@@ -153,8 +153,8 @@ MonoBehaviour:
   bossMovement: {fileID: 697420846}
   wallClose: {fileID: 1803199809}
   combatRadius: 15
-  minPlayerDistance: 4
-  maxPlayerDistance: 12
+  minPatternsPerCycle: 1
+  maxPatternsPerCycle: 3
 --- !u!4 &11656287
 Transform:
   m_ObjectHideFlags: 0
@@ -459,7 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 570e134a81f3d3d4f9b432c696120b19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
-  currentWeapon: {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
+  currentWeapon: {fileID: 11400000, guid: d744c0a1c06d4be4e93b2d2399d4b97f, type: 2}
   bulletPool: {fileID: 859175337}
   shootPoint: {fileID: 1878802650}
   shootAction: {fileID: 1863442526}
@@ -873,7 +873,6 @@ GameObject:
   m_Component:
   - component: {fileID: 697420840}
   - component: {fileID: 697420839}
-  - component: {fileID: 697420847}
   - component: {fileID: 697420845}
   - component: {fileID: 697420846}
   - component: {fileID: 697420844}
@@ -1111,51 +1110,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cc450bb7ef48d4589c0ff1f58a9353, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMovement
-  movementPoints:
-  - {fileID: 1007634358}
-  - {fileID: 1382918486}
-  - {fileID: 192235494}
-  - {fileID: 940536447}
-  - {fileID: 1619181256}
-  - {fileID: 489783239}
-  - {fileID: 1748385505}
-  - {fileID: 2056401372}
-  - {fileID: 124732476}
-  - {fileID: 1199984287}
-  - {fileID: 281038560}
-  - {fileID: 2100314107}
-  - {fileID: 930091204}
-  - {fileID: 447993597}
-  - {fileID: 842987659}
-  - {fileID: 1116799861}
-  - {fileID: 741354451}
-  - {fileID: 1330441533}
-  - {fileID: 606807401}
-  - {fileID: 1995885551}
-  - {fileID: 697287627}
-  - {fileID: 1239396371}
-  - {fileID: 700132481}
-  - {fileID: 559542979}
-  minMoveDistance: 4.5
-  maxMoveDistance: 15
-  minPlayerDistance: 9.5
-  idealPlayerDistance: 14
-  minMovementSpeed: 2
-  maxMovementSpeed: 4
+  minPlayerDistance: 10.93
+  maxPlayerDistance: 16.5
+  movementSpeed: 4
   attackMovementSpeedMultiplier: 0.5
-  recentPointsToRemember: 2
---- !u!114 &697420847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 697420838}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3357b39c18002e4094baa2a9ae79035, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossTEST
 --- !u!1 &700132480
 GameObject:
   m_ObjectHideFlags: 0

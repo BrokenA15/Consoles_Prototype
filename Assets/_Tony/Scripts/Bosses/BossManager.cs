@@ -10,28 +10,26 @@ public class BossManager : MonoBehaviour
     [Header("Player Detection")]
     [SerializeField] private float combatRadius = 15f;
 
-    [Header("Movement Conditions")]
-    [SerializeField] private float minPlayerDistance = 4f;
-    [SerializeField] private float maxPlayerDistance = 12f;
+    [Header("Attack Cycle")]
+    [SerializeField, Range(1, 3)]
+    private int minPatternsPerCycle = 1;
+
+    [SerializeField, Range(1, 3)]
+    private int maxPatternsPerCycle = 3;
 
     private Transform player;
 
+    private int patternsRemaining;
+
     private void Awake()
     {
+        wallClose.SetBool("OpenArena", false);
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
-
-        wallClose.SetBool("OpenArena",false);
 
         if (playerObject != null)
         {
             player = playerObject.transform;
-        }
-        else
-        {
-            Debug.LogWarning(
-                "BossManager: No GameObject with the 'Player' tag was found."
-            );
         }
 
         if (bossHealth == null)
@@ -74,41 +72,38 @@ public class BossManager : MonoBehaviour
         if (player == null)
             return;
 
-        float distanceToPlayer = Vector2.Distance(
-            transform.position,
-            player.position
-        );
+        float distanceToPlayer =
+            Vector2.Distance(
+                transform.position,
+                player.position
+            );
 
         if (distanceToPlayer <= combatRadius)
         {
-            StartAttacking();
             wallClose.SetBool("OpenArena", true);
 
+            StartAttackCycle();
         }
     }
 
+   
     private void HandleAttacking()
     {
-        if (player == null)
+        if (bossShoot == null)
             return;
 
-        float distanceToPlayer = Vector2.Distance(
-            transform.position,
-            player.position
-        );
+        if (!bossShoot.IsPatternFinished)
+            return;
 
-        // Player is too far away.
-        if (distanceToPlayer > maxPlayerDistance)
+        patternsRemaining--;
+
+        if (patternsRemaining > 0)
         {
-            StartMovement();
-            return;
+            StartNextPattern();
         }
-
-        // Player is too close.
-        if (distanceToPlayer < minPlayerDistance)
+        else
         {
             StartMovement();
-            return;
         }
     }
 
@@ -117,11 +112,10 @@ public class BossManager : MonoBehaviour
         if (bossMovement == null)
             return;
 
-        // Wait until BossMovement finishes moving.
         if (bossMovement.IsMoving)
             return;
 
-        StartAttacking();
+        StartAttackCycle();
     }
 
     private void HandleDead()
@@ -130,9 +124,14 @@ public class BossManager : MonoBehaviour
         {
             bossShoot.StopAttacking();
         }
+
+        if (bossMovement != null)
+        {
+            bossMovement.StopMovement();
+        }
     }
 
-    private void StartAttacking()
+    private void StartAttackCycle()
     {
         if (bossHealth.CurrentState ==
             BossHealth.BossState.Dead)
@@ -144,12 +143,38 @@ public class BossManager : MonoBehaviour
             BossHealth.BossState.Attacking
         );
 
-        if (bossShoot != null)
-        {
-            bossShoot.StartAttacking();
-        }
+        bossMovement.SetMovementEnabled(true);
+        bossMovement.SetMovementState(true);
 
-        Debug.Log("Boss entered ATTACKING state.");
+        patternsRemaining = Random.Range(
+            minPatternsPerCycle,
+            maxPatternsPerCycle + 1
+        );
+
+        bossShoot.StartAttacking();
+
+        StartNextPattern();
+
+      
+    }
+
+    private void StartNextPattern()
+    {
+        int patternIndex =
+            GetRandomPatternIndex();
+
+        bossShoot.StartPattern(patternIndex);
+    }
+
+    private int GetRandomPatternIndex()
+    {
+        int patternCount =
+            bossShoot.PatternCount;
+
+        return Random.Range(
+            0,
+            patternCount
+        );
     }
 
     private void StartMovement()
@@ -164,17 +189,12 @@ public class BossManager : MonoBehaviour
             BossHealth.BossState.Moving
         );
 
-        if (bossShoot != null)
-        {
-            bossShoot.StopAttacking();
-        }
+        bossShoot.StopAttacking();
 
-        if (bossMovement != null)
-        {
-            bossMovement.MoveToNewPosition();
-        }
+        bossMovement.SetMovementEnabled(true);
+        bossMovement.SetMovementState(false);
 
-        Debug.Log("Boss entered MOVING state.");
+       
     }
 
     private void OnDrawGizmosSelected()

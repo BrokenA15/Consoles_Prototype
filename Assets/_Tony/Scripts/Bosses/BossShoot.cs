@@ -48,9 +48,12 @@ public class BossShoot : MonoBehaviour
     private float currentAngle;
 
     private bool isAttacking = false;
+    private bool patternFinished = false;
 
     public bool IsAttacking => isAttacking;
-    
+    public bool IsPatternFinished => patternFinished;
+
+    public int PatternCount => patterns.Count;
 
     private void Update()
     {
@@ -71,7 +74,8 @@ public class BossShoot : MonoBehaviour
 
         if (Time.time >= patternEndTime)
         {
-            SelectNextPattern();
+            patternFinished = true;
+            isAttacking = false;
             return;
         }
         
@@ -100,9 +104,9 @@ public class BossShoot : MonoBehaviour
 
         isAttacking = true;
 
-        SelectNextPattern();
+        patternFinished = false;
 
-       
+
     }
 
     public void StopAttacking()
@@ -119,23 +123,31 @@ public class BossShoot : MonoBehaviour
 
         
     }
-    
-    private void SelectNextPattern()
+
+    public void StartPattern(int patternIndex)
     {
-        int nextPatternIndex = GetWeightedRandomPattern();
-
-        if (nextPatternIndex == -1)
+        if (patternIndex < 0 ||
+            patternIndex >= patterns.Count)
+        {
             return;
+        }
 
-        currentPatternIndex = nextPatternIndex;
+        currentPatternIndex = patternIndex;
 
-        AttackPattern pattern = patterns[currentPatternIndex];
-        
+        AttackPattern pattern =
+            patterns[currentPatternIndex];
+
         currentAngle = pattern.startingAngle;
-        patternEndTime = Time.time + pattern.duration;
+
+        patternEndTime =
+            Time.time + pattern.duration;
+
         nextShootTime = Time.time;
-        
+
+        patternFinished = false;
+        isAttacking = true;
     }
+
 
     private int GetWeightedRandomPattern()
     {
