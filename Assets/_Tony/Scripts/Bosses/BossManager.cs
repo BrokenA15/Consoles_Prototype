@@ -17,9 +17,17 @@ public class BossManager : MonoBehaviour
     [SerializeField, Range(1, 3)]
     private int maxPatternsPerCycle = 3;
 
+    [Header("Phase 1")]
+    [SerializeField] private float phase1PatternDelay = 4f;
+
+    [Header("Phase 2")]
+    [SerializeField] private float phase2PatternDelay = 0.5f;
+    
     private Transform player;
 
     private int patternsRemaining;
+    private float patternDelayTimer;
+    private bool isWaitingBetweenPatterns;
 
     private void Awake()
     {
@@ -92,6 +100,18 @@ public class BossManager : MonoBehaviour
         if (bossShoot == null)
             return;
 
+        if (isWaitingBetweenPatterns)
+        {
+            if (Time.time < patternDelayTimer)
+                return;
+
+            isWaitingBetweenPatterns = false;
+
+            StartNextPattern();
+
+            return;
+        }
+        
         if (!bossShoot.IsPatternFinished)
             return;
 
@@ -99,12 +119,37 @@ public class BossManager : MonoBehaviour
 
         if (patternsRemaining > 0)
         {
-            StartNextPattern();
+            StartPatternDelay();
         }
         else
         {
             StartMovement();
         }
+    }
+    
+    private void StartPatternDelay()
+    {
+        float delay;
+
+        if (bossHealth.CurrentPhase == BossHealth.BossPhase.Phase2)
+        {
+            delay = phase2PatternDelay;
+        }
+        else
+        {
+            delay = phase1PatternDelay;
+        }
+
+        if (delay <= 0f)
+        {
+            StartNextPattern();
+            return;
+        }
+
+        isWaitingBetweenPatterns = true;
+
+        patternDelayTimer =
+            Time.time + delay;
     }
 
     private void HandleMoving()
