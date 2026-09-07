@@ -155,6 +155,8 @@ MonoBehaviour:
   combatRadius: 15
   minPatternsPerCycle: 1
   maxPatternsPerCycle: 3
+  phase1PatternDelay: 4
+  phase2PatternDelay: 0.5
 --- !u!4 &11656287
 Transform:
   m_ObjectHideFlags: 0
@@ -1047,8 +1049,10 @@ MonoBehaviour:
   bulletPool: {fileID: 415079232}
   bossHealth: {fileID: 697420845}
   patterns:
-  - attackType: 2
-    weight: 50
+  - attackName: Flower 1
+    attackType: 2
+    weight: 0
+    phase2Weight: 50
     duration: 5
     fireRate: 0.2
     bulletSpeed: 5
@@ -1056,17 +1060,21 @@ MonoBehaviour:
     angleBetweenBullets: 25
     startingAngle: 0
     bulletCount: 1
-  - attackType: 0
-    weight: 50
+  - attackName: Circle 1
+    attackType: 0
+    weight: 0
+    phase2Weight: 50
     duration: 8
-    fireRate: 0.33
+    fireRate: 0.5
     bulletSpeed: 5
     rotationPerShot: 5.3
     angleBetweenBullets: 10
     startingAngle: 0
     bulletCount: 1
-  - attackType: 2
-    weight: 50
+  - attackName: Flower 2
+    attackType: 2
+    weight: 0
+    phase2Weight: 50
     duration: 5
     fireRate: 0.21
     bulletSpeed: 5
@@ -1074,12 +1082,58 @@ MonoBehaviour:
     angleBetweenBullets: 25
     startingAngle: 0
     bulletCount: 1
-  - attackType: 1
-    weight: 50
+  - attackName: Spiral 1
+    attackType: 1
+    weight: 0
+    phase2Weight: 50
     duration: 7
     fireRate: 0.01
     bulletSpeed: 5
     rotationPerShot: 115.3
+    angleBetweenBullets: 25
+    startingAngle: 0
+    bulletCount: 1
+  - attackName: Circular 2
+    attackType: 0
+    weight: 50
+    phase2Weight: 0
+    duration: 7
+    fireRate: 1
+    bulletSpeed: 5
+    rotationPerShot: 115.3
+    angleBetweenBullets: 25
+    startingAngle: 0
+    bulletCount: 1
+  - attackName: Spiral 2
+    attackType: 1
+    weight: 50
+    phase2Weight: 0
+    duration: 7
+    fireRate: 0.04
+    bulletSpeed: 5
+    rotationPerShot: 115.3
+    angleBetweenBullets: 25
+    startingAngle: 0
+    bulletCount: 1
+  - attackName: Spiral 3
+    attackType: 1
+    weight: 50
+    phase2Weight: 0
+    duration: 7
+    fireRate: 0.04
+    bulletSpeed: 5
+    rotationPerShot: -115.3
+    angleBetweenBullets: 25
+    startingAngle: 0
+    bulletCount: 1
+  - attackName: Flower 3
+    attackType: 2
+    weight: 50
+    phase2Weight: 0
+    duration: 7
+    fireRate: 0.33
+    bulletSpeed: 5
+    rotationPerShot: -90.3
     angleBetweenBullets: 25
     startingAngle: 0
     bulletCount: 1
@@ -1097,6 +1151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 5000
   currentHealth: 0
+  phase2HealthThreshold: 0.5
   currentState: 0
 --- !u!114 &697420846
 MonoBehaviour:
@@ -1111,9 +1166,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMovement
   minPlayerDistance: 10.93
-  maxPlayerDistance: 16.5
+  maxPlayerDistance: 17.9
   movementSpeed: 4
   attackMovementSpeedMultiplier: 0.5
+  arenaMinBounds: {x: -29.7, y: -6.48}
+  arenaMaxBounds: {x: 28.9, y: 24.8}
+  borderMargin: 0.5
 --- !u!1 &700132480
 GameObject:
   m_ObjectHideFlags: 0

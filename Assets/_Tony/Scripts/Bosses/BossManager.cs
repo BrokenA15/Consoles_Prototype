@@ -213,13 +213,7 @@ public class BossManager : MonoBehaviour
 
     private int GetRandomPatternIndex()
     {
-        int patternCount =
-            bossShoot.PatternCount;
-
-        return Random.Range(
-            0,
-            patternCount
-        );
+        return bossShoot.GetWeightedRandomPattern();
     }
 
     private void StartMovement()

@@ -16,10 +16,11 @@ public class BossShoot : MonoBehaviour
     [System.Serializable]
     public class AttackPattern
     {
-        
-        [Header("General")]
+
+        [Header("General")] public string attackName;
         public AttackType attackType;
         [Min(0f)]public float weight = 1f;
+        [Min(0f)] public float phase2Weight = 1f;
         [Min(0.1f)]public float duration = 5f;
         [Range(0.01f,2.5f)]public float fireRate = 0.5f;
         [Min(1f)]public float bulletSpeed = 5f;
@@ -149,46 +150,91 @@ public class BossShoot : MonoBehaviour
     }
 
 
-    private int GetWeightedRandomPattern()
+    public int GetWeightedRandomPattern()
     {
+        bool isPhase2 =
+            bossHealth.CurrentPhase == BossHealth.BossPhase.Phase2;
+        
+        int validPatternCount = 0;
         float totalWeight = 0f;
         
       
         for (int i = 0; i < patterns.Count; i++)
         {
-            if (patterns[i].weight <= 0f)
+            float currentWeight = isPhase2
+                ? patterns[i].phase2Weight
+                : patterns[i].weight;
+            
+            if (currentWeight <= 0f)
                 continue;
 
             if (i == currentPatternIndex)
                 continue;
 
-            totalWeight += patterns[i].weight;
+            validPatternCount++;
+            totalWeight += currentWeight;
         }
 
-     
-        if (totalWeight <= 0f)
+
+        if (validPatternCount == 0)
         {
+            totalWeight = 0f;
+
+            for (int i = 0; i < patterns.Count; i++)
+            {
+                float currentWeight = isPhase2
+                    ? patterns[i].phase2Weight
+                    : patterns[i].weight;
+                
+                if (currentWeight > 0f)
+                {
+                    totalWeight += currentWeight;
+                }
+            }
+
+            if (totalWeight <= 0f)
+                return -1;
+
+            float randomValue = Random.Range(0f, totalWeight);
+
+            for (int i = 0; i < patterns.Count; i++)
+            {
+                float currentWeight = isPhase2
+                    ? patterns[i].phase2Weight
+                    : patterns[i].weight;
+                
+                if (currentWeight <= 0f)
+                    continue;
+
+                if (randomValue < currentWeight)
+                {
+                    return i;
+                }
+
+                randomValue -= currentWeight;
+            }
 
             return -1;
         }
-
-      
-        float randomValue = Random.Range(0f, totalWeight);
         
+        float weightedRandomValue = Random.Range(0f, totalWeight);
+
         for (int i = 0; i < patterns.Count; i++)
         {
+             float currentWeight = isPhase2
+                        ? patterns[i].phase2Weight
+                        : patterns[i].weight;
+             
+            if (currentWeight <= 0f)
+                continue;
+            
             if (i == currentPatternIndex)
                 continue;
 
-            if (patterns[i].weight <= 0f)
-                continue;
-
-            if (randomValue < patterns[i].weight)
-            {
+            if (weightedRandomValue < currentWeight)
                 return i;
-            }
-
-            randomValue -= patterns[i].weight;
+            
+            weightedRandomValue -= currentWeight;
         }
 
         return -1;
