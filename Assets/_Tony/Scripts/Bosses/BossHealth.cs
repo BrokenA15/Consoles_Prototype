@@ -18,7 +18,7 @@ public class BossHealth : MonoBehaviour
     }
     
     [Header("Health")]
-    [SerializeField] private float maxHealth = 1000f;
+    [SerializeField] private float maxHealth = 5000f;
     [SerializeField]private float currentHealth;
 
     

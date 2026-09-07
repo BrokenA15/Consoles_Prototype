@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: M16
   fireRate: 1
-  bulletSpeed: 10
+  bulletSpeed: 25
   bulletLifetime: 3
   damage: 10
   itemDropPrefab: {fileID: 3792773253778668873, guid: 5630331422c705149846bf332a62e995, type: 3}
