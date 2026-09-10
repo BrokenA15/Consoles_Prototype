@@ -5,36 +5,45 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private float maxHealth = 100f;
-
-    [SerializeField]private float currentHealth;
-
-    
+    [SerializeField] private float currentHealth;
+    [SerializeField] private GameObject player;
     [Header("Invulnerability")]
     [SerializeField] private float invulnerabilityDuration = 2f;
     [SerializeField] private float blinkInterval = 0.1f;
     
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Header("UI / Game Over")]
+    [SerializeField] private GameObject gameOverPanel;
     
     private bool isInvulnerable;
     private Color originalColor;
+    private bool isDead = false;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
+    public bool IsDead => isDead;
 
     private void Start()
     {
         currentHealth = maxHealth;
+        isDead = false;
 
         if (spriteRenderer != null)
         {
             originalColor = spriteRenderer.color;
         }
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(false);
+        }
     }
 
     public void TakeDamage(float damage)
     {
-        if (currentHealth <= 0f)
+        if (isDead)
             return;
         
         if (isInvulnerable)
@@ -43,32 +52,31 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0f);
 
-
         if (currentHealth <= 0f)
         {
             Die();
             return;
         }
         StartCoroutine(Invulnerability());
-
     }
 
     private IEnumerator Invulnerability()
     {
         isInvulnerable = true;
-
         float timer = 0f;
 
         while (timer < invulnerabilityDuration)
         {
-            spriteRenderer.enabled = !spriteRenderer.enabled;
+            if (spriteRenderer != null)
+                spriteRenderer.enabled = !spriteRenderer.enabled;
 
             yield return new WaitForSeconds(blinkInterval);
-
             timer += blinkInterval;
         }
 
-        spriteRenderer.enabled = true;
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = true;
+            
         isInvulnerable = false;
     }
 
@@ -77,18 +85,12 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = estado;
     }
 
-
-
     public void Curar(float cantidad)
     {
-        
-        if (currentHealth <= 0f) return;
+        if (isDead) return;
 
         currentHealth += cantidad;
-
-        
         currentHealth = Mathf.Min(currentHealth, maxHealth);
-
     
         StartCoroutine(EfectoCuracion());
     }
@@ -103,11 +105,44 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-
-    private void Die()
+   private void Die()
     {
+        if (isDead) return;
+        isDead = true;
+
         Debug.Log("Game Over");
 
-      
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+
+        DesactivarControlesJugador();
+
+        // ORDENAR AL BOSS QUE SE DETENGA Y PARE DE DISPARAR
+        BossHealth boss = FindObjectOfType<BossHealth>();
+        if (boss != null)
+        {
+            boss.DetenerBoss();
+        }
+    }
+
+    private void DesactivarControlesJugador()
+    {
+        var movimiento = GetComponent<MovimientoJugador>();
+        if (movimiento != null) movimiento.enabled = false;
+
+        var disparo = GetComponent<PlayerShoot>();
+        if (disparo != null) disparo.enabled = false;
+
+        var habilidades = GetComponent<HabilidadesJugador>();
+        if (habilidades != null) habilidades.enabled = false;
+
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
+        }
     }
 }

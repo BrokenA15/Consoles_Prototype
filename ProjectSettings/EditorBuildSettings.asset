@@ -4,6 +4,15 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Daniel/Scripts Menu/MainMenu.unity
+    guid: dec83a9928d427d4ebd5e5bfdd9ae2d3
+  - enabled: 1
+    path: Assets/_Daniel/Scripts Menu/BossSelector.unity
+    guid: d6770d4b191d3d74ea8c4fcf1a370842
+  - enabled: 1
+    path: Assets/_Daniel/Scenes/Pruebas Prototipo.unity
+    guid: e772f9f444c02bb4cafe1db8a1075c39
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
