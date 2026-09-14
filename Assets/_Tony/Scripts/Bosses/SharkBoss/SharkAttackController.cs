@@ -1,0 +1,93 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SharkAttackController : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private SharkMovement sharkMovement;
+    [SerializeField] private Transform sharkTransform;
+    [SerializeField] private SharkWarning sharkWarning;
+    
+    [Header("Attacks")]
+    [SerializeField] private List<SharkAttackData> attacks = new List<SharkAttackData>();
+
+    private bool isAttacking;
+
+    public SharkMovement SharkMovement => sharkMovement;
+    public Transform SharkTransform => sharkTransform;
+    public SharkWarning SharkWarning => sharkWarning;
+    
+    private void Start()
+    {
+        StartNextAttack();
+    }
+
+    private void StartNextAttack()
+    {
+        if (isAttacking)
+            return;
+
+        SharkAttackData attackData = GetRandomAttack();
+
+        if (attackData == null)
+            return;
+
+        SharkAttack attack =
+            attackData.CreateAttack(this);
+
+        if (attack == null)
+            return;
+
+        isAttacking = true;
+
+        StartCoroutine(
+            ExecuteAttack(attack)
+        );
+    }
+
+    private IEnumerator ExecuteAttack(
+        SharkAttack attack
+    )
+    {
+        yield return StartCoroutine(
+            attack.Execute()
+        );
+
+        isAttacking = false;
+
+        StartNextAttack();
+    }
+    
+    private SharkAttackData GetRandomAttack()
+    {
+        if (attacks == null || attacks.Count == 0)
+            return null;
+
+        float totalWeight = 0f;
+
+        foreach (SharkAttackData attack in attacks)
+        {
+            if (attack != null && attack.weight > 0f)
+                totalWeight += attack.weight;
+        }
+
+        if (totalWeight <= 0f)
+            return null;
+
+        float randomValue = Random.Range(0f, totalWeight);
+
+        foreach (SharkAttackData attack in attacks)
+        {
+            if (attack == null || attack.weight <= 0f)
+                continue;
+
+            randomValue -= attack.weight;
+
+            if (randomValue <= 0f)
+                return attack;
+        }
+
+        return null;
+    }
+}
