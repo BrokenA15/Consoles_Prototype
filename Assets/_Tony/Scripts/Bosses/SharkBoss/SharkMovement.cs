@@ -9,6 +9,10 @@ public class SharkMovement : MonoBehaviour
 
     [Header("Outside Arena")]
     [SerializeField] private float outsideDistance = 3f;
+    
+    [Header("Components")]
+    [SerializeField] private SpriteRenderer sharkRenderer;
+    [SerializeField] private Collider2D sharkCollider;
 
     private Rigidbody2D rb;
 
@@ -40,6 +44,15 @@ public class SharkMovement : MonoBehaviour
     {
         rb.position = position;
         transform.position = position;
+    }
+    
+    public void SetSharkVisible(bool visible)
+    {
+        if (sharkRenderer != null)
+            sharkRenderer.enabled = visible;
+
+        if (sharkCollider != null)
+            sharkCollider.enabled = visible;
     }
     
     public Vector2 GetOutsidePosition(Vector2 direction)
