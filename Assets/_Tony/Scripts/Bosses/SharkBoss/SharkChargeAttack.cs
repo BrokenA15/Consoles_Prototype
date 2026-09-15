@@ -26,12 +26,10 @@ public class SharkChargeAttack : SharkAttack
             data.minCharges,
             data.maxCharges + 1
         );
-
-        // La primera salida siempre es por la izquierda.
+        
         bool firstChargeFromLeft = true;
-
-        // Elegimos el primer carril.
-        Vector2 firstLane = GetRandomLane();
+        
+        Vector2 firstLane = GetPlayerLane();
 
         Vector2 firstOutsidePosition =
             GetOutsidePosition(
@@ -61,17 +59,15 @@ public class SharkChargeAttack : SharkAttack
 
             if (i == 0)
             {
-                // Primera carga:
-                // usa el mismo carril de la salida.
+              
                 chargeFromLeft = firstChargeFromLeft;
                 lane = firstLane;
             }
             else
             {
-                // Cargas siguientes:
-                // dirección y carril aleatorios.
+             
                 chargeFromLeft = Random.value < 0.5f;
-                lane = GetRandomLane();
+                lane = GetPlayerLane();
             }
 
             Vector2 startPosition =
@@ -86,12 +82,12 @@ public class SharkChargeAttack : SharkAttack
                     chargeFromLeft
                 );
 
-            // Teletransportamos al tiburón al lado correspondiente.
+           
             controller.SharkMovement.SetPosition(
                 startPosition
             );
 
-            // El warning utiliza exactamente el mismo carril.
+         
             controller.SharkWarning.ShowHorizontalWarning(
                 lane.y,
                 controller.SharkMovement.GetArenaMinBounds().x,
@@ -173,6 +169,29 @@ public class SharkChargeAttack : SharkAttack
         return new Vector2(0f, y);
     }
 
+    private Vector2 GetPlayerLane()
+    {
+        Vector2 playerPosition =
+            controller.PlayerTransform.position;
+
+        Vector2 minBounds =
+            controller.SharkMovement.GetArenaMinBounds();
+
+        Vector2 maxBounds =
+            controller.SharkMovement.GetArenaMaxBounds();
+
+        float y = Mathf.Clamp(
+            playerPosition.y,
+            minBounds.y + data.laneMargin,
+            maxBounds.y - data.laneMargin
+        );
+
+        return new Vector2(
+            0f,
+            y
+        );
+    }
+    
     private Vector2 GetOutsidePosition(
         float y,
         bool fromLeft

@@ -16,7 +16,7 @@ MonoBehaviour:
   weight: 1
   preparationTime: 3
   warningDuration: 6
-  warningFollowSpeed: 8
+  warningFollowSpeed: 6.5
   warningStartSize: 1
   warningEndSize: 4
   biteDuration: 1.5
