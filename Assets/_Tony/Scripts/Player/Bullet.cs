@@ -17,10 +17,10 @@ public class Bullet : MonoBehaviour
     [SerializeField] private BulletTeam team;
     [SerializeField] private float lifetime;
     [SerializeField] private float damage;
+
     [Header("Boss Bullet")]
     [SerializeField] private bool destroyOnBulletCollision = true;
     [SerializeField] private int hitsRequired = 2;
-    
     
     [Header("Slow Down")]
     [SerializeField] private float slowDownDuration = 1f;
@@ -37,7 +37,13 @@ public class Bullet : MonoBehaviour
     private int currentHits;
     private bool canDestroyBossBullets;
     private int bossBulletHitsRequired;
-    
+
+    private bool hasWave;
+    private float waveAmplitude;
+    private float waveFrequency;
+    private float waveTime;
+    private Vector2 wavePerpendicular;
+
     private List<BulletBehavior> activeBehaviors =
         new List<BulletBehavior>();
 
@@ -62,6 +68,7 @@ public class Bullet : MonoBehaviour
         currentHits = 0;
 
         ResetBehaviors();
+        ResetWave();
 
         if (behaviors != null)
         {
@@ -89,6 +96,7 @@ public class Bullet : MonoBehaviour
         currentHits = 0;
 
         ResetBehaviors();
+        ResetWave();
 
         gameObject.SetActive(true);
     }
@@ -113,6 +121,32 @@ public class Bullet : MonoBehaviour
         bossBulletHitsRequired = Mathf.Max(1, hitsRequired);
     }
 
+    public void SetWave(float amplitude, float frequency)
+    {
+        hasWave = true;
+        waveAmplitude = amplitude;
+        waveFrequency = frequency;
+        waveTime = 0f;
+
+        wavePerpendicular = new Vector2(
+            -direction.y,
+            direction.x
+        ).normalized;
+    }
+
+    private void ResetWave()
+    {
+        hasWave = false;
+
+        waveAmplitude = 0f;
+        waveFrequency = 0f;
+
+        waveTime = 0f;
+        previousWaveOffset = 0f;
+
+        wavePerpendicular = Vector2.zero;
+    }
+
     private void Update()
     {
         UpdateSpeed();
@@ -128,6 +162,36 @@ public class Bullet : MonoBehaviour
             ReturnToPool();
         }
     }
+
+    private void UpdateWave()
+    {
+        if (!hasWave)
+            return;
+
+        waveTime += Time.deltaTime;
+
+        float waveOffset =
+            Mathf.Sin(
+                waveTime *
+                waveFrequency *
+                Mathf.PI *
+                2f
+            ) *
+            waveAmplitude;
+
+        float waveDelta =
+            waveOffset -
+            previousWaveOffset;
+
+        transform.position +=
+            (Vector3)(
+                wavePerpendicular *
+                waveDelta
+            );
+
+        previousWaveOffset = waveOffset;
+    }
+
 
     private void UpdateSpeed()
     {

@@ -558,7 +558,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &452069430
 SpriteRenderer:
   serializedVersion: 2
@@ -872,7 +872,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SharkMovement
   arenaMinBounds: {x: -30, y: -7}
   arenaMaxBounds: {x: 29, y: 25}
-  outsideDistance: 7.83
+  outsideDistance: 7.8
   sharkRenderer: {fileID: 697420839}
   sharkCollider: {fileID: 697420842}
 --- !u!114 &697420847
@@ -908,7 +908,6 @@ MonoBehaviour:
   sharkBiteWarning: {fileID: 697420849}
   attacks:
   - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
-  - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
 --- !u!114 &697420849
 MonoBehaviour:
   m_ObjectHideFlags: 0

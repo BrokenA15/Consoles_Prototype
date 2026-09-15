@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: SharkChargeAttack
   m_EditorClassIdentifier: Assembly-CSharp::SharkChargeAttackData
   attackName: Charge
-  exitSpeed: 20
   weight: 1
+  exitSpeed: 20
   chargeSpeed: 60
   preparationTime: 2
   minCharges: 4
   maxCharges: 6
-  timeBetweenCharges: 1.5
+  timeBetweenCharges: 0.5
   laneMargin: 1
   warningDuration: 1
   returnSpeed: 8
