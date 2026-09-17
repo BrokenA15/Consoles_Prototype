@@ -17,6 +17,13 @@ public class SharkAttackController : MonoBehaviour
     [Header("Attacks")]
     [SerializeField] private List<SharkAttackData> attacks = new List<SharkAttackData>();
 
+    [Header("Trail Patterns")]
+    [SerializeField] private List<SharkTrailPattern> trailPatterns =
+        new List<SharkTrailPattern>();
+
+    public IReadOnlyList<SharkTrailPattern> TrailPatterns =>
+        trailPatterns;
+    
     private bool isAttacking;
 
     public SharkMovement SharkMovement => sharkMovement;

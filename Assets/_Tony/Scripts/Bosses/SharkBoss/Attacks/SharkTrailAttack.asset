@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1863d4de2b312324a8fdbaff561a4330, type: 3}
+  m_Name: SharkTrailAttack
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailAttackData
+  attackName: Trail
+  weight: 1
+  sharkExitSpeed: 8
+  sharkTrailSpeed: 15
+  sharkReturnSpeed: 8
+  pointTolerance: 0.05
+  baitPrefab: {fileID: 741571835892399603, guid: 80a77af94c186dc488b5fd516ad611ad, type: 3}
+  baitSpeed: 15
+  preparationTime: 1
