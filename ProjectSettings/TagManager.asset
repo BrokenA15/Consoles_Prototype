@@ -9,6 +9,7 @@ TagManager:
   - PlayerBullet
   - BossBullet
   - Wall
+  - SharkEnemy
   layers:
   - Default
   - TransparentFX

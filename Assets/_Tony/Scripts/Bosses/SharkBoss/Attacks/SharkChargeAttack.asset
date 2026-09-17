@@ -17,8 +17,8 @@ MonoBehaviour:
   exitSpeed: 20
   chargeSpeed: 60
   preparationTime: 2
-  minCharges: 4
-  maxCharges: 6
+  minCharges: 3
+  maxCharges: 5
   timeBetweenCharges: 0.5
   laneMargin: 1
   warningDuration: 1

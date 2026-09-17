@@ -524,7 +524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
-  bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
+  bossBulletPrefab: {fileID: 8465019526094802961, guid: c0b155c92941b8f45a60f371d293a539, type: 3}
   bossInitialPoolSize: 20
 --- !u!4 &415079233
 Transform:
@@ -680,7 +680,9 @@ GameObject:
   - component: {fileID: 697420840}
   - component: {fileID: 697420839}
   - component: {fileID: 697420845}
+  - component: {fileID: 697420851}
   - component: {fileID: 697420846}
+  - component: {fileID: 697420850}
   - component: {fileID: 697420848}
   - component: {fileID: 697420847}
   - component: {fileID: 697420849}
@@ -904,10 +906,15 @@ MonoBehaviour:
   sharkMovement: {fileID: 697420846}
   sharkTransform: {fileID: 697420840}
   playerTransform: {fileID: 319312587}
+  sharkBulletSpawner: {fileID: 697420850}
   sharkWarning: {fileID: 697420847}
   sharkBiteWarning: {fileID: 697420849}
+  bossHealth: {fileID: 697420845}
+  sharkEnemySpawner: {fileID: 697420851}
   attacks:
+  - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
   - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
+  - {fileID: 11400000, guid: a3d051631c06cb34c9b1ab847d770adf, type: 2}
 --- !u!114 &697420849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -921,6 +928,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkBiteWarning
   warningObject: {fileID: 1484150739}
+--- !u!114 &697420850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697420838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027ae5eb04a245f46aaef47e4a3f16c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkBulletSpawner
+  bulletPool: {fileID: 415079232}
+  spawnSpacing: 3.5
+  bulletsPerRow: 5
+  rowSpacing: 1.5
+  bulletSpeed: 5
+  damage: 10
+  biteWaveAmplitude: 0.5
+  biteWaveFrequency: 2
+  waveAmplitude: 4
+  waveFrequency: 0.3
+  screamBulletsPerBurst: 16
+  screamBulletSpeed: 30
+  screamDamage: 10
+--- !u!114 &697420851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697420838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 200267a92afc77d449d9c095052ffd13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkEnemySpawner
+  enemyPrefab: {fileID: 6944627282392812586, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+  spawnMargin: 1
 --- !u!1 &859175336
 GameObject:
   m_ObjectHideFlags: 0

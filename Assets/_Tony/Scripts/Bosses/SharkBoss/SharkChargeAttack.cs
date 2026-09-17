@@ -100,6 +100,17 @@ public class SharkChargeAttack : SharkAttack
 
             controller.SharkWarning.HideWarning();
 
+            if (controller.SharkBulletSpawner != null)
+            {
+                controller.StartCoroutine(
+                    controller.SharkBulletSpawner.SpawnChargeTrail(
+                        startPosition,
+                        endPosition,
+                        data.chargeSpeed
+                    )
+                );
+            }
+            
             // Carga.
             while (!controller.SharkMovement.HasReached(
                 endPosition))
@@ -124,7 +135,7 @@ public class SharkChargeAttack : SharkAttack
             }
         }
 
-        // Regresar por la izquierda.
+       
         Vector2 leftOutsidePosition =
             GetOutsidePosition(
                 originalPosition.y,

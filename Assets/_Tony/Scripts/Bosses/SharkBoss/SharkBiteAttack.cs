@@ -4,7 +4,11 @@ using UnityEngine;
 public class SharkBiteAttack : SharkAttack
 {
     private SharkBiteAttackData data;
+    
+    private float biteGapAngle;
+    private float biteRotationAngle;
 
+    
     public SharkBiteAttack(
         SharkAttackController controller,
         SharkBiteAttackData data
@@ -153,12 +157,33 @@ public class SharkBiteAttack : SharkAttack
         controller.SharkBiteWarning.SetSize(size);
     }
 
-    private IEnumerator StartBite(
-        Vector2 bitePosition
-    )
+    private IEnumerator StartBite(Vector2 bitePosition)
     {
-        yield return new WaitForSeconds(
-            data.biteDuration
-        );
+        biteGapAngle = 0f;
+        
+        for (int i = 0; i < data.biteBursts; i++)
+        {
+            if (controller.SharkBulletSpawner != null)
+            {
+                controller.SharkBulletSpawner.SpawnBiteRing(
+                        bitePosition,
+                        data.biteBulletsPerBurst,
+                        data.biteBulletSpeed,
+                        data.biteBulletDamage,
+                        data.biteGapSize,
+                        biteRotationAngle
+                        
+                    );
+            }
+            
+            biteRotationAngle +=
+                data.BiteRotationStep;
+
+            biteRotationAngle %= 360f;
+
+            yield return new WaitForSeconds(
+                data.biteBurstInterval
+            );
+        }
     }
 }

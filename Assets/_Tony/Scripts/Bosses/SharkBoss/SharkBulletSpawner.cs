@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SharkBulletSpawner : MonoBehaviour
@@ -22,21 +23,38 @@ public class SharkBulletSpawner : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float damage = 10f;
 
+    [Header("Bite")]
+    [Min(0f)]
+    [SerializeField] private float biteWaveAmplitude = 0.5f;
+
+    [Min(0f)]
+    [SerializeField] private float biteWaveFrequency = 2f;
+    
     [Header("Wave")]
     [Min(0f)]
     [SerializeField] private float waveAmplitude = 0.5f;
 
     [Min(0f)]
     [SerializeField] private float waveFrequency = 2f;
+    
+    [Header("Scream")]
+    [Min(1)]
+    [SerializeField] private int screamBulletsPerBurst = 8;
 
-    public void SpawnChargeTrail(
+    [Min(0f)]
+    [SerializeField] private float screamBulletSpeed = 5f;
+
+    [Min(0f)]
+    [SerializeField] private float screamDamage = 10f;
+
+    public IEnumerator SpawnChargeTrail(
         Vector2 startPosition,
         Vector2 endPosition,
         float chargeSpeed
     )
     {
         if (bulletPool == null)
-            return;
+            yield break;
 
         Vector2 direction =
             (endPosition - startPosition).normalized;
@@ -61,6 +79,14 @@ public class SharkBulletSpawner : MonoBehaviour
             );
 
             traveledDistance += spawnSpacing;
+            
+            float waitTime =
+                spawnSpacing /
+                Mathf.Max(chargeSpeed, 0.01f);
+
+            yield return new WaitForSeconds(
+                waitTime
+            );
         }
     }
 
@@ -93,20 +119,16 @@ public class SharkBulletSpawner : MonoBehaviour
 
             if (i == 0)
             {
-                // Bottom bullet.
                 bulletDirection =
                     perpendicularDirection * -1f;
             }
             else if (i == bulletsPerRow - 1)
             {
-                // Top bullet.
                 bulletDirection =
                     perpendicularDirection;
             }
             else
             {
-                // Center bullet.
-                // Travels opposite to the shark.
                 bulletDirection =
                     -chargeDirection;
             }
@@ -140,6 +162,168 @@ public class SharkBulletSpawner : MonoBehaviour
         bullet.SetWave(
             waveAmplitude,
             waveFrequency
+        );
+    }
+    
+    public void SpawnScreamBurst(
+        Vector2 forward,
+        float angleOffset
+    )
+    {
+        if (bulletPool == null)
+            return;
+
+        Vector2 origin =
+            transform.position;
+
+        forward =
+            forward.normalized;
+
+        float forwardAngle =
+            Mathf.Atan2(
+                forward.y,
+                forward.x
+            ) * Mathf.Rad2Deg;
+
+        float startAngle =
+            forwardAngle - 90f;
+
+        float angleStep = 0f;
+
+        if (screamBulletsPerBurst > 1)
+        {
+            angleStep =
+                180f /
+                (screamBulletsPerBurst - 1);
+        }
+
+        for (int i = 0; i < screamBulletsPerBurst; i++)
+        {
+            float angle =
+                startAngle +
+                angleStep * i +
+                angleOffset;
+
+            Vector2 direction =
+                new Vector2(
+                    Mathf.Cos(angle * Mathf.Deg2Rad),
+                    Mathf.Sin(angle * Mathf.Deg2Rad)
+                );
+
+            SpawnScreamBullet(
+                origin,
+                direction
+            );
+        }
+    }
+
+    private void SpawnScreamBullet(
+        Vector2 position,
+        Vector2 direction
+    )
+    {
+        Bullet bullet =
+            bulletPool.GetBossBullet();
+
+        if (bullet == null)
+            return;
+
+        bullet.transform.position = position;
+
+        bullet.InitializeBoss(
+            direction.normalized,
+            screamBulletSpeed,
+            screamDamage
+        );
+    }
+    
+    public void SpawnBiteRing(
+        Vector2 origin,
+        int bulletCount,
+        float bulletSpeed,
+        float damage,
+        int gapSize,
+        float rotationAngle
+    )
+    {
+        if (bulletPool == null)
+            return;
+
+        bulletCount =
+            Mathf.Max(1, bulletCount);
+
+        float actualAngle =
+            360f / bulletCount;
+
+        int gapCenterIndex =
+            0;
+
+        for (int i = 0; i < bulletCount; i++)
+        {
+            int distanceFromGap =
+                Mathf.Abs(
+                    i - gapCenterIndex
+                );
+
+            int wrappedDistance =
+                Mathf.Min(
+                    distanceFromGap,
+                    bulletCount - distanceFromGap
+                );
+
+            if (wrappedDistance <
+                Mathf.CeilToInt(gapSize / 2f))
+            {
+                continue;
+            }
+
+            float angle =
+                rotationAngle +
+                actualAngle * i;
+
+            float radians =
+                angle * Mathf.Deg2Rad;
+
+            Vector2 direction =
+                new Vector2(
+                    Mathf.Cos(radians),
+                    Mathf.Sin(radians)
+                ).normalized;
+
+            SpawnBiteBullet(
+                origin,
+                direction,
+                bulletSpeed,
+                damage
+            );
+        }
+    }
+
+    private void SpawnBiteBullet(
+        Vector2 position,
+        Vector2 direction,
+        float bulletSpeed,
+        float damage
+    )
+    {
+        Bullet bullet =
+            bulletPool.GetBossBullet();
+
+        if (bullet == null)
+            return;
+
+        bullet.transform.position =
+            position;
+
+        bullet.InitializeBoss(
+            direction.normalized,
+            bulletSpeed,
+            damage
+        );
+        
+        bullet.SetWave(
+            biteWaveAmplitude,
+            biteWaveFrequency
         );
     }
 }

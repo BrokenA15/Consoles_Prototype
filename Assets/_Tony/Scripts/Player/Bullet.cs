@@ -42,6 +42,7 @@ public class Bullet : MonoBehaviour
     private float waveAmplitude;
     private float waveFrequency;
     private float waveTime;
+    private float previousWaveOffset;
     private Vector2 wavePerpendicular;
 
     private List<BulletBehavior> activeBehaviors =
@@ -157,6 +158,8 @@ public class Bullet : MonoBehaviour
         
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
 
+        UpdateWave();
+        
         if (Time.time >= deathTime)
         {
             ReturnToPool();
@@ -280,7 +283,18 @@ public class Bullet : MonoBehaviour
                 ReturnToPool();
             }
 
-          
+            if (collision.CompareTag("SharkEnemy"))
+            {
+                SharkEnemyHealth enemyHealth =
+                    collision.GetComponent<SharkEnemyHealth>();
+
+                if (enemyHealth != null)
+                {
+                    enemyHealth.TakeDamage(damage);
+                }
+
+                ReturnToPool();
+            }
 
             if (collision.CompareTag("BossBullet"))
             {

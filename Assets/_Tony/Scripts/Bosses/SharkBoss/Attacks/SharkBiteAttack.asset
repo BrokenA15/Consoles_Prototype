@@ -15,10 +15,18 @@ MonoBehaviour:
   attackName: Bite
   weight: 1
   preparationTime: 3
-  warningDuration: 6
-  warningFollowSpeed: 6.5
+  warningDuration: 4
+  warningFollowSpeed: 6.3
   warningStartSize: 1
   warningEndSize: 4
   biteDuration: 1.5
   exitSpeed: 8
   returnSpeed: 8
+  biteBursts: 4
+  biteBurstInterval: 0.5
+  biteBulletsPerBurst: 32
+  biteBulletSpeed: 13
+  biteBulletDamage: 10
+  biteGapSize: 0
+  biteGapAngleStep: 10
+  biteRotationStep: 10
