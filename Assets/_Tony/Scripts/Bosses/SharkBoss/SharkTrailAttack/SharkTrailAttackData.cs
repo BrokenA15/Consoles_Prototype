@@ -24,6 +24,8 @@ public class SharkTrailAttackData : SharkAttackData
     [Header("Bait")]
     [SerializeField] private GameObject baitPrefab;
 
+    [SerializeField] private SharkTrailBloodPool bloodPool;
+
     [Min(0f)]
     [SerializeField] private float baitSpeed = 15f;
 
@@ -51,6 +53,9 @@ public class SharkTrailAttackData : SharkAttackData
 
     public float PreparationTime =>
         preparationTime;
+    
+    public SharkTrailBloodPool BloodPool =>
+        bloodPool;
 
     public override SharkAttack CreateAttack(
         SharkAttackController controller

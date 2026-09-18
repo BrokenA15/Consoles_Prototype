@@ -20,10 +20,10 @@ MonoBehaviour:
   screamRotationStep: 10
   screamRotationLimit: 20
   phase1MinEnemies: 3
-  phase1MaxEnemies: 5
+  phase1MaxEnemies: 4
   phase1BubbleInterval: 1
-  phase2MinEnemies: 8
-  phase2MaxEnemies: 9
+  phase2MinEnemies: 6
+  phase2MaxEnemies: 7
   phase2BubbleInterval: 0.5
   enemyPrefab: {fileID: 6944627282392812586, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
   enemySpawnMargin: 1

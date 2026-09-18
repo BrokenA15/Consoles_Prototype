@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BigBall 3.45
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Big ball
-  fireRate: 2
+  fireRate: 1.5
   bulletSpeed: 20
   bulletLifetime: 3.5
   damage: 50

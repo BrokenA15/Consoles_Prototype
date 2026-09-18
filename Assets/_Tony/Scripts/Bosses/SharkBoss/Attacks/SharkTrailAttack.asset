@@ -15,9 +15,9 @@ MonoBehaviour:
   attackName: Trail
   weight: 1
   sharkExitSpeed: 8
-  sharkTrailSpeed: 15
+  sharkTrailSpeed: 200
   sharkReturnSpeed: 8
   pointTolerance: 0.05
   baitPrefab: {fileID: 741571835892399603, guid: 80a77af94c186dc488b5fd516ad611ad, type: 3}
-  baitSpeed: 15
+  baitSpeed: 100
   preparationTime: 1

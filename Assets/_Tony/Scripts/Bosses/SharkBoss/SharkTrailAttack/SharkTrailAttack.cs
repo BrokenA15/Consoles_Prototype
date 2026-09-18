@@ -101,6 +101,16 @@ public class SharkTrailAttack : SharkAttack
                 Quaternion.identity
             );
 
+        SharkTrailBlood blood =
+            bait.GetComponent<SharkTrailBlood>();
+
+        if (blood != null)
+        {
+            blood.SetBloodPool(
+                controller.SharkTrailBloodPool
+            );
+        }
+        
         SharkTrailFollower follower =
             bait.GetComponent<SharkTrailFollower>();
 
