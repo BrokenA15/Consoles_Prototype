@@ -13,7 +13,8 @@ public class SharkAttackController : MonoBehaviour
     [SerializeField] private SharkBiteWarning sharkBiteWarning;
     [SerializeField] private BossHealth bossHealth;
     [SerializeField] private SharkEnemySpawner sharkEnemySpawner;
-    
+    [SerializeField] private SharkTrailBloodPool sharkTrailBloodPool;
+
     [Header("Attacks")]
     [SerializeField] private List<SharkAttackData> attacks = new List<SharkAttackData>();
 
@@ -34,6 +35,9 @@ public class SharkAttackController : MonoBehaviour
     public SharkBulletSpawner SharkBulletSpawner => sharkBulletSpawner;
     public BossHealth BossHealth => bossHealth;
     public SharkEnemySpawner SharkEnemySpawner => sharkEnemySpawner;
+    
+    public SharkTrailBloodPool SharkTrailBloodPool =>
+        sharkTrailBloodPool;
     
     private void Start()
     {

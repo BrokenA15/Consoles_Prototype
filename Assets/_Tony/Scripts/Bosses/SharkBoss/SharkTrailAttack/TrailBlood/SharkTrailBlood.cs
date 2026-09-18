@@ -3,7 +3,7 @@ using UnityEngine;
 public class SharkTrailBlood : MonoBehaviour
 {
     [Header("Blood")]
-    [SerializeField] private GameObject bloodPrefab;
+    [SerializeField] private SharkTrailBloodPool bloodPool;
 
     [Min(0.01f)]
     [SerializeField] private float spawnSpacing = 0.3f;
@@ -51,32 +51,31 @@ public class SharkTrailBlood : MonoBehaviour
 
     private void SpawnBlood()
     {
-        if (bloodPrefab == null)
+        if (bloodPool == null)
             return;
 
-        Vector2 spawnPosition =
-            transform.position;
+        
+        SharkTrailBloodDrop bloodDrop =
+            bloodPool.GetBloodDrop();
 
-        GameObject blood =
-            Instantiate(
-                bloodPrefab,
-                spawnPosition,
-                Quaternion.identity,
-                trailParent
-            );
+        if (bloodDrop == null)
+            return;
+        
+        bloodDrop.transform.position = transform.position;
 
+        bloodDrop.gameObject.SetActive(true);
+        if (trailParent != null)
+        {
+            bloodDrop.transform.SetParent(trailParent);
+        }
+        
         float rotation =
             Random.Range(
                 -randomRotation,
                 randomRotation
             );
 
-        blood.transform.rotation =
-            Quaternion.Euler(
-                0f,
-                0f,
-                rotation
-            );
+        bloodDrop.transform.rotation = Quaternion.Euler(0f, 0f, rotation);
 
         float scaleMultiplier =
             Random.Range(
@@ -84,7 +83,13 @@ public class SharkTrailBlood : MonoBehaviour
                 1f + randomScale
             );
 
-        blood.transform.localScale *=
-            scaleMultiplier;
+        bloodDrop.transform.localScale = Vector3.one * scaleMultiplier;
+    }
+    
+    public void SetBloodPool(
+        SharkTrailBloodPool bloodPool
+    )
+    {
+        this.bloodPool = bloodPool;
     }
 }

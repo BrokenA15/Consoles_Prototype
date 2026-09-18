@@ -150,6 +150,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &33964145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 33964146}
+  - component: {fileID: 33964147}
+  m_Layer: 0
+  m_Name: Point (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &33964146
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33964145}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.7, y: -18.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &33964147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33964145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &53861873
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,7 +208,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (10)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -176,7 +221,7 @@ Transform:
   m_GameObject: {fileID: 53861873}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.5, y: 17.1, z: 0}
+  m_LocalPosition: {x: -10.4, y: 17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -194,7 +239,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
+--- !u!1 &91861105
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 91861106}
+  - component: {fileID: 91861107}
+  m_Layer: 0
+  m_Name: Point (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &91861106
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91861105}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -16, y: -17.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &91861107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91861105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &248551164
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,7 +298,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (12)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -221,7 +311,7 @@ Transform:
   m_GameObject: {fileID: 248551164}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.8, y: 16.6, z: 0}
+  m_LocalPosition: {x: 46.4, y: -3.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -239,7 +329,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &249220961
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,7 +687,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (5)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -628,7 +718,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &359387175
 GameObject:
   m_ObjectHideFlags: 0
@@ -642,7 +732,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (11)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -673,7 +763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &415079231
 GameObject:
   m_ObjectHideFlags: 0
@@ -721,6 +811,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &446698397
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 446698398}
+  - component: {fileID: 446698399}
+  m_Layer: 0
+  m_Name: Point (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &446698398
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446698397}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31.4, y: 17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &446698399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446698397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &452069429
 GameObject:
   m_ObjectHideFlags: 0
@@ -835,6 +970,96 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &454059457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 454059458}
+  - component: {fileID: 454059459}
+  m_Layer: 0
+  m_Name: Point (7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &454059458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454059457}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.9, y: 16.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &454059459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454059457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
+--- !u!1 &562836390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 562836391}
+  - component: {fileID: 562836392}
+  m_Layer: 0
+  m_Name: Point (9)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &562836391
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562836390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5, y: 16.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &562836392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562836390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!114 &569377020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,7 +1087,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (2)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -875,7 +1100,7 @@ Transform:
   m_GameObject: {fileID: 576880300}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.1, y: 16.9, z: 0}
+  m_LocalPosition: {x: 31.2, y: -17.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -893,7 +1118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &609049884
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +1132,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (12)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -938,7 +1163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &637789022
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,7 +1177,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (1)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -983,7 +1208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &692036711
 GameObject:
   m_ObjectHideFlags: 0
@@ -997,7 +1222,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (5)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1010,7 +1235,7 @@ Transform:
   m_GameObject: {fileID: 692036711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.6, y: 17, z: 0}
+  m_LocalPosition: {x: 26.6, y: 16.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1028,7 +1253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &697420838
 GameObject:
   m_ObjectHideFlags: 0
@@ -1044,6 +1269,7 @@ GameObject:
   - component: {fileID: 697420846}
   - component: {fileID: 697420850}
   - component: {fileID: 697420848}
+  - component: {fileID: 697420852}
   - component: {fileID: 697420847}
   - component: {fileID: 697420849}
   - component: {fileID: 697420842}
@@ -1216,7 +1442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 2000
+  maxHealth: 1250
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
@@ -1271,10 +1497,16 @@ MonoBehaviour:
   sharkBiteWarning: {fileID: 697420849}
   bossHealth: {fileID: 697420845}
   sharkEnemySpawner: {fileID: 697420851}
+  sharkTrailBloodPool: {fileID: 1532738533}
   attacks:
   - {fileID: 11400000, guid: 52ca2190c4637284e8e6a42e1889cee7, type: 2}
+  - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
+  - {fileID: 11400000, guid: a3d051631c06cb34c9b1ab847d770adf, type: 2}
+  - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
   trailPatterns:
   - {fileID: 1595450755}
+  - {fileID: 1765258998}
+  - {fileID: 1646054961}
 --- !u!114 &697420849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1327,6 +1559,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SharkEnemySpawner
   enemyPrefab: {fileID: 6944627282392812586, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
   spawnMargin: 1
+--- !u!114 &697420852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697420838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3238213f202cfec45a9d653207ade482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailBloodCleaner
+  cleanRadius: 1.36
+  bloodLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1 &772775530
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,7 +1588,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (8)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1371,7 +1619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &859175336
 GameObject:
   m_ObjectHideFlags: 0
@@ -1432,7 +1680,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (4)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1445,7 +1693,7 @@ Transform:
   m_GameObject: {fileID: 864387306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 44, y: -5.1, z: 0}
+  m_LocalPosition: {x: 43.8, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1463,7 +1711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &869492646
 GameObject:
   m_ObjectHideFlags: 0
@@ -1477,7 +1725,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (11)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1490,7 +1738,7 @@ Transform:
   m_GameObject: {fileID: 869492646}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19, y: -17.5, z: 0}
+  m_LocalPosition: {x: -11.4, y: -17.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1508,7 +1756,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &880748831
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,7 +1770,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (3)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1535,7 +1783,7 @@ Transform:
   m_GameObject: {fileID: 880748831}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.1, y: -17.5, z: 0}
+  m_LocalPosition: {x: -19, y: 6.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1553,7 +1801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &883952291
 GameObject:
   m_ObjectHideFlags: 0
@@ -1567,7 +1815,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (10)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1598,7 +1846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1050894310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,6 +2016,7 @@ Transform:
   m_Children:
   - {fileID: 1595450754}
   - {fileID: 1765258997}
+  - {fileID: 1646054960}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1067821294
@@ -1922,6 +2171,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_ActionId: 2090e620-818d-43d2-a06e-9ab43f4fbace
+--- !u!1 &1160295035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1160295036}
+  - component: {fileID: 1160295037}
+  m_Layer: 0
+  m_Name: Point (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1160295036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160295035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 43.6, y: 16.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1160295037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160295035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &1202178223
 GameObject:
   m_ObjectHideFlags: 0
@@ -1935,7 +2229,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (4)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1966,7 +2260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1330519536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2118,7 +2412,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (6)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2131,7 +2425,7 @@ Transform:
   m_GameObject: {fileID: 1373174390}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 38.5, y: -17.5, z: 0}
+  m_LocalPosition: {x: 3, y: -17.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2149,7 +2443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1375695472
 GameObject:
   m_ObjectHideFlags: 0
@@ -2163,7 +2457,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (6)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2194,7 +2488,97 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
+--- !u!1 &1376961152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376961153}
+  - component: {fileID: 1376961154}
+  m_Layer: 0
+  m_Name: Point (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376961153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376961152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.1, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1376961154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376961152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
+--- !u!1 &1378421203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1378421204}
+  - component: {fileID: 1378421205}
+  m_Layer: 0
+  m_Name: Point (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1378421204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378421203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 43.8, y: -1.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1378421205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378421203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &1416223019
 GameObject:
   m_ObjectHideFlags: 0
@@ -2208,7 +2592,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (8)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2221,7 +2605,7 @@ Transform:
   m_GameObject: {fileID: 1416223019}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 43.9, y: 13.2, z: 0}
+  m_LocalPosition: {x: 6.2, y: 17.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2239,7 +2623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1456704646
 GameObject:
   m_ObjectHideFlags: 0
@@ -2253,7 +2637,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (3)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2284,7 +2668,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1484150739
 GameObject:
   m_ObjectHideFlags: 0
@@ -2376,6 +2760,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1530444275
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1530444276}
+  - component: {fileID: 1530444277}
+  m_Layer: 0
+  m_Name: Point (10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1530444276
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530444275}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.7, y: -17.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1530444277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530444275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
+--- !u!1 &1532738532
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1532738534}
+  - component: {fileID: 1532738533}
+  m_Layer: 0
+  m_Name: BloodPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1532738533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532738532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0bc1d187436af840b8ec26932b2fd54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailBloodPool
+  bloodPrefab: {fileID: -7470394997734395865, guid: 7b54da6aa06ea2541a23c1501d10f894, type: 3}
+  initialPoolSize: 50
+--- !u!4 &1532738534
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532738532}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.05823, y: 16.07858, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1585763185
 GameObject:
   m_ObjectHideFlags: 0
@@ -2389,7 +2864,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (9)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2402,7 +2877,7 @@ Transform:
   m_GameObject: {fileID: 1585763185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3, y: -17.7, z: 0}
+  m_LocalPosition: {x: 43.7, y: -9.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2420,7 +2895,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1595450753
 GameObject:
   m_ObjectHideFlags: 0
@@ -2492,7 +2967,7 @@ MonoBehaviour:
   - {fileID: 359387177}
   - {fileID: 609049886}
   showPath: 0
-  lineWidth: 0.05
+  lineWidth: 0
 --- !u!1 &1625590487
 GameObject:
   m_ObjectHideFlags: 0
@@ -2506,7 +2981,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (9)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2537,7 +3012,123 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
+--- !u!1 &1646054959
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1646054960}
+  - component: {fileID: 1646054961}
+  m_Layer: 0
+  m_Name: Pattern_03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1646054960
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646054959}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1378421204}
+  - {fileID: 1376961153}
+  - {fileID: 446698398}
+  - {fileID: 33964146}
+  - {fileID: 1160295036}
+  - {fileID: 91861106}
+  - {fileID: 454059458}
+  - {fileID: 1693737901}
+  - {fileID: 562836391}
+  - {fileID: 1530444276}
+  - {fileID: 2073067875}
+  m_Father: {fileID: 1065112085}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1646054961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646054959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3939aa24cb4cc2c419eeff1dd327f69a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPattern
+  patternName: Pattern2
+  points:
+  - {fileID: 1378421205}
+  - {fileID: 1376961154}
+  - {fileID: 446698399}
+  - {fileID: 33964147}
+  - {fileID: 1160295037}
+  - {fileID: 91861107}
+  - {fileID: 454059459}
+  - {fileID: 1693737902}
+  - {fileID: 562836392}
+  - {fileID: 1530444277}
+  - {fileID: 2073067876}
+  - {fileID: 0}
+  showPath: 0
+  lineWidth: 0
+--- !u!1 &1693737900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1693737901}
+  - component: {fileID: 1693737902}
+  m_Layer: 0
+  m_Name: Point (8)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1693737901
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693737900}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 43.3, y: -15.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1693737902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693737900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &1697552740
 GameObject:
   m_ObjectHideFlags: 0
@@ -2551,7 +3142,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (7)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -2582,7 +3173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &1751455407
 GameObject:
   m_ObjectHideFlags: 0
@@ -2737,7 +3328,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1765258997
 Transform:
   m_ObjectHideFlags: 0
@@ -2791,8 +3382,8 @@ MonoBehaviour:
   - {fileID: 53861875}
   - {fileID: 869492648}
   - {fileID: 248551166}
-  showPath: 1
-  lineWidth: 0.05
+  showPath: 0
+  lineWidth: 0
 --- !u!1 &1771505656
 GameObject:
   m_ObjectHideFlags: 0
@@ -3325,7 +3916,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (1)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -3338,7 +3929,7 @@ Transform:
   m_GameObject: {fileID: 1990912539}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.9, y: -1.6, z: 0}
+  m_LocalPosition: {x: 11.1, y: 17.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3356,7 +3947,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
+--- !u!1 &2073067874
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2073067875}
+  - component: {fileID: 2073067876}
+  m_Layer: 0
+  m_Name: Point (11)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2073067875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073067874}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.9, y: 18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646054960}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2073067876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073067874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
+  gizmoSize: 0
 --- !u!1 &2083482199
 GameObject:
   m_ObjectHideFlags: 0
@@ -3370,7 +4006,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (7)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -3383,7 +4019,7 @@ Transform:
   m_GameObject: {fileID: 2083482199}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19, y: -5.9, z: 0}
+  m_LocalPosition: {x: -19.2, y: -9.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3401,7 +4037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &2090146014
 GameObject:
   m_ObjectHideFlags: 0
@@ -3415,7 +4051,7 @@ GameObject:
   m_Layer: 0
   m_Name: Point (2)
   m_TagString: Untagged
-  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -3446,7 +4082,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0827b93f2c7251146aaeb7748318fbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
-  gizmoSize: 0.25
+  gizmoSize: 0
 --- !u!1 &2099588225
 GameObject:
   m_ObjectHideFlags: 0
@@ -3636,3 +4272,4 @@ SceneRoots:
   - {fileID: 2132550495}
   - {fileID: 11656287}
   - {fileID: 1065112085}
+  - {fileID: 1532738534}
