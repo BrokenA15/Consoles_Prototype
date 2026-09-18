@@ -348,17 +348,19 @@ public class PlayerShoot : MonoBehaviour
         bullet.transform.rotation =
             Quaternion.identity;
 
+        // 1. Calculas el daño final
         float danoFinal = currentWeapon.damage;
         if (habilidades != null)
         {
             danoFinal *= habilidades.multiplicadorDañoActual;
         }
 
+        // 2. Le pasas el "danoFinal" a la bala, NO el currentWeapon.damage
         bullet.Initialize(
             direction,
             currentWeapon.bulletSpeed,
             currentWeapon.bulletLifetime,
-            currentWeapon.damage,
+            danoFinal, // <--- ESTE ES EL CAMBIO CLAVE
             currentWeapon.bulletBehaviors
         );
     }

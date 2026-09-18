@@ -639,11 +639,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a05fcde78e1dda4e8b4cea5cbf12a13, type: 2}
   - {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
   puntoDisparo: {fileID: 1878802650}
-  tiempoRecargaMelee: 4
+  tiempoRecargaMelee: 2
   prefabEfectoMelee: {fileID: 1423278510939612937, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
   prefabEscudoArea: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
   duracionEscudoArea: 5
-  tiempoRecargaEscudoArea: 12
+  tiempoRecargaEscudoArea: 6
   "multiplicadorDa\xF1o": 1.5
   "duracionBuffDa\xF1o": 5
   "tiempoRecargaBuffDa\xF1o": 10

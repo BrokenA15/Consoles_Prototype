@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4922675580599818275}
   - component: {fileID: 4442951574845336663}
-  - component: {fileID: -7120679592547795272}
+  - component: {fileID: -3426086113789602532}
   m_Layer: 0
   m_Name: PivoteMelee
   m_TagString: Untagged
@@ -80,7 +80,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.0882988, y: 0.6751337}
   m_EdgeRadius: 0
---- !u!114 &-7120679592547795272
+--- !u!114 &-3426086113789602532
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -89,9 +89,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1423278510939612937}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 965d692e1d3b0c54e8b81dd6a89a13d4, type: 3}
+  m_Script: {fileID: 11500000, guid: d24b4acd7f4e5544bb6b9ab5eb25f417, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MeleeLimpiaBalas
+  m_EditorClassIdentifier: Assembly-CSharp::LimpiadorDeBalas
   capaBalasEnemigas:
     serializedVersion: 2
     m_Bits: 128
