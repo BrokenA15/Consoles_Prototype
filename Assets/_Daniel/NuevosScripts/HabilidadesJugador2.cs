@@ -4,16 +4,16 @@ using UnityEngine;
 public class HabilidadesJugador2 : MonoBehaviour
 {
     [Header("Gestor de Habilidades")]
-    [Tooltip("ID 0 = Sin Habilidad (Desarmado), 1 = Dash Físico, 2 = Dash Invulnerable Suave, 3 = Poción Consumible, 4 = Poción Cooldown")]
-    public int idHabilidadEquipada = 0; 
+    [Tooltip("ID 0 = Sin Habilidad, 1 = Dash Físico, 2 = Dash Suave, 3 = Poción Consumible, 4 = Poción Cooldown")]
+    public int idHabilidadEquipada = 0;
     private bool enRecarga = false;
 
     private Rigidbody2D rb;
     private MovimientoJugador movJugador;
-    private PlayerHealth saludJugador;
+    private PlayerHealth2 saludJugador;
     private Collider2D colJugador;
 
-    [Header("ID 1 - Dash Físico (Con inercia)")]
+    [Header("ID 1 - Dash Físico")]
     public float fuerzaDashFisico = 25f;
     public float duracionDashFisico = 0.15f;
     public float tiempoRecargaDashFisico = 1f;
@@ -24,7 +24,7 @@ public class HabilidadesJugador2 : MonoBehaviour
     public float tiempoRecargaTeleport = 1f;
     public LayerMask capaObstaculos;
 
-    [Header("ID 3 - Poción Consumible (Instantánea)")]
+    [Header("ID 3 - Poción Consumible")]
     public float curaConsumible = 30f;
     public int cantidadPociones = 3;
 
@@ -32,56 +32,26 @@ public class HabilidadesJugador2 : MonoBehaviour
     public float curaCooldown = 20f;
     public float tiempoRecargaPocion = 8f;
 
-    void Start()
+    void Awake()
     {
-        AsignarReferencias();
-    }
-
-    private void AsignarReferencias()
-    {
-        if (rb == null) rb = GetComponent<Rigidbody2D>();
-        if (movJugador == null) movJugador = GetComponent<MovimientoJugador>();
-        if (saludJugador == null) saludJugador = GetComponent<PlayerHealth>();
-        if (colJugador == null) colJugador = GetComponent<Collider2D>();
+        rb = GetComponent<Rigidbody2D>();
+        movJugador = GetComponent<MovimientoJugador>();
+        saludJugador = GetComponent<PlayerHealth2>();
+        colJugador = GetComponent<Collider2D>();
     }
 
     public void UsarHabilidad()
     {
-        AsignarReferencias(); // Asegurar referencias frescas
+        if (idHabilidadEquipada <= 0) return;
 
-        Debug.Log($"<color=yellow>[Intentando usar habilidad] ID Actual: {idHabilidadEquipada} | En recarga: {enRecarga}</color>");
-
-        if (idHabilidadEquipada <= 0)
-        {
-            Debug.LogWarning("El jugador NO puede usar la habilidad porque el ID es 0 (Sin habilidad equipada).");
-            return;
-        }
-
-        if (enRecarga && idHabilidadEquipada != 3)
-        {
-            Debug.Log("La habilidad está en cooldown.");
-            return;
-        }
+        if (enRecarga && idHabilidadEquipada != 3) return;
 
         switch (idHabilidadEquipada)
         {
-            case 1: 
-                Debug.Log(">>> Activando Dash Físico <<<");
-                StartCoroutine(RutinaDashFisico()); 
-                break;
-            case 2: 
-                Debug.Log(">>> Activando Dash Suave <<<");
-                StartCoroutine(RutinaDashSuave()); 
-                break;
-            case 3: 
-                UsarPocionConsumible(); 
-                break;
-            case 4: 
-                StartCoroutine(RutinaPocionCooldown()); 
-                break;
-            default: 
-                Debug.LogWarning("ID de habilidad desconocido: " + idHabilidadEquipada); 
-                break;
+            case 1: StartCoroutine(RutinaDashFisico()); break;
+            case 2: StartCoroutine(RutinaDashSuave()); break;
+            case 3: UsarPocionConsumible(); break;
+            case 4: StartCoroutine(RutinaPocionCooldown()); break;
         }
     }
 
@@ -89,37 +59,22 @@ public class HabilidadesJugador2 : MonoBehaviour
     {
         idHabilidadEquipada = nuevoID;
         enRecarga = false;
-        Debug.Log($"<color=cyan>¡Habilidad ID {nuevoID} equipada con éxito!</color>");
+        Debug.Log($"<color=cyan>¡Habilidad ID {nuevoID} equipada!</color>");
     }
-
-    // ==========================================
-    // LÓGICA DE LAS HABILIDADES
-    // ==========================================
 
     private IEnumerator RutinaDashFisico()
     {
         enRecarga = true;
         if (movJugador != null) movJugador.puedeMoverse = false;
 
-        Vector2 dirDash = Vector2.right;
-        if (movJugador != null && movJugador.DireccionActual != Vector2.zero)
-        {
-            dirDash = movJugador.DireccionActual;
-        }
+        Vector2 dirDash = (movJugador != null && movJugador.DireccionActual != Vector2.zero)
+                          ? movJugador.DireccionActual : Vector2.right;
 
-        if (rb != null)
-        {
-            rb.linearVelocity = dirDash.normalized * fuerzaDashFisico;
-        }
-        else
-        {
-            Debug.LogError("¡Falta el Rigidbody2D en el jugador para hacer el dash físico!");
-        }
+        if (rb != null) rb.linearVelocity = dirDash.normalized * fuerzaDashFisico;
 
         yield return new WaitForSeconds(duracionDashFisico);
-        
-        if (movJugador != null) movJugador.puedeMoverse = true;
 
+        if (movJugador != null) movJugador.puedeMoverse = true;
         yield return new WaitForSeconds(tiempoRecargaDashFisico);
         enRecarga = false;
     }
@@ -129,11 +84,8 @@ public class HabilidadesJugador2 : MonoBehaviour
         enRecarga = true;
         if (movJugador != null) movJugador.puedeMoverse = false;
 
-        Vector2 dirDash = Vector2.right;
-        if (movJugador != null && movJugador.DireccionActual != Vector2.zero)
-        {
-            dirDash = movJugador.DireccionActual;
-        }
+        Vector2 dirDash = (movJugador != null && movJugador.DireccionActual != Vector2.zero)
+                          ? movJugador.DireccionActual : Vector2.right;
 
         if (saludJugador != null) saludJugador.EstablecerInvulnerabilidad(true);
         if (colJugador != null) colJugador.enabled = false;
@@ -142,10 +94,7 @@ public class HabilidadesJugador2 : MonoBehaviour
         Vector2 posicionDestino = posicionInicial + (dirDash.normalized * distanciaTeleport);
 
         RaycastHit2D hit = Physics2D.Raycast(posicionInicial, dirDash.normalized, distanciaTeleport, capaObstaculos);
-        if (hit.collider != null)
-        {
-            posicionDestino = hit.point - (dirDash.normalized * 0.3f);
-        }
+        if (hit.collider != null) posicionDestino = hit.point - (dirDash.normalized * 0.3f);
 
         float tiempoPasado = 0f;
         while (tiempoPasado < duracionAnimacionDash)
@@ -153,7 +102,6 @@ public class HabilidadesJugador2 : MonoBehaviour
             tiempoPasado += Time.deltaTime;
             float porcentaje = tiempoPasado / duracionAnimacionDash;
             float curvaSuave = 1f - Mathf.Pow(1f - porcentaje, 3f);
-
             transform.position = Vector2.Lerp(posicionInicial, posicionDestino, curvaSuave);
             yield return null;
         }
@@ -171,41 +119,21 @@ public class HabilidadesJugador2 : MonoBehaviour
 
     private void UsarPocionConsumible()
     {
-        if (cantidadPociones > 0)
+        if (cantidadPociones > 0 && saludJugador != null)
         {
-            if (saludJugador != null)
-            {
-                saludJugador.Curar(curaConsumible);
-                cantidadPociones--;
-                Debug.Log($"[Poción Consumible] Curación aplicada. Pociones restantes: {cantidadPociones}");
-            }
-            else
-            {
-                Debug.LogError("¡No se encontró el componente PlayerHealth en el jugador!");
-            }
-        }
-        else
-        {
-            Debug.Log("¡Te quedaste sin pociones!");
+            saludJugador.Curar(curaConsumible);
+            cantidadPociones--;
+            if (cantidadPociones <= 0) idHabilidadEquipada = 0;
         }
     }
 
     private IEnumerator RutinaPocionCooldown()
     {
-        if (saludJugador == null)
-        {
-            Debug.LogError("¡No se encontró el componente PlayerHealth para curar!");
-            yield break;
-        }
+        if (saludJugador == null) yield break;
 
         enRecarga = true;
         saludJugador.Curar(curaCooldown);
-
-        Debug.Log("[Poción Cooldown] Curado. Iniciando tiempo de espera...");
-
         yield return new WaitForSeconds(tiempoRecargaPocion);
         enRecarga = false;
-
-        Debug.Log("<color=green>¡Poción de cooldown lista de nuevo!</color>");
     }
 }

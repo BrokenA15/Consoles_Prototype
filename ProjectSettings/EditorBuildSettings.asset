@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Daniel/Splash Screen/Splash Screen.unity
+    guid: 594cdb3152ec8fd45a6449d268d7cbbf
+  - enabled: 1
+    path: Assets/_Daniel/Splash Screen/StartScene.unity
+    guid: 4f89a9b63bd076349882526a3c9f2745
+  - enabled: 1
     path: Assets/_Daniel/Scripts Menu/MainMenu.unity
     guid: dec83a9928d427d4ebd5e5bfdd9ae2d3
   - enabled: 1

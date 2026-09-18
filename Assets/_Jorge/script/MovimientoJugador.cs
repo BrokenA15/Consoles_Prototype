@@ -16,15 +16,13 @@ public class MovimientoJugador : MonoBehaviour
     private Vector2 direccionMovimiento;
     public Vector2 DireccionActual => direccionMovimiento;
 
-    private HabilidadesJugador habilidades;
+    // Declaramos únicamente la referencia correcta al gestor de habilidades actual
+    private HabilidadesJugador2 habilidades;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        habilidades = GetComponent<HabilidadesJugador>();
-
-        // Fíjate que eliminamos todo el bloque largo de configuración.
-        // Ahora Unity leerá todo directamente de tu archivo visual.
+        habilidades = GetComponent<HabilidadesJugador2>();
     }
 
     void OnEnable()
