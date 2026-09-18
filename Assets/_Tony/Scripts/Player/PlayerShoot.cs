@@ -22,6 +22,10 @@ public class PlayerShoot : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.right;
 
+    private HabilidadesJugador habilidades;
+    public WeaponData CurrentWeapon => currentWeapon;
+    public Vector2 AimDirection => aimDirection;
+
     private void OnEnable()
     {
         shootAction.action.Enable();
@@ -43,6 +47,8 @@ public class PlayerShoot : MonoBehaviour
     private void Start()
     {
         bulletPool.SetWeapon(currentWeapon);
+
+        habilidades = GetComponent<HabilidadesJugador>();
     }
 
     private void Update()
@@ -341,6 +347,12 @@ public class PlayerShoot : MonoBehaviour
 
         bullet.transform.rotation =
             Quaternion.identity;
+
+        float danoFinal = currentWeapon.damage;
+        if (habilidades != null)
+        {
+            danoFinal *= habilidades.multiplicadorDañoActual;
+        }
 
         bullet.Initialize(
             direction,
