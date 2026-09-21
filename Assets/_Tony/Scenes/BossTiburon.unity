@@ -128,6 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 11656287}
+  - component: {fileID: 11656288}
   m_Layer: 0
   m_Name: BossManager
   m_TagString: Untagged
@@ -144,12 +145,28 @@ Transform:
   m_GameObject: {fileID: 11656285}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: 7.54, z: 0}
+  m_LocalPosition: {x: 16.1, y: 9.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11656288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11656285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804ff9706aeb0d647b80c8d04a7a0725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharkManager
+  bossHealth: {fileID: 697420845}
+  sharkAttackController: {fileID: 697420848}
+  wallClose: {fileID: 1807098643}
+  combatRadius: 15
 --- !u!1 &33964145
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,7 +562,7 @@ Transform:
   m_GameObject: {fileID: 319312583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27.5, y: 10.1, z: 0}
+  m_LocalPosition: {x: 35.7, y: 10.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -621,6 +638,20 @@ MonoBehaviour:
   cantidadPociones: 3
   curaCooldown: 20
   tiempoRecargaPocion: 8
+  armasPosibles: []
+  puntoDisparo: {fileID: 0}
+  tiempoRecargaMelee: 4
+  prefabEfectoMelee: {fileID: 0}
+  prefabEscudoArea: {fileID: 0}
+  duracionEscudoArea: 5
+  tiempoRecargaEscudoArea: 12
+  "multiplicadorDa\xF1o": 1.5
+  "duracionBuffDa\xF1o": 5
+  "tiempoRecargaBuffDa\xF1o": 10
+  "multiplicadorDa\xF1oActual": 1
+  multiplicadorVelocidad: 2
+  duracionBonusVel: 8
+  tiempoRecargaBonusVel: 12
 --- !u!58 &319312592
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -671,9 +702,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 0
+  player: {fileID: 0}
   invulnerabilityDuration: 2
   blinkInterval: 0.1
   spriteRenderer: {fileID: 319312586}
+  gameOverPanel: {fileID: 0}
 --- !u!1 &352970922
 GameObject:
   m_ObjectHideFlags: 0
@@ -1446,6 +1479,7 @@ MonoBehaviour:
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
+  victoryPanel: {fileID: 0}
 --- !u!114 &697420846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1503,6 +1537,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
   - {fileID: 11400000, guid: a3d051631c06cb34c9b1ab847d770adf, type: 2}
   - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
+  attackInterval: 1
   trailPatterns:
   - {fileID: 1595450755}
   - {fileID: 1765258998}
@@ -3533,6 +3568,7 @@ GameObject:
   - component: {fileID: 1807098640}
   - component: {fileID: 1807098641}
   - component: {fileID: 1807098642}
+  - component: {fileID: 1807098643}
   m_Layer: 0
   m_Name: Square (7)
   m_TagString: Wall
@@ -3550,7 +3586,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 1, w: -0.00000031292436}
   m_LocalPosition: {x: 40.81, y: 25.233, z: 0}
-  m_LocalScale: {x: 2.0849037, y: 12.508819, z: 1}
+  m_LocalScale: {x: 2.084904, y: 12.508819, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2132550495}
@@ -3660,6 +3696,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!95 &1807098643
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807098639}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc88f605614ffc54a9a6f1352b681a3f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1863442526
 MonoBehaviour:
   m_ObjectHideFlags: 0
