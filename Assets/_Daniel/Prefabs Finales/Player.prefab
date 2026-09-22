@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8344422868290381658}
   - component: {fileID: 4912555957619233405}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ShootPoint
   m_TagString: Untagged
   m_Icon: {fileID: -5938655980376293919, guid: 0000000000000000d000000000000000, type: 0}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 6051999741171804598}
   - component: {fileID: 6250176351511458979}
   - component: {fileID: 7208119373100283855}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d23fc32222a6864bb9120433ccaa8f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 1
+  maxHealth: 10
   currentHealth: 0
   player: {fileID: 3439470190279051941}
   invulnerabilityDuration: 2

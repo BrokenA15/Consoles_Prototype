@@ -13,6 +13,7 @@ public class SharkMovement : MonoBehaviour
     [Header("Components")]
     [SerializeField] private SpriteRenderer sharkRenderer;
     [SerializeField] private Collider2D sharkCollider;
+    [SerializeField] private Collider2D contactHitbox;
 
     private Rigidbody2D rb;
 
@@ -54,7 +55,13 @@ public class SharkMovement : MonoBehaviour
         if (sharkCollider != null)
             sharkCollider.enabled = visible;
     }
-    
+
+    public void SetContactHitbox(bool active)
+    {
+        if (contactHitbox != null)
+            contactHitbox.enabled = active;
+    }
+
     public Vector2 GetOutsidePosition(Vector2 direction)
     {
         Vector2 position = rb.position;

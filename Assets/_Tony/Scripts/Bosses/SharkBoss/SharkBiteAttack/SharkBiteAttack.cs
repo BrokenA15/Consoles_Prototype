@@ -47,7 +47,8 @@ public class SharkBiteAttack : SharkAttack
         );
         
         controller.SharkMovement.SetSharkVisible(false);
-        
+        controller.SharkMovement.SetContactHitbox(false);
+
         Vector2 targetPosition =
             controller.PlayerTransform.position;
         
@@ -109,7 +110,7 @@ public class SharkBiteAttack : SharkAttack
         controller.SharkMovement.SetSharkVisible(
             true
         );
-        
+        controller.SharkMovement.SetContactHitbox(true);
         yield return StartBite(
             bitePosition
         );
@@ -117,6 +118,7 @@ public class SharkBiteAttack : SharkAttack
         controller.SharkMovement.SetSharkVisible(
             false
         );
+        controller.SharkMovement.SetContactHitbox(false);
 
         controller.SharkMovement.SetPosition(
             outsidePosition
@@ -139,6 +141,7 @@ public class SharkBiteAttack : SharkAttack
         
         controller.SharkBiteWarning.Hide();
         controller.SharkMovement.SetSharkVisible(true);
+        controller.SharkMovement.SetContactHitbox(true);
     }
 
     private void ShowWarning(
