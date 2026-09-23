@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7233058562051843864}
   - component: {fileID: 6727389172681364222}
   - component: {fileID: 5520190612106792177}
-  - component: {fileID: -666734522775975561}
+  - component: {fileID: 1311826393981169941}
   m_Layer: 0
   m_Name: Escudo
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0.06674972, g: 0.8181383, b: 0.9433962, a: 1}
+  m_Color: {r: 0, g: 0.87792456, b: 0.8962264, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -144,7 +144,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
---- !u!114 &-666734522775975561
+--- !u!114 &1311826393981169941
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,4 +157,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
   idQueOtorga: 7
-  pickupDelay: 1
+  pickupDelay: 0.5

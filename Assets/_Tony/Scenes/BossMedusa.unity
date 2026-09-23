@@ -437,6 +437,7 @@ MonoBehaviour:
   puedeMoverse: 1
   accionMover: {fileID: 1138200440}
   accionHabilidad: {fileID: 263846601}
+  knockbackFriction: 10
 --- !u!114 &319312591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -463,6 +464,20 @@ MonoBehaviour:
   cantidadPociones: 3
   curaCooldown: 20
   tiempoRecargaPocion: 8
+  armasPosibles: []
+  puntoDisparo: {fileID: 0}
+  tiempoRecargaMelee: 4
+  prefabEfectoMelee: {fileID: 0}
+  prefabEscudoArea: {fileID: 0}
+  duracionEscudoArea: 5
+  tiempoRecargaEscudoArea: 12
+  "multiplicadorDa\xF1o": 1.5
+  "duracionBuffDa\xF1o": 5
+  "tiempoRecargaBuffDa\xF1o": 10
+  "multiplicadorDa\xF1oActual": 1
+  multiplicadorVelocidad: 2
+  duracionBonusVel: 8
+  tiempoRecargaBonusVel: 12
 --- !u!58 &319312592
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -513,9 +528,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 0
+  player: {fileID: 0}
   invulnerabilityDuration: 2
   blinkInterval: 0.1
   spriteRenderer: {fileID: 319312586}
+  gameOverPanel: {fileID: 0}
 --- !u!1 &407395525
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,6 +1020,7 @@ MonoBehaviour:
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
+  victoryPanel: {fileID: 0}
 --- !u!114 &697420846
 MonoBehaviour:
   m_ObjectHideFlags: 0

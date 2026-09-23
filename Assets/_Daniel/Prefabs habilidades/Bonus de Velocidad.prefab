@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5182568073326173870}
   - component: {fileID: 3793408449889657415}
   - component: {fileID: 2384780288096734698}
-  - component: {fileID: 950033268452410920}
+  - component: {fileID: -2830823867299991611}
   m_Layer: 0
   m_Name: Bonus de Velocidad
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0.91858065, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.2830189, g: 0.26032397, b: 0.28245848, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -144,7 +144,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
---- !u!114 &950033268452410920
+--- !u!114 &-2830823867299991611
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,4 +157,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
   idQueOtorga: 9
-  pickupDelay: 1
+  pickupDelay: 0.5

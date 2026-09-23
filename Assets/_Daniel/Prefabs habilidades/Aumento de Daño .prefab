@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8766373791691349178}
   - component: {fileID: 2590831277592806240}
   - component: {fileID: 5702308175589610752}
-  - component: {fileID: -5701580096366643224}
+  - component: {fileID: -1442025047365198943}
   m_Layer: 0
   m_Name: "Aumento de Da\xF1o "
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0.04774257, g: 0.103773594, b: 0.014195448, a: 1}
+  m_Color: {r: 0.44313726, g: 0.7291317, b: 0.7921569, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -144,7 +144,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
---- !u!114 &-5701580096366643224
+--- !u!114 &-1442025047365198943
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,4 +157,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
   idQueOtorga: 8
-  pickupDelay: 1
+  pickupDelay: 0.5

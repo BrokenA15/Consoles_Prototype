@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8387403029405311197}
   - component: {fileID: 8995762105010194562}
   - component: {fileID: 6159616817770931046}
-  - component: {fileID: 8535560217552725714}
+  - component: {fileID: 7369819497047723884}
   m_Layer: 0
   m_Name: Arma Secundaria
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0.6320754, g: 0.48671848, b: 0.23553754, a: 1}
+  m_Color: {r: 0.15759483, g: 0.09758812, b: 0.16037738, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -144,7 +144,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
---- !u!114 &8535560217552725714
+--- !u!114 &7369819497047723884
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -157,4 +157,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
   idQueOtorga: 5
-  pickupDelay: 1
+  pickupDelay: 0.5
