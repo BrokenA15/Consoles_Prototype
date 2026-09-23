@@ -26,4 +26,9 @@ MonoBehaviour:
     startingAngle: 0
     burstCount: 1
     burstDelay: 0.8
-  bulletBehaviors: []
+  bulletBehaviors:
+  - behaviorType: 3
+    rotationSpeed: 0
+    hitsRequired: 0
+    waveAmplitude: 1
+    waveFrequency: 1

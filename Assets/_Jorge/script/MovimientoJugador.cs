@@ -19,8 +19,6 @@ public class MovimientoJugador : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 direccionMovimiento;
     public Vector2 DireccionActual => direccionMovimiento;
-
-    // Declaramos únicamente la referencia correcta al gestor de habilidades actual
     private HabilidadesJugador2 habilidades;
 
     private Coroutine knockbackCoroutine;
@@ -35,14 +33,11 @@ public class MovimientoJugador : MonoBehaviour
     {
         accionMover.action.Enable();
         accionHabilidad.action.Enable();
-
-        // Suscribimos el evento al presionar el botón de la habilidad
         accionHabilidad.action.started += EjecutarHabilidad;
     }
 
     void OnDisable()
     {
-        // Es importante desuscribir el evento para evitar errores
         accionHabilidad.action.started -= EjecutarHabilidad;
 
         accionMover.action.Disable();
@@ -51,7 +46,6 @@ public class MovimientoJugador : MonoBehaviour
 
     void Update()
     {
-        // Leemos el valor del Vector2 (Move) de tu Action Map
         direccionMovimiento = accionMover.action.ReadValue<Vector2>();
     }
 
@@ -111,7 +105,6 @@ public class MovimientoJugador : MonoBehaviour
     }
 
 
-    // El evento ahora recibe el contexto (ctx) que manda el Input System
     private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
         if (habilidades != null)
