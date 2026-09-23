@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: M16 2.50
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: M16
+  weaponIcon: {fileID: 6505862159491945322, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 1
   bulletSpeed: 25
   bulletLifetime: 3

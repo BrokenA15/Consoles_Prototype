@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
   m_Name: Rifle 3.30
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Single
+  weaponName: Rifle
+  weaponIcon: {fileID: -2625447550547992083, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 0.2
   bulletSpeed: 10
   bulletLifetime: 3.5

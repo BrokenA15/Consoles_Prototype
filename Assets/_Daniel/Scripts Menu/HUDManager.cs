@@ -11,6 +11,7 @@ public class HUDManager : MonoBehaviour
     [Header("UI de Armas")]
     public Image iconoArmaActual;
     public TextMeshProUGUI textoArmaActual;
+    public Sprite iconoArmaVacio; // <-- Nueva variable para el sprite vacío del arma
 
     [Header("UI de Habilidades")]
     public Image iconoHabilidadActual;
@@ -45,24 +46,33 @@ public class HUDManager : MonoBehaviour
             {
                 if (textoArmaActual != null)
                 {
-                    string nombreArma = arma.GetType().GetField("weaponName")?.GetValue(arma)?.ToString() ?? arma.name;
-                    textoArmaActual.text =nombreArma;
+                    textoArmaActual.text = string.IsNullOrEmpty(arma.weaponName) ? arma.name : arma.weaponName;
                 }
 
                 if (iconoArmaActual != null)
                 {
-                    Sprite iconoArma = arma.GetType().GetField("weaponIcon")?.GetValue(arma) as Sprite;
-                    if (iconoArma != null)
+                    iconoArmaActual.enabled = true; // Aseguramos que la imagen esté encendida
+
+                    if (arma.weaponIcon != null)
                     {
-                        iconoArmaActual.enabled = true;
-                        iconoArmaActual.sprite = iconoArma;
+                        iconoArmaActual.sprite = arma.weaponIcon;
+                    }
+                    else
+                    {
+                        // Si el arma existe pero no tiene icono asignado, mostramos el vacío
+                        iconoArmaActual.sprite = iconoArmaVacio;
                     }
                 }
             }
             else
             {
                 if (textoArmaActual != null) textoArmaActual.text = "";
-                if (iconoArmaActual != null) iconoArmaActual.sprite = null; // En lugar de desactivarlo, limpiamos el sprite
+
+                if (iconoArmaActual != null)
+                {
+                    iconoArmaActual.enabled = true; // Aseguramos que se muestre el recuadro
+                    iconoArmaActual.sprite = iconoArmaVacio; // Asignamos el sprite vacío si no hay arma
+                }
             }
         }
     }

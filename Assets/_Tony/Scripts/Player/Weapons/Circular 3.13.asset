@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Circular 3.13
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Circular
+  weaponIcon: {fileID: 4178077655338566019, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 3.1
   bulletSpeed: 10
   bulletLifetime: 3
