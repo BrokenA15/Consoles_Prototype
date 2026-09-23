@@ -7,6 +7,8 @@ public class PlayerShoot2 : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] private WeaponData currentWeapon;
 
+    public WeaponData CurrentWeapon => currentWeapon;
+
     [Header("Shoot")]
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private Transform shootPoint;
@@ -21,6 +23,9 @@ public class PlayerShoot2 : MonoBehaviour
     private bool isBursting;
 
     private Vector2 aimDirection = Vector2.right;
+
+    // Referencia al script de habilidades para leer el buff de daño
+    private HabilidadesJugador2 habilidades;
 
     private void OnEnable()
     {
@@ -58,6 +63,9 @@ public class PlayerShoot2 : MonoBehaviour
         {
             bulletPool.SetWeapon(currentWeapon);
         }
+
+        // Obtenemos la referencia a las habilidades
+        habilidades = GetComponent<HabilidadesJugador2>();
     }
 
     private void Update()
@@ -282,11 +290,19 @@ public class PlayerShoot2 : MonoBehaviour
         bullet.transform.position = shootPoint.position;
         bullet.transform.rotation = Quaternion.identity;
 
+        // 1. Calculamos el daño aplicando el multiplicador si está activo el Buff (ID 8)
+        float danoFinal = currentWeapon.damage;
+        if (habilidades != null)
+        {
+            danoFinal *= habilidades.multiplicadorDañoActual;
+        }
+
+        // 2. Inicializamos la bala con el daño final calculado
         bullet.Initialize(
             direction,
             currentWeapon.bulletSpeed,
             currentWeapon.bulletLifetime,
-            currentWeapon.damage,
+            danoFinal,
             currentWeapon.bulletBehaviors
         );
     }
@@ -296,10 +312,13 @@ public class PlayerShoot2 : MonoBehaviour
         if (newWeapon == null) return;
 
         currentWeapon = newWeapon;
+
         if (bulletPool != null)
         {
             bulletPool.SetWeapon(currentWeapon);
         }
+
+        enabled = true; // Garantiza que no quede apagado el disparo
         nextShootTime = 0f;
     }
 }

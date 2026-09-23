@@ -25,3 +25,18 @@ MonoBehaviour:
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 7324635169360028475, guid: 6632536beaaecb0409d049180f234436, type: 3}
     dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 6518808691897073836, guid: f68a3f5f95325a846b7264a378eb1890, type: 3}
+    dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 4970986305411149715, guid: 2dda1be550609864d9dcc44456af978d, type: 3}
+    dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 4337322109371381212, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+    dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 2203171878501306435, guid: 1341e2e3a90ced84d8eed4d61bcb42d7, type: 3}
+    dropWeight: 25
+  - weaponData: {fileID: 0}
+    gameObjectPrefab: {fileID: 47868692755698269, guid: 07ed9483fe325524782498de68b4cd30, type: 3}
+    dropWeight: 25
