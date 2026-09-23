@@ -17,6 +17,7 @@ public class SharkAttackController : MonoBehaviour
 
     [Header("Attacks")]
     [SerializeField] private List<SharkAttackData> attacks = new List<SharkAttackData>();
+    [SerializeField] private float attackInterval = 1f;
 
     [Header("Trail Patterns")]
     [SerializeField] private List<SharkTrailPattern> trailPatterns =
@@ -26,6 +27,7 @@ public class SharkAttackController : MonoBehaviour
         trailPatterns;
     
     private bool isAttacking;
+    private bool canAttack;
 
     public SharkMovement SharkMovement => sharkMovement;
     public Transform SharkTransform => sharkTransform;
@@ -38,15 +40,28 @@ public class SharkAttackController : MonoBehaviour
     
     public SharkTrailBloodPool SharkTrailBloodPool =>
         sharkTrailBloodPool;
-    
-    private void Start()
+
+    public void StartAttacking()
     {
+        if (canAttack)
+            return;
+
+        canAttack = true;
+
         StartNextAttack();
+    }
+
+    public void StopAttacking()
+    {
+        canAttack = false;
+        isAttacking = false;
+
+        StopAllCoroutines();
     }
 
     private void StartNextAttack()
     {
-        if (isAttacking)
+        if (!canAttack || isAttacking)
             return;
 
         SharkAttackData attackData = GetRandomAttack();
@@ -67,15 +82,23 @@ public class SharkAttackController : MonoBehaviour
         );
     }
 
-    private IEnumerator ExecuteAttack(
-        SharkAttack attack
-    )
+    private IEnumerator ExecuteAttack(SharkAttack attack)
     {
         yield return StartCoroutine(
             attack.Execute()
         );
 
         isAttacking = false;
+
+        if (!canAttack)
+            yield break;
+
+        if (attackInterval > 0f)
+        {
+            yield return new WaitForSeconds(
+                attackInterval
+            );
+        }
 
         StartNextAttack();
     }
