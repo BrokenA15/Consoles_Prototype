@@ -7,6 +7,8 @@ public class PlayerShoot : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] private WeaponData currentWeapon;
 
+    public WeaponData CurrentWeapon => currentWeapon;
+
     [Header("Shoot")]
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private Transform shootPoint;
@@ -22,33 +24,46 @@ public class PlayerShoot : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.right;
 
-    private HabilidadesJugador habilidades;
-    public WeaponData CurrentWeapon => currentWeapon;
-    public Vector2 AimDirection => aimDirection;
+    private HabilidadesJugador habilidades; //[cite: 9]
 
     private void OnEnable()
     {
-        shootAction.action.Enable();
-        aimAction.action.Enable();
+        if (shootAction != null && shootAction.action != null)
+        {
+            shootAction.action.Enable();
+            shootAction.action.started += OnShootStarted;
+            shootAction.action.canceled += OnShootCanceled;
+        }
 
-        shootAction.action.started += OnShootStarted;
-        shootAction.action.canceled += OnShootCanceled;
+        if (aimAction != null && aimAction.action != null)
+        {
+            aimAction.action.Enable();
+        }
     }
 
     private void OnDisable()
     {
-        shootAction.action.started -= OnShootStarted;
-        shootAction.action.canceled -= OnShootCanceled;
+        if (shootAction != null && shootAction.action != null)
+        {
+            shootAction.action.started -= OnShootStarted;
+            shootAction.action.canceled -= OnShootCanceled;
+            shootAction.action.Disable();
+        }
 
-        shootAction.action.Disable();
-        aimAction.action.Disable();
+        if (aimAction != null && aimAction.action != null)
+        {
+            aimAction.action.Disable();
+        }
     }
 
     private void Start()
     {
-        bulletPool.SetWeapon(currentWeapon);
+        if (currentWeapon != null && bulletPool != null)
+        {
+            bulletPool.SetWeapon(currentWeapon);
+        }
 
-        habilidades = GetComponent<HabilidadesJugador>();
+        habilidades = GetComponent<HabilidadesJugador>(); //[cite: 9]
     }
 
     private void Update()
@@ -65,10 +80,9 @@ public class PlayerShoot : MonoBehaviour
     {
         Vector2 direction;
 
-        // Si estamos usando control
         if (Gamepad.current != null)
         {
-            Vector2 stickInput = aimAction.action.ReadValue<Vector2>();
+            Vector2 stickInput = aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
 
             if (stickInput.sqrMagnitude > 0.01f)
             {
@@ -85,35 +99,25 @@ public class PlayerShoot : MonoBehaviour
             UpdateMouseAim();
         }
 
-        Vector2 playerPosition = transform.position;
+        if (shootPoint != null)
+        {
+            Vector2 playerPosition = transform.position;
+            shootPoint.position = playerPosition + aimDirection * shootPointDistance;
 
-        shootPoint.position =
-            playerPosition + aimDirection * shootPointDistance;
-
-        float angle =
-            Mathf.Atan2(
-                aimDirection.y,
-                aimDirection.x
-            ) * Mathf.Rad2Deg;
-
-        shootPoint.rotation =
-            Quaternion.Euler(0f, 0f, angle);
+            float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+            shootPoint.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
     }
 
     private void UpdateMouseAim()
     {
-        if (Mouse.current == null)
+        if (Mouse.current == null || Camera.main == null)
             return;
 
-        Vector2 mousePosition =
-            Mouse.current.position.ReadValue();
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(mousePosition);
 
-        Vector3 worldMousePosition =
-            Camera.main.ScreenToWorldPoint(mousePosition);
-
-        Vector2 direction =
-            (Vector2)worldMousePosition -
-            (Vector2)transform.position;
+        Vector2 direction = (Vector2)worldMousePosition - (Vector2)transform.position;
 
         if (direction.sqrMagnitude > 0.01f)
         {
@@ -134,20 +138,20 @@ public class PlayerShoot : MonoBehaviour
 
     private void Shoot()
     {
+        if (currentWeapon == null || bulletPool == null)
+            return;
+
         if (Time.time < nextShootTime)
             return;
 
-        ShootPattern pattern =
-            currentWeapon.shootPattern;
+        ShootPattern pattern = currentWeapon.shootPattern;
 
         if (pattern == null)
             return;
 
-        nextShootTime =
-            Time.time + currentWeapon.fireRate;
+        nextShootTime = Time.time + currentWeapon.fireRate;
 
-        if (pattern.patternType ==
-            ShootPattern.PatternType.Burst)
+        if (pattern.patternType == ShootPattern.PatternType.Burst)
         {
             StartCoroutine(ShootBurst(pattern));
         }
@@ -164,15 +168,12 @@ public class PlayerShoot : MonoBehaviour
             case ShootPattern.PatternType.Single:
                 ShootSingle(pattern);
                 break;
-
             case ShootPattern.PatternType.Spread:
                 ShootSpread(pattern);
                 break;
-
             case ShootPattern.PatternType.Circular:
                 ShootCircular(pattern);
                 break;
-
             case ShootPattern.PatternType.Burst:
                 break;
         }
@@ -186,9 +187,7 @@ public class PlayerShoot : MonoBehaviour
     private void ShootSpread(ShootPattern pattern)
     {
         Vector2 baseDirection = aimDirection;
-
-        int bulletCount =
-            Mathf.Max(1, pattern.bulletCount);
+        int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
         if (bulletCount == 1)
         {
@@ -196,46 +195,26 @@ public class PlayerShoot : MonoBehaviour
             return;
         }
 
-        float startAngle =
-            -pattern.spread / 2f;
-
-        float angleStep =
-            pattern.spread /
-            (bulletCount - 1);
+        float startAngle = -pattern.spread / 2f;
+        float angleStep = pattern.spread / (bulletCount - 1);
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float angle =
-                startAngle +
-                angleStep * i;
-
-            Vector2 direction =
-                RotateDirection(
-                    baseDirection,
-                    angle
-                );
-
+            float angle = startAngle + angleStep * i;
+            Vector2 direction = RotateDirection(baseDirection, angle);
             ShootBullet(direction);
         }
     }
 
     private void ShootCircular(ShootPattern pattern)
     {
-        int bulletCount =
-            Mathf.Max(1, pattern.bulletCount);
-
-        float angleStep =
-            360f / bulletCount;
+        int bulletCount = Mathf.Max(1, pattern.bulletCount);
+        float angleStep = 360f / bulletCount;
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float angle =
-                pattern.startingAngle +
-                angleStep * i;
-
-            Vector2 direction =
-                DirectionFromAngle(angle);
-
+            float angle = pattern.startingAngle + angleStep * i;
+            Vector2 direction = DirectionFromAngle(angle);
             ShootBullet(direction);
         }
     }
@@ -246,9 +225,7 @@ public class PlayerShoot : MonoBehaviour
             yield break;
 
         isBursting = true;
-
-        int burstCount =
-            Mathf.Max(1, pattern.burstCount);
+        int burstCount = Mathf.Max(1, pattern.burstCount);
 
         for (int i = 0; i < burstCount; i++)
         {
@@ -256,9 +233,7 @@ public class PlayerShoot : MonoBehaviour
 
             if (i < burstCount - 1)
             {
-                yield return new WaitForSeconds(
-                    pattern.burstDelay
-                );
+                yield return new WaitForSeconds(pattern.burstDelay);
             }
         }
 
@@ -268,9 +243,7 @@ public class PlayerShoot : MonoBehaviour
     private void ShootBurstShot(ShootPattern pattern)
     {
         Vector2 baseDirection = aimDirection;
-
-        int bulletCount =
-            Mathf.Max(1, pattern.bulletCount);
+        int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
         if (bulletCount == 1)
         {
@@ -278,110 +251,70 @@ public class PlayerShoot : MonoBehaviour
             return;
         }
 
-        float startAngle =
-            -pattern.spread / 2f;
-
-        float angleStep =
-            pattern.spread /
-            (bulletCount - 1);
+        float startAngle = -pattern.spread / 2f;
+        float angleStep = pattern.spread / (bulletCount - 1);
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float angle =
-                startAngle +
-                angleStep * i;
-
-            Vector2 direction =
-                RotateDirection(
-                    baseDirection,
-                    angle
-                );
-
+            float angle = startAngle + angleStep * i;
+            Vector2 direction = RotateDirection(baseDirection, angle);
             ShootBullet(direction);
         }
     }
 
-    private Vector2 RotateDirection(
-        Vector2 direction,
-        float angle)
+    private Vector2 RotateDirection(Vector2 direction, float angle)
     {
-        float radians =
-            angle * Mathf.Deg2Rad;
-
-        float cos =
-            Mathf.Cos(radians);
-
-        float sin =
-            Mathf.Sin(radians);
+        float radians = angle * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(radians);
+        float sin = Mathf.Sin(radians);
 
         return new Vector2(
-            direction.x * cos -
-            direction.y * sin,
-
-            direction.x * sin +
-            direction.y * cos
+            direction.x * cos - direction.y * sin,
+            direction.x * sin + direction.y * cos
         ).normalized;
     }
 
     private Vector2 DirectionFromAngle(float angle)
     {
-        float radians =
-            angle * Mathf.Deg2Rad;
-
-        return new Vector2(
-            Mathf.Cos(radians),
-            Mathf.Sin(radians)
-        ).normalized;
+        float radians = angle * Mathf.Deg2Rad;
+        return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)).normalized;
     }
 
     private void ShootBullet(Vector2 direction)
     {
-        Bullet bullet =
-            bulletPool.GetBullet();
+        Bullet bullet = bulletPool.GetBullet();
+        if (bullet == null) return;
 
-        if (bullet == null)
-            return;
+        bullet.transform.position = shootPoint.position;
+        bullet.transform.rotation = Quaternion.identity;
 
-        bullet.transform.position =
-            shootPoint.position;
-
-        bullet.transform.rotation =
-            Quaternion.identity;
-
-        // 1. Calculas el daño final
         float danoFinal = currentWeapon.damage;
         if (habilidades != null)
         {
-            danoFinal *= habilidades.multiplicadorDañoActual;
+            danoFinal *= habilidades.multiplicadorDa�oActual;
         }
 
-        // 2. Le pasas el "danoFinal" a la bala, NO el currentWeapon.damage
         bullet.Initialize(
             direction,
             currentWeapon.bulletSpeed,
             currentWeapon.bulletLifetime,
-            danoFinal, // <--- ESTE ES EL CAMBIO CLAVE
+            danoFinal,
             currentWeapon.bulletBehaviors
         );
     }
 
     public void SetWeapon(WeaponData newWeapon)
     {
-        if (newWeapon == null)
-        {
-            Debug.LogWarning(
-                "Se intentó equipar un arma vacía."
-            );
-
-            return;
-        }
+        if (newWeapon == null) return;
 
         currentWeapon = newWeapon;
 
-        bulletPool.SetWeapon(
-            currentWeapon
-        );
+        if (bulletPool != null)
+        {
+            bulletPool.SetWeapon(currentWeapon);
+        }
 
+        enabled = true;
         nextShootTime = 0f;
     }
 }

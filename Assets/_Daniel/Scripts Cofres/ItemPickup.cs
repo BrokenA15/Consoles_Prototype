@@ -41,13 +41,12 @@ public class ItemPickup : MonoBehaviour
 
         if (collision.CompareTag("Player"))
         {
-          
-            PlayerWeaponManager1 playerWeapon = collision.GetComponent<PlayerWeaponManager1>();
+            // CORREGIDO: Declarado como PlayerWeaponManager sin el 2
+            PlayerWeaponManager playerWeapon = collision.GetComponent<PlayerWeaponManager>();
 
-           
             if (playerWeapon == null)
             {
-                playerWeapon = collision.GetComponentInParent<PlayerWeaponManager1>();
+                playerWeapon = collision.GetComponentInParent<PlayerWeaponManager>();
             }
 
             if (playerWeapon != null && weaponData != null)

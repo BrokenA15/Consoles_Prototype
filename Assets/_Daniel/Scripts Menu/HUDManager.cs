@@ -5,14 +5,13 @@ using TMPro;
 public class HUDManager : MonoBehaviour
 {
     [Header("Referencias del Jugador")]
-    public PlayerShoot2 playerShoot;
-    public HabilidadesJugador2 habilidadesJugador;
+    public PlayerShoot playerShoot;
+    public HabilidadesJugador habilidadesJugador;
 
     [Header("UI de Armas")]
     public Image iconoArmaActual;
     public TextMeshProUGUI textoArmaActual;
-    public Sprite iconoArmaVacio; // <-- Nueva variable para el sprite vacío del arma
-
+    public Sprite iconoArmaVacio; 
     [Header("UI de Habilidades")]
     public Image iconoHabilidadActual;
     public TextMeshProUGUI textoHabilidadActual;

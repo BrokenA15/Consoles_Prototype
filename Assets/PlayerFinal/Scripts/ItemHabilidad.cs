@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class ItemHabilidad2 : MonoBehaviour
+public class ItemHabilidad : MonoBehaviour
 {
     [Header("Configuración del Ítem")]
-    [Tooltip("¿Qué ID de habilidad dará este objeto? (1 = Dash Físico, 2 = Dash Invulnerable Suave, 3 = Poción Consumible, 4 = Poción Cooldown)")]
+    [Tooltip("¿Qué ID de habilidad dará este objeto? (1 = Dash Físico, 2 = Dash Suave, 3 = Poción Consumible, 4 = Poción Cooldown, etc.)")]
     public int idQueOtorga = 1;
 
     [Tooltip("Tiempo en segundos antes de que el jugador pueda recogerlo (evita que se recoja instantáneamente al salir del cofre)")]
@@ -39,12 +39,12 @@ public class ItemHabilidad2 : MonoBehaviour
         // 1. Verificamos si el objeto que nos tocó tiene la etiqueta "Player"
         if (collision.CompareTag("Player"))
         {
-            // 2. Buscamos el script HabilidadesJugador2 en el jugador (o en su padre)
-            HabilidadesJugador2 habilidades = collision.GetComponent<HabilidadesJugador2>();
+            // 2. Buscamos el script HabilidadesJugador limpio en el jugador (o en su padre)
+            HabilidadesJugador habilidades = collision.GetComponent<HabilidadesJugador>();
 
             if (habilidades == null)
             {
-                habilidades = collision.GetComponentInParent<HabilidadesJugador2>();
+                habilidades = collision.GetComponentInParent<HabilidadesJugador>();
             }
 
             if (habilidades != null)

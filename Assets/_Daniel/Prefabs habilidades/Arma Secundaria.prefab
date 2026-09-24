@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3177128244274994460}
   - component: {fileID: 8387403029405311197}
-  - component: {fileID: 8995762105010194562}
   - component: {fileID: 6159616817770931046}
   - component: {fileID: 7369819497047723884}
   m_Layer: 0
@@ -94,19 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &8995762105010194562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6518808691897073836}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 043bbb73d9acedc41950a69d43c4b501, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad
-  idQueOtorga: 5
 --- !u!70 &6159616817770931046
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

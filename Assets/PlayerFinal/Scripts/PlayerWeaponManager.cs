@@ -1,32 +1,32 @@
 using UnityEngine;
 
-public class PlayerWeaponManager2 : MonoBehaviour
+public class PlayerWeaponManager : MonoBehaviour
 {
     [Header("Configuración")]
     [SerializeField] private WeaponData currentWeapon;
 
-    private PlayerShoot2 playerShoot;
+    private PlayerShoot playerShoot; //[cite: 7]
 
     public WeaponData CurrentWeapon => currentWeapon;
     public bool HasWeapon => currentWeapon != null;
 
     private void Awake()
     {
-        playerShoot = GetComponent<PlayerShoot2>();
+        playerShoot = GetComponent<PlayerShoot>(); //[cite: 7]
     }
 
     private void Start()
     {
-        if (playerShoot != null)
+        if (playerShoot != null) //[cite: 7]
         {
             if (currentWeapon == null)
             {
-                playerShoot.enabled = false;
+                playerShoot.enabled = false; //[cite: 7]
             }
             else
             {
-                playerShoot.SetWeapon(currentWeapon);
-                playerShoot.enabled = true;
+                playerShoot.SetWeapon(currentWeapon); //[cite: 7]
+                playerShoot.enabled = true; //[cite: 7]
             }
         }
     }
@@ -38,14 +38,13 @@ public class PlayerWeaponManager2 : MonoBehaviour
         currentWeapon = newWeapon;
         Debug.Log("¡Arma equipada en mano!: " + currentWeapon.name);
 
-        if (playerShoot != null)
+        if (playerShoot != null) //[cite: 7]
         {
-            playerShoot.enabled = true;
-            playerShoot.SetWeapon(currentWeapon);
+            playerShoot.enabled = true; //[cite: 7]
+            playerShoot.SetWeapon(currentWeapon); //[cite: 7]
         }
     }
 
-    // Método clave para la Habilidad 5: intercambia y retorna la que tenías
     public WeaponData IntercambiarConSecundaria(WeaponData armaEntrante)
     {
         if (armaEntrante == null) return currentWeapon;
@@ -53,10 +52,10 @@ public class PlayerWeaponManager2 : MonoBehaviour
         WeaponData armaSaliente = currentWeapon;
         currentWeapon = armaEntrante;
 
-        if (playerShoot != null)
+        if (playerShoot != null) //[cite: 7]
         {
-            playerShoot.enabled = true;
-            playerShoot.SetWeapon(currentWeapon);
+            playerShoot.enabled = true; //[cite: 7]
+            playerShoot.SetWeapon(currentWeapon); //[cite: 7]
         }
 
         Debug.Log($"<color=green>[SWAP] En mano: {currentWeapon.name} | Guardada en bolsillo: {(armaSaliente != null ? armaSaliente.name : "Ninguna")}</color>");

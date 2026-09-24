@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 5956289397245688802}
   - component: {fileID: 8101907360929166027}
   - component: {fileID: 4512237154783403475}
-  - component: {fileID: 2287889557460522551}
+  - component: {fileID: -8646970299555613639}
   m_Layer: 0
   m_Name: Cofre
   m_TagString: Untagged
@@ -171,7 +171,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.1643972, y: 4.34471}
   m_EdgeRadius: 0
---- !u!114 &2287889557460522551
+--- !u!114 &-8646970299555613639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -180,9 +180,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2994875049494091648}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cec97ad7b41bc244fb97b63198f6ce23, type: 3}
+  m_Script: {fileID: 11500000, guid: 4777b24fc49357246adf0365e8488a6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chest
-  lootTable: {fileID: 11400000, guid: 97d7b8497a86422488b3c03a0ef9f369, type: 2}
-  dropSpawnPoint: {fileID: 8765391269511216838}
-  openChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  lootTable: {fileID: 0}
+  dropSpawnPoint: {fileID: 0}
+  openChestSprite: {fileID: 0}

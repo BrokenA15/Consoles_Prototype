@@ -1,8 +1,8 @@
 using System.Collections;
-using System.Collections.Generic; // Resuelve el error de List<>
+using System.Collections.Generic;
 using UnityEngine;
 
-public class HabilidadesJugador2 : MonoBehaviour
+public class HabilidadesJugador : MonoBehaviour
 {
     [Header("Gestor de Habilidades")]
     [Tooltip("ID 0 = Sin Habilidad, 1 = Dash Físico, 2 = Dash Suave, 3 = Poción Consumible, 4 = Poción Cooldown, 5 = Intercambio Armas, 6 = Melee, 7 = Escudo Área, 8 = Buff Daño, 9 = Buff Velocidad")]
@@ -11,10 +11,10 @@ public class HabilidadesJugador2 : MonoBehaviour
 
     private Rigidbody2D rb;
     private MovimientoJugador movJugador;
-    private PlayerHealth2 saludJugador;
+    private PlayerHealth saludJugador;
     private Collider2D colJugador;
-    private PlayerShoot2 scriptDisparo;
-    private PlayerWeaponManager2 weaponManager; // Resuelve el error de weaponManager
+    private PlayerShoot scriptDisparo;
+    private PlayerWeaponManager weaponManager;
 
     private float velocidadOriginal;
 
@@ -38,7 +38,6 @@ public class HabilidadesJugador2 : MonoBehaviour
     public float tiempoRecargaPocion = 8f;
 
     [Header("ID 5 - Intercambio de Armas")]
-    [Tooltip("Lista de armas posibles para sortear.")]
     public WeaponData[] armasPosibles;
     [SerializeField] private WeaponData armaEnBolsillo;
 
@@ -53,14 +52,12 @@ public class HabilidadesJugador2 : MonoBehaviour
     public float tiempoRecargaEscudoArea = 12f;
 
     [Header("ID 8 - Aumento de Daño")]
-    [Tooltip("1.5f significa daño x1.5 (150%)")]
     public float multiplicadorDaño = 1.5f;
     public float duracionBuffDaño = 5f;
     public float tiempoRecargaBuffDaño = 10f;
     [HideInInspector] public float multiplicadorDañoActual = 1f;
 
     [Header("ID 9 - Bonus de Velocidad")]
-    [Tooltip("2f significa el doble de rápido")]
     public float multiplicadorVelocidad = 2f;
     public float duracionBonusVel = 8f;
     public float tiempoRecargaBonusVel = 12f;
@@ -69,10 +66,10 @@ public class HabilidadesJugador2 : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         movJugador = GetComponent<MovimientoJugador>();
-        saludJugador = GetComponent<PlayerHealth2>();
+        saludJugador = GetComponent<PlayerHealth>();
         colJugador = GetComponent<Collider2D>();
-        scriptDisparo = GetComponent<PlayerShoot2>();
-        weaponManager = GetComponent<PlayerWeaponManager2>();
+        scriptDisparo = GetComponent<PlayerShoot>();
+        weaponManager = GetComponent<PlayerWeaponManager>();
 
         if (movJugador != null)
         {
@@ -84,7 +81,6 @@ public class HabilidadesJugador2 : MonoBehaviour
     {
         if (idHabilidadEquipada <= 0) return;
 
-        // La habilidad 5 siempre se ejecuta sin restricciones de recarga
         if (idHabilidadEquipada == 5)
         {
             IntercambiarArma();
@@ -129,33 +125,26 @@ public class HabilidadesJugador2 : MonoBehaviour
     {
         if (armasPosibles == null || armasPosibles.Length == 0) return;
 
-        if (weaponManager == null) weaponManager = GetComponent<PlayerWeaponManager2>();
+        if (weaponManager == null) weaponManager = GetComponent<PlayerWeaponManager>();
         WeaponData armaEnMano = (weaponManager != null) ? weaponManager.CurrentWeapon : null;
 
         armaEnBolsillo = ObtenerArmaDiferente(armaEnMano);
-        Debug.Log($"<color=yellow>[Arma Secundaria en Bolsillo]: {armaEnBolsillo.name}</color>");
     }
 
     private void IntercambiarArma()
     {
-        if (weaponManager == null) weaponManager = GetComponent<PlayerWeaponManager2>();
+        if (weaponManager == null) weaponManager = GetComponent<PlayerWeaponManager>();
         if (weaponManager == null) return;
 
-        if (armasPosibles == null || armasPosibles.Length < 2)
-        {
-            Debug.LogWarning("[Habilidad 5] Asigna al menos 2 armas en 'Armas Posibles'.");
-            return;
-        }
+        if (armasPosibles == null || armasPosibles.Length < 2) return;
 
         WeaponData armaEnMano = weaponManager.CurrentWeapon;
 
-        // Si la secundaria en bolsillo no existe o es igual a la de la mano, busca una distinta
         if (armaEnBolsillo == null || armaEnBolsillo == armaEnMano)
         {
             armaEnBolsillo = ObtenerArmaDiferente(armaEnMano);
         }
 
-        // Ejecuta el Swap a través de PlayerWeaponManager2
         armaEnBolsillo = weaponManager.IntercambiarConSecundaria(armaEnBolsillo);
     }
 
@@ -177,10 +166,6 @@ public class HabilidadesJugador2 : MonoBehaviour
 
         return armasPosibles[0];
     }
-
-    // ==========================================
-    // LÓGICA DE OTRAS HABILIDADES
-    // ==========================================
 
     private IEnumerator RutinaDashFisico()
     {
@@ -233,7 +218,10 @@ public class HabilidadesJugador2 : MonoBehaviour
         yield return new WaitForSeconds(0.05f);
 
         if (saludJugador != null) saludJugador.EstablecerInvulnerabilidad(false);
+
+        // CORREGIDO: Ahora usa colJugador correctamente
         if (colJugador != null) colJugador.enabled = true;
+
         if (movJugador != null) movJugador.puedeMoverse = true;
 
         yield return new WaitForSeconds(tiempoRecargaTeleport);
@@ -263,20 +251,13 @@ public class HabilidadesJugador2 : MonoBehaviour
     private IEnumerator RutinaMeleeLimpiador()
     {
         enRecarga = true;
-
         if (prefabEfectoMelee != null && puntoDisparo != null)
         {
             GameObject efecto = Instantiate(prefabEfectoMelee, puntoDisparo.position, Quaternion.identity, transform);
             StartCoroutine(AnimarMelee(efecto));
         }
-        else
-        {
-            Debug.LogWarning("Falta asignar el Punto de Disparo o el Prefab del Melee.");
-        }
-
         yield return new WaitForSeconds(tiempoRecargaMelee);
         enRecarga = false;
-        Debug.Log("<color=green>Melee listo.</color>");
     }
 
     private IEnumerator AnimarMelee(GameObject efecto)
@@ -284,23 +265,15 @@ public class HabilidadesJugador2 : MonoBehaviour
         float duracionSwing = 0.2f;
         float tiempo = 0f;
 
-        float inicioArco = 90f;
-        float finArco = -90f;
-        float ajustePrefab = 180f;
-
         while (tiempo < duracionSwing)
         {
             if (efecto == null || puntoDisparo == null) break;
-
             tiempo += Time.deltaTime;
             float t = tiempo / duracionSwing;
-
             float anguloApuntado = puntoDisparo.eulerAngles.z;
-            float anguloAnimado = Mathf.Lerp(inicioArco, finArco, t);
-
+            float anguloAnimado = Mathf.Lerp(90f, -90f, t);
             efecto.transform.position = puntoDisparo.position;
-            efecto.transform.rotation = Quaternion.Euler(0, 0, anguloApuntado + anguloAnimado + ajustePrefab);
-
+            efecto.transform.rotation = Quaternion.Euler(0, 0, anguloApuntado + anguloAnimado + 180f);
             yield return null;
         }
 
@@ -310,57 +283,33 @@ public class HabilidadesJugador2 : MonoBehaviour
     private IEnumerator RutinaEscudoArea()
     {
         if (prefabEscudoArea == null) yield break;
-
         enRecarga = true;
         GameObject escudo = Instantiate(prefabEscudoArea, transform.position, Quaternion.identity);
-
         Collider2D colEscudo = escudo.GetComponent<Collider2D>();
-        if (colEscudo != null && colJugador != null)
-        {
-            Physics2D.IgnoreCollision(colJugador, colEscudo, true);
-        }
-
-        Debug.Log("Escudo de área desplegado.");
+        if (colEscudo != null && colJugador != null) Physics2D.IgnoreCollision(colJugador, colEscudo, true);
         Destroy(escudo, duracionEscudoArea);
-
         yield return new WaitForSeconds(tiempoRecargaEscudoArea);
         enRecarga = false;
-        Debug.Log("<color=green>Escudo de área listo.</color>");
     }
 
     private IEnumerator RutinaAumentoDaño()
     {
         enRecarga = true;
-
         multiplicadorDañoActual = multiplicadorDaño;
-        Debug.Log("¡Modo daño masivo activado!");
-
         yield return new WaitForSeconds(duracionBuffDaño);
-
         multiplicadorDañoActual = 1f;
-        Debug.Log("Buff de daño terminado.");
-
         yield return new WaitForSeconds(tiempoRecargaBuffDaño);
         enRecarga = false;
-        Debug.Log("<color=green>Buff de daño listo.</color>");
     }
 
     private IEnumerator RutinaBonusVelocidad()
     {
         if (movJugador == null) yield break;
-
         enRecarga = true;
-
         movJugador.velocidadBase = velocidadOriginal * multiplicadorVelocidad;
-        Debug.Log("¡Velocidad aumentada!");
-
         yield return new WaitForSeconds(duracionBonusVel);
-
         movJugador.velocidadBase = velocidadOriginal;
-        Debug.Log("Velocidad normalizada.");
-
         yield return new WaitForSeconds(tiempoRecargaBonusVel);
         enRecarga = false;
-        Debug.Log("<color=green>Bonus de velocidad listo.</color>");
     }
 }

@@ -19,68 +19,74 @@ public class MovimientoJugador : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 direccionMovimiento;
     public Vector2 DireccionActual => direccionMovimiento;
-    private HabilidadesJugador2 habilidades;
+
+    // CORREGIDO: Declarado como HabilidadesJugador sin el 2
+    private HabilidadesJugador habilidades;
 
     private Coroutine knockbackCoroutine;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        habilidades = GetComponent<HabilidadesJugador2>();
+        habilidades = GetComponent<HabilidadesJugador>();
     }
 
     void OnEnable()
     {
-        accionMover.action.Enable();
-        accionHabilidad.action.Enable();
-        accionHabilidad.action.started += EjecutarHabilidad;
+        if (accionMover != null && accionMover.action != null)
+            accionMover.action.Enable();
+
+        if (accionHabilidad != null && accionHabilidad.action != null)
+        {
+            accionHabilidad.action.Enable();
+            accionHabilidad.action.started += EjecutarHabilidad;
+        }
     }
 
     void OnDisable()
     {
-        accionHabilidad.action.started -= EjecutarHabilidad;
+        if (accionHabilidad != null && accionHabilidad.action != null)
+        {
+            accionHabilidad.action.started -= EjecutarHabilidad;
+            accionHabilidad.action.Disable();
+        }
 
-        accionMover.action.Disable();
-        accionHabilidad.action.Disable();
+        if (accionMover != null && accionMover.action != null)
+        {
+            accionMover.action.Disable();
+        }
     }
 
     void Update()
     {
-        direccionMovimiento = accionMover.action.ReadValue<Vector2>();
+        if (accionMover != null && accionMover.action != null)
+        {
+            direccionMovimiento = accionMover.action.ReadValue<Vector2>();
+        }
     }
 
     void FixedUpdate()
     {
-        if (puedeMoverse)
+        if (puedeMoverse && rb != null)
         {
             rb.linearVelocity = direccionMovimiento * velocidadBase;
         }
     }
 
-    public void ApplyKnockback(
-       Vector2 direction,
-       float force,
-       float duration)
+    public void ApplyKnockback(Vector2 direction, float force, float duration)
     {
         if (knockbackCoroutine != null)
         {
             StopCoroutine(knockbackCoroutine);
         }
 
-        knockbackCoroutine = StartCoroutine(
-            KnockbackRoutine(direction, force, duration)
-        );
+        knockbackCoroutine = StartCoroutine(KnockbackRoutine(direction, force, duration));
     }
 
-    private IEnumerator KnockbackRoutine(
-       Vector2 direction,
-       float force,
-       float duration)
+    private IEnumerator KnockbackRoutine(Vector2 direction, float force, float duration)
     {
         puedeMoverse = false;
-
         direction.Normalize();
-
         rb.linearVelocity = direction * force;
 
         float elapsed = 0f;
@@ -99,11 +105,9 @@ public class MovimientoJugador : MonoBehaviour
         }
 
         rb.linearVelocity = Vector2.zero;
-
         puedeMoverse = true;
         knockbackCoroutine = null;
     }
-
 
     private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
