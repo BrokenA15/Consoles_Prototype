@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BigBall 3.45
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Big ball
+  weaponIcon: {fileID: 1004983413818885793, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 1.5
   bulletSpeed: 20
   bulletLifetime: 3.5

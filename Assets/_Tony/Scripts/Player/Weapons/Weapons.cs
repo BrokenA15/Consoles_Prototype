@@ -6,6 +6,7 @@ public class WeaponData : ScriptableObject
 {
     [Header("General")]
     public string weaponName;
+    public Sprite weaponIcon; 
     public float fireRate = 0.2f;
     public float bulletSpeed = 10f;
     public float bulletLifetime = 3.5f;
