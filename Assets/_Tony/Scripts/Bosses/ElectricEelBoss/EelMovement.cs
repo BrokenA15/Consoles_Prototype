@@ -48,7 +48,8 @@ public class EelMovement : MonoBehaviour
     [SerializeField] private float waitAtInsidePoint = 0f;
 
     private Coroutine movementCoroutine;
-
+    public bool IsMoving { get; private set; }
+    
     private void Start()
     {
         movementCoroutine =
@@ -59,28 +60,16 @@ public class EelMovement : MonoBehaviour
     {
         if (head == null)
         {
-            Debug.LogError(
-                "EelMovement: Head reference is missing."
-            );
-
             yield break;
         }
 
         if (insidePoints.Count == 0)
         {
-            Debug.LogError(
-                "EelMovement: No inside points configured."
-            );
-
             yield break;
         }
 
         if (outsidePoints.Count < 2)
         {
-            Debug.LogError(
-                "EelMovement: At least 2 outside points are required."
-            );
-
             yield break;
         }
 
@@ -141,9 +130,7 @@ public class EelMovement : MonoBehaviour
         }
     }
 
-    private IEnumerator MoveToPoint(
-     Transform targetPoint
- )
+    private IEnumerator MoveToPoint(Transform targetPoint)
     {
         if (targetPoint == null)
             yield break;
@@ -166,91 +153,52 @@ public class EelMovement : MonoBehaviour
         movementDirection.Normalize();
 
         Vector2 perpendicularDirection =
-            new Vector2(
-                -movementDirection.y,
-                movementDirection.x
-            );
+            new Vector2(-movementDirection.y, movementDirection.x);
 
         float traveledDistance = 0f;
-
+        
+        IsMoving = true;
+        
         while (traveledDistance < totalDistance)
         {
-            traveledDistance +=
-                movementSpeed *
-                Time.deltaTime;
+            traveledDistance += movementSpeed * Time.deltaTime;
 
             float progress =
-                Mathf.Clamp01(
-                    traveledDistance /
-                    totalDistance
-                );
+                Mathf.Clamp01(traveledDistance / totalDistance);
 
             Vector2 centerPosition =
-                Vector2.Lerp(
-                    startPosition,
-                    targetPosition,
-                    progress
-                );
+                Vector2.Lerp(startPosition, targetPosition, progress);
 
-            float wave =
-                Mathf.Sin(
-                    progress *
-                    Mathf.PI *
-                    2f *
-                    waveFrequency
-                );
+            float wave = Mathf.Sin(progress * Mathf.PI * 2f * waveFrequency);
 
-            Vector2 waveOffset =
-                perpendicularDirection *
-                wave *
-                waveAmplitude;
+            Vector2 waveOffset = perpendicularDirection * wave * waveAmplitude;
 
-            Vector2 newPosition =
-                centerPosition +
-                waveOffset;
+            Vector2 newPosition = centerPosition + waveOffset;
 
-            Vector2 previousPosition =
-                head.position;
+            Vector2 previousPosition = head.position;
 
-            head.position =
-                newPosition;
+            head.position = newPosition;
 
-            Vector2 direction =
-                newPosition -
-                previousPosition;
+            Vector2 direction = newPosition - previousPosition;
 
             if (direction.sqrMagnitude > 0.001f)
             {
-                float targetAngle =
-                    Mathf.Atan2(
-                        direction.y,
-                        direction.x
-                    ) * Mathf.Rad2Deg;
+                float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-                targetAngle +=
-                    rotationOffset;
+                targetAngle += rotationOffset;
 
-                Quaternion targetRotation =
-                    Quaternion.Euler(
-                        0f,
-                        0f,
-                        targetAngle
-                    );
+                Quaternion targetRotation = Quaternion.Euler(0f, 0f, targetAngle);
 
-                head.rotation =
-                    Quaternion.RotateTowards(
-                        head.rotation,
-                        targetRotation,
-                        rotationSpeed *
-                        Time.deltaTime
-                    );
+                head.rotation = 
+                    Quaternion.RotateTowards(head.rotation, 
+                        targetRotation, rotationSpeed * Time.deltaTime);
             }
 
             yield return null;
         }
 
-        head.position =
-            targetPosition;
+        head.position = targetPosition;
+        IsMoving = false;
     }
 
     public Transform GetHead()

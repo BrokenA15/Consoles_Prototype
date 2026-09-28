@@ -5,7 +5,9 @@ public class EelBodyFollow : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform head;
-
+    
+    [SerializeField] private EelMovement eelMovement;
+    
     [SerializeField]
     private List<Transform> bodyParts =
         new List<Transform>();
@@ -22,7 +24,17 @@ public class EelBodyFollow : MonoBehaviour
 
     [Min(0.01f)]
     [SerializeField] private float rotationSpeed = 720f;
+    
+    [Header("Idle Wave")]
+    [Min(0f)]
+    [SerializeField] private float idleWaveAmplitude = 0.25f;
 
+    [Min(0.1f)]
+    [SerializeField] private float idleWaveFrequency = 2f;
+
+    [Min(0f)]
+    [SerializeField] private float idleWaveSpeed = 3f;
+    
     private List<Vector2> positionHistory =
         new List<Vector2>();
 
@@ -30,10 +42,11 @@ public class EelBodyFollow : MonoBehaviour
     {
         if (head == null)
         {
-            Debug.LogError(
-                "EelBodyFollow: Head reference is missing."
-            );
-
+            return;
+        }
+        
+        if (eelMovement == null)
+        {
             return;
         }
 
@@ -56,8 +69,7 @@ public class EelBodyFollow : MonoBehaviour
     {
         positionHistory.Clear();
 
-        Vector2 headPosition =
-            head.position;
+        Vector2 headPosition = head.position;
 
         int historySize =
             Mathf.CeilToInt(
@@ -96,18 +108,13 @@ public class EelBodyFollow : MonoBehaviour
 
         if (distance >= recordSpacing)
         {
-            positionHistory.Insert(
-                0,
-                currentPosition
-            );
+            positionHistory.Insert(0, currentPosition);
         }
     }
 
     private void UpdateBodyPositions()
     {
-        for (int i = 0;
-             i < bodyParts.Count;
-             i++)
+        for (int i = 0; i < bodyParts.Count; i++)
         {
             Transform bodyPart =
                 bodyParts[i];
@@ -115,9 +122,7 @@ public class EelBodyFollow : MonoBehaviour
             if (bodyPart == null)
                 continue;
 
-            float targetDistance =
-                segmentSpacing *
-                (i + 1);
+            float targetDistance = segmentSpacing * (i + 1);
 
             Vector2 targetPosition =
                 GetPositionAtDistance(
@@ -129,6 +134,33 @@ public class EelBodyFollow : MonoBehaviour
                     targetDistance
                 );
 
+            if (direction.sqrMagnitude < 0.001f)
+                direction = Vector2.right;
+
+            direction.Normalize();
+
+            Vector2 sideDirection =
+                new Vector2(
+                    -direction.y,
+                    direction.x
+                );
+
+            if (!eelMovement.IsMoving)
+            {
+                float wave =
+                    Mathf.Sin(
+                        i *
+                        idleWaveFrequency +
+                        Time.time *
+                        idleWaveSpeed
+                    );
+
+                Vector2 waveOffset = sideDirection * wave * idleWaveAmplitude;
+
+                targetPosition +=
+                    waveOffset;
+            }
+
             bodyPart.position =
                 targetPosition;
 
@@ -139,9 +171,7 @@ public class EelBodyFollow : MonoBehaviour
         }
     }
 
-    private Vector2 GetPositionAtDistance(
-        float distance
-    )
+    private Vector2 GetPositionAtDistance(float distance)
     {
         if (positionHistory.Count == 0)
             return head.position;
@@ -181,11 +211,7 @@ public class EelBodyFollow : MonoBehaviour
                         segmentDistance;
                 }
 
-                return Vector2.Lerp(
-                    current,
-                    next,
-                    t
-                );
+                return Vector2.Lerp(current, next, t);
             }
 
             accumulatedDistance +=
