@@ -212,6 +212,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
   gizmoSize: 0
+--- !u!114 &38949940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Move
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: 2090e620-818d-43d2-a06e-9ab43f4fbace
 --- !u!1001 &51591478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -514,11 +528,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
---- !u!4 &205918593 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4340789731822685588, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-  m_PrefabInstance: {fileID: 1503666256}
+--- !u!114 &173829786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Ability
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: 7067fe2d-83d3-4d94-a2f6-9010d24d780d
 --- !u!1 &248551164
 GameObject:
   m_ObjectHideFlags: 0
@@ -1430,7 +1453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SharkAttackController
   sharkMovement: {fileID: 697420846}
   sharkTransform: {fileID: 697420840}
-  playerTransform: {fileID: 205918593}
+  playerTransform: {fileID: 0}
   sharkBulletSpawner: {fileID: 697420850}
   sharkWarning: {fileID: 697420847}
   sharkBiteWarning: {fileID: 697420849}
@@ -2143,6 +2166,20 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1085926060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Aim
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: 1018132c-f94f-4763-ade1-810755ebca4c
 --- !u!1 &1160295035
 GameObject:
   m_ObjectHideFlags: 0
@@ -2768,14 +2805,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 837249790218372265, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 837249790218372265, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.6
+      objectReference: {fileID: 0}
     - target: {fileID: 2318165526928995903, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: maxHealth
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: aimAction
+      value: 
+      objectReference: {fileID: 1085926060}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: bulletPool
+      value: 
+      objectReference: {fileID: 859175337}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: shootAction
+      value: 
+      objectReference: {fileID: 1957530193}
     - target: {fileID: 3439470190279051941, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3774368863574305677, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: accionMover
+      value: 
+      objectReference: {fileID: 38949940}
+    - target: {fileID: 3774368863574305677, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: accionHabilidad
+      value: 
+      objectReference: {fileID: 173829786}
     - target: {fileID: 4323970691572831390, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: accionMover
       value: 
@@ -3778,6 +3847,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1957530193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Shoot
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: d5ea363a-9762-4157-859a-7bdfcc697261
 --- !u!1 &1966008359
 GameObject:
   m_ObjectHideFlags: 0

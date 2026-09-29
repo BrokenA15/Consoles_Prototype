@@ -184,5 +184,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chest
   lootTable: {fileID: 0}
-  dropSpawnPoint: {fileID: 0}
-  openChestSprite: {fileID: 0}
+  dropSpawnPoint: {fileID: 8765391269511216838}
+  openChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
