@@ -13,6 +13,11 @@ public class MovimientoJugador : MonoBehaviour
     [SerializeField] private InputActionReference accionMover;
     [SerializeField] private InputActionReference accionHabilidad;
 
+    [Header("Sistema de Diálogos")]
+    [Tooltip("Arrastra aquí tu Panel de Diálogos desde la jerarquía")]
+    public Dialogues scriptDialogoInicial;
+    private bool dialogoYaActivado = false;
+
     [Header("Knockback")]
     [SerializeField] private float knockbackFriction = 10f;
 
@@ -20,9 +25,7 @@ public class MovimientoJugador : MonoBehaviour
     private Vector2 direccionMovimiento;
     public Vector2 DireccionActual => direccionMovimiento;
 
-    // CORREGIDO: Declarado como HabilidadesJugador sin el 2
     private HabilidadesJugador habilidades;
-
     private Coroutine knockbackCoroutine;
 
     void Awake()
@@ -62,6 +65,19 @@ public class MovimientoJugador : MonoBehaviour
         if (accionMover != null && accionMover.action != null)
         {
             direccionMovimiento = accionMover.action.ReadValue<Vector2>();
+
+            // Detecta si te moviste y el diálogo inicial no se ha activado aún
+            if (!dialogoYaActivado && direccionMovimiento.sqrMagnitude > 0.01f)
+            {
+                if (scriptDialogoInicial != null)
+                {
+                    dialogoYaActivado = true;
+                    // Forzamos el encendido del GameObject del diálogo a la fuerza
+                    scriptDialogoInicial.gameObject.SetActive(true);
+                    // Ahora que ya está activo, llamamos a la función
+                    scriptDialogoInicial.ActivarDialogo(this);
+                }
+            }
         }
     }
 
@@ -111,6 +127,8 @@ public class MovimientoJugador : MonoBehaviour
 
     private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
+        if (!puedeMoverse) return;
+
         if (habilidades != null)
         {
             habilidades.UsarHabilidad();
