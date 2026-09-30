@@ -14,6 +14,7 @@ public class EelElectricWarning : MonoBehaviour
 
     public void ShowWarning()
     {
+        
         SetWarningVisible(true);
         SetDamageActive(false);
     }
@@ -36,6 +37,7 @@ public class EelElectricWarning : MonoBehaviour
         {
             warningRenderer.enabled = visible;
         }
+        
     }
     
     private void SetDamageActive(bool active)

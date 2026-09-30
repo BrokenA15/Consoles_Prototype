@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class EelAttackController : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private BossHealth bossHealth;
+    [SerializeField] private Transform playerTransform;
+
     [Header("Attacks")]
     [SerializeField]
     private List<EelAttackData> attacks = new List<EelAttackData>();
@@ -18,6 +22,8 @@ public class EelAttackController : MonoBehaviour
 
     public bool IsAttacking { get; private set; }
 
+    public BossHealth BossHealth => bossHealth;
+    public Transform PlayerTransform => playerTransform;
     private Coroutine attackCoroutine;
 
     public IReadOnlyList<Transform> ElectricWarningPatterns => electricWarningPatterns;
@@ -25,6 +31,7 @@ public class EelAttackController : MonoBehaviour
     private void Start()
     {
         attackCoroutine = StartCoroutine(AttackRoutine());
+        GameObject playerTransform = GameObject.FindGameObjectWithTag("Player");
     }
 
     private IEnumerator AttackRoutine()

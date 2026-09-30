@@ -3716,7 +3716,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelAttackController
   attacks:
-  - {fileID: 11400000, guid: 5adb83e0d91051f4aabb4394168274d5, type: 2}
+  - {fileID: 11400000, guid: 710b2292b2a0c4f43a3f23c517416496, type: 2}
   attackCooldown: 2
   electricWarningPatterns:
   - {fileID: 35226561}
@@ -10087,6 +10087,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 249220964}
+  - {fileID: 690426871}
   - {fileID: 276397768}
   - {fileID: 143364964}
   - {fileID: 859175338}
@@ -10097,7 +10098,6 @@ SceneRoots:
   - {fileID: 617545917}
   - {fileID: 35226561}
   - {fileID: 1030902984}
-  - {fileID: 690426871}
   - {fileID: 1544199682}
   - {fileID: 1281871374}
   - {fileID: 16157715}
