@@ -285,14 +285,23 @@ public class Bullet : MonoBehaviour
 
             if (collision.CompareTag("SharkEnemy"))
             {
-                SharkEnemyHealth enemyHealth =
-                    collision.GetComponent<SharkEnemyHealth>();
+                SharkEnemyHealth enemyHealth = collision.GetComponent<SharkEnemyHealth>();
 
                 if (enemyHealth != null)
                 {
                     enemyHealth.TakeDamage(damage);
                 }
 
+                ReturnToPool();
+            }
+
+            if (collision.CompareTag("EelBoss"))
+            {
+                EelBossHealth eelBossHealth = collision.GetComponentInParent<EelBossHealth>();
+                if (eelBossHealth != null)
+                {
+                    eelBossHealth.TakeDamage(damage);
+                }
                 ReturnToPool();
             }
 

@@ -137,11 +137,10 @@ public class EelRectangleSweepAttack : EelAttackData
 
     private int GetRepetitionCount(EelAttackController controller)
     {
-        BossHealth.BossPhase currentPhase =
-            controller.BossHealth.CurrentPhase;
+        EelBossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
 
         if (currentPhase ==
-            BossHealth.BossPhase.Phase1)
+            EelBossHealth.BossPhase.Phase1)
         {
             return phase1Repetitions;
         }
@@ -151,17 +150,9 @@ public class EelRectangleSweepAttack : EelAttackData
 
     private Quaternion GetRandomRotation()
     {
-        float randomAngle =
-            Random.Range(
-                0f,
-                360f
-            );
+        float randomAngle = Random.Range(0f, 360f);
 
-        return Quaternion.Euler(
-            0f,
-            0f,
-            randomAngle
-        );
+        return Quaternion.Euler(0f, 0f, randomAngle);
     }
 
     private void SetRectangleLength(GameObject rectangle,float targetLength)
@@ -169,15 +160,11 @@ public class EelRectangleSweepAttack : EelAttackData
         if (rectangle == null)
             return;
 
-        Transform rectangleTransform =
-            rectangle.transform;
+        Transform rectangleTransform = rectangle.transform;
 
-        Vector3 currentScale =
-            rectangleTransform.localScale;
+        Vector3 currentScale = rectangleTransform.localScale;
 
-        float scaleMultiplier =
-            targetLength /
-            rectangleBaseLength;
+        float scaleMultiplier = targetLength / rectangleBaseLength;
 
         rectangleTransform.localScale =
             new Vector3(

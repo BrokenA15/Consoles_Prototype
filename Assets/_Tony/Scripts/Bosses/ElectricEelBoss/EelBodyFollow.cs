@@ -112,6 +112,32 @@ public class EelBodyFollow : MonoBehaviour
         }
     }
 
+    public Vector2 GetBodyCenter()
+    {
+        Vector2 totalPosition = Vector2.zero;
+        int partCount = 0;
+
+        if (head != null)
+        {
+            totalPosition += (Vector2)head.position;
+            partCount++;
+        }
+
+        foreach (Transform bodyPart in bodyParts)
+        {
+            if (bodyPart == null)
+                continue;
+
+            totalPosition += (Vector2)bodyPart.position;
+            partCount++;
+        }
+
+        if (partCount == 0)
+            return transform.position;
+
+        return totalPosition / partCount;
+    }
+    
     private void UpdateBodyPositions()
     {
         for (int i = 0; i < bodyParts.Count; i++)

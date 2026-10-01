@@ -50,10 +50,26 @@ public class EelMovement : MonoBehaviour
     private Coroutine movementCoroutine;
     public bool IsMoving { get; private set; }
     
-    private void Start()
+    public void StartMovement()
     {
-        movementCoroutine =
-            StartCoroutine(MovementRoutine());
+        if (movementCoroutine != null)
+            return;
+
+        movementCoroutine = StartCoroutine(MovementRoutine());
+    }
+    
+    public void StopMovement()
+    {
+        if (movementCoroutine == null)
+            return;
+
+        StopCoroutine(
+            movementCoroutine
+        );
+
+        movementCoroutine = null;
+
+        IsMoving = false;
     }
 
     private IEnumerator MovementRoutine()
