@@ -43,25 +43,99 @@ public class EelRectangleSweepAttack : EelAttackData
     private float rectangleLength = 30f;
 
     public override IEnumerator Execute(
-        EelAttackController controller
-    )
+    EelAttackController controller
+)
     {
         int repetitionCount =
             GetRepetitionCount(controller);
 
-        for (int i = 0;
-             i < repetitionCount;
-             i++)
+        Transform player =
+            controller.PlayerTransform;
+
+        if (player == null)
         {
-            yield return ExecuteSweep(
-                controller
+            yield break;
+        }
+
+        Vector2 warningPosition =player.position;
+
+        Quaternion warningRotation = GetRandomRotation();
+
+        GameObject currentWarning =
+            Instantiate(
+                rectangleWarningPrefab,
+                warningPosition,
+                warningRotation
             );
+
+        SetRectangleLength(currentWarning, rectangleLength);
+
+        for (int i = 0; i < repetitionCount; i++)
+        {
+           
+            yield return new WaitForSeconds(
+                warningDuration
+            );
+
+          
+            if (currentWarning != null)
+            {
+                Destroy(currentWarning);
+            }
+
+            GameObject rectangleHitbox =
+                Instantiate(
+                    rectangleHitboxPrefab,
+                    warningPosition,
+                    warningRotation
+                );
+
+            SetRectangleLength(
+                rectangleHitbox,
+                rectangleLength
+            );
+
+            if (i < repetitionCount - 1)
+            {
+                player = controller.PlayerTransform;
+
+                if (player == null)
+                {
+                    yield break;
+                }
+
+                warningPosition = player.position;
+
+                warningRotation = GetRandomRotation();
+
+                currentWarning =
+                    Instantiate(
+                        rectangleWarningPrefab,
+                        warningPosition,
+                        warningRotation
+                    );
+
+                SetRectangleLength(
+                    currentWarning,
+                    rectangleLength
+                );
+            }
+            
+            yield return new WaitForSeconds(hitboxDuration);
+
+            if (rectangleHitbox != null)
+            {
+                Destroy(rectangleHitbox);
+            }
+        }
+
+        if (currentWarning != null)
+        {
+            Destroy(currentWarning);
         }
     }
 
-    private int GetRepetitionCount(
-        EelAttackController controller
-    )
+    private int GetRepetitionCount(EelAttackController controller)
     {
         BossHealth.BossPhase currentPhase =
             controller.BossHealth.CurrentPhase;
@@ -75,85 +149,22 @@ public class EelRectangleSweepAttack : EelAttackData
         return phase2Repetitions;
     }
 
-    private IEnumerator ExecuteSweep(
-        EelAttackController controller
-    )
+    private Quaternion GetRandomRotation()
     {
-        Transform player =
-            controller.PlayerTransform;
-
-        if (player == null)
-        {
-            Debug.LogWarning(
-                "EelRectangleSweepAttack: Player reference is missing."
-            );
-
-            yield break;
-        }
-
-        Vector2 spawnPosition =
-            player.position;
-
         float randomAngle =
             Random.Range(
                 0f,
                 360f
             );
 
-        Quaternion rotation =
-            Quaternion.Euler(
-                0f,
-                0f,
-                randomAngle
-            );
-
-        GameObject rectangleWarning =
-            Instantiate(
-                rectangleWarningPrefab,
-                spawnPosition,
-                rotation
-            );
-
-        SetRectangleLength(
-            rectangleWarning,
-            rectangleLength
+        return Quaternion.Euler(
+            0f,
+            0f,
+            randomAngle
         );
-
-        yield return new WaitForSeconds(
-            warningDuration
-        );
-
-        if (rectangleWarning != null)
-        {
-            Destroy(rectangleWarning);
-        }
-
-        GameObject rectangleHitbox =
-            Instantiate(
-                rectangleHitboxPrefab,
-                spawnPosition,
-                rotation
-            );
-
-        SetRectangleLength(
-            rectangleHitbox,
-            rectangleLength
-        );
-
-        yield return new WaitForSeconds(
-            hitboxDuration
-        );
-
-        if (rectangleHitbox != null)
-        {
-            Destroy(rectangleHitbox);
-        }
     }
-    
-    private void SetRectangleLength(
-        GameObject rectangle,
-        float targetLength
-    )
+
+    private void SetRectangleLength(GameObject rectangle,float targetLength)
     {
         if (rectangle == null)
             return;
