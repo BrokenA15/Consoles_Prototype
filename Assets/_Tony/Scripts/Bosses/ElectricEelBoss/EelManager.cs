@@ -9,20 +9,27 @@ public class EelManager : MonoBehaviour
     [SerializeField] private Animator wallClose;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private List<EelMovement> eelMovements = new List<EelMovement>();
-    
+
     [Header("Combat")]
     [Min(0.1f)]
     [SerializeField] private float combatRadius = 15f;
 
     [Header("Arena")]
-    [SerializeField] private string openArenaParameter =
-        "OpenArena";
+    [SerializeField] private string openArenaParameter = "OpenArena";
+    [SerializeField] private BulletPool bulletPool;
 
     private bool combatStarted;
     private bool combatFinished;
+    public EelBossHealth EelBossHealth => bossHealth;
 
     private void Awake()
     {
+        if (bulletPool != null)
+        {
+            bulletPool.SetEelBossHealth(
+                bossHealth
+            );
+        }
         if (wallClose != null)
         {
             wallClose.SetBool(
@@ -30,6 +37,7 @@ public class EelManager : MonoBehaviour
                 false
             );
         }
+
     }
     
     private void Start()
@@ -47,6 +55,7 @@ public class EelManager : MonoBehaviour
                     player.transform;
             }
         }
+      
     }
     
     private void Update()
@@ -100,7 +109,13 @@ public class EelManager : MonoBehaviour
 
         bossHealth.SetState(EelBossHealth.BossState.Attacking);
 
+        if (bulletPool != null)
+        {
+            bulletPool.SetEelBossHealth(bossHealth );
+        }
+
         StartEelMovement();
+
         if (attackController != null)
         {
             attackController.StartAttacking();

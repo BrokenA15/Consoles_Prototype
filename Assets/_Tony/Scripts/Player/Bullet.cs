@@ -10,9 +10,7 @@ public class Bullet : MonoBehaviour
         Player,
         Boss
     }
-    
-    
-    
+  
     [Header("Bullet")]
     [SerializeField] private BulletTeam team;
     [SerializeField] private float lifetime;
@@ -44,6 +42,7 @@ public class Bullet : MonoBehaviour
     private float waveTime;
     private float previousWaveOffset;
     private Vector2 wavePerpendicular;
+    private EelBossHealth eelBossHealth;
 
     private List<BulletBehavior> activeBehaviors =
         new List<BulletBehavior>();
@@ -81,7 +80,11 @@ public class Bullet : MonoBehaviour
 
         gameObject.SetActive(true);
     }
-    
+
+    public void SetEelBossHealth( EelBossHealth health)
+    {
+        eelBossHealth = health;
+    }
     public void InitializeBoss(Vector2 direction, float speed, float damage)
     {
         this.direction = direction.normalized;
@@ -295,13 +298,19 @@ public class Bullet : MonoBehaviour
                 ReturnToPool();
             }
 
-            if (collision.CompareTag("EelBoss"))
+            EelMovement eelMovement =
+     collision.GetComponentInParent<EelMovement>();
+
+            if (eelMovement != null)
             {
-                EelBossHealth eelBossHealth = collision.GetComponentInParent<EelBossHealth>();
+                EelBossHealth eelBossHealth =
+                    pool.GetEelBossHealth();
+
                 if (eelBossHealth != null)
                 {
                     eelBossHealth.TakeDamage(damage);
                 }
+
                 ReturnToPool();
             }
 
