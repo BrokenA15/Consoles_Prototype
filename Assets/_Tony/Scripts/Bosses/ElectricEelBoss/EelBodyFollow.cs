@@ -204,105 +204,67 @@ public class EelBodyFollow : MonoBehaviour
 
         float accumulatedDistance = 0f;
 
-        for (int i = 0;
-             i < positionHistory.Count - 1;
-             i++)
+        for (int i = 0; i < positionHistory.Count - 1; i++)
         {
-            Vector2 current =
-                positionHistory[i];
+            Vector2 current = positionHistory[i];
 
-            Vector2 next =
-                positionHistory[i + 1];
+            Vector2 next = positionHistory[i + 1];
 
-            float segmentDistance =
-                Vector2.Distance(
-                    current,
-                    next
-                );
+            float segmentDistance = Vector2.Distance(current, next);
 
-            if (accumulatedDistance +
-                segmentDistance >=
-                distance)
+            if (accumulatedDistance + segmentDistance >= distance)
             {
-                float remainingDistance =
-                    distance -
-                    accumulatedDistance;
+                float remainingDistance = distance - accumulatedDistance;
 
                 float t = 0f;
 
                 if (segmentDistance > 0f)
                 {
-                    t =
-                        remainingDistance /
-                        segmentDistance;
+                    t = remainingDistance / segmentDistance;
                 }
 
                 return Vector2.Lerp(current, next, t);
             }
 
-            accumulatedDistance +=
-                segmentDistance;
+            accumulatedDistance += segmentDistance;
         }
-
-        return positionHistory[
-            positionHistory.Count - 1
-        ];
+        return positionHistory[positionHistory.Count - 1];
     }
 
-    private Vector2 GetDirectionAtDistance(
-        float distance
-    )
+    private Vector2 GetDirectionAtDistance(float distance)
     {
-        Vector2 currentPosition =
-            GetPositionAtDistance(
-                distance
-            );
+        Vector2 currentPosition = GetPositionAtDistance(distance);
 
-        Vector2 frontPosition =
-            GetPositionAtDistance(
-                Mathf.Max(
-                    0f,
-                    distance - recordSpacing
-                )
-            );
+        Vector2 frontPosition = GetPositionAtDistance(Mathf.Max(0f, distance - recordSpacing));
 
-        Vector2 direction =
-            frontPosition -
-            currentPosition;
+        Vector2 direction = frontPosition - currentPosition;
 
         return direction;
     }
 
-    private void RotateBodyPart(
-        Transform bodyPart,
-        Vector2 direction
-    )
+    private void RotateBodyPart(Transform bodyPart, Vector2 direction)
     {
         if (direction.sqrMagnitude < 0.001f)
             return;
 
-        float targetAngle =
-            Mathf.Atan2(
-                direction.y,
-                direction.x
-            ) * Mathf.Rad2Deg;
+        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        
+        targetAngle += rotationOffset;
 
-        targetAngle +=
-            rotationOffset;
-
-        Quaternion targetRotation =
-            Quaternion.Euler(
-                0f,
-                0f,
-                targetAngle
-            );
+        Quaternion targetRotation = Quaternion.Euler(0f, 0f, targetAngle);
 
         bodyPart.rotation =
             Quaternion.RotateTowards(
-                bodyPart.rotation,
-                targetRotation,
-                rotationSpeed *
-                Time.deltaTime
-            );
+                bodyPart.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    }
+    
+    public Transform GetHead()
+    {
+        return head;
+    }
+
+    public List<Transform> GetBodyParts()
+    {
+        return bodyParts;
     }
 }

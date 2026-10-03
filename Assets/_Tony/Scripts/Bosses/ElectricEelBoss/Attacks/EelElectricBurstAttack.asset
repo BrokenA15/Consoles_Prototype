@@ -23,4 +23,4 @@ MonoBehaviour:
   rectangleBaseLength: 0.5
   circleDuration: 2
   circleStartScale: 1
-  circleEndScale: 65
+  circleEndScale: 55

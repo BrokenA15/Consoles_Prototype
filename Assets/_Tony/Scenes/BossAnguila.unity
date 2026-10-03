@@ -708,6 +708,7 @@ GameObject:
   - component: {fileID: 143364964}
   - component: {fileID: 143364963}
   - component: {fileID: 143364962}
+  - component: {fileID: 143364965}
   m_Layer: 0
   m_Name: Eel Azul
   m_TagString: EelBoss
@@ -833,6 +834,26 @@ Transform:
   - {fileID: 73510201}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &143364965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143364961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8a1344b58c6a141b23ab2f01451069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EelContactDamage
+  eelBodyFollow: {fileID: 143364962}
+  damage: 10
+  knockbackForce: 75
+  knockbackDuration: 0.15
+  hitboxRadius: 1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &175679053
 GameObject:
   m_ObjectHideFlags: 0
@@ -1509,6 +1530,7 @@ GameObject:
   m_Component:
   - component: {fileID: 276397768}
   - component: {fileID: 276397770}
+  - component: {fileID: 276397771}
   - component: {fileID: 276397769}
   m_Layer: 0
   m_Name: Eel Zuno
@@ -1635,6 +1657,26 @@ MonoBehaviour:
   rotationOffset: -90
   rotationSpeed: 720
   waitAtInsidePoint: 1
+--- !u!114 &276397771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276397767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8a1344b58c6a141b23ab2f01451069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EelContactDamage
+  eelBodyFollow: {fileID: 276397769}
+  damage: 10
+  knockbackForce: 75
+  knockbackDuration: 0.15
+  hitboxRadius: 1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1001 &290716736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3695,6 +3737,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4df7c189d990b4d4093ee9e63788f9a2, type: 2}
   - {fileID: 11400000, guid: 5adb83e0d91051f4aabb4394168274d5, type: 2}
   attackCooldown: 2
+  initialAttackCooldown: 4
   electricWarningPatterns:
   - {fileID: 35226561}
   - {fileID: 1030902984}

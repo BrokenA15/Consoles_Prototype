@@ -18,17 +18,17 @@ public class EelRectangleSweepAttack : EelAttackData
     [Min(1)]
     [SerializeField]
     private int phase1Repetitions = 4;
-
+    [Min(0f)]
+    [SerializeField]
+    private float warningDuration1 = 1f;
     [Header("Phase 2")]
     [Min(1)]
     [SerializeField]
     private int phase2Repetitions = 6;
-
-    [Header("Timing")]
     [Min(0f)]
     [SerializeField]
-    private float warningDuration = 1f;
-
+    private float warningDuration2 = 1f;
+    
     [Min(0f)]
     [SerializeField]
     private float hitboxDuration = 1f;
@@ -42,15 +42,13 @@ public class EelRectangleSweepAttack : EelAttackData
     [SerializeField]
     private float rectangleLength = 30f;
 
-    public override IEnumerator Execute(
-    EelAttackController controller
-)
+    public override IEnumerator Execute(EelAttackController controller )
     {
-        int repetitionCount =
-            GetRepetitionCount(controller);
+        int repetitionCount = GetRepetitionCount(controller);
 
-        Transform player =
-            controller.PlayerTransform;
+        float warningDuration = GetWarningDuration(controller);
+        
+        Transform player = controller.PlayerTransform;
 
         if (player == null)
         {
@@ -135,6 +133,22 @@ public class EelRectangleSweepAttack : EelAttackData
         }
     }
 
+    private float GetWarningDuration(
+        EelAttackController controller
+    )
+    {
+        EelBossHealth.BossPhase currentPhase =
+            controller.BossHealth.CurrentPhase;
+
+        if (currentPhase ==
+            EelBossHealth.BossPhase.Phase1)
+        {
+            return warningDuration1;
+        }
+
+        return warningDuration2;
+    }
+    
     private int GetRepetitionCount(EelAttackController controller)
     {
         EelBossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;

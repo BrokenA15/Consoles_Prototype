@@ -15,7 +15,7 @@ public class EelAttackController : MonoBehaviour
 
     [Min(0f)]
     [SerializeField] private float attackCooldown = 2f;
-
+    [SerializeField] private float initialAttackCooldown = 4f;
     [Header("Electric Attack")]
     [SerializeField]
     private List<Transform> electricWarningPatterns =
@@ -72,6 +72,13 @@ public class EelAttackController : MonoBehaviour
     
     private IEnumerator AttackRoutine()
     {
+        if (initialAttackCooldown > 0f)
+        {
+            yield return new WaitForSeconds(
+                initialAttackCooldown
+            );
+        }
+
         while (combatActive)
         {
             EelAttackData selectedAttack = SelectRandomAttack();
@@ -86,10 +93,6 @@ public class EelAttackController : MonoBehaviour
 
             yield return StartCoroutine(selectedAttack.Execute(this));
 
-            IsAttacking = false;
-
-            yield return StartCoroutine(selectedAttack.Execute(this));
-            
             IsAttacking = false;
             
             if (!combatActive)

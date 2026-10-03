@@ -29,17 +29,17 @@ public class EelElectricBurstAttack : EelAttackData
 
     [Header("Circle")]
     [Min(0f)]
-    [SerializeField] private float circleDuration = 4f;
-
+    [SerializeField] private float circleDuration1 = 4f;
+    [Min(0f)]
+    [SerializeField] private float circleDuration2 = 2f;
+    
     [Min(0.01f)]
     [SerializeField] private float circleStartScale = 0.1f;
 
     [Min(0.01f)]
     [SerializeField] private float circleEndScale = 20f;
 
-    public override IEnumerator Execute(
-        EelAttackController controller
-    )
+    public override IEnumerator Execute(EelAttackController controller)
     {
         IReadOnlyList<Transform> warningPatterns =
             controller.ElectricWarningPatterns;
@@ -157,22 +157,17 @@ public class EelElectricBurstAttack : EelAttackData
               distance
           );
 
-          yield return new WaitForSeconds(
-              1f
-          );
+          yield return new WaitForSeconds(1f);
 
           if (rectangleHitbox != null)
           {
               Destroy(rectangleHitbox);
           }
-          GameObject circle =
-              Instantiate(
-                  expandingCirclePrefab,
-                  center,
-                  Quaternion.identity
-              );
+          GameObject circle = Instantiate(expandingCirclePrefab, center, Quaternion.identity);
 
-          yield return ExpandCircle(circle);
+          float circleDuration = GetCircleDuration(controller);
+
+          yield return ExpandCircle(circle, circleDuration);
     }
     
     private void SetRectangleLength(GameObject rectangle, float targetLength)
@@ -194,17 +189,30 @@ public class EelElectricBurstAttack : EelAttackData
             );
     }
     
-    private IEnumerator ExpandCircle(GameObject circle )
+    private float GetCircleDuration(
+        EelAttackController controller
+    )
+    {
+        EelBossHealth.BossPhase currentPhase =
+            controller.BossHealth.CurrentPhase;
+
+        if (currentPhase ==
+            EelBossHealth.BossPhase.Phase1)
+        {
+            return circleDuration1;
+        }
+
+        return circleDuration2;
+    }
+    
+    private IEnumerator ExpandCircle(GameObject circle, float circleDuration)
     {
         if (circle == null)
             yield break;
 
-        Transform circleTransform =
-            circle.transform;
+        Transform circleTransform = circle.transform;
 
-        circleTransform.localScale =
-            Vector3.one *
-            circleStartScale;
+        circleTransform.localScale = Vector3.one * circleStartScale;
 
         float elapsedTime = 0f;
 
@@ -214,21 +222,14 @@ public class EelElectricBurstAttack : EelAttackData
 
             float progress = Mathf.Clamp01(elapsedTime / circleDuration);
 
-            float currentScale =
-                Mathf.Lerp(
-                    circleStartScale,
-                    circleEndScale,
-                    progress
-                );
+            float currentScale = Mathf.Lerp(circleStartScale, circleEndScale, progress);
 
             circleTransform.localScale = Vector3.one * currentScale;
 
             yield return null;
         }
 
-        circleTransform.localScale =
-            Vector3.one *
-            circleEndScale;
+        circleTransform.localScale = Vector3.one * circleEndScale;
 
         Destroy(circle);
     }

@@ -17,8 +17,9 @@ MonoBehaviour:
   rectangleWarningPrefab: {fileID: 4999311069203428797, guid: 3c8d4511019e5664eb92c8a77c87f4e9, type: 3}
   rectangleHitboxPrefab: {fileID: 3016663225415685756, guid: 12ba0b71b25f5d04aaba27371cc35c8e, type: 3}
   phase1Repetitions: 10
+  warningDuration1: 1
   phase2Repetitions: 15
-  warningDuration: 0.5
+  warningDuration2: 0.5
   hitboxDuration: 0.5
   rectangleBaseLength: 1
   rectangleLength: 150
