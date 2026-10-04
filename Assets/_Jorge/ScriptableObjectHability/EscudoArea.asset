@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: f7389c9ac96c2b849a0977c1350d4472, type: 3}
   m_Name: EscudoArea
   m_EditorClassIdentifier: Assembly-CSharp::EscudoAreaSO
   nombreHabilidad: 
   tiempoRecarga: 0
-  prefabEscudo: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
+  prefabEscudo: {fileID: 0}
   duracionEscudo: 5
