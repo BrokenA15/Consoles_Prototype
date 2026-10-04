@@ -1,0 +1,3796 @@
+fileFormatVersion: 2
+guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6457554130207073273
+    second: Pixel-MK-Template-P_0
+  - first:
+      213: -6654118527457685527
+    second: Pixel-MK-Template-P_1
+  - first:
+      213: -8525230881987365962
+    second: Pixel-MK-Template-P_2
+  - first:
+      213: 303144795315789680
+    second: Pixel-MK-Template-P_3
+  - first:
+      213: -4385656756721438503
+    second: Pixel-MK-Template-P_4
+  - first:
+      213: 8871393434746673101
+    second: Pixel-MK-Template-P_5
+  - first:
+      213: -5657550126151901804
+    second: Pixel-MK-Template-P_6
+  - first:
+      213: -83550882008277949
+    second: Pixel-MK-Template-P_7
+  - first:
+      213: -7199887252182721401
+    second: Pixel-MK-Template-P_8
+  - first:
+      213: 2658602103972524372
+    second: Pixel-MK-Template-P_9
+  - first:
+      213: -8812078675848339548
+    second: Pixel-MK-Template-P_10
+  - first:
+      213: -359308240746277106
+    second: Pixel-MK-Template-P_11
+  - first:
+      213: -2104984118760684059
+    second: Pixel-MK-Template-P_12
+  - first:
+      213: -5388826539757274205
+    second: Pixel-MK-Template-P_13
+  - first:
+      213: 3342635223774130476
+    second: Pixel-MK-Template-P_14
+  - first:
+      213: -9036826714440540858
+    second: Pixel-MK-Template-P_15
+  - first:
+      213: 4865491112568940934
+    second: Pixel-MK-Template-P_16
+  - first:
+      213: -6642385532006289822
+    second: Pixel-MK-Template-P_17
+  - first:
+      213: -4632963468376787500
+    second: Pixel-MK-Template-P_18
+  - first:
+      213: 9030929149565199746
+    second: Pixel-MK-Template-P_19
+  - first:
+      213: -5490774403192882589
+    second: Pixel-MK-Template-P_20
+  - first:
+      213: 2240666797140716163
+    second: Pixel-MK-Template-P_21
+  - first:
+      213: -3196727004062714215
+    second: Pixel-MK-Template-P_22
+  - first:
+      213: -4490681902389180318
+    second: Pixel-MK-Template-P_23
+  - first:
+      213: 500205973437611398
+    second: Pixel-MK-Template-P_24
+  - first:
+      213: -7351218289707044977
+    second: Pixel-MK-Template-P_25
+  - first:
+      213: -8175884512801575199
+    second: Pixel-MK-Template-P_26
+  - first:
+      213: -1444870242680606535
+    second: Pixel-MK-Template-P_27
+  - first:
+      213: 189522917704408116
+    second: Pixel-MK-Template-P_28
+  - first:
+      213: 3258588925379555436
+    second: Pixel-MK-Template-P_29
+  - first:
+      213: 5677400547232892003
+    second: Pixel-MK-Template-P_30
+  - first:
+      213: 40468922481818249
+    second: Pixel-MK-Template-P_31
+  - first:
+      213: 1983577950894352709
+    second: Pixel-MK-Template-P_32
+  - first:
+      213: -6711647391122135620
+    second: Pixel-MK-Template-P_33
+  - first:
+      213: -5438809809646332638
+    second: Pixel-MK-Template-P_34
+  - first:
+      213: 8005167977704716304
+    second: Pixel-MK-Template-P_35
+  - first:
+      213: -6267479928443420436
+    second: Pixel-MK-Template-P_36
+  - first:
+      213: -5637228439423883197
+    second: Pixel-MK-Template-P_37
+  - first:
+      213: -8103715353807000375
+    second: Pixel-MK-Template-P_38
+  - first:
+      213: 55245118540138177
+    second: Pixel-MK-Template-P_39
+  - first:
+      213: 938758401806551031
+    second: Pixel-MK-Template-P_40
+  - first:
+      213: -5004078041725792394
+    second: Pixel-MK-Template-P_41
+  - first:
+      213: 8449580742578462200
+    second: Pixel-MK-Template-P_42
+  - first:
+      213: -6109441837245660491
+    second: Pixel-MK-Template-P_43
+  - first:
+      213: 2360519714119201117
+    second: Pixel-MK-Template-P_44
+  - first:
+      213: 2424952655580506649
+    second: Pixel-MK-Template-P_45
+  - first:
+      213: 6248610603204509619
+    second: Pixel-MK-Template-P_46
+  - first:
+      213: 5614228649659408275
+    second: Pixel-MK-Template-P_47
+  - first:
+      213: 1160203226574001475
+    second: Pixel-MK-Template-P_48
+  - first:
+      213: -2595545194037268152
+    second: Pixel-MK-Template-P_49
+  - first:
+      213: -5174178023074275626
+    second: Pixel-MK-Template-P_50
+  - first:
+      213: 7755492485744470977
+    second: Pixel-MK-Template-P_51
+  - first:
+      213: 6591534064792047863
+    second: Pixel-MK-Template-P_52
+  - first:
+      213: 673352824882432317
+    second: Pixel-MK-Template-P_53
+  - first:
+      213: -615349231207564956
+    second: Pixel-MK-Template-P_54
+  - first:
+      213: 3607820943840359394
+    second: Pixel-MK-Template-P_55
+  - first:
+      213: -4682861495859263662
+    second: Pixel-MK-Template-P_56
+  - first:
+      213: 1363183904491081574
+    second: Pixel-MK-Template-P_57
+  - first:
+      213: 7904247896129823985
+    second: Pixel-MK-Template-P_58
+  - first:
+      213: 3783779025735364996
+    second: Pixel-MK-Template-P_59
+  - first:
+      213: 3778069304607412122
+    second: Pixel-MK-Template-P_60
+  - first:
+      213: -664756170442215668
+    second: Pixel-MK-Template-P_61
+  - first:
+      213: 4910683569332301884
+    second: Pixel-MK-Template-P_62
+  - first:
+      213: 649051577248972040
+    second: Pixel-MK-Template-P_63
+  - first:
+      213: -7134328978195860841
+    second: Pixel-MK-Template-P_64
+  - first:
+      213: 2581215867945071908
+    second: Pixel-MK-Template-P_65
+  - first:
+      213: 365964922796502929
+    second: Pixel-MK-Template-P_66
+  - first:
+      213: 5955785732458370767
+    second: Pixel-MK-Template-P_67
+  - first:
+      213: 1556469214632777353
+    second: Pixel-MK-Template-P_68
+  - first:
+      213: -1348823168920649124
+    second: Pixel-MK-Template-P_69
+  - first:
+      213: 313961181210471914
+    second: Pixel-MK-Template-P_70
+  - first:
+      213: 2066779429710403116
+    second: Pixel-MK-Template-P_71
+  - first:
+      213: 1344186499104347542
+    second: Pixel-MK-Template-P_72
+  - first:
+      213: 1736571123040435450
+    second: Pixel-MK-Template-P_73
+  - first:
+      213: 1553035398302472832
+    second: Pixel-MK-Template-P_74
+  - first:
+      213: 7499363755202563474
+    second: Pixel-MK-Template-P_75
+  - first:
+      213: -5316253424440637412
+    second: Pixel-MK-Template-P_76
+  - first:
+      213: 9038704110188451736
+    second: Pixel-MK-Template-P_77
+  - first:
+      213: 7176674400212018512
+    second: Pixel-MK-Template-P_78
+  - first:
+      213: -319979387460900409
+    second: Pixel-MK-Template-P_79
+  - first:
+      213: -8474463171847032669
+    second: Pixel-MK-Template-P_80
+  - first:
+      213: -171618502186216028
+    second: Pixel-MK-Template-P_81
+  - first:
+      213: 6213990863954305000
+    second: Pixel-MK-Template-P_82
+  - first:
+      213: -4696023673128398651
+    second: Pixel-MK-Template-P_83
+  - first:
+      213: -3912707127492740832
+    second: Pixel-MK-Template-P_84
+  - first:
+      213: -1325894249060859766
+    second: Pixel-MK-Template-P_85
+  - first:
+      213: -8902960349377952008
+    second: Pixel-MK-Template-P_86
+  - first:
+      213: -1004697328095303380
+    second: Pixel-MK-Template-P_87
+  - first:
+      213: -3248678488446607169
+    second: Pixel-MK-Template-P_88
+  - first:
+      213: -4188103657870125051
+    second: Pixel-MK-Template-P_89
+  - first:
+      213: -5942254567565636037
+    second: Pixel-MK-Template-P_90
+  - first:
+      213: -7880627855860807376
+    second: Pixel-MK-Template-P_91
+  - first:
+      213: -913959203892541796
+    second: Pixel-MK-Template-P_92
+  - first:
+      213: 1420535307080776021
+    second: Pixel-MK-Template-P_93
+  - first:
+      213: -1592237733124149367
+    second: Pixel-MK-Template-P_94
+  - first:
+      213: -2759535501932670293
+    second: Pixel-MK-Template-P_95
+  - first:
+      213: 960407851363416047
+    second: Pixel-MK-Template-P_96
+  - first:
+      213: 1304598502076355766
+    second: Pixel-MK-Template-P_97
+  - first:
+      213: 1754036839847402070
+    second: Pixel-MK-Template-P_98
+  - first:
+      213: -4131610774505722381
+    second: Pixel-MK-Template-P_99
+  - first:
+      213: -6213022172952238124
+    second: Pixel-MK-Template-P_100
+  - first:
+      213: 3650532215444472440
+    second: Pixel-MK-Template-P_101
+  - first:
+      213: 7211580504075472873
+    second: Pixel-MK-Template-P_102
+  - first:
+      213: 53855215899619765
+    second: Pixel-MK-Template-P_103
+  - first:
+      213: -8749273819975000578
+    second: Pixel-MK-Template-P_104
+  - first:
+      213: -7424936611101899596
+    second: Pixel-MK-Template-P_105
+  - first:
+      213: -7258170955720621276
+    second: Pixel-MK-Template-P_106
+  - first:
+      213: 1790070345306634312
+    second: Pixel-MK-Template-P_107
+  - first:
+      213: -7755617260332712825
+    second: Pixel-MK-Template-P_108
+  - first:
+      213: 4742401966227290701
+    second: Pixel-MK-Template-P_109
+  - first:
+      213: 2733518658676064261
+    second: Pixel-MK-Template-P_110
+  - first:
+      213: -6342742297526244850
+    second: Pixel-MK-Template-P_111
+  - first:
+      213: -1315618734846655169
+    second: Pixel-MK-Template-P_112
+  - first:
+      213: 3307778969004508349
+    second: Pixel-MK-Template-P_113
+  - first:
+      213: 4785511318942844074
+    second: Pixel-MK-Template-P_114
+  - first:
+      213: -7659062383110169953
+    second: Pixel-MK-Template-P_115
+  - first:
+      213: -1256131345641987356
+    second: Pixel-MK-Template-P_116
+  - first:
+      213: 4030220506370218431
+    second: Pixel-MK-Template-P_117
+  - first:
+      213: 8812392392254434549
+    second: Pixel-MK-Template-P_118
+  - first:
+      213: 8239915044273420975
+    second: Pixel-MK-Template-P_119
+  - first:
+      213: -9081637504241078759
+    second: Pixel-MK-Template-P_120
+  - first:
+      213: 2829342442222481562
+    second: Pixel-MK-Template-P_121
+  - first:
+      213: 1809289142630337964
+    second: Pixel-MK-Template-P_122
+  - first:
+      213: 2424506555644847552
+    second: Pixel-MK-Template-P_123
+  - first:
+      213: 1011460089773039618
+    second: Pixel-MK-Template-P_124
+  - first:
+      213: -6062435918197002026
+    second: Pixel-MK-Template-P_125
+  - first:
+      213: -5268492880892455096
+    second: Pixel-MK-Template-P_126
+  - first:
+      213: -6220731921452276783
+    second: Pixel-MK-Template-P_127
+  - first:
+      213: -5333697933897138056
+    second: Pixel-MK-Template-P_128
+  - first:
+      213: -3843387033802883175
+    second: Pixel-MK-Template-P_129
+  - first:
+      213: 8121950786069560729
+    second: Pixel-MK-Template-P_130
+  - first:
+      213: 2127417022785134153
+    second: Pixel-MK-Template-P_131
+  - first:
+      213: 8124734917813778221
+    second: Pixel-MK-Template-P_132
+  - first:
+      213: -1310298643540063886
+    second: Pixel-MK-Template-P_133
+  - first:
+      213: 8993997523407586087
+    second: Pixel-MK-Template-P_134
+  - first:
+      213: 5248098220578781544
+    second: Pixel-MK-Template-P_135
+  - first:
+      213: 2471375047834301965
+    second: Pixel-MK-Template-P_136
+  - first:
+      213: 6773179445629634468
+    second: Pixel-MK-Template-P_137
+  - first:
+      213: 8819480885726869991
+    second: Pixel-MK-Template-P_138
+  - first:
+      213: 4278543416987442346
+    second: Pixel-MK-Template-P_139
+  - first:
+      213: 1167735490127626526
+    second: Pixel-MK-Template-P_140
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 189
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f369d09447dd9950800000000000000
+      internalID: 6457554130207073273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_1
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 195
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef0a8d4472d7a3a0800000000000000
+      internalID: -6654118527457685527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_2
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 189
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3f3f27eab40b980800000000000000
+      internalID: -8525230881987365962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_3
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 184
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f5e40d59cf43400800000000000000
+      internalID: 303144795315789680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 184
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0b3dc7a640323c0800000000000000
+      internalID: -4385656756721438503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_5
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 183
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7dec483558d1b70800000000000000
+      internalID: 8871393434746673101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_6
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 183
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ddfbf92285c71b0800000000000000
+      internalID: -5657550126151901804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_7
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 183
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34cd93d5aea27def0800000000000000
+      internalID: -83550882008277949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_8
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 183
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c19c6d0bcd41c90800000000000000
+      internalID: -7199887252182721401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_9
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 181
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4517366178045e420800000000000000
+      internalID: 2658602103972524372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_10
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 181
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4afd349f12535b580800000000000000
+      internalID: -8812078675848339548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 181
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0792790f0b730bf0800000000000000
+      internalID: -359308240746277106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_12
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 181
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e54e6fb81899c2e0800000000000000
+      internalID: -2104984118760684059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_13
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 183
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abf19530da0735b0800000000000000
+      internalID: -5388826539757274205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_14
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21f3c6a60d636e20800000000000000
+      internalID: 3342635223774130476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_15
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 171
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64dd20d7bfdb69280800000000000000
+      internalID: -9036826714440540858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689ed7e6362b58340800000000000000
+      internalID: 4865491112568940934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_17
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e229f2d8181d3a0800000000000000
+      internalID: -6642385532006289822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_18
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 171
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d53a02a54864bfb0800000000000000
+      internalID: -4632963468376787500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_19
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285ed8fa63e445d70800000000000000
+      internalID: 9030929149565199746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_20
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a71eb85c9dcc3b0800000000000000
+      internalID: -5490774403192882589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_21
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 171
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38aa5979492781f10800000000000000
+      internalID: 2240666797140716163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_22
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99671fe0ab1f2a3d0800000000000000
+      internalID: -3196727004062714215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_23
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26841d83a94eda1c0800000000000000
+      internalID: -4490681902389180318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_24
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 171
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68df641cea611f600800000000000000
+      internalID: 500205973437611398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_25
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f28a7f9e93bf990800000000000000
+      internalID: -7351218289707044977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_26
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 160
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee28d17a5c698e80800000000000000
+      internalID: -8175884512801575199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_27
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 160
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b07d766b2ac2fbe0800000000000000
+      internalID: -1444870242680606535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_28
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 160
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c119ae61251a200800000000000000
+      internalID: 189522917704408116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_29
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 159
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c603546ec55d83d20800000000000000
+      internalID: 3258588925379555436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_30
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 159
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364cc61b7bd2ace40800000000000000
+      internalID: 5677400547232892003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_31
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 161
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ab8f44546cf8000800000000000000
+      internalID: 40468922481818249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_32
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 161
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549ea5b03a5178b10800000000000000
+      internalID: 1983577950894352709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_33
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 161
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5ec72f1407bd2a0800000000000000
+      internalID: -6711647391122135620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_34
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225de1f4b477584b0800000000000000
+      internalID: -5438809809646332638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_35
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 159
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018fb6eccd1181f60800000000000000
+      internalID: 8005167977704716304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_36
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce04d3c26307509a0800000000000000
+      internalID: -6267479928443420436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_37
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 159
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348e8660a9a84c1b0800000000000000
+      internalID: -5637228439423883197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_38
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc647f22d1d98f80800000000000000
+      internalID: -8103715353807000375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_39
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 159
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6c822842544c000800000000000000
+      internalID: 55245118540138177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_40
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7c79deac3270d00800000000000000
+      internalID: 938758401806551031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_41
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 159
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f0a96a881fd8ab0800000000000000
+      internalID: -5004078041725792394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_42
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fdde56eae0f24570800000000000000
+      internalID: 8449580742578462200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_43
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2001ba407e63ba0800000000000000
+      internalID: -6109441837245660491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_44
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51b1656c2042c020800000000000000
+      internalID: 2360519714119201117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_45
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a2401a79927a120800000000000000
+      internalID: 2424952655580506649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_46
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf7ebfac3687b650800000000000000
+      internalID: 6248610603204509619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_47
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f15ce163fb9ed40800000000000000
+      internalID: 5614228649659408275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_48
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345943300bed91010800000000000000
+      internalID: 1160203226574001475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_49
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 140
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841bfe6d565cafbd0800000000000000
+      internalID: -2595545194037268152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_50
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 123
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de56028080a138b0800000000000000
+      internalID: -5174178023074275626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_51
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 122
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cba20f435b01ab60800000000000000
+      internalID: 7755492485744470977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_52
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 122
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f011d8fe45d97b50800000000000000
+      internalID: 6591534064792047863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_53
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 121
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d398f9f93da385900800000000000000
+      internalID: 673352824882432317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_54
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469301d6227d577f0800000000000000
+      internalID: -615349231207564956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_55
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3b1da880e811230800000000000000
+      internalID: 3607820943840359394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_56
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25744f6c742230fb0800000000000000
+      internalID: -4682861495859263662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_57
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f88b6e9800be210800000000000000
+      internalID: 1363183904491081574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_58
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f46271459781bd60800000000000000
+      internalID: 7904247896129823985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_59
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481b7810afea28430800000000000000
+      internalID: 3783779025735364996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_60
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f8ee5f3066e6430800000000000000
+      internalID: 3778069304607412122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_61
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0fea86f8cf46c6f0800000000000000
+      internalID: -664756170442215668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_62
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 124
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30366a30b0462440800000000000000
+      internalID: 4910683569332301884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_63
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80df4de78f4e10900800000000000000
+      internalID: 649051577248972040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_64
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7923cd7f795cdfc90800000000000000
+      internalID: -7134328978195860841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_65
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425b771f72252d320800000000000000
+      internalID: 2581215867945071908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_66
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fe987882b241500800000000000000
+      internalID: 365964922796502929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_67
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6558d819337a250800000000000000
+      internalID: 5955785732458370767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_68
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98694021180b99510800000000000000
+      internalID: 1556469214632777353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_69
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c520ba76974084de0800000000000000
+      internalID: -1348823168920649124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_70
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aedef47e70a6b5400800000000000000
+      internalID: 313961181210471914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_71
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2619f8e0fcaeac10800000000000000
+      internalID: 2066779429710403116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_72
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6959df6cf7287a210800000000000000
+      internalID: 1344186499104347542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_73
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afcb6045c3a891810800000000000000
+      internalID: 1736571123040435450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_74
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a1d67677d7d8510800000000000000
+      internalID: 1553035398302472832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_75
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 107
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dc94e1a97131860800000000000000
+      internalID: 7499363755202563474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_76
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18034c5dafd836b0800000000000000
+      internalID: -5316253424440637412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_77
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89755a5cf7def6d70800000000000000
+      internalID: 9038704110188451736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_78
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055e645e75ba89360800000000000000
+      internalID: 7176674400212018512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_79
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c922f241743f8bf0800000000000000
+      internalID: -319979387460900409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_80
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a07de315a8a46a80800000000000000
+      internalID: -8474463171847032669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_81
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a55e4ca1e94e9df0800000000000000
+      internalID: -171618502186216028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_82
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8efd48384c78c3650800000000000000
+      internalID: 6213990863954305000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_83
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c05b52995f54deb0800000000000000
+      internalID: -4696023673128398651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_84
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029f7a3199543b9c0800000000000000
+      internalID: -3912707127492740832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_85
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a808ef2943a799de0800000000000000
+      internalID: -1325894249060859766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_86
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f680fd6bb4527480800000000000000
+      internalID: -8902960349377952008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_87
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29681c6a199e02f0800000000000000
+      internalID: -1004697328095303380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_88
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 90
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0efa280206ae2d0800000000000000
+      internalID: -3248678488446607169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_89
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5081326a9edd0e5c0800000000000000
+      internalID: -4188103657870125051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_90
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ece4744fed88da0800000000000000
+      internalID: -5942254567565636037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_91
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0394e5ce7b262a290800000000000000
+      internalID: -7880627855860807376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_92
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9649c842f6f053f0800000000000000
+      internalID: -913959203892541796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_93
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5593371e551c6b310800000000000000
+      internalID: 1420535307080776021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_94
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f692fb73c37e9e0800000000000000
+      internalID: -1592237733124149367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_95
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba25936e41924b9d0800000000000000
+      internalID: -2759535501932670293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_96
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe733043add045d00800000000000000
+      internalID: 960407851363416047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_97
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b494c2fc6dda1210800000000000000
+      internalID: 1304598502076355766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_98
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a9d0a6637975810800000000000000
+      internalID: 1754036839847402070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_99
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fde86b04e199a6c0800000000000000
+      internalID: -4131610774505722381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_100
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d76e8f6049e6c9a0800000000000000
+      internalID: -6213022172952238124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_101
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 73
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87200b665bb49a230800000000000000
+      internalID: 3650532215444472440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_102
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef0d86824ea41460800000000000000
+      internalID: 7211580504075472873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_103
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1bff498055fb000800000000000000
+      internalID: 53855215899619765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_104
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efdd3cdf0d5549680800000000000000
+      internalID: -8749273819975000578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_105
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b48a7fbd7355f890800000000000000
+      internalID: -7424936611101899596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_106
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4230731a8fbc54b90800000000000000
+      internalID: -7258170955720621276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_107
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84876feae7b97d810800000000000000
+      internalID: 1790070345306634312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_108
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cfaf751338e5490800000000000000
+      internalID: -7755617260332712825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_109
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a7713467560d140800000000000000
+      internalID: 4742401966227290701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_110
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5000a4dbcb86fe520800000000000000
+      internalID: 2733518658676064261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_111
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a6a165c7d0af7a0800000000000000
+      internalID: -6342742297526244850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_112
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f35cd992bbbfdbde0800000000000000
+      internalID: -1315618734846655169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_113
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4850b627797ed20800000000000000
+      internalID: 3307778969004508349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_114
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 56
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4033a903d896240800000000000000
+      internalID: 4785511318942844074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_115
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a592e875b85b590800000000000000
+      internalID: -7659062383110169953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_116
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2a6c74233519ee0800000000000000
+      internalID: -1256131345641987356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_117
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb911b092383ee730800000000000000
+      internalID: 4030220506370218431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_118
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc2ea1d038eb4a70800000000000000
+      internalID: 8812392392254434549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_119
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa7059631f0a5270800000000000000
+      internalID: 8239915044273420975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_120
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e68d47eca87f180800000000000000
+      internalID: -9081637504241078759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_121
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a907b90f5f7d34720800000000000000
+      internalID: 2829342442222481562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_122
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cadc372a3e2eb1910800000000000000
+      internalID: 1809289142630337964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_123
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c521d4edd395a120800000000000000
+      internalID: 2424506555644847552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_124
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200286bb79d690e00800000000000000
+      internalID: 1011460089773039618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_125
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d07c4e07a6eddba0800000000000000
+      internalID: -6062435918197002026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_126
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8471bb473ad82e6b0800000000000000
+      internalID: -5268492880892455096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_127
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 39
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d367eab6458ba9a0800000000000000
+      internalID: -6220731921452276783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_128
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 23
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87083defcf5eaf5b0800000000000000
+      internalID: -5333697933897138056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_129
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 24
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f36db1bdb89aac0800000000000000
+      internalID: -3843387033802883175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_130
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 24
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d71ee3537f6b070800000000000000
+      internalID: 8121950786069560729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_131
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e1a3cb28a168d10800000000000000
+      internalID: 2127417022785134153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_132
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27b08e6c5bd0c070800000000000000
+      internalID: 8124734917813778221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_133
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2794e127352e0dde0800000000000000
+      internalID: -1310298643540063886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_134
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723c375681911dc70800000000000000
+      internalID: 8993997523407586087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_135
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86935f7a68df4d840800000000000000
+      internalID: 5248098220578781544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_136
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d067de813861c4220800000000000000
+      internalID: 2471375047834301965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_137
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 23
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a74bb8e1da2ffd50800000000000000
+      internalID: 6773179445629634468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_138
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 25
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9f8115327156a70800000000000000
+      internalID: 8819480885726869991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_139
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 7
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac5f9da190706b30800000000000000
+      internalID: 4278543416987442346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-MK-Template-P_140
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 10
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e118ca8cd31a43010800000000000000
+      internalID: 1167735490127626526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pixel-MK-Template-P_0: 6457554130207073273
+      Pixel-MK-Template-P_1: -6654118527457685527
+      Pixel-MK-Template-P_10: -8812078675848339548
+      Pixel-MK-Template-P_100: -6213022172952238124
+      Pixel-MK-Template-P_101: 3650532215444472440
+      Pixel-MK-Template-P_102: 7211580504075472873
+      Pixel-MK-Template-P_103: 53855215899619765
+      Pixel-MK-Template-P_104: -8749273819975000578
+      Pixel-MK-Template-P_105: -7424936611101899596
+      Pixel-MK-Template-P_106: -7258170955720621276
+      Pixel-MK-Template-P_107: 1790070345306634312
+      Pixel-MK-Template-P_108: -7755617260332712825
+      Pixel-MK-Template-P_109: 4742401966227290701
+      Pixel-MK-Template-P_11: -359308240746277106
+      Pixel-MK-Template-P_110: 2733518658676064261
+      Pixel-MK-Template-P_111: -6342742297526244850
+      Pixel-MK-Template-P_112: -1315618734846655169
+      Pixel-MK-Template-P_113: 3307778969004508349
+      Pixel-MK-Template-P_114: 4785511318942844074
+      Pixel-MK-Template-P_115: -7659062383110169953
+      Pixel-MK-Template-P_116: -1256131345641987356
+      Pixel-MK-Template-P_117: 4030220506370218431
+      Pixel-MK-Template-P_118: 8812392392254434549
+      Pixel-MK-Template-P_119: 8239915044273420975
+      Pixel-MK-Template-P_12: -2104984118760684059
+      Pixel-MK-Template-P_120: -9081637504241078759
+      Pixel-MK-Template-P_121: 2829342442222481562
+      Pixel-MK-Template-P_122: 1809289142630337964
+      Pixel-MK-Template-P_123: 2424506555644847552
+      Pixel-MK-Template-P_124: 1011460089773039618
+      Pixel-MK-Template-P_125: -6062435918197002026
+      Pixel-MK-Template-P_126: -5268492880892455096
+      Pixel-MK-Template-P_127: -6220731921452276783
+      Pixel-MK-Template-P_128: -5333697933897138056
+      Pixel-MK-Template-P_129: -3843387033802883175
+      Pixel-MK-Template-P_13: -5388826539757274205
+      Pixel-MK-Template-P_130: 8121950786069560729
+      Pixel-MK-Template-P_131: 2127417022785134153
+      Pixel-MK-Template-P_132: 8124734917813778221
+      Pixel-MK-Template-P_133: -1310298643540063886
+      Pixel-MK-Template-P_134: 8993997523407586087
+      Pixel-MK-Template-P_135: 5248098220578781544
+      Pixel-MK-Template-P_136: 2471375047834301965
+      Pixel-MK-Template-P_137: 6773179445629634468
+      Pixel-MK-Template-P_138: 8819480885726869991
+      Pixel-MK-Template-P_139: 4278543416987442346
+      Pixel-MK-Template-P_14: 3342635223774130476
+      Pixel-MK-Template-P_140: 1167735490127626526
+      Pixel-MK-Template-P_15: -9036826714440540858
+      Pixel-MK-Template-P_16: 4865491112568940934
+      Pixel-MK-Template-P_17: -6642385532006289822
+      Pixel-MK-Template-P_18: -4632963468376787500
+      Pixel-MK-Template-P_19: 9030929149565199746
+      Pixel-MK-Template-P_2: -8525230881987365962
+      Pixel-MK-Template-P_20: -5490774403192882589
+      Pixel-MK-Template-P_21: 2240666797140716163
+      Pixel-MK-Template-P_22: -3196727004062714215
+      Pixel-MK-Template-P_23: -4490681902389180318
+      Pixel-MK-Template-P_24: 500205973437611398
+      Pixel-MK-Template-P_25: -7351218289707044977
+      Pixel-MK-Template-P_26: -8175884512801575199
+      Pixel-MK-Template-P_27: -1444870242680606535
+      Pixel-MK-Template-P_28: 189522917704408116
+      Pixel-MK-Template-P_29: 3258588925379555436
+      Pixel-MK-Template-P_3: 303144795315789680
+      Pixel-MK-Template-P_30: 5677400547232892003
+      Pixel-MK-Template-P_31: 40468922481818249
+      Pixel-MK-Template-P_32: 1983577950894352709
+      Pixel-MK-Template-P_33: -6711647391122135620
+      Pixel-MK-Template-P_34: -5438809809646332638
+      Pixel-MK-Template-P_35: 8005167977704716304
+      Pixel-MK-Template-P_36: -6267479928443420436
+      Pixel-MK-Template-P_37: -5637228439423883197
+      Pixel-MK-Template-P_38: -8103715353807000375
+      Pixel-MK-Template-P_39: 55245118540138177
+      Pixel-MK-Template-P_4: -4385656756721438503
+      Pixel-MK-Template-P_40: 938758401806551031
+      Pixel-MK-Template-P_41: -5004078041725792394
+      Pixel-MK-Template-P_42: 8449580742578462200
+      Pixel-MK-Template-P_43: -6109441837245660491
+      Pixel-MK-Template-P_44: 2360519714119201117
+      Pixel-MK-Template-P_45: 2424952655580506649
+      Pixel-MK-Template-P_46: 6248610603204509619
+      Pixel-MK-Template-P_47: 5614228649659408275
+      Pixel-MK-Template-P_48: 1160203226574001475
+      Pixel-MK-Template-P_49: -2595545194037268152
+      Pixel-MK-Template-P_5: 8871393434746673101
+      Pixel-MK-Template-P_50: -5174178023074275626
+      Pixel-MK-Template-P_51: 7755492485744470977
+      Pixel-MK-Template-P_52: 6591534064792047863
+      Pixel-MK-Template-P_53: 673352824882432317
+      Pixel-MK-Template-P_54: -615349231207564956
+      Pixel-MK-Template-P_55: 3607820943840359394
+      Pixel-MK-Template-P_56: -4682861495859263662
+      Pixel-MK-Template-P_57: 1363183904491081574
+      Pixel-MK-Template-P_58: 7904247896129823985
+      Pixel-MK-Template-P_59: 3783779025735364996
+      Pixel-MK-Template-P_6: -5657550126151901804
+      Pixel-MK-Template-P_60: 3778069304607412122
+      Pixel-MK-Template-P_61: -664756170442215668
+      Pixel-MK-Template-P_62: 4910683569332301884
+      Pixel-MK-Template-P_63: 649051577248972040
+      Pixel-MK-Template-P_64: -7134328978195860841
+      Pixel-MK-Template-P_65: 2581215867945071908
+      Pixel-MK-Template-P_66: 365964922796502929
+      Pixel-MK-Template-P_67: 5955785732458370767
+      Pixel-MK-Template-P_68: 1556469214632777353
+      Pixel-MK-Template-P_69: -1348823168920649124
+      Pixel-MK-Template-P_7: -83550882008277949
+      Pixel-MK-Template-P_70: 313961181210471914
+      Pixel-MK-Template-P_71: 2066779429710403116
+      Pixel-MK-Template-P_72: 1344186499104347542
+      Pixel-MK-Template-P_73: 1736571123040435450
+      Pixel-MK-Template-P_74: 1553035398302472832
+      Pixel-MK-Template-P_75: 7499363755202563474
+      Pixel-MK-Template-P_76: -5316253424440637412
+      Pixel-MK-Template-P_77: 9038704110188451736
+      Pixel-MK-Template-P_78: 7176674400212018512
+      Pixel-MK-Template-P_79: -319979387460900409
+      Pixel-MK-Template-P_8: -7199887252182721401
+      Pixel-MK-Template-P_80: -8474463171847032669
+      Pixel-MK-Template-P_81: -171618502186216028
+      Pixel-MK-Template-P_82: 6213990863954305000
+      Pixel-MK-Template-P_83: -4696023673128398651
+      Pixel-MK-Template-P_84: -3912707127492740832
+      Pixel-MK-Template-P_85: -1325894249060859766
+      Pixel-MK-Template-P_86: -8902960349377952008
+      Pixel-MK-Template-P_87: -1004697328095303380
+      Pixel-MK-Template-P_88: -3248678488446607169
+      Pixel-MK-Template-P_89: -4188103657870125051
+      Pixel-MK-Template-P_9: 2658602103972524372
+      Pixel-MK-Template-P_90: -5942254567565636037
+      Pixel-MK-Template-P_91: -7880627855860807376
+      Pixel-MK-Template-P_92: -913959203892541796
+      Pixel-MK-Template-P_93: 1420535307080776021
+      Pixel-MK-Template-P_94: -1592237733124149367
+      Pixel-MK-Template-P_95: -2759535501932670293
+      Pixel-MK-Template-P_96: 960407851363416047
+      Pixel-MK-Template-P_97: 1304598502076355766
+      Pixel-MK-Template-P_98: 1754036839847402070
+      Pixel-MK-Template-P_99: -4131610774505722381
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
