@@ -90,11 +90,26 @@ public class HUDManager : MonoBehaviour
     {
         if (habilidadesJugador != null)
         {
-            int id = habilidadesJugador.idHabilidadEquipada;
+            int idConvertido = 0; // 0 significa Vacío
+
+            // --- NUEVO: Buscamos qué ID de HUD corresponde leyendo la lista ---
+            if (habilidadesJugador.habilidadEquipada != null && habilidadesJugador.listaDeHabilidades != null)
+            {
+                for (int i = 0; i < habilidadesJugador.listaDeHabilidades.Length; i++)
+                {
+                    if (habilidadesJugador.listaDeHabilidades[i] == habilidadesJugador.habilidadEquipada)
+                    {
+                        // Le sumamos 1 porque la lista en Unity empieza en 0, pero tus IDs empiezan en 1
+                        idConvertido = i + 1;
+                        break;
+                    }
+                }
+            }
+
             string nombreHabilidad = "";
             Sprite spriteSeleccionado = iconoVacio;
 
-            if (diccionarioHabilidades != null && diccionarioHabilidades.TryGetValue(id, out DatosHabilidad datos))
+            if (diccionarioHabilidades != null && diccionarioHabilidades.TryGetValue(idConvertido, out DatosHabilidad datos))
             {
                 nombreHabilidad = datos.nombre;
                 spriteSeleccionado = datos.icono != null ? datos.icono : iconoVacio;
@@ -113,7 +128,8 @@ public class HUDManager : MonoBehaviour
 
             if (textoCantidadPociones != null)
             {
-                if (id == 3)
+                // Si el ID convertido es 3 (Poción)
+                if (idConvertido == 3)
                 {
                     textoCantidadPociones.gameObject.SetActive(true);
                     textoCantidadPociones.text = "Pociones: " + habilidadesJugador.cantidadPociones;

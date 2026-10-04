@@ -382,5 +382,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65121a167df7b574fb2c08390475e1e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
-  idQueOtorga: 1
+  habilidadQueOtorga: {fileID: 11400000, guid: 553514ff21bdf6846b8a4bb479138fe0, type: 2}
   pickupDelay: 1
