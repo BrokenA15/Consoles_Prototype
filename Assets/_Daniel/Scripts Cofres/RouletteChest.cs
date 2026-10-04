@@ -6,47 +6,43 @@ using TMPro;
 
 public class RouletteChest : MonoBehaviour
 {
-    public LootTable chestLootTable;
-    public SpriteRenderer chestSpriteRenderer;
-    public Sprite openChestSprite;
-    public Transform winningDropSpawnPoint;
-    
-    public GameObject rouletteUiWindow;
-    public RectTransform rouletteItemsContainer;
-    public GameObject rouletteItemUiPrefab;
-    public AnimationCurve spinSpeedEasingCurve;
-    
-    public GameObject decisionUiContainer;
-    public Button keepWeaponButton;
-    public Button discardWeaponButton;
-    
-    public Image winningWeaponIconDisplay;
-    public TMP_Text winningWeaponNameText;
+    public LootTable ChestLootTable;
+    public SpriteRenderer ChestSpriteRenderer;
+    public Sprite OpenChestSprite;
 
-    public float spinDurationInSeconds = 4f;
-    public float uiItemWidth = 150f;
-    public int totalItemsToGenerateInRoulette = 20;
-    public int winningItemIndexOffset = 3;
+    public GameObject RouletteUiWindow;
+    public RectTransform RouletteItemsContainer;
+    public GameObject RouletteItemUiPrefab;
+    public AnimationCurve SpinSpeedEasingCurve;
+
+    public GameObject DecisionUiContainer;
+    public Button KeepWeaponButton;
+    public Button DiscardWeaponButton;
+    public Image WinningWeaponIconDisplay;
+    public TMP_Text WinningWeaponNameText;
+
+    public float SpinDurationInSeconds = 4f;
+    public float UiItemWidth = 150f;
+    public int TotalItemsToGenerateInRoulette = 20;
+    public int WinningItemIndexOffset = 3;
 
     private bool hasBeenOpened;
     private LootEntry generatedWinningLoot;
+    private GameObject currentPlayer;
+    private PlayerShoot playerShootComponent;
 
     private void Start()
     {
-        if (rouletteUiWindow != null)
-        {
-            rouletteUiWindow.SetActive(false);
-        }
-        if (decisionUiContainer != null)
-        {
-            decisionUiContainer.SetActive(false);
-        }
+        if (RouletteUiWindow != null) RouletteUiWindow.SetActive(false);
+        if (DecisionUiContainer != null) DecisionUiContainer.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && !hasBeenOpened)
         {
+            currentPlayer = collision.gameObject;
+            playerShootComponent = currentPlayer.GetComponent<PlayerShoot>();
             TryOpenChest();
         }
     }
@@ -55,86 +51,91 @@ public class RouletteChest : MonoBehaviour
     {
         hasBeenOpened = true;
 
-        if (openChestSprite != null && chestSpriteRenderer != null)
+        if (OpenChestSprite != null && ChestSpriteRenderer != null)
         {
-            chestSpriteRenderer.sprite = openChestSprite;
+            ChestSpriteRenderer.sprite = OpenChestSprite;
         }
 
+        TogglePlayerState(true);
         PrepareUiForSpinSequence();
         StartCoroutine(ExecuteRouletteSpinAnimation());
     }
 
+    private void TogglePlayerState(bool freeze)
+    {
+        if (currentPlayer == null) return;
+
+        Rigidbody2D playerRigidbody = currentPlayer.GetComponent<Rigidbody2D>();
+        if (playerRigidbody != null)
+        {
+            playerRigidbody.linearVelocity = Vector2.zero;
+            playerRigidbody.simulated = !freeze;
+        }
+
+        if (playerShootComponent != null)
+        {
+            playerShootComponent.enabled = !freeze;
+        }
+    }
+
     private void PrepareUiForSpinSequence()
     {
-        rouletteUiWindow.SetActive(true);
-        decisionUiContainer.SetActive(false);
-        
-        keepWeaponButton.onClick.RemoveAllListeners();
-        discardWeaponButton.onClick.RemoveAllListeners();
+        RouletteUiWindow.SetActive(true);
+        DecisionUiContainer.SetActive(false);
 
-        foreach (Transform child in rouletteItemsContainer)
+        KeepWeaponButton.onClick.RemoveAllListeners();
+        DiscardWeaponButton.onClick.RemoveAllListeners();
+
+        foreach (Transform child in RouletteItemsContainer)
         {
             Destroy(child.gameObject);
         }
 
-        rouletteItemsContainer.anchoredPosition = new Vector2(0f, rouletteItemsContainer.anchoredPosition.y);
+        RouletteItemsContainer.anchoredPosition = new Vector2(0f, RouletteItemsContainer.anchoredPosition.y);
     }
 
     private IEnumerator ExecuteRouletteSpinAnimation()
     {
-        if (chestLootTable == null) yield break;
+        if (ChestLootTable == null) yield break;
 
-        generatedWinningLoot = chestLootTable.GetRandomEntry();
+        generatedWinningLoot = ChestLootTable.GetRandomEntry();
         InitializeRouletteSequence(generatedWinningLoot);
 
-        // SOLUCIÓN MATEMÁTICA: 
-        // Forzamos el offset calculando exactamente el ancho de 2 armas (150 * 2 = 300 px)
-        // Esto evita que el Inspector de Unity ponga el valor en 0 y arruine el centro.
-        float foolproofCenterOffset = uiItemWidth * 2f; 
-        
-        float targetHorizontalPosition = -((totalItemsToGenerateInRoulette - winningItemIndexOffset) * uiItemWidth) + foolproofCenterOffset;
-        
+        float foolproofCenterOffset = UiItemWidth * 2f;
+        float targetHorizontalPosition = -((TotalItemsToGenerateInRoulette - WinningItemIndexOffset) * UiItemWidth) + foolproofCenterOffset;
+
         float elapsedTime = 0f;
-        Vector2 initialContainerPosition = rouletteItemsContainer.anchoredPosition;
+        Vector2 initialContainerPosition = RouletteItemsContainer.anchoredPosition;
         Vector2 targetContainerPosition = new Vector2(targetHorizontalPosition, initialContainerPosition.y);
 
-        int infiniteLoopGuard = 0;
-        float safeSpinDuration = Mathf.Max(0.1f, spinDurationInSeconds);
+        float safeSpinDuration = Mathf.Max(0.1f, SpinDurationInSeconds);
 
         while (elapsedTime < safeSpinDuration)
         {
-            infiniteLoopGuard++;
-            if (infiniteLoopGuard > 10000)
-            {
-                break;
-            }
-
             elapsedTime += Time.unscaledDeltaTime;
             float animationProgress = elapsedTime / safeSpinDuration;
-            
+
             float easedProgress = animationProgress;
-            if (spinSpeedEasingCurve != null && spinSpeedEasingCurve.length > 0)
+            if (SpinSpeedEasingCurve != null && SpinSpeedEasingCurve.length > 0)
             {
-                easedProgress = spinSpeedEasingCurve.Evaluate(animationProgress);
+                easedProgress = SpinSpeedEasingCurve.Evaluate(animationProgress);
             }
 
-            rouletteItemsContainer.anchoredPosition = Vector2.Lerp(initialContainerPosition, targetContainerPosition, easedProgress);
-            
+            RouletteItemsContainer.anchoredPosition = Vector2.Lerp(initialContainerPosition, targetContainerPosition, easedProgress);
             yield return null;
         }
 
-        // Aseguramos que termine en la posición exacta
-        rouletteItemsContainer.anchoredPosition = targetContainerPosition;
+        RouletteItemsContainer.anchoredPosition = targetContainerPosition;
         PresentPlayerDecision();
     }
 
     private void InitializeRouletteSequence(LootEntry winningLoot)
     {
-        for (int i = 0; i < totalItemsToGenerateInRoulette; i++)
+        for (int i = 0; i < TotalItemsToGenerateInRoulette; i++)
         {
-            LootEntry randomEntry = chestLootTable.GetRandomEntry();
-            
-            if (i == totalItemsToGenerateInRoulette - winningItemIndexOffset)
+            LootEntry randomEntry = ChestLootTable.GetRandomEntry();
+
+            if (i == TotalItemsToGenerateInRoulette - WinningItemIndexOffset)
             {
                 randomEntry = winningLoot;
             }
@@ -145,23 +146,23 @@ public class RouletteChest : MonoBehaviour
 
     private void CreateRouletteUiItem(LootEntry lootEntry, int itemIndex)
     {
-        if (rouletteItemUiPrefab == null) return;
+        if (RouletteItemUiPrefab == null) return;
 
-        GameObject instantiatedUiItem = Instantiate(rouletteItemUiPrefab, rouletteItemsContainer);
+        GameObject instantiatedUiItem = Instantiate(RouletteItemUiPrefab, RouletteItemsContainer);
         RectTransform itemRectTransform = instantiatedUiItem.GetComponent<RectTransform>();
-        
+
         if (itemRectTransform != null)
         {
-            itemRectTransform.anchoredPosition = new Vector2(itemIndex * uiItemWidth, 0f);
+            itemRectTransform.anchoredPosition = new Vector2(itemIndex * UiItemWidth, 0f);
         }
-        
+
         UpdateUiItemAppearance(instantiatedUiItem, lootEntry);
     }
 
     private void UpdateUiItemAppearance(GameObject uiItem, LootEntry lootEntry)
     {
         Image itemIconImage = uiItem.GetComponent<Image>();
-        
+
         if (itemIconImage != null && lootEntry != null)
         {
             if (lootEntry.weaponData != null && lootEntry.weaponData.weaponIcon != null)
@@ -182,47 +183,35 @@ public class RouletteChest : MonoBehaviour
     private void PresentPlayerDecision()
     {
         UpdateWinningItemDisplay();
-        decisionUiContainer.SetActive(true);
-        keepWeaponButton.onClick.AddListener(AcceptWinningItem);
-        discardWeaponButton.onClick.AddListener(DiscardWinningItem);
+        DecisionUiContainer.SetActive(true);
+        KeepWeaponButton.onClick.AddListener(AcceptWinningItem);
+        DiscardWeaponButton.onClick.AddListener(DiscardWinningItem);
     }
 
     private void UpdateWinningItemDisplay()
     {
         if (generatedWinningLoot == null) return;
 
-        if (winningWeaponIconDisplay != null)
+        if (WinningWeaponIconDisplay != null)
         {
             if (generatedWinningLoot.weaponData != null && generatedWinningLoot.weaponData.weaponIcon != null)
             {
-                winningWeaponIconDisplay.sprite = generatedWinningLoot.weaponData.weaponIcon;
-            }
-            else if (generatedWinningLoot.gameObjectPrefab != null)
-            {
-                SpriteRenderer prefabSpriteRenderer = generatedWinningLoot.gameObjectPrefab.GetComponent<SpriteRenderer>();
-                if (prefabSpriteRenderer != null)
-                {
-                    winningWeaponIconDisplay.sprite = prefabSpriteRenderer.sprite;
-                }
+                WinningWeaponIconDisplay.sprite = generatedWinningLoot.weaponData.weaponIcon;
             }
         }
 
-        if (winningWeaponNameText != null)
+        if (WinningWeaponNameText != null)
         {
             if (generatedWinningLoot.weaponData != null && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.weaponName))
             {
-                winningWeaponNameText.text = generatedWinningLoot.weaponData.weaponName;
-            }
-            else if (generatedWinningLoot.gameObjectPrefab != null)
-            {
-                winningWeaponNameText.text = generatedWinningLoot.gameObjectPrefab.name;
+                WinningWeaponNameText.text = generatedWinningLoot.weaponData.weaponName;
             }
         }
     }
 
     private void AcceptWinningItem()
     {
-        SpawnWinningItem(generatedWinningLoot);
+        AssignItemDirectlyToPlayer(generatedWinningLoot);
         FinalizeChestInteraction();
     }
 
@@ -233,47 +222,22 @@ public class RouletteChest : MonoBehaviour
 
     private void FinalizeChestInteraction()
     {
-        rouletteUiWindow.SetActive(false);
-        decisionUiContainer.SetActive(false);
-        
-        keepWeaponButton.onClick.RemoveAllListeners();
-        discardWeaponButton.onClick.RemoveAllListeners();
+        RouletteUiWindow.SetActive(false);
+        DecisionUiContainer.SetActive(false);
+
+        KeepWeaponButton.onClick.RemoveAllListeners();
+        DiscardWeaponButton.onClick.RemoveAllListeners();
+
+        TogglePlayerState(false);
     }
 
-    private void SpawnWinningItem(LootEntry winningLoot)
+    private void AssignItemDirectlyToPlayer(LootEntry winningLoot)
     {
-        if (winningLoot == null) return;
+        if (winningLoot == null || playerShootComponent == null) return;
 
-        Vector3 spawnPosition = winningDropSpawnPoint != null ? winningDropSpawnPoint.position : transform.position;
-        GameObject spawnedItem = null;
-
-        if (winningLoot.weaponData != null && winningLoot.weaponData.itemDropPrefab != null)
+        if (winningLoot.weaponData != null)
         {
-            spawnedItem = Instantiate(winningLoot.weaponData.itemDropPrefab, spawnPosition, Quaternion.identity);
-            ItemPickup itemPickupComponent = spawnedItem.GetComponent<ItemPickup>();
-            
-            if (itemPickupComponent != null)
-            {
-                itemPickupComponent.Setup(winningLoot.weaponData);
-            }
-        }
-        else if (winningLoot.gameObjectPrefab != null)
-        {
-            spawnedItem = Instantiate(winningLoot.gameObjectPrefab, spawnPosition, Quaternion.identity);
-        }
-
-        ApplyDropPhysicsToSpawnedItem(spawnedItem);
-    }
-
-    private void ApplyDropPhysicsToSpawnedItem(GameObject spawnedItem)
-    {
-        if (spawnedItem == null) return;
-
-        Rigidbody2D itemRigidbody = spawnedItem.GetComponent<Rigidbody2D>();
-        if (itemRigidbody != null)
-        {
-            Vector2 randomDropDirection = new Vector2(Random.Range(-1f, 1f), 1.5f).normalized;
-            itemRigidbody.AddForce(randomDropDirection * 3f, ForceMode2D.Impulse);
+            playerShootComponent.SetWeapon(winningLoot.weaponData);
         }
     }
 }
