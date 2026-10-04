@@ -10,6 +10,7 @@ TagManager:
   - BossBullet
   - Wall
   - SharkEnemy
+  - EelBoss
   layers:
   - Default
   - TransparentFX

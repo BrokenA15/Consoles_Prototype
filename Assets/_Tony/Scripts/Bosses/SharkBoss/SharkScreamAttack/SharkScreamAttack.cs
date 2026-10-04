@@ -59,8 +59,6 @@ public class SharkScreamAttack : SharkAttack
                 GetBubbleInterval(
                     currentPhase
                 );
-
-            // Burbujas.
             if (Time.time >= nextBubbleTime)
             {
                 SpawnBubbleBurst();
@@ -69,8 +67,7 @@ public class SharkScreamAttack : SharkAttack
                     Time.time +
                     bubbleInterval;
             }
-
-            // Enemigos.
+            
             if (spawnedEnemies < enemyCount &&
                 Time.time >= nextEnemyTime)
             {

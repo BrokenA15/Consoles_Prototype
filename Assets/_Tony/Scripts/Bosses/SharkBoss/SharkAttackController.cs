@@ -41,6 +41,10 @@ public class SharkAttackController : MonoBehaviour
     public SharkTrailBloodPool SharkTrailBloodPool =>
         sharkTrailBloodPool;
 
+    private void Start()
+    {
+        playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
+    }
     public void StartAttacking()
     {
         if (canAttack)

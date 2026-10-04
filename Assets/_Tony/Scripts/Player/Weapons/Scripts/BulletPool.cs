@@ -17,7 +17,7 @@ public class BulletPool : MonoBehaviour
     [Header("Boss")]
     [SerializeField] private GameObject bossBulletPrefab;
     [SerializeField] private int bossInitialPoolSize = 20;
-
+    private EelBossHealth eelBossHealth;
     private List<Bullet> bossBullets = new List<Bullet>();
 
     private List<WeaponBulletPool> weaponPools = new List<WeaponBulletPool>();
@@ -27,6 +27,16 @@ public class BulletPool : MonoBehaviour
     private void Awake()
     {
         CreateInitialBossPool();
+    }
+
+    public void SetEelBossHealth(EelBossHealth health)
+    {
+        eelBossHealth = health;
+    }
+
+    public EelBossHealth GetEelBossHealth()
+    {
+        return eelBossHealth;
     }
 
     private void CreateInitialBossPool()

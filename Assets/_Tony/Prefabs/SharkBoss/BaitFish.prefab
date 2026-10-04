@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.99034977, g: 0, b: 1, a: 1}
+  m_Color: {r: 0.7339374, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdde6a3118b80c04ba0a0215c1aa70c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailBlood
-  bloodPrefab: {fileID: 5463138487581618457, guid: 7b54da6aa06ea2541a23c1501d10f894, type: 3}
+  bloodPool: {fileID: 0}
   spawnSpacing: 1.5
   randomRotation: 180
   randomScale: 0.15

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35b90387ab4b2224492c3e875ae7361f, type: 3}
+  m_Name: EelElectricBurstAttack
+  m_EditorClassIdentifier: Assembly-CSharp::EelElectricBurstAttack
+  attackName: ElectricBurst
+  weight: 1
+  rectangleWarningPrefab: {fileID: 4999311069203428797, guid: 3c8d4511019e5664eb92c8a77c87f4e9, type: 3}
+  rectangleHitboxPrefab: {fileID: 3016663225415685756, guid: 12ba0b71b25f5d04aaba27371cc35c8e, type: 3}
+  expandingCirclePrefab: {fileID: 3166539064703981068, guid: 6523e2aecbe9c12438aaba8607d377b1, type: 3}
+  pointWarningDuration: 0.5
+  pointDamageDuration: 0.5
+  rectangleWarningDuration: 0.5
+  rectangleBaseLength: 0.5
+  circleDuration: 2
+  circleStartScale: 1
+  circleEndScale: 65

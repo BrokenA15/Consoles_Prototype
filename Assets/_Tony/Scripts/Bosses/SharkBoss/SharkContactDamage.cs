@@ -24,8 +24,7 @@ public class SharkContactDamage : MonoBehaviour
         MovimientoJugador playerMovement =
             other.GetComponent<MovimientoJugador>();
 
-        if (playerHealth == null ||
-            playerMovement == null)
+        if (playerHealth == null || playerMovement == null)
         {
             return;
         }

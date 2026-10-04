@@ -6,20 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Prefabs/BloodDrip.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Prefabs/BloodDrip.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossAnguila.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossAnguila.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossMedusa.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossMedusa.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossTiburon.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossTiburon.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/Attacks/SharkTrailAttack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/Attacks/SharkTrailAttack.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkAttackController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkAttackController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailAttack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailAttackData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailAttackData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailBlood.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailBlood.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailPattern.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailPattern.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailPoint.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailPoint.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Weapons/BigBall 3.45.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Weapons/BigBall 3.45.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelAttackController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelAttackController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelBodyFollow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelBodyFollow.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelSweepAttack/EelRectangleSweepAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelSweepAttack/EelRectangleSweepAttack.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Camera &amp; Arena/Animations/Square (3).controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Camera &amp; Arena/Animations/Square (3).controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Bullet.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Bullet.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +25,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelBossHealth.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkAttackController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/SharkTrailAttack.cs" root0="FORCE_HIGHLIGHTING" />
@@ -128,6 +124,10 @@
       <workItem from="1789608847223" duration="20526000" />
       <workItem from="1789682014661" duration="2376000" />
       <workItem from="1789703028940" duration="5199000" />
+      <workItem from="1790400271110" duration="3161000" />
+      <workItem from="1790707798472" duration="1790000" />
+      <workItem from="1790780422886" duration="8537000" />
+      <workItem from="1790883287437" duration="7033000" />
     </task>
     <servers />
   </component>
