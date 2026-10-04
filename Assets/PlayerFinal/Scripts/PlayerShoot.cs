@@ -316,7 +316,7 @@ public class PlayerShoot : MonoBehaviour
         float danoFinal = currentWeapon.damage;
         if (habilidades != null)
         {
-            danoFinal *= habilidades.multiplicadorDanoActual;
+            danoFinal *= habilidades.multiplicadorDañoActual;
         }
 
         bullet.Initialize(
