@@ -11,6 +11,8 @@ public class LootEntry
     [Tooltip("Usa esto si es un Prefab directo (Poción, Moneda, Corazón, etc.)")]
     public GameObject gameObjectPrefab;
 
+    public HabilidadSO habilidadData;
+
     [Header("Probabilidad")]
     public float dropWeight = 10f;
 }

@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65121a167df7b574fb2c08390475e1e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemHabilidad2
-  idQueOtorga: 3
+  habilidadQueOtorga: {fileID: 11400000, guid: 079c85df16932d446a193ff7274920b8, type: 2}
   pickupDelay: 1
 --- !u!1 &6720550029678379743
 GameObject:

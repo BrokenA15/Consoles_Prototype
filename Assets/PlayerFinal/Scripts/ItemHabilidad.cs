@@ -3,10 +3,10 @@ using UnityEngine;
 public class ItemHabilidad : MonoBehaviour
 {
     [Header("Configuración del Ítem")]
-    [Tooltip("¿Qué ID de habilidad dará este objeto? (1 = Dash Físico, 2 = Dash Suave, 3 = Poción Consumible, 4 = Poción Cooldown, etc.)")]
-    public int idQueOtorga = 1;
+    [Tooltip("Arrastra aquí el ScriptableObject de la habilidad que otorgará este ítem")]
+    public HabilidadSO habilidadQueOtorga; // <--- Cambiado de 'int' a 'HabilidadSO'
 
-    [Tooltip("Tiempo en segundos antes de que el jugador pueda recogerlo (evita que se recoja instantáneamente al salir del cofre)")]
+    [Tooltip("Tiempo en segundos antes de que el jugador pueda recogerlo")]
     public float pickupDelay = 0.5f;
 
     private bool canBePickedUp = false;
@@ -36,10 +36,8 @@ public class ItemHabilidad : MonoBehaviour
     {
         if (!canBePickedUp) return;
 
-        // 1. Verificamos si el objeto que nos tocó tiene la etiqueta "Player"
         if (collision.CompareTag("Player"))
         {
-            // 2. Buscamos el script HabilidadesJugador limpio en el jugador (o en su padre)
             HabilidadesJugador habilidades = collision.GetComponent<HabilidadesJugador>();
 
             if (habilidades == null)
@@ -47,15 +45,18 @@ public class ItemHabilidad : MonoBehaviour
                 habilidades = collision.GetComponentInParent<HabilidadesJugador>();
             }
 
-            if (habilidades != null)
+            // Verificamos que el jugador tenga el script y que le hayamos asignado un ScriptableObject al ítem
+            if (habilidades != null && habilidadQueOtorga != null)
             {
-                // 3. Le ordenamos al jugador que se equipe este nuevo ID
-                habilidades.EquiparHabilidad(idQueOtorga);
+                // Le pasamos directamente el archivo ScriptableObject al jugador
+                habilidades.EquiparHabilidad(habilidadQueOtorga);
 
-                Debug.Log($"¡Habilidad ID {idQueOtorga} recogida!");
-
-                // 4. Destruimos el objeto recolectable del piso
+                Debug.Log($"¡Habilidad {habilidadQueOtorga.nombreHabilidad} recogida!");
                 Destroy(gameObject);
+            }
+            else if (habilidadQueOtorga == null)
+            {
+                Debug.LogWarning("Este ítem no tiene ninguna habilidad asignada en el Inspector.");
             }
         }
     }

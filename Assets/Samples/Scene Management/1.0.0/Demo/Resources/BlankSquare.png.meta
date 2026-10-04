@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f72b9b0ec8f92e4448be1cb3c91e1189
+guid: 5050f4b7ce4405d4e89dcc9ffbae898e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7443900443908710086
-    second: treasure-chest-closed_0
+      213: 6385790085498839582
+    second: BlankSquare_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: treasure-chest-closed_0
+      name: BlankSquare_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 350
-        height: 278
+        width: 500
+        height: 500
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6ce1d86a30c0e4760800000000000000
-      internalID: 7443900443908710086
+      spriteID: e12ae58df32ee9850800000000000000
+      internalID: 6385790085498839582
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      treasure-chest-closed_0: 7443900443908710086
+      BlankSquare_0: 6385790085498839582
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -4,35 +4,54 @@ using TMPro;
 
 public class HUDManager : MonoBehaviour
 {
-    [Header("Referencias del Jugador")]
     public PlayerShoot playerShoot;
     public HabilidadesJugador habilidadesJugador;
 
-    [Header("UI de Armas")]
     public Image iconoArmaActual;
     public TextMeshProUGUI textoArmaActual;
-    public Sprite iconoArmaVacio; 
-    [Header("UI de Habilidades")]
+    public Sprite iconoArmaVacio;
+
     public Image iconoHabilidadActual;
     public TextMeshProUGUI textoHabilidadActual;
     public TextMeshProUGUI textoCantidadPociones;
 
-    [Header("Sprites / Iconos para las Habilidades (IDs 1 al 9)")]
-    public Sprite iconoDashFisico;
-    public Sprite iconoDashSuave;
-    public Sprite iconoPocionConsumible;
-    public Sprite iconoPocionCooldown;
-    public Sprite iconoIntercambioArmas;
-    public Sprite iconoMelee;
-    public Sprite iconoEscudoArea;
-    public Sprite iconoBuffDaño;
-    public Sprite iconoBuffVelocidad;
+    [System.Serializable]
+    public struct DatosHabilidad
+    {
+        public int id;
+        public string nombre;
+        public Sprite icono;
+    }
+
     public Sprite iconoVacio;
+    [SerializeField] private DatosHabilidad[] catalogoHabilidades;
+
+    private System.Collections.Generic.Dictionary<int, DatosHabilidad> diccionarioHabilidades;
+
+    void Awake()
+    {
+        InicializarDiccionarioHabilidades();
+    }
 
     void Update()
     {
         ActualizarHUDArmas();
         ActualizarHUDHabilidades();
+    }
+
+    private void InicializarDiccionarioHabilidades()
+    {
+        diccionarioHabilidades = new System.Collections.Generic.Dictionary<int, DatosHabilidad>();
+        if (catalogoHabilidades != null)
+        {
+            foreach (var habilidad in catalogoHabilidades)
+            {
+                if (!diccionarioHabilidades.ContainsKey(habilidad.id))
+                {
+                    diccionarioHabilidades.Add(habilidad.id, habilidad);
+                }
+            }
+        }
     }
 
     private void ActualizarHUDArmas()
@@ -50,17 +69,8 @@ public class HUDManager : MonoBehaviour
 
                 if (iconoArmaActual != null)
                 {
-                    iconoArmaActual.enabled = true; // Aseguramos que la imagen esté encendida
-
-                    if (arma.weaponIcon != null)
-                    {
-                        iconoArmaActual.sprite = arma.weaponIcon;
-                    }
-                    else
-                    {
-                        // Si el arma existe pero no tiene icono asignado, mostramos el vacío
-                        iconoArmaActual.sprite = iconoArmaVacio;
-                    }
+                    iconoArmaActual.enabled = true;
+                    iconoArmaActual.sprite = arma.weaponIcon != null ? arma.weaponIcon : iconoArmaVacio;
                 }
             }
             else
@@ -69,8 +79,8 @@ public class HUDManager : MonoBehaviour
 
                 if (iconoArmaActual != null)
                 {
-                    iconoArmaActual.enabled = true; // Aseguramos que se muestre el recuadro
-                    iconoArmaActual.sprite = iconoArmaVacio; // Asignamos el sprite vacío si no hay arma
+                    iconoArmaActual.enabled = true;
+                    iconoArmaActual.sprite = iconoArmaVacio;
                 }
             }
         }
@@ -80,21 +90,29 @@ public class HUDManager : MonoBehaviour
     {
         if (habilidadesJugador != null)
         {
-            int id = habilidadesJugador.idHabilidadEquipada;
+            int idConvertido = 0; // 0 significa Vacío
+
+            // --- NUEVO: Buscamos qué ID de HUD corresponde leyendo la lista ---
+            if (habilidadesJugador.habilidadEquipada != null && habilidadesJugador.listaDeHabilidades != null)
+            {
+                for (int i = 0; i < habilidadesJugador.listaDeHabilidades.Length; i++)
+                {
+                    if (habilidadesJugador.listaDeHabilidades[i] == habilidadesJugador.habilidadEquipada)
+                    {
+                        // Le sumamos 1 porque la lista en Unity empieza en 0, pero tus IDs empiezan en 1
+                        idConvertido = i + 1;
+                        break;
+                    }
+                }
+            }
+
             string nombreHabilidad = "";
             Sprite spriteSeleccionado = iconoVacio;
 
-            switch (id)
+            if (diccionarioHabilidades != null && diccionarioHabilidades.TryGetValue(idConvertido, out DatosHabilidad datos))
             {
-                case 1: nombreHabilidad = "Dash Físico"; spriteSeleccionado = iconoDashFisico; break;
-                case 2: nombreHabilidad = "Dash Suave"; spriteSeleccionado = iconoDashSuave; break;
-                case 3: nombreHabilidad = "Poción Consumible"; spriteSeleccionado = iconoPocionConsumible; break;
-                case 4: nombreHabilidad = "Poción Cooldown"; spriteSeleccionado = iconoPocionCooldown; break;
-                case 5: nombreHabilidad = "Intercambio Armas"; spriteSeleccionado = iconoIntercambioArmas; break;
-                case 6: nombreHabilidad = "Melee"; spriteSeleccionado = iconoMelee; break;
-                case 7: nombreHabilidad = "Escudo Área"; spriteSeleccionado = iconoEscudoArea; break;
-                case 8: nombreHabilidad = "Buff Daño"; spriteSeleccionado = iconoBuffDaño; break;
-                case 9: nombreHabilidad = "Buff Velocidad"; spriteSeleccionado = iconoBuffVelocidad; break;
+                nombreHabilidad = datos.nombre;
+                spriteSeleccionado = datos.icono != null ? datos.icono : iconoVacio;
             }
 
             if (textoHabilidadActual != null)
@@ -110,7 +128,8 @@ public class HUDManager : MonoBehaviour
 
             if (textoCantidadPociones != null)
             {
-                if (id == 3)
+                // Si el ID convertido es 3 (Poción)
+                if (idConvertido == 3)
                 {
                     textoCantidadPociones.gameObject.SetActive(true);
                     textoCantidadPociones.text = "Pociones: " + habilidadesJugador.cantidadPociones;

@@ -46,6 +46,10 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "1741fb29-4315-47be-8e06-eef34aa97911",
+
+                    "name": "Dialogue",
+                    "type": "Button",
+                    "id": "c42f2a44-f351-46c8-8d86-089aa607ab9d",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -242,12 +246,21 @@
                 },
                 {
                     "name": "",
+
                     "id": "d83f554e-9295-4b03-b04d-3f3dafec02f2",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
+
+                    "id": "e09dfaeb-f2f9-4682-baa7-107f36999175",
+                    "path": "<XInputController>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Dialogue",
+
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -259,6 +272,13 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
+
+                    "id": "66113151-104b-46c4-91cc-bc1a285c32b9",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Dialogue",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
