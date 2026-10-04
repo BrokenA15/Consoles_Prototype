@@ -5387,16 +5387,35 @@ MonoBehaviour:
   iconoHabilidadActual: {fileID: 1353103471}
   textoHabilidadActual: {fileID: 314008257}
   textoCantidadPociones: {fileID: 424370976}
-  iconoDashFisico: {fileID: 8702868647273416990, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  iconoDashSuave: {fileID: -566532717160118434, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  iconoPocionConsumible: {fileID: -4807817696393583804, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  iconoPocionCooldown: {fileID: -5951943993570846859, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  iconoIntercambioArmas: {fileID: -7631550148216096135, guid: 76adac83b7da48b4da2bcdbd2545027b, type: 3}
-  iconoMelee: {fileID: -3115488082895478012, guid: 76adac83b7da48b4da2bcdbd2545027b, type: 3}
-  iconoEscudoArea: {fileID: -4919685115915003777, guid: 76adac83b7da48b4da2bcdbd2545027b, type: 3}
-  "iconoBuffDa\xF1o": {fileID: -1666214963285175400, guid: 76adac83b7da48b4da2bcdbd2545027b, type: 3}
-  iconoBuffVelocidad: {fileID: 6633912632109107967, guid: 76adac83b7da48b4da2bcdbd2545027b, type: 3}
   iconoVacio: {fileID: 8495331014579164906, guid: 2994a87ed8831fc40ae3f3aa036276eb, type: 3}
+  catalogoHabilidades:
+  - id: 1
+    nombre: Dash
+    icono: {fileID: 2928272834457018572, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 2
+    nombre: Smoke Bomb
+    icono: {fileID: -3714948485220532510, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 3
+    nombre: Potion
+    icono: {fileID: -8613987352776372446, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 4
+    nombre: Potion Recharge
+    icono: {fileID: -5951943993570846859, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 5
+    nombre: Double Weapon
+    icono: {fileID: 6169655921154393691, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 6
+    nombre: Clean Sword
+    icono: {fileID: -8311662566895235786, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 7
+    nombre: Area Shield
+    icono: {fileID: -5303993267175664884, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 8
+    nombre: Damage Boost
+    icono: {fileID: 1144501957884923675, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  - id: 9
+    nombre: More Speed
+    icono: {fileID: -566532717160118434, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
 --- !u!1 &1488627880
 GameObject:
   m_ObjectHideFlags: 0
