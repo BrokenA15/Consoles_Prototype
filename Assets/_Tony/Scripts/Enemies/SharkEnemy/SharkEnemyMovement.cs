@@ -1,4 +1,3 @@
-using Unity.Mathematics;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -33,8 +32,7 @@ public class SharkEnemyMovement : MonoBehaviour
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
             if (playerObj != null)
             {
-                player =
-                    playerObj.transform;
+                player = playerObj.transform;
             }
         }
         
@@ -43,27 +41,29 @@ public class SharkEnemyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            return;
+        }
+        
         if (player == null)
             return;
         
         Vector2 currentPosition = rb.position;
-        
         Vector2 toPlayer = (Vector2)player.position - currentPosition;
         
         if (toPlayer.sqrMagnitude <= 0.01f)
             return;
         
         Vector2 forward = toPlayer.normalized;
-        
         Vector2 perpendicular = new Vector2(-forward.y, forward.x);
         waveTime += Time.fixedDeltaTime * waveFrequency;
-
         float waveOffset = Mathf.Sin(waveTime) * waveAmplitude;
 
         Vector2 movementDirection = forward + perpendicular * waveOffset;
-
         movementDirection = movementDirection.normalized;
-
         Vector2 newPosition = currentPosition + movementDirection * movementSpeed * Time.fixedDeltaTime;
 
         rb.MovePosition(newPosition);

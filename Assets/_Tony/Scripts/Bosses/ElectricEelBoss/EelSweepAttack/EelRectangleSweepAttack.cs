@@ -60,20 +60,14 @@ public class EelRectangleSweepAttack : EelAttackData
         Quaternion warningRotation = GetRandomRotation();
 
         GameObject currentWarning =
-            Instantiate(
-                rectangleWarningPrefab,
-                warningPosition,
-                warningRotation
-            );
+            Instantiate(rectangleWarningPrefab, warningPosition, warningRotation);
 
         SetRectangleLength(currentWarning, rectangleLength);
 
         for (int i = 0; i < repetitionCount; i++)
         {
            
-            yield return new WaitForSeconds(
-                warningDuration
-            );
+            yield return PauseUtility.WaitForSecondsPausable(warningDuration);
 
           
             if (currentWarning != null)
@@ -82,16 +76,9 @@ public class EelRectangleSweepAttack : EelAttackData
             }
 
             GameObject rectangleHitbox =
-                Instantiate(
-                    rectangleHitboxPrefab,
-                    warningPosition,
-                    warningRotation
-                );
+                Instantiate(rectangleHitboxPrefab, warningPosition, warningRotation);
 
-            SetRectangleLength(
-                rectangleHitbox,
-                rectangleLength
-            );
+            SetRectangleLength(rectangleHitbox, rectangleLength);
 
             if (i < repetitionCount - 1)
             {
@@ -106,20 +93,12 @@ public class EelRectangleSweepAttack : EelAttackData
 
                 warningRotation = GetRandomRotation();
 
-                currentWarning =
-                    Instantiate(
-                        rectangleWarningPrefab,
-                        warningPosition,
-                        warningRotation
-                    );
+                currentWarning = Instantiate(rectangleWarningPrefab, warningPosition, warningRotation);
 
-                SetRectangleLength(
-                    currentWarning,
-                    rectangleLength
-                );
+                SetRectangleLength(currentWarning, rectangleLength);
             }
             
-            yield return new WaitForSeconds(hitboxDuration);
+            yield return PauseUtility.WaitForSecondsPausable(hitboxDuration);
 
             if (rectangleHitbox != null)
             {
@@ -133,15 +112,11 @@ public class EelRectangleSweepAttack : EelAttackData
         }
     }
 
-    private float GetWarningDuration(
-        EelAttackController controller
-    )
+    private float GetWarningDuration(EelAttackController controller)
     {
-        EelBossHealth.BossPhase currentPhase =
-            controller.BossHealth.CurrentPhase;
+        EelBossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
 
-        if (currentPhase ==
-            EelBossHealth.BossPhase.Phase1)
+        if (currentPhase == EelBossHealth.BossPhase.Phase1)
         {
             return warningDuration1;
         }
@@ -153,8 +128,7 @@ public class EelRectangleSweepAttack : EelAttackData
     {
         EelBossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
 
-        if (currentPhase ==
-            EelBossHealth.BossPhase.Phase1)
+        if (currentPhase == EelBossHealth.BossPhase.Phase1)
         {
             return phase1Repetitions;
         }
@@ -181,11 +155,6 @@ public class EelRectangleSweepAttack : EelAttackData
         float scaleMultiplier = targetLength / rectangleBaseLength;
 
         rectangleTransform.localScale =
-            new Vector3(
-                currentScale.x *
-                scaleMultiplier,
-                currentScale.y,
-                currentScale.z
-            );
+            new Vector3(currentScale.x * scaleMultiplier, currentScale.y, currentScale.z);
     }
 }

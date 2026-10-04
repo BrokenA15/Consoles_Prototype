@@ -700,6 +700,67 @@ MonoBehaviour:
   player: {fileID: 81490842}
   offset: {x: 0, y: 0, z: -10}
   smoothSpeed: 5
+--- !u!1001 &252893880
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: pauseAction
+      value: 
+      objectReference: {fileID: 837023232}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.51496
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.68811
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934175134280102327, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: m_Name
+      value: PauseManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
 --- !u!114 &265457728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1485,7 +1546,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
   - {fileID: 11400000, guid: 52ca2190c4637284e8e6a42e1889cee7, type: 2}
   - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
-  - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
+  - {fileID: 11400000, guid: a3d051631c06cb34c9b1ab847d770adf, type: 2}
   attackInterval: 1
   trailPatterns:
   - {fileID: 1595450755}
@@ -1650,6 +1711,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkTrailPoint
   gizmoSize: 0
+--- !u!114 &837023232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Pause
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: 1741fb29-4315-47be-8e06-eef34aa97911
 --- !u!1 &859175336
 GameObject:
   m_ObjectHideFlags: 0
@@ -4669,3 +4744,4 @@ SceneRoots:
   - {fileID: 2005847962}
   - {fileID: 1079441860}
   - {fileID: 1982761755}
+  - {fileID: 252893880}

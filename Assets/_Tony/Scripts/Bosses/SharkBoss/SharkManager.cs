@@ -19,36 +19,33 @@ public class SharkManager : MonoBehaviour
     {
         if (bossHealth == null)
         {
-            bossHealth =
-                GetComponent<BossHealth>();
+            bossHealth = GetComponent<BossHealth>();
         }
 
         if (sharkAttackController == null)
         {
-            sharkAttackController =
-                GetComponent<SharkAttackController>();
+            sharkAttackController = GetComponent<SharkAttackController>();
         }
 
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
         {
-            player =
-                playerObject.transform;
+            player = playerObject.transform;
         }
 
         if (wallClose != null)
         {
-            wallClose.SetBool(
-                "OpenArena",
-                false
-            );
+            wallClose.SetBool("OpenArena", false);
         }
     }
 
     private void Update()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+        {
+            return;
+        }
         if (bossHealth == null)
             return;
 

@@ -41,29 +41,20 @@ public class EelElectricBurstAttack : EelAttackData
 
     public override IEnumerator Execute(EelAttackController controller)
     {
-        IReadOnlyList<Transform> warningPatterns =
-            controller.ElectricWarningPatterns;
+        IReadOnlyList<Transform> warningPatterns = controller.ElectricWarningPatterns;
 
         if (warningPatterns.Count == 0)
         {
             yield break;
         }
 
-        Transform selectedPattern =
-            warningPatterns[
-                Random.Range(
-                    0,
-                    warningPatterns.Count
-                )
-            ];
+        Transform selectedPattern = warningPatterns[Random.Range(0, warningPatterns.Count)];
 
         if (selectedPattern == null)
             yield break;
 
         EelElectricWarning[] warningAreas =
-            selectedPattern.GetComponentsInChildren<EelElectricWarning>(
-                true
-            );
+            selectedPattern.GetComponentsInChildren<EelElectricWarning>(true);
 
         if (warningAreas.Length < 2)
         {
@@ -71,7 +62,6 @@ public class EelElectricBurstAttack : EelAttackData
         }
 
         int firstIndex = Random.Range(0, warningAreas.Length);
-
         int secondIndex;
 
         do
@@ -80,30 +70,22 @@ public class EelElectricBurstAttack : EelAttackData
         }
         while (secondIndex == firstIndex);
 
-        EelElectricWarning firstWarningArea =
-            warningAreas[firstIndex];
+        EelElectricWarning firstWarningArea = warningAreas[firstIndex];
+        EelElectricWarning secondWarningArea = warningAreas[secondIndex];
 
-        EelElectricWarning secondWarningArea =
-            warningAreas[secondIndex];
-
-        if (firstWarningArea == null ||
-            secondWarningArea == null)
+        if (firstWarningArea == null || secondWarningArea == null)
         {
             yield break;
         }
 
-        Transform firstPoint =
-            firstWarningArea.transform;
-
-        Transform secondPoint =
-            secondWarningArea.transform;
+        Transform firstPoint = firstWarningArea.transform;
+        Transform secondPoint = secondWarningArea.transform;
         
         firstWarningArea.ShowWarning();
         secondWarningArea.ShowWarning();
 
-        yield return new WaitForSeconds(
-            pointWarningDuration
-        );
+        yield return PauseUtility.WaitForSecondsPausable(pointWarningDuration);
+        
         firstWarningArea.ActivateDamage();
         secondWarningArea.ActivateDamage();
 
@@ -122,19 +104,17 @@ public class EelElectricBurstAttack : EelAttackData
         
          float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-         yield return new WaitForSeconds(1f);
-          GameObject rectangleWarning = Instantiate(rectangleWarningPrefab, 
-              center, Quaternion.Euler(
-                  0f,
-                  0f,
-                  angle));
+         yield return PauseUtility.WaitForSecondsPausable(1f);
          
-          SetRectangleLength(rectangleWarning, distance);
+         GameObject rectangleWarning = Instantiate(rectangleWarningPrefab, 
+              center, Quaternion.Euler(0f, 0f, angle));
          
-          yield return new WaitForSeconds(rectangleWarningDuration);
-          firstWarningArea.Hide();
-          secondWarningArea.Hide();
-          
+         SetRectangleLength(rectangleWarning, distance);
+         
+         yield return PauseUtility.WaitForSecondsPausable(rectangleWarningDuration);
+         
+         firstWarningArea.Hide();
+         secondWarningArea.Hide();
          
           if (rectangleWarning != null)
           {
@@ -143,21 +123,11 @@ public class EelElectricBurstAttack : EelAttackData
           
           GameObject rectangleHitbox =
               Instantiate(
-                  rectangleHitboxPrefab,
-                  center,
-                  Quaternion.Euler(
-                      0f,
-                      0f,
-                      angle
-                  )
-              );
+                  rectangleHitboxPrefab, center, Quaternion.Euler(0f, 0f, angle));
           
-          SetRectangleLength(
-              rectangleHitbox,
-              distance
-          );
+          SetRectangleLength(rectangleHitbox, distance);
 
-          yield return new WaitForSeconds(1f);
+          yield return PauseUtility.WaitForSecondsPausable(1f);
 
           if (rectangleHitbox != null)
           {
@@ -182,16 +152,10 @@ public class EelElectricBurstAttack : EelAttackData
         float scaleMultiplier = targetLength / rectangleBaseLength;
 
         rectangleTransform.localScale = new Vector3(
-                currentScale.x *
-                scaleMultiplier,
-                currentScale.y,
-                currentScale.z
-            );
+                currentScale.x * scaleMultiplier, currentScale.y, currentScale.z);
     }
     
-    private float GetCircleDuration(
-        EelAttackController controller
-    )
+    private float GetCircleDuration(EelAttackController controller)
     {
         EelBossHealth.BossPhase currentPhase =
             controller.BossHealth.CurrentPhase;
@@ -219,11 +183,8 @@ public class EelElectricBurstAttack : EelAttackData
         while (elapsedTime < circleDuration)
         {
             elapsedTime += Time.deltaTime;
-
             float progress = Mathf.Clamp01(elapsedTime / circleDuration);
-
             float currentScale = Mathf.Lerp(circleStartScale, circleEndScale, progress);
-
             circleTransform.localScale = Vector3.one * currentScale;
 
             yield return null;

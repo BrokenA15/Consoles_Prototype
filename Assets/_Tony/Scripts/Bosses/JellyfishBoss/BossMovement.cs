@@ -55,6 +55,11 @@ public class BossMovement : MonoBehaviour
         if (!movementEnabled)
             return;
 
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+        {
+            rb.linearVelocity =  Vector2.zero;
+            return;
+        }
         MoveBetweenPoints();
     }
 
@@ -77,8 +82,7 @@ public class BossMovement : MonoBehaviour
             rb.position,
             targetPosition
         );
-
-        // Llegamos al punto
+        
         if (distance <= pointReachDistance)
         {
             rb.MovePosition(targetPosition);
@@ -119,22 +123,16 @@ public class BossMovement : MonoBehaviour
             currentMovementPoint = null;
             return;
         }
-
-        // Evitar elegir el mismo punto anterior
+        
         if (validPoints.Count == 1)
         {
             currentMovementPoint = validPoints[0];
             return;
         }
-
         Transform newPoint;
-
         do
         {
-            newPoint =
-                validPoints[
-                    Random.Range(0, validPoints.Count)
-                ];
+            newPoint = validPoints[Random.Range(0, validPoints.Count)];
 
         } while (newPoint == currentMovementPoint);
 
@@ -159,22 +157,17 @@ public class BossMovement : MonoBehaviour
     {
         Vector2 position = rb.position;
 
-        bool nearLeft =
-            position.x <= arenaMinBounds.x + borderMargin;
+        bool nearLeft = position.x <= arenaMinBounds.x + borderMargin;
 
-        bool nearRight =
-            position.x >= arenaMaxBounds.x - borderMargin;
+        bool nearRight = position.x >= arenaMaxBounds.x - borderMargin;
 
-        bool nearBottom =
-            position.y <= arenaMinBounds.y + borderMargin;
+        bool nearBottom = position.y <= arenaMinBounds.y + borderMargin;
 
-        bool nearTop =
-            position.y >= arenaMaxBounds.y - borderMargin;
+        bool nearTop = position.y >= arenaMaxBounds.y - borderMargin;
 
         if (nearLeft && nearBottom)
         {
-            if (Mathf.Abs(desiredDirection.x) >
-                Mathf.Abs(desiredDirection.y))
+            if (Mathf.Abs(desiredDirection.x) > Mathf.Abs(desiredDirection.y))
             {
                 return Vector2.up;
             }
@@ -184,8 +177,7 @@ public class BossMovement : MonoBehaviour
 
         if (nearLeft && nearTop)
         {
-            if (Mathf.Abs(desiredDirection.x) >
-                Mathf.Abs(desiredDirection.y))
+            if (Mathf.Abs(desiredDirection.x) > Mathf.Abs(desiredDirection.y))
             {
                 return Vector2.down;
             }
@@ -195,8 +187,7 @@ public class BossMovement : MonoBehaviour
 
         if (nearRight && nearBottom)
         {
-            if (Mathf.Abs(desiredDirection.x) >
-                Mathf.Abs(desiredDirection.y))
+            if (Mathf.Abs(desiredDirection.x) > Mathf.Abs(desiredDirection.y))
             {
                 return Vector2.up;
             }
@@ -206,8 +197,7 @@ public class BossMovement : MonoBehaviour
 
         if (nearRight && nearTop)
         {
-            if (Mathf.Abs(desiredDirection.x) >
-                Mathf.Abs(desiredDirection.y))
+            if (Mathf.Abs(desiredDirection.x) > Mathf.Abs(desiredDirection.y))
             {
                 return Vector2.down;
             }
@@ -217,34 +207,22 @@ public class BossMovement : MonoBehaviour
 
         if (nearLeft && desiredDirection.x < 0f)
         {
-            return new Vector2(
-                0f,
-                desiredDirection.y
-            ).normalized;
+            return new Vector2(0f, desiredDirection.y).normalized;
         }
 
         if (nearRight && desiredDirection.x > 0f)
         {
-            return new Vector2(
-                0f,
-                desiredDirection.y
-            ).normalized;
+            return new Vector2(0f, desiredDirection.y).normalized;
         }
 
         if (nearBottom && desiredDirection.y < 0f)
         {
-            return new Vector2(
-                desiredDirection.x,
-                0f
-            ).normalized;
+            return new Vector2(desiredDirection.x, 0f).normalized;
         }
 
         if (nearTop && desiredDirection.y > 0f)
         {
-            return new Vector2(
-                desiredDirection.x,
-                0f
-            ).normalized;
+            return new Vector2(desiredDirection.x, 0f).normalized;
         }
 
         return desiredDirection;
@@ -259,31 +237,18 @@ public class BossMovement : MonoBehaviour
             speed *= attackMovementSpeedMultiplier;
         }
 
-        Vector2 targetPosition =
-            rb.position +
-            direction *
-            speed *
-            Time.fixedDeltaTime;
+        Vector2 targetPosition = rb.position + direction * speed * Time.fixedDeltaTime;
 
-        targetPosition =
-            ClampToArena(targetPosition);
+        targetPosition = ClampToArena(targetPosition);
 
         rb.MovePosition(targetPosition);
     }
 
     private Vector2 ClampToArena(Vector2 position)
     {
-        position.x = Mathf.Clamp(
-            position.x,
-            arenaMinBounds.x,
-            arenaMaxBounds.x
-        );
+        position.x = Mathf.Clamp(position.x, arenaMinBounds.x, arenaMaxBounds.x);
 
-        position.y = Mathf.Clamp(
-            position.y,
-            arenaMinBounds.y,
-            arenaMaxBounds.y
-        );
+        position.y = Mathf.Clamp(position.y, arenaMinBounds.y, arenaMaxBounds.y);
 
         return position;
     }

@@ -41,6 +41,12 @@ public class SharkAttackController : MonoBehaviour
     public SharkTrailBloodPool SharkTrailBloodPool =>
         sharkTrailBloodPool;
 
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null &&
+               PauseManager.Instance.IsPaused;
+    }
+    
     private void Start()
     {
         playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
@@ -65,6 +71,9 @@ public class SharkAttackController : MonoBehaviour
 
     private void StartNextAttack()
     {
+        if (IsPaused())
+            return;
+        
         if (!canAttack || isAttacking)
             return;
 
@@ -88,9 +97,7 @@ public class SharkAttackController : MonoBehaviour
 
     private IEnumerator ExecuteAttack(SharkAttack attack)
     {
-        yield return StartCoroutine(
-            attack.Execute()
-        );
+        yield return StartCoroutine(attack.Execute());
 
         isAttacking = false;
 
@@ -99,11 +106,17 @@ public class SharkAttackController : MonoBehaviour
 
         if (attackInterval > 0f)
         {
-            yield return new WaitForSeconds(
-                attackInterval
-            );
+            yield return PauseUtility.WaitForSecondsPausable(attackInterval);
         }
 
+        if (IsPaused())
+        {
+            yield return null;
+        }
+        
+        if (!canAttack)
+            yield break;
+        
         StartNextAttack();
     }
     

@@ -27,7 +27,7 @@ public class Bullet : MonoBehaviour
     private Vector2 direction; 
     private float speed;
     private float originalSpeed;
-   
+    private float remainingLifetime;
    
     private BulletPool pool;
     private float deathTime;
@@ -62,8 +62,7 @@ public class Bullet : MonoBehaviour
         this.lifetime = lifetime;
         this.damage = damage;
 
-        deathTime = Time.time + lifetime;
-        slowDownStartTime = deathTime - slowDownDuration;
+        remainingLifetime = lifetime;
 
         currentHits = 0;
 
@@ -94,8 +93,7 @@ public class Bullet : MonoBehaviour
         this.damage = damage;
         
 
-        deathTime = Time.time + lifetime;
-        slowDownStartTime = deathTime - slowDownDuration;
+        remainingLifetime = lifetime;
 
         currentHits = 0;
 
@@ -153,6 +151,13 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+        {
+            return;
+        }
+
+        remainingLifetime -= Time.deltaTime;
+        
         UpdateSpeed();
         foreach (BulletBehavior behavior in activeBehaviors)
         {
@@ -163,7 +168,7 @@ public class Bullet : MonoBehaviour
 
         UpdateWave();
         
-        if (Time.time >= deathTime)
+        if (remainingLifetime <= 0f)
         {
             ReturnToPool();
         }
@@ -201,21 +206,22 @@ public class Bullet : MonoBehaviour
 
     private void UpdateSpeed()
     {
-        if (Time.time < slowDownStartTime)
+        if (slowDownDuration <= 0f)
             return;
 
-        float elapsed = Time.time - slowDownStartTime;
+        if (remainingLifetime > slowDownDuration)
+        {
+            return;
+        }
+
+        float elapsed = slowDownDuration - remainingLifetime;
 
         float progress = elapsed / slowDownDuration;
         progress = Mathf.Clamp01(progress);
 
         float targetSpeed = originalSpeed * finalSpeedMultiplier;
 
-        speed = Mathf.Lerp(
-            originalSpeed,
-            targetSpeed,
-            progress
-        );
+        speed = Mathf.Lerp(originalSpeed, targetSpeed, progress);
     }
     
     public void ApplyBehavior(BulletBehaviorData data)

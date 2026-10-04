@@ -19,8 +19,7 @@ public class MovimientoJugador : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 direccionMovimiento;
     public Vector2 DireccionActual => direccionMovimiento;
-
-    // CORREGIDO: Declarado como HabilidadesJugador sin el 2
+    
     private HabilidadesJugador habilidades;
 
     private Coroutine knockbackCoroutine;
@@ -59,6 +58,10 @@ public class MovimientoJugador : MonoBehaviour
 
     void Update()
     {
+        if (IsPaused())
+        {
+            return;
+        }
         if (accionMover != null && accionMover.action != null)
         {
             direccionMovimiento = accionMover.action.ReadValue<Vector2>();
@@ -67,6 +70,11 @@ public class MovimientoJugador : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (IsPaused())
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         if (puedeMoverse && rb != null)
         {
             rb.linearVelocity = direccionMovimiento * velocidadBase;
@@ -93,6 +101,14 @@ public class MovimientoJugador : MonoBehaviour
 
         while (elapsed < duration)
         {
+            if (IsPaused())
+            {
+                rb.linearVelocity = Vector2.zero;
+
+                yield return new WaitForFixedUpdate();
+                continue;
+            }
+            
             elapsed += Time.fixedDeltaTime;
 
             rb.linearVelocity = Vector2.Lerp(
@@ -111,9 +127,16 @@ public class MovimientoJugador : MonoBehaviour
 
     private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
+        if (IsPaused())
+            return;
         if (habilidades != null)
         {
             habilidades.UsarHabilidad();
         }
+    }
+    
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
     }
 }

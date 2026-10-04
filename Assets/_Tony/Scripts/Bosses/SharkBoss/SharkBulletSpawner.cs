@@ -48,45 +48,28 @@ public class SharkBulletSpawner : MonoBehaviour
     [SerializeField] private float screamDamage = 10f;
 
     public IEnumerator SpawnChargeTrail(
-        Vector2 startPosition,
-        Vector2 endPosition,
-        float chargeSpeed
-    )
+        Vector2 startPosition, Vector2 endPosition, float chargeSpeed)
     {
         if (bulletPool == null)
             yield break;
 
-        Vector2 direction =
-            (endPosition - startPosition).normalized;
+        Vector2 direction = (endPosition - startPosition).normalized;
 
-        float distance =
-            Vector2.Distance(
-                startPosition,
-                endPosition
-            );
+        float distance = Vector2.Distance(startPosition, endPosition);
 
         float traveledDistance = 0f;
 
         while (traveledDistance <= distance)
         {
-            Vector2 spawnPosition =
-                startPosition +
-                direction * traveledDistance;
+            Vector2 spawnPosition = startPosition + direction * traveledDistance;
 
-            SpawnChargeRow(
-                spawnPosition,
-                direction
-            );
+            SpawnChargeRow(spawnPosition, direction);
 
             traveledDistance += spawnSpacing;
             
-            float waitTime =
-                spawnSpacing /
-                Mathf.Max(chargeSpeed, 0.01f);
+            float waitTime = spawnSpacing / Mathf.Max(chargeSpeed, 0.01f);
 
-            yield return new WaitForSeconds(
-                waitTime
-            );
+            yield return PauseUtility.WaitForSecondsPausable(waitTime);
         }
     }
 

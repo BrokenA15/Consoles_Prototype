@@ -55,7 +55,7 @@ public class HabilidadesJugador : MonoBehaviour
     public float multiplicadorDaño = 1.5f;
     public float duracionBuffDaño = 5f;
     public float tiempoRecargaBuffDaño = 10f;
-    [HideInInspector] public float multiplicadorDañoActual = 1f;
+    [HideInInspector] public float multiplicadorDanoActual = 1f;
 
     [Header("ID 9 - Bonus de Velocidad")]
     public float multiplicadorVelocidad = 2f;
@@ -295,9 +295,9 @@ public class HabilidadesJugador : MonoBehaviour
     private IEnumerator RutinaAumentoDaño()
     {
         enRecarga = true;
-        multiplicadorDañoActual = multiplicadorDaño;
+        multiplicadorDanoActual = multiplicadorDaño;
         yield return new WaitForSeconds(duracionBuffDaño);
-        multiplicadorDañoActual = 1f;
+        multiplicadorDanoActual = 1f;
         yield return new WaitForSeconds(tiempoRecargaBuffDaño);
         enRecarga = false;
     }

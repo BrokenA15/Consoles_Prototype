@@ -39,7 +39,14 @@ public class EelAttackController : MonoBehaviour
 
     private void Start()
     {
-        GameObject playerTransform = GameObject.FindGameObjectWithTag("Player");
+        if (playerTransform == null)
+        {
+            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+            if (playerObject != null)
+            {
+                playerTransform = playerObject.transform;
+            }
+        }
     }
     
     public void StartAttacking()
@@ -48,9 +55,7 @@ public class EelAttackController : MonoBehaviour
             return;
 
         combatActive = true;
-
         attackCoroutine = StartCoroutine(AttackRoutine());
-
         StartPassiveBulletBurst();
     }
 
@@ -61,12 +66,10 @@ public class EelAttackController : MonoBehaviour
         if (attackCoroutine != null)
         {
             StopCoroutine(attackCoroutine);
-
             attackCoroutine = null;
         }
 
         StopPassiveBulletBurst();
-
         IsAttacking = false;
     }
     
@@ -74,9 +77,7 @@ public class EelAttackController : MonoBehaviour
     {
         if (initialAttackCooldown > 0f)
         {
-            yield return new WaitForSeconds(
-                initialAttackCooldown
-            );
+            yield return PauseUtility.WaitForSecondsPausable(initialAttackCooldown);
         }
 
         while (combatActive)
@@ -100,7 +101,7 @@ public class EelAttackController : MonoBehaviour
                         
             if (attackCooldown > 0f)
             {
-                yield return new WaitForSeconds(attackCooldown);
+                yield return PauseUtility.WaitForSecondsPausable(attackCooldown);
             }
         }
     }
@@ -117,15 +118,12 @@ public class EelAttackController : MonoBehaviour
             if (attack == null)
                 continue;
             
-            if (attack == lastAttack &&
-                consecutiveAttackCount >= 2)
+            if (attack == lastAttack && consecutiveAttackCount >= 2)
             {
                 continue;
             }
-
             totalWeight += Mathf.Max(0f, attack.Weight);
         }
-
         if (totalWeight <= 0f)
             return null;
 
@@ -136,8 +134,7 @@ public class EelAttackController : MonoBehaviour
             if (attack == null)
                 continue;
 
-            if (attack == lastAttack &&
-                consecutiveAttackCount >= 2)
+            if (attack == lastAttack && consecutiveAttackCount >= 2)
             {
                 continue;
             }

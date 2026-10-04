@@ -63,11 +63,16 @@ public class PlayerShoot : MonoBehaviour
             bulletPool.SetWeapon(currentWeapon);
         }
 
-        habilidades = GetComponent<HabilidadesJugador>(); //[cite: 9]
+        habilidades = GetComponent<HabilidadesJugador>();
     }
 
     private void Update()
     {
+        if (IsPaused())
+        {
+            return;
+        }
+        
         UpdateAim();
 
         if (isShooting)
@@ -82,7 +87,8 @@ public class PlayerShoot : MonoBehaviour
 
         if (Gamepad.current != null)
         {
-            Vector2 stickInput = aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
+            Vector2 stickInput = 
+                aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
 
             if (stickInput.sqrMagnitude > 0.01f)
             {
@@ -127,6 +133,9 @@ public class PlayerShoot : MonoBehaviour
 
     private void OnShootStarted(InputAction.CallbackContext ctx)
     {
+        if (IsPaused())
+            return;
+        
         isShooting = true;
         Shoot();
     }
@@ -138,6 +147,9 @@ public class PlayerShoot : MonoBehaviour
 
     private void Shoot()
     {
+        if (IsPaused())
+            return;
+        
         if (currentWeapon == null || bulletPool == null)
             return;
 
@@ -229,11 +241,18 @@ public class PlayerShoot : MonoBehaviour
 
         for (int i = 0; i < burstCount; i++)
         {
+            if (IsPaused())
+            {
+                yield return null;
+                i--;
+                continue;
+            }
+            
             ShootBurstShot(pattern);
 
             if (i < burstCount - 1)
             {
-                yield return new WaitForSeconds(pattern.burstDelay);
+                yield return PauseUtility.WaitForSecondsPausable(pattern.burstDelay);
             }
         }
 
@@ -242,6 +261,9 @@ public class PlayerShoot : MonoBehaviour
 
     private void ShootBurstShot(ShootPattern pattern)
     {
+        if (IsPaused())
+            return;
+        
         Vector2 baseDirection = aimDirection;
         int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
@@ -282,6 +304,9 @@ public class PlayerShoot : MonoBehaviour
 
     private void ShootBullet(Vector2 direction)
     {
+        if (IsPaused())
+            return;
+        
         Bullet bullet = bulletPool.GetBullet();
         if (bullet == null) return;
 
@@ -291,7 +316,7 @@ public class PlayerShoot : MonoBehaviour
         float danoFinal = currentWeapon.damage;
         if (habilidades != null)
         {
-            danoFinal *= habilidades.multiplicadorDañoActual;
+            danoFinal *= habilidades.multiplicadorDanoActual;
         }
 
         bullet.Initialize(
@@ -316,5 +341,10 @@ public class PlayerShoot : MonoBehaviour
 
         enabled = true;
         nextShootTime = 0f;
+    }
+    
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
     }
 }

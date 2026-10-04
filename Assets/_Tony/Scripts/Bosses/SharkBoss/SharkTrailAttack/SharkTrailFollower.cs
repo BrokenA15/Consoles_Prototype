@@ -15,9 +15,11 @@ public class SharkTrailFollower : MonoBehaviour
 
     private Coroutine movementCoroutine;
 
-    public void FollowPattern(
-        SharkTrailPattern pattern
-    )
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+    }
+    public void FollowPattern( SharkTrailPattern pattern )
     {
         if (pattern == null)
             return;
@@ -68,18 +70,15 @@ public class SharkTrailFollower : MonoBehaviour
 
                 yield return null;
             }
-
-            transform.position =
-                targetPosition;
+            if (!IsPaused())
+            {
+                transform.position = targetPosition;
+            }
         }
-
         movementCoroutine = null;
     }
     
-    public IEnumerator FollowPatternAndWait(
-        SharkTrailPattern pattern,
-        float speed
-    )
+    public IEnumerator FollowPatternAndWait(SharkTrailPattern pattern, float speed)
     {
         if (pattern == null)
             yield break;
@@ -92,29 +91,21 @@ public class SharkTrailFollower : MonoBehaviour
             if (points[i] == null)
                 continue;
 
-            Vector3 targetPosition =
-                points[i].transform.position;
+            Vector3 targetPosition = points[i].transform.position;
 
-            while (
-                Vector2.Distance(
-                    transform.position,
-                    targetPosition
-                ) > pointTolerance
-            )
+            while (Vector2.Distance(transform.position, targetPosition) > pointTolerance)
             {
-                transform.position =
-                    Vector2.MoveTowards(
-                        transform.position,
-                        targetPosition,
-                        speed *
-                        Time.deltaTime
-                    );
-
+                if (!IsPaused())
+                {
+                    transform.position = Vector2.MoveTowards(transform.position,
+                            targetPosition, speed * Time.deltaTime);
+                }
                 yield return null;
             }
-
-            transform.position =
-                targetPosition;
+            if (!IsPaused())
+            {
+                transform.position = targetPosition;
+            }
         }
     }
 }

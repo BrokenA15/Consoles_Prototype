@@ -13,21 +13,21 @@ public class SharkTrailBloodCleaner : MonoBehaviour
 
     private void Update()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+        {
+            return;
+        }
+        
         int count =
             Physics2D.OverlapCircleNonAlloc(
-                transform.position,
-                cleanRadius,
-                results,
-                bloodLayer
-            );
+                transform.position, cleanRadius, results, bloodLayer);
 
         for (int i = 0; i < count; i++)
         {
             if (results[i] == null)
                 continue;
 
-            SharkTrailBloodDrop bloodDrop =
-                results[i].GetComponent<SharkTrailBloodDrop>();
+            SharkTrailBloodDrop bloodDrop = results[i].GetComponent<SharkTrailBloodDrop>();
 
             if (bloodDrop != null)
             {

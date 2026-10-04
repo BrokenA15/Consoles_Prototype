@@ -21,15 +21,24 @@ public class SharkMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
     }
+    
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+    }
 
     public void MoveTo(Vector2 targetPosition, float speed)
     {
+        if (IsPaused())
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         Vector2 newPosition = Vector2.MoveTowards(
             rb.position,
             targetPosition,
             speed * Time.fixedDeltaTime
         );
-
         rb.MovePosition(newPosition);
     }
 
@@ -43,6 +52,9 @@ public class SharkMovement : MonoBehaviour
 
     public void SetPosition(Vector2 position)
     {
+        if (IsPaused())
+            return;
+        
         rb.position = position;
         transform.position = position;
     }
@@ -69,12 +81,10 @@ public class SharkMovement : MonoBehaviour
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {
             float x;
-
             if (direction.x > 0f)
                 x = arenaMaxBounds.x + outsideDistance;
             else
                 x = arenaMinBounds.x - outsideDistance;
-
             return new Vector2(x, position.y);
         }
 

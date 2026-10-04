@@ -9,11 +9,7 @@ public class SharkEnemySpawner : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float spawnMargin = 1f;
 
-    public void SpawnEnemies(
-        int amount,
-        Vector2 minBounds,
-        Vector2 maxBounds
-    )
+    public void SpawnEnemies(int amount, Vector2 minBounds, Vector2 maxBounds)
     {
         if (enemyPrefab == null)
         {

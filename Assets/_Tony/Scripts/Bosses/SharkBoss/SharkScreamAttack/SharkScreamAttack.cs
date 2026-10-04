@@ -8,9 +8,7 @@ public class SharkScreamAttack : SharkAttack
     private float screamRotationDirection = 1f;
     
     public SharkScreamAttack(
-        SharkAttackController controller,
-        SharkScreamAttackData data
-    ) : base(controller)
+        SharkAttackController controller, SharkScreamAttackData data) : base(controller)
     {
         this.data = data;
     }
@@ -20,96 +18,67 @@ public class SharkScreamAttack : SharkAttack
         screamRotation = 0f;
         screamRotationDirection = 1f;
         
-        yield return new WaitForSeconds(
-            data.preparationTime
-        );
-
-        int enemyCount =
-            GetEnemyCount();
-
-        yield return controller.StartCoroutine(
-            Scream(enemyCount)
-        );
+        yield return PauseUtility.WaitForSecondsPausable(data.preparationTime);
+        int enemyCount = GetEnemyCount();
+        yield return controller.StartCoroutine(Scream(enemyCount));
     }
 
     private IEnumerator Scream(int enemyCount)
     {
-        float attackEndTime =
-            Time.time +
-            data.screamDuration;
+        float attackRemainingTime = data.screamDuration;
+        float enemyInterval = data.screamDuration / Mathf.Max(enemyCount, 1);
 
-        float enemyInterval =
-            data.screamDuration /
-            Mathf.Max(enemyCount, 1);
-
-        float nextEnemyTime =
-            Time.time;
-
-        float nextBubbleTime =
-            Time.time;
+        float enemyTimer = 0f;
+        float bubbleTimer = 0f;
 
         int spawnedEnemies = 0;
 
-        while (Time.time < attackEndTime)
+        while (attackRemainingTime > 0f)
         {
-            BossHealth.BossPhase currentPhase =
-                controller.BossHealth.CurrentPhase;
+            if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+            {
+                yield return null;
+                continue;
+            }
+            float deltaTime = Time.deltaTime;
 
-            float bubbleInterval =
-                GetBubbleInterval(
-                    currentPhase
-                );
-            if (Time.time >= nextBubbleTime)
+            attackRemainingTime -= deltaTime;
+            enemyTimer -= deltaTime;
+            bubbleTimer -= deltaTime;
+
+            BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
+
+            float bubbleInterval = GetBubbleInterval(currentPhase);
+            
+            if (bubbleTimer <= 0f)
             {
                 SpawnBubbleBurst();
-
-                nextBubbleTime =
-                    Time.time +
-                    bubbleInterval;
+                bubbleTimer = bubbleInterval;
             }
-            
-            if (spawnedEnemies < enemyCount &&
-                Time.time >= nextEnemyTime)
+            if (spawnedEnemies < enemyCount && enemyTimer <= 0f)
             {
                 SpawnEnemy();
-
                 spawnedEnemies++;
-
-                nextEnemyTime =
-                    Time.time +
-                    enemyInterval;
+                enemyTimer = enemyInterval;
             }
-
             yield return null;
         }
     }
 
     private int GetEnemyCount()
     {
-        BossHealth.BossPhase currentPhase =
-            controller.BossHealth.CurrentPhase;
+        BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
 
-        if (currentPhase ==
-            BossHealth.BossPhase.Phase1)
+        if (currentPhase == BossHealth.BossPhase.Phase1)
         {
-            return Random.Range(
-                data.phase1MinEnemies,
-                data.phase1MaxEnemies + 1
-            );
+            return Random.Range(data.phase1MinEnemies, data.phase1MaxEnemies + 1);
         }
-
-        return Random.Range(
-            data.phase2MinEnemies,
-            data.phase2MaxEnemies + 1
-        );
+        return Random.Range(data.phase2MinEnemies, data.phase2MaxEnemies + 1);
     }
 
-    private float GetBubbleInterval(
-        BossHealth.BossPhase phase
-    )
+    private float GetBubbleInterval(BossHealth.BossPhase phase)
     {
-        if (phase ==
-            BossHealth.BossPhase.Phase1)
+        if (phase == BossHealth.BossPhase.Phase1)
         {
             return data.phase1BubbleInterval;
         }
@@ -122,43 +91,25 @@ public class SharkScreamAttack : SharkAttack
         if (controller.SharkBulletSpawner == null)
             return;
 
-        Vector2 sharkPosition =
-            controller.SharkMovement.transform.position;
+        Vector2 sharkPosition = controller.SharkMovement.transform.position;
+        Vector2 arenaMinBounds = controller.SharkMovement.GetArenaMinBounds();
 
-        Vector2 arenaMinBounds =
-            controller.SharkMovement.GetArenaMinBounds();
+        Vector2 arenaMaxBounds = controller.SharkMovement.GetArenaMaxBounds();
+        Vector2 arenaCenter = (arenaMinBounds + arenaMaxBounds) * 0.5f;
+        Vector2 forward = (arenaCenter - sharkPosition).normalized;
 
-        Vector2 arenaMaxBounds =
-            controller.SharkMovement.GetArenaMaxBounds();
+        controller.SharkBulletSpawner.SpawnScreamBurst(forward, screamRotation);
 
-        Vector2 arenaCenter =
-            (arenaMinBounds + arenaMaxBounds) * 0.5f;
-
-        Vector2 forward =
-            (arenaCenter - sharkPosition).normalized;
-
-        controller.SharkBulletSpawner
-            .SpawnScreamBurst(
-                forward,
-                screamRotation
-            );
-
-        screamRotation +=
-            data.screamRotationStep *
-            screamRotationDirection;
+        screamRotation += data.screamRotationStep * screamRotationDirection;
 
         if (screamRotation >= data.screamRotationLimit)
         {
-            screamRotation =
-                data.screamRotationLimit;
-
+            screamRotation = data.screamRotationLimit;
             screamRotationDirection = -1f;
         }
         else if (screamRotation <= -data.screamRotationLimit)
         {
-            screamRotation =
-                -data.screamRotationLimit;
-
+            screamRotation = -data.screamRotationLimit;
             screamRotationDirection = 1f;
         }
     }                       

@@ -62,7 +62,7 @@ public class EelBulletBurstAttack : EelAttackData
                 SpawnBurst(controller.BulletPool, origin, bulletCount);
             }
 
-            yield return new WaitForSeconds(burstInterval);
+            yield return PauseUtility.WaitForSecondsPausable(burstInterval);
         }
     }
 

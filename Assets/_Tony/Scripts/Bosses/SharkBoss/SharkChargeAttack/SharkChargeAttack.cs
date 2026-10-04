@@ -15,17 +15,11 @@ public class SharkChargeAttack : SharkAttack
 
     public override IEnumerator Execute()
     {
-        yield return new WaitForSeconds(
-            data.preparationTime
-        );
+        yield return PauseUtility.WaitForSecondsPausable(data.preparationTime);
 
-        Vector2 originalPosition =
-            controller.SharkTransform.position;
+        Vector2 originalPosition = controller.SharkTransform.position;
 
-        int chargeCount = Random.Range(
-            data.minCharges,
-            data.maxCharges + 1
-        );
+        int chargeCount = Random.Range(data.minCharges, data.maxCharges + 1);
         
         bool firstChargeFromLeft = true;
         
@@ -94,9 +88,7 @@ public class SharkChargeAttack : SharkAttack
                 controller.SharkMovement.GetArenaMaxBounds().x
             );
 
-            yield return new WaitForSeconds(
-                data.warningDuration
-            );
+            yield return PauseUtility.WaitForSecondsPausable(data.warningDuration);
 
             controller.SharkWarning.HideWarning();
 
@@ -111,27 +103,18 @@ public class SharkChargeAttack : SharkAttack
                 );
             }
             
-            // Carga.
-            while (!controller.SharkMovement.HasReached(
-                endPosition))
+            while (!controller.SharkMovement.HasReached(endPosition))
             {
-                controller.SharkMovement.MoveTo(
-                    endPosition,
-                    data.chargeSpeed
-                );
+                controller.SharkMovement.MoveTo( endPosition, data.chargeSpeed);
 
                 yield return new WaitForFixedUpdate();
             }
 
-            controller.SharkMovement.SetPosition(
-                endPosition
-            );
+            controller.SharkMovement.SetPosition( endPosition);
 
             if (i < chargeCount - 1)
             {
-                yield return new WaitForSeconds(
-                    data.timeBetweenCharges
-                );
+                yield return PauseUtility.WaitForSecondsPausable(data.timeBetweenCharges);
             }
         }
 

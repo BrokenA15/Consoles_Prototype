@@ -9,13 +9,11 @@ public class EelMovement : MonoBehaviour
 
     [Header("Inside Points")]
     [SerializeField]
-    private List<Transform> insidePoints =
-        new List<Transform>();
+    private List<Transform> insidePoints = new List<Transform>();
 
     [Header("Outside Points")]
     [SerializeField]
-    private List<Transform> outsidePoints =
-        new List<Transform>();
+    private List<Transform> outsidePoints = new List<Transform>();
 
     [Header("Movement")]
     [Min(0.01f)]
@@ -50,6 +48,7 @@ public class EelMovement : MonoBehaviour
     private Coroutine movementCoroutine;
     public bool IsMoving { get; private set; }
     
+    private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
     public void StartMovement()
     {
         if (movementCoroutine != null)
@@ -63,82 +62,50 @@ public class EelMovement : MonoBehaviour
         if (movementCoroutine == null)
             return;
 
-        StopCoroutine(
-            movementCoroutine
-        );
+        StopCoroutine(movementCoroutine);
 
         movementCoroutine = null;
-
         IsMoving = false;
     }
 
     private IEnumerator MovementRoutine()
     {
-        if (head == null)
+        if (head == null || insidePoints.Count == 0 || outsidePoints.Count < 2)
         {
+            movementCoroutine = null;
+            IsMoving = false;
             yield break;
         }
-
-        if (insidePoints.Count == 0)
-        {
-            yield break;
-        }
-
-        if (outsidePoints.Count < 2)
-        {
-            yield break;
-        }
-
         int outsideIndex = 0;
 
         while (true)
         {
-            int pointsToVisit =
-                Mathf.Min(
-                    maxInsidePoints,
-                    insidePoints.Count
-                );
+            int pointsToVisit = Mathf.Min(maxInsidePoints, insidePoints.Count);
 
             for (int i = 0; i < pointsToVisit; i++)
             {
-                Transform targetPoint =
-                    insidePoints[
-                        Random.Range(
-                            0,
-                            insidePoints.Count
-                        )
-                    ];
-
-                yield return MoveToPoint(
-                    targetPoint
-                );
+                Transform targetPoint = insidePoints[Random.Range(0, insidePoints.Count)];
+                yield return MoveToPoint(targetPoint);
 
                 if (waitAtInsidePoint > 0f)
                 {
-                    yield return new WaitForSeconds(
-                        waitAtInsidePoint
-                    );
+                    yield return PauseUtility.WaitForSecondsPausable(waitAtInsidePoint);
                 }
             }
-
-            Transform exitPoint =
-                outsidePoints[outsideIndex];
-
+            Transform exitPoint = outsidePoints[outsideIndex];
             outsideIndex++;
-
+            
             if (outsideIndex >= outsidePoints.Count)
                 outsideIndex = 0;
 
-            yield return MoveToPoint(
-                exitPoint
-            );
+            yield return MoveToPoint(exitPoint);
 
-            Transform teleportPoint =
-                outsidePoints[outsideIndex];
+            while (IsPaused)
+                yield return null;
+            
+            Transform teleportPoint = outsidePoints[outsideIndex];
 
-            head.position =
-                teleportPoint.position;
-
+            head.position = teleportPoint.position;
             outsideIndex++;
 
             if (outsideIndex >= outsidePoints.Count)
@@ -151,46 +118,38 @@ public class EelMovement : MonoBehaviour
         if (targetPoint == null)
             yield break;
 
-        Vector2 startPosition =
-            head.position;
+        Vector2 startPosition = head.position;
+        Vector2 targetPosition = targetPoint.position;
 
-        Vector2 targetPosition =
-            targetPoint.position;
+        Vector2 movementDirection = targetPosition - startPosition;
 
-        Vector2 movementDirection =
-            targetPosition - startPosition;
-
-        float totalDistance =
-            movementDirection.magnitude;
+        float totalDistance = movementDirection.magnitude;
 
         if (totalDistance < 0.001f)
             yield break;
 
         movementDirection.Normalize();
 
-        Vector2 perpendicularDirection =
-            new Vector2(-movementDirection.y, movementDirection.x);
+        Vector2 perpendicularDirection = new Vector2(-movementDirection.y, movementDirection.x);
 
         float traveledDistance = 0f;
-        
         IsMoving = true;
         
         while (traveledDistance < totalDistance)
         {
+            if (IsPaused)
+            {
+                yield return null;
+                continue;
+            }
             traveledDistance += movementSpeed * Time.deltaTime;
 
-            float progress =
-                Mathf.Clamp01(traveledDistance / totalDistance);
-
-            Vector2 centerPosition =
-                Vector2.Lerp(startPosition, targetPosition, progress);
-
+            float progress = Mathf.Clamp01(traveledDistance / totalDistance);
+            Vector2 centerPosition = Vector2.Lerp(startPosition, targetPosition, progress);
             float wave = Mathf.Sin(progress * Mathf.PI * 2f * waveFrequency);
 
             Vector2 waveOffset = perpendicularDirection * wave * waveAmplitude;
-
             Vector2 newPosition = centerPosition + waveOffset;
-
             Vector2 previousPosition = head.position;
 
             head.position = newPosition;
@@ -205,14 +164,14 @@ public class EelMovement : MonoBehaviour
 
                 Quaternion targetRotation = Quaternion.Euler(0f, 0f, targetAngle);
 
-                head.rotation = 
-                    Quaternion.RotateTowards(head.rotation, 
+                head.rotation = Quaternion.RotateTowards(head.rotation, 
                         targetRotation, rotationSpeed * Time.deltaTime);
             }
-
             yield return null;
         }
-
+        while (IsPaused)
+            yield return null;
+   
         head.position = targetPosition;
         IsMoving = false;
     }

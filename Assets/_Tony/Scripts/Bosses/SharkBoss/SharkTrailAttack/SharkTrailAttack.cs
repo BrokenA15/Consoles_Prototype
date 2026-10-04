@@ -16,196 +16,88 @@ public class SharkTrailAttack : SharkAttack
 
     public override IEnumerator Execute()
     {
-        yield return new WaitForSeconds(
-            data.PreparationTime
-        );
+        yield return PauseUtility.WaitForSecondsPausable(data.PreparationTime);
 
-        SharkTrailPattern pattern =
-            GetRandomPattern();
+        SharkTrailPattern pattern = GetRandomPattern();
 
         if (pattern == null)
             yield break;
 
-        Vector2 originalPosition =
-            controller.SharkTransform.position;
+        Vector2 originalPosition = controller.SharkTransform.position;
 
-        Vector2 outsidePosition =
-            controller.SharkMovement.GetOutsidePosition(
-                Vector2.left
-            );
-
-        // ---------------------------------
-        // 1. Shark exits the arena
-        // ---------------------------------
-
-        while (
-            !controller.SharkMovement.HasReached(
-                outsidePosition
-            )
-        )
+        Vector2 outsidePosition = controller.SharkMovement.GetOutsidePosition(Vector2.left);
+        
+        while (!controller.SharkMovement.HasReached(outsidePosition))
         {
-            controller.SharkMovement.MoveTo(
-                outsidePosition,
-                data.SharkExitSpeed
-            );
-
+            controller.SharkMovement.MoveTo(outsidePosition, data.SharkExitSpeed);
             yield return new WaitForFixedUpdate();
         }
 
-        controller.SharkMovement.SetPosition(
-            outsidePosition
-        );
+        controller.SharkMovement.SetPosition(outsidePosition);
 
-        controller.SharkMovement.SetSharkVisible(
-            false
-        );
+        controller.SharkMovement.SetSharkVisible(false);
 
-        // ---------------------------------
-        // 2. Validate pattern
-        // ---------------------------------
+        IReadOnlyList<SharkTrailPoint> points = pattern.Points;
 
-        IReadOnlyList<SharkTrailPoint> points =
-            pattern.Points;
-
-        if (points == null ||
-            points.Count == 0 ||
-            points[0] == null)
+        if (points == null || points.Count == 0 || points[0] == null)
         {
-            Debug.LogWarning(
-                "SharkTrailAttack: Pattern has no valid starting point."
-            );
-
             yield break;
         }
 
-        Vector2 startPosition =
-            points[0].transform.position;
-
-        // ---------------------------------
-        // 3. Spawn bait
-        // ---------------------------------
-
+        Vector2 startPosition = points[0].transform.position;
+        
         if (data.BaitPrefab == null)
         {
-            Debug.LogWarning(
-                "SharkTrailAttack: Bait Prefab is missing."
-            );
-
             yield break;
         }
 
         GameObject bait =
-            Object.Instantiate(
-                data.BaitPrefab,
-                startPosition,
-                Quaternion.identity
-            );
+            Object.Instantiate(data.BaitPrefab, startPosition, Quaternion.identity);
 
-        SharkTrailBlood blood =
-            bait.GetComponent<SharkTrailBlood>();
+        SharkTrailBlood blood = bait.GetComponent<SharkTrailBlood>();
 
         if (blood != null)
         {
-            blood.SetBloodPool(
-                controller.SharkTrailBloodPool
-            );
+            blood.SetBloodPool(controller.SharkTrailBloodPool);
         }
         
-        SharkTrailFollower follower =
-            bait.GetComponent<SharkTrailFollower>();
+        SharkTrailFollower follower = bait.GetComponent<SharkTrailFollower>();
 
         if (follower == null)
         {
-            Debug.LogWarning(
-                "SharkTrailAttack: Bait prefab needs a SharkTrailFollower."
-            );
-
             Object.Destroy(bait);
             yield break;
         }
 
-        // ---------------------------------
-        // 4. Bait follows the route
-        // ---------------------------------
-
-        yield return follower.FollowPatternAndWait(
-            pattern,
-            data.BaitSpeed
-        );
-
-        // ---------------------------------
-        // 5. Remove bait
-        // ---------------------------------
-
+        yield return follower.FollowPatternAndWait(pattern, data.BaitSpeed);
+        
         Object.Destroy(bait);
 
-        // ---------------------------------
-        // 6. Shark appears at route start
-        // ---------------------------------
+        controller.SharkMovement.SetPosition(startPosition);
 
-        controller.SharkMovement.SetPosition(
-            startPosition
-        );
-
-        controller.SharkMovement.SetSharkVisible(
-            true
-        );
+        controller.SharkMovement.SetSharkVisible(true);
 
         yield return null;
 
-        // ---------------------------------
-        // 7. Shark follows same route
-        // ---------------------------------
+        yield return FollowSharkPattern(pattern);
+        
+        controller.SharkMovement.SetSharkVisible(false);
 
-        yield return FollowSharkPattern(
-            pattern
-        );
+        controller.SharkMovement.SetPosition(outsidePosition);
 
-        // ---------------------------------
-        // 8. Shark exits
-        // ---------------------------------
-
-        controller.SharkMovement.SetSharkVisible(
-            false
-        );
-
-        controller.SharkMovement.SetPosition(
-            outsidePosition
-        );
-
-        // ---------------------------------
-        // 9. Return to original position
-        // ---------------------------------
-
-        while (
-            !controller.SharkMovement.HasReached(
-                originalPosition
-            )
-        )
+        while (!controller.SharkMovement.HasReached(originalPosition))
         {
-            controller.SharkMovement.MoveTo(
-                originalPosition,
-                data.SharkReturnSpeed
-            );
+            controller.SharkMovement.MoveTo(originalPosition, data.SharkReturnSpeed);
 
             yield return new WaitForFixedUpdate();
         }
-
-        controller.SharkMovement.SetPosition(
-            originalPosition
-        );
-
-        controller.SharkMovement.SetSharkVisible(
-            true
-        );
+        controller.SharkMovement.SetPosition(originalPosition);
+        controller.SharkMovement.SetSharkVisible(true);
     }
 
-    private IEnumerator FollowSharkPattern(
-        SharkTrailPattern pattern
-    )
+    private IEnumerator FollowSharkPattern(SharkTrailPattern pattern)
     {
-        IReadOnlyList<SharkTrailPoint> points =
-            pattern.Points;
+        IReadOnlyList<SharkTrailPoint> points = pattern.Points;
 
         for (int i = 0; i < points.Count; i++)
         {
@@ -244,10 +136,6 @@ public class SharkTrailAttack : SharkAttack
         if (patterns == null ||
             patterns.Count == 0)
         {
-            Debug.LogWarning(
-                "SharkTrailAttack: No trail patterns assigned."
-            );
-
             return null;
         }
 
@@ -266,18 +154,9 @@ public class SharkTrailAttack : SharkAttack
 
         if (validPatterns.Count == 0)
         {
-            Debug.LogWarning(
-                "SharkTrailAttack: No valid trail patterns found."
-            );
-
             return null;
         }
 
-        return validPatterns[
-            Random.Range(
-                0,
-                validPatterns.Count
-            )
-        ];
+        return validPatterns[Random.Range(0, validPatterns.Count)];
     }
 }

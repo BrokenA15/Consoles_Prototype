@@ -19,9 +19,7 @@ public class SharkBiteAttack : SharkAttack
 
     public override IEnumerator Execute()
     {
-        yield return new WaitForSeconds(
-            data.preparationTime
-        );
+        yield return PauseUtility.WaitForSecondsPausable(data.preparationTime);
 
         Vector2 originalPosition =
             controller.SharkTransform.position;
@@ -61,13 +59,20 @@ public class SharkBiteAttack : SharkAttack
 
         while (elapsedTime < data.warningDuration)
         {
-            elapsedTime += Time.deltaTime;
+            if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+            {
+                yield return null;
+                continue;
+            }
+            float deltaTime = Time.deltaTime;
+            
+            elapsedTime += deltaTime;
             
             Vector2 playerPosition =
                 controller.PlayerTransform.position;
 
             Vector2 currentWarningPosition =
-                controller.SharkWarning.transform.position;
+                controller.SharkBiteWarning.transform.position;
 
             Vector2 newWarningPosition =
                 Vector2.MoveTowards(
@@ -168,25 +173,21 @@ public class SharkBiteAttack : SharkAttack
         {
             if (controller.SharkBulletSpawner != null)
             {
+                if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+                {
+                    yield return null;
+                    i--;
+                    continue;
+                }
                 controller.SharkBulletSpawner.SpawnBiteRing(
-                        bitePosition,
-                        data.biteBulletsPerBurst,
-                        data.biteBulletSpeed,
-                        data.biteBulletDamage,
-                        data.biteGapSize,
-                        biteRotationAngle
-                        
-                    );
+                        bitePosition, data.biteBulletsPerBurst, data.biteBulletSpeed,
+                        data.biteBulletDamage, data.biteGapSize, biteRotationAngle);
             }
             
-            biteRotationAngle +=
-                data.BiteRotationStep;
-
+            biteRotationAngle += data.BiteRotationStep;
             biteRotationAngle %= 360f;
 
-            yield return new WaitForSeconds(
-                data.biteBurstInterval
-            );
+            yield return PauseUtility.WaitForSecondsPausable(data.biteBurstInterval);
         }
     }
 }

@@ -15,9 +15,7 @@ public class EelElectricAttack : EelAttackData
     [Min(0f)]
     [SerializeField] private float damageDuration = 1f;
 
-    public override IEnumerator Execute(
-        EelAttackController controller
-    )
+    public override IEnumerator Execute(EelAttackController controller)
     {
         IReadOnlyList<Transform> warningPatterns = controller.ElectricWarningPatterns;
 
@@ -47,9 +45,7 @@ public class EelElectricAttack : EelAttackData
             warning.ShowWarning();
         }
 
-        yield return new WaitForSeconds(
-            warningDuration
-        );
+        yield return PauseUtility.WaitForSecondsPausable(warningDuration);
 
         foreach (EelElectricWarning warning in warnings)
         {
@@ -59,9 +55,7 @@ public class EelElectricAttack : EelAttackData
             warning.ActivateDamage();
         }
 
-        yield return new WaitForSeconds(
-            damageDuration
-        );
+        yield return PauseUtility.WaitForSecondsPausable(damageDuration);
 
         foreach (EelElectricWarning warning in warnings)
         {

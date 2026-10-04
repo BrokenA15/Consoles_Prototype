@@ -56,6 +56,11 @@ public class BossShoot : MonoBehaviour
 
     public int PatternCount => patterns.Count;
 
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+    }
+    
     private void Update()
     {
         if (bossHealth == null)
@@ -73,6 +78,9 @@ public class BossShoot : MonoBehaviour
         if (patterns.Count == 0)
             return;
 
+        if (IsPaused())
+            return;
+        
         if (Time.time >= patternEndTime)
         {
             patternFinished = true;
@@ -243,8 +251,10 @@ public class BossShoot : MonoBehaviour
     
     private void ShootCurrentPattern()
     {
-        if (currentPatternIndex < 0 ||
-            currentPatternIndex >= patterns.Count)
+        if (IsPaused())
+            return;
+        
+        if (currentPatternIndex < 0 || currentPatternIndex >= patterns.Count)
         {
             return;
         }
@@ -337,16 +347,14 @@ public class BossShoot : MonoBehaviour
     
     private void ShootBullet(float angle, float speed)
     {
+        if (IsPaused())
+            return;
+        
         float radians = angle * Mathf.Deg2Rad;
 
-        Vector2 direction = new Vector2(
-            Mathf.Cos(radians),
-            Mathf.Sin(radians)
-        ).normalized;
+        Vector2 direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)).normalized;
 
         Bullet bullet = bulletPool.GetBossBullet();
-
-        
 
         if (bullet != null)
         {
