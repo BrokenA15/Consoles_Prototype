@@ -122,7 +122,13 @@ public class MeleeLimpiadorSO : HabilidadSO
 
     public override IEnumerator Ejecutar(HabilidadesJugador j)
     {
-        if (prefabEfectoMelee == null || j.scriptDisparo == null) yield break;
+        // Seguro: Si no hay arma equipada, se cancela la habilidad
+        if (j.scriptDisparo == null || j.scriptDisparo.CurrentWeapon == null)
+        {
+            yield break;
+        }
+
+        if (prefabEfectoMelee == null) yield break;
 
         // Buscamos el punto de disparo directamente del script de disparo del jugador
         Transform puntoDisparo = j.scriptDisparo.transform.Find("ShootPoint");

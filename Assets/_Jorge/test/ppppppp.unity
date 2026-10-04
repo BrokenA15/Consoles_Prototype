@@ -5185,6 +5185,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
   m_PrefabInstance: {fileID: 893446311}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2079227516
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.744979
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -88.789566
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951883076956547712, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337322109371381212, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
+      propertyPath: m_Name
+      value: Melee
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 993cd52d1b3b8184e99c4bd5fc555fcf, type: 3}
 --- !u!1 &2096978531
 GameObject:
   m_ObjectHideFlags: 0
@@ -5444,3 +5501,4 @@ SceneRoots:
   - {fileID: 6769404851253193456}
   - {fileID: 2096978532}
   - {fileID: 865531089}
+  - {fileID: 2079227516}

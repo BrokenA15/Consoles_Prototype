@@ -94,11 +94,25 @@ public class HabilidadesJugador : MonoBehaviour
     // --- FUNCIONES DE APOYO PARA LAS HABILIDADES ---
     public void IntercambiarArma()
     {
-        if (weaponManager == null || armaEnBolsillo == null) return;
+        if (weaponManager == null) return;
         WeaponData armaEnMano = weaponManager.CurrentWeapon;
 
-        if (armaEnBolsillo == armaEnMano) armaEnBolsillo = ObtenerArmaDiferente(armaEnMano);
+        // FIX: Prohibimos usar el bolsillo si el jugador está desarmado.
+        // Esto obliga al jugador a recoger un arma del piso primero, 
+        // evitando que el bolsillo quede nulo y las armas se borren.
+        if (armaEnMano == null)
+        {
+            Debug.Log("<color=yellow>No puedes cambiar de arma si tienes las manos vacías.</color>");
+            return;
+        }
 
+        // Si el bolsillo está vacío o casualmente tiene la misma arma, generamos una distinta
+        if (armaEnBolsillo == null || armaEnBolsillo == armaEnMano)
+        {
+            armaEnBolsillo = ObtenerArmaDiferente(armaEnMano);
+        }
+
+        // Ejecutamos el cambio
         armaEnBolsillo = weaponManager.IntercambiarConSecundaria(armaEnBolsillo);
     }
 
