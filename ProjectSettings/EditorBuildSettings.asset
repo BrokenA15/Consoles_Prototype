@@ -20,5 +20,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Daniel/Scenes/Pruebas Prototipo.unity
     guid: e772f9f444c02bb4cafe1db8a1075c39
+  - enabled: 1
+    path: Assets/Samples/Scene Management/1.0.0/Demo/SceneSelector.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Samples/Scene Management/1.0.0/Demo/AsyncScene.unity
+    guid: de60495e05abd0949bb77862f9746366
+  - enabled: 1
+    path: Assets/Samples/Scene Management/1.0.0/Demo/RegularScene.unity
+    guid: 9c46f7ccf4a14214283c30f83b5cacf9
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
