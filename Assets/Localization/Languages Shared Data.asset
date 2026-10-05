@@ -179,6 +179,10 @@ MonoBehaviour:
     m_Key: To use the skills, you need to
     m_Metadata:
       m_Items: []
+  - m_Id: 353732874809344
+    m_Key: Skip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

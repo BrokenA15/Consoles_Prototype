@@ -182,6 +182,10 @@ MonoBehaviour:
     m_Localized: Para usar las habilidades es con
     m_Metadata:
       m_Items: []
+  - m_Id: 353732874809344
+    m_Localized: Saltar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

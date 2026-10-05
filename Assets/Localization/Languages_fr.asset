@@ -182,6 +182,10 @@ MonoBehaviour:
     m_Localized: "Pour utiliser ces comp\xE9tences, vous devez"
     m_Metadata:
       m_Items: []
+  - m_Id: 353732874809344
+    m_Localized: Sauter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -6086,18 +6086,54 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 342487995061000859, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 342487995061000859, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 699341106779414125, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 699341106779414125, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 740376298076906164, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_Name
       value: Dialogos
+      objectReference: {fileID: 0}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: These are the chests I was telling you about.
       objectReference: {fileID: 0}
     - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
     - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: To use the skills, you need to
+      objectReference: {fileID: 0}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
+    - target: {fileID: 2125057195041477072, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 2125057195041477072, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: To shoot, you use...
+      objectReference: {fileID: 0}
     - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
@@ -6108,7 +6144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: 'lines.Array.data[1]'
-      value: 'Que es esto? No reconozco el lugar '
+      value: What is this? I don't recognize the place.
       objectReference: {fileID: 0}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -6123,6 +6159,22 @@ PrefabInstance:
       value: IniciarAcercamiento
       objectReference: {fileID: 0}
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: Hi, you must be the new one he captured.
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: We are in a dungeon where you will find chests.
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[2]'
+      value: with weapons and abilities to help you escape
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'lines.Array.data[3]'
+      value: Follow me with
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
@@ -6133,6 +6185,14 @@ PrefabInstance:
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: IniciarHuida
+      objectReference: {fileID: 0}
+    - target: {fileID: 6108053625231380215, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 6108053625231380215, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6184247897474431954, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_Pivot.x
@@ -6214,8 +6274,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7578325023708622080, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 7578325023708622080, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8657738748355609134, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 8657738748355609134, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2709605087055992034, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
