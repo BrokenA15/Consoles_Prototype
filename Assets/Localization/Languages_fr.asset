@@ -134,6 +134,18 @@ MonoBehaviour:
     m_Localized: Bouclier de zone
     m_Metadata:
       m_Items: []
+  - m_Id: 300405641166848
+    m_Localized: Reprendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 302359356358656
+    m_Localized: Recommencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 303178382295040
+    m_Localized: Menu principal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -3,6 +3,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
+using UnityEngine.Localization.Settings;
 
 public class Dialogues : MonoBehaviour
 {
@@ -11,20 +12,20 @@ public class Dialogues : MonoBehaviour
     public float textSpeed;
 
     [Header("Controles")]
-    [Tooltip("Arrastra aquí tu Action de saltar diálogo")]
+    [Tooltip("Arrastra aquï¿½ tu Action de saltar diï¿½logo")]
     public InputActionReference saltarDialogoAction;
 
     [Header("1. Botones de Saltar")]
     public GameObject iconoSaltarTeclado;
     public GameObject iconoSaltarControl;
 
-    [Header("2. Iconos de Tutorial en Diálogo (Opcional)")]
+    [Header("2. Iconos de Tutorial en Diï¿½logo (Opcional)")]
     public GameObject iconoTutorialTeclado;
     public GameObject iconoTutorialControl;
 
     public int lineaMostrarTutorial = 2;
 
-    // LA SOLUCIÓN: "static" hace que esta variable sea compartida por todos los diálogos del juego
+    // LA SOLUCIï¿½N: "static" hace que esta variable sea compartida por todos los diï¿½logos del juego
     private static bool usandoControl = false;
 
     [Header("Eventos")]
@@ -127,14 +128,18 @@ public class Dialogues : MonoBehaviour
 
     private void AlPresionarBoton(InputAction.CallbackContext ctx)
     {
-        if (textComponent.text == lines[index])
+        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
+        string translatedText = LocalizationSettings.StringDatabase.GetLocalizedString(
+            "Languages", lineToTranslate);
+
+        if (textComponent.text == translatedText)
         {
             NextLine();
         }
         else
         {
             StopAllCoroutines();
-            textComponent.text = lines[index];
+            textComponent.text = translatedText;
         }
     }
 
@@ -160,7 +165,10 @@ public class Dialogues : MonoBehaviour
 
     IEnumerator TypeLine()
     {
-        foreach (char c in lines[index].ToCharArray())
+        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
+        string translatedText = LocalizationSettings.StringDatabase.GetLocalizedString(
+            "Languages", lineToTranslate);
+        foreach (char c in translatedText.ToCharArray())
         {
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
