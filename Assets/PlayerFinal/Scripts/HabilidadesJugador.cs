@@ -14,7 +14,7 @@ public class HabilidadesJugador : MonoBehaviour
 
     [Header("Variables de Partida (No en el SO)")]
     public int cantidadPociones = 3;
-    [HideInInspector] public float multiplicadorDañoActual = 1f;
+    [HideInInspector] public float multiplicadorDanoActual = 1f;
     public WeaponData[] armasPosibles;
     public WeaponData armaEnBolsillo;
     public LayerMask capaObstaculos;

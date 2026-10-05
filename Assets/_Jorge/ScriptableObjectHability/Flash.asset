@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 892445e2014e6f945ba41f14c6d9860b, type: 3}
-  m_Name: DashSuave
+  m_Name: Flash
   m_EditorClassIdentifier: Assembly-CSharp::DashSuaveSO
-  nombreHabilidad: 
+  LocalizationAbilityKey: Flash
+  nombreHabilidad: Flash
   tiempoRecarga: 0
+  abilityIcon: {fileID: 303144795315789680, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   distanciaTeleport: 4
   duracionAnimacion: 0.15

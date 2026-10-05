@@ -98,6 +98,42 @@ MonoBehaviour:
     m_Localized: Discard
     m_Metadata:
       m_Items: []
+  - m_Id: 100695278075904
+    m_Localized: Regenerable Potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101455667642368
+    m_Localized: Secondary Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102187762434048
+    m_Localized: Speed Increased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102723794485248
+    m_Localized: Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103718918275072
+    m_Localized: Flash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104352857964544
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105212849668096
+    m_Localized: Damage Increased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105479217332224
+    m_Localized: Consumable Potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105932277661696
+    m_Localized: Area Shield
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

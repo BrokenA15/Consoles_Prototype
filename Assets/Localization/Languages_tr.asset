@@ -98,6 +98,42 @@ MonoBehaviour:
     m_Localized: Atmak
     m_Metadata:
       m_Items: []
+  - m_Id: 100695278075904
+    m_Localized: "Yeniden kullan\u0131labilir iksir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101455667642368
+    m_Localized: "\u0130kincil Silah"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102187762434048
+    m_Localized: "H\u0131z art\u0131\u015F\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102723794485248
+    m_Localized: "K\u0131l\u0131\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103718918275072
+    m_Localized: "Fla\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104352857964544
+    m_Localized: Hamle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105212849668096
+    m_Localized: "Hasar Art\u0131r\u0131ld\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105479217332224
+    m_Localized: "T\xFCketilebilir \u0130ksirler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105932277661696
+    m_Localized: "Alan Kalkan\u0131"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca0c0b34ff6d679468ebcf41686e9f36, type: 3}
-  m_Name: BuffVelocidad
+  m_Name: Speed Increased
   m_EditorClassIdentifier: Assembly-CSharp::BuffVelocidadSO
-  nombreHabilidad: 
+  LocalizationAbilityKey: Speed Increased
+  nombreHabilidad: Speed Increased
   tiempoRecarga: 0
+  abilityIcon: {fileID: 6885050643190963294, guid: 81230ad86e6dc574bb3123e73bbcc286, type: 3}
   multiplicador: 2
   duracion: 8

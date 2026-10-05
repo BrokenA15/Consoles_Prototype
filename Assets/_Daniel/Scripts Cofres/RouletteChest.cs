@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.Localization.Settings;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using TMPro;
 
@@ -31,6 +31,8 @@ public class RouletteChest : MonoBehaviour
     private LootEntry generatedWinningLoot;
     private GameObject currentPlayer;
     private PlayerShoot playerShootComponent;
+    private MovimientoJugador playerMovementComponent;
+    private HabilidadesJugador playerAbilitiesComponent;
 
     private void Start()
     {
@@ -44,6 +46,8 @@ public class RouletteChest : MonoBehaviour
         {
             currentPlayer = collision.gameObject;
             playerShootComponent = currentPlayer.GetComponent<PlayerShoot>();
+            playerMovementComponent = currentPlayer.GetComponent<MovimientoJugador>();
+            playerAbilitiesComponent = currentPlayer.GetComponent<HabilidadesJugador>();
             TryOpenChest();
         }
     }
@@ -76,6 +80,11 @@ public class RouletteChest : MonoBehaviour
         if (playerShootComponent != null)
         {
             playerShootComponent.enabled = !freeze;
+        }
+
+        if (playerMovementComponent != null)
+        {
+            playerMovementComponent.puedeMoverse = !freeze;
         }
     }
 
@@ -170,6 +179,10 @@ public class RouletteChest : MonoBehaviour
             {
                 itemIconImage.sprite = lootEntry.weaponData.weaponIcon;
             }
+            else if (lootEntry.habilidadData != null && lootEntry.habilidadData.abilityIcon != null)
+            {
+                itemIconImage.sprite = lootEntry.habilidadData.abilityIcon;
+            }
             else if (lootEntry.gameObjectPrefab != null)
             {
                 SpriteRenderer prefabSpriteRenderer = lootEntry.gameObjectPrefab.GetComponent<SpriteRenderer>();
@@ -195,19 +208,33 @@ public class RouletteChest : MonoBehaviour
 
         if (WinningWeaponIconDisplay != null)
         {
-            if (generatedWinningLoot.weaponData != null && generatedWinningLoot.weaponData.weaponIcon != null)
+            if (generatedWinningLoot.weaponData != null 
+                && generatedWinningLoot.weaponData.weaponIcon != null)
             {
                 WinningWeaponIconDisplay.sprite = generatedWinningLoot.weaponData.weaponIcon;
+            }
+            else if (generatedWinningLoot.habilidadData != null 
+                     && generatedWinningLoot.habilidadData.abilityIcon != null)
+            {
+                WinningWeaponIconDisplay.sprite = generatedWinningLoot.habilidadData.abilityIcon;
             }
         }
 
         if (WinningWeaponNameText != null)
         {
-            if (generatedWinningLoot.weaponData != null && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.localizationKey))
+            if (generatedWinningLoot.weaponData != null
+                && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.localizationKey))
             {
-                string localizedName = LocalizationSettings.StringDatabase.GetLocalizedString(
-                    "Languages", generatedWinningLoot.weaponData.localizationKey);
-                WinningWeaponNameText.text = localizedName;
+                WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
+                    StringDatabase.GetLocalizedString("Languages", 
+                        generatedWinningLoot.weaponData.localizationKey);
+            }
+            else if (generatedWinningLoot.habilidadData != null 
+                     && !string.IsNullOrEmpty(generatedWinningLoot.habilidadData.nombreHabilidad))
+            {
+                WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
+                    StringDatabase.GetLocalizedString("Languages", 
+                        generatedWinningLoot.habilidadData.LocalizationAbilityKey);
             }
         }
     }
@@ -236,11 +263,15 @@ public class RouletteChest : MonoBehaviour
 
     private void AssignItemDirectlyToPlayer(LootEntry winningLoot)
     {
-        if (winningLoot == null || playerShootComponent == null) return;
+        if (winningLoot == null || currentPlayer == null) return;
 
-        if (winningLoot.weaponData != null)
+        if (winningLoot.weaponData != null && playerShootComponent != null)
         {
             playerShootComponent.SetWeapon(winningLoot.weaponData);
+        }
+        else if (winningLoot.habilidadData != null && playerAbilitiesComponent != null)
+        {
+            playerAbilitiesComponent.EquiparHabilidad(winningLoot.habilidadData);
         }
     }
 }

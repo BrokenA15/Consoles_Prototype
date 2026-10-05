@@ -3,10 +3,13 @@ using UnityEngine;
 
 public abstract class HabilidadSO : ScriptableObject
 {
-    [Header("Datos Generales")]
+    [Header("Datos Generales")] 
+    public string LocalizationAbilityKey;
     public string nombreHabilidad;
     public float tiempoRecarga;
+    public Sprite abilityIcon;
+    
 
-    // Obliga a cada habilidad a tener su propia lógica
+    // Obliga a cada habilidad a tener su propia lï¿½gica
     public abstract IEnumerator Ejecutar(HabilidadesJugador jugador);
 }

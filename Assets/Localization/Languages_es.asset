@@ -98,6 +98,42 @@ MonoBehaviour:
     m_Localized: Descartar
     m_Metadata:
       m_Items: []
+  - m_Id: 100695278075904
+    m_Localized: Pocion Reutilizable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101455667642368
+    m_Localized: Arma Secundaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102187762434048
+    m_Localized: Aumento de Velocidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102723794485248
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103718918275072
+    m_Localized: Destello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104352857964544
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105212849668096
+    m_Localized: "Aumento de Da\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105479217332224
+    m_Localized: Pociones Consumibles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105932277661696
+    m_Localized: Escudo en Area
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

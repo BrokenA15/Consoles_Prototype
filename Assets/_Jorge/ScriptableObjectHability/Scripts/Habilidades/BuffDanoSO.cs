@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "BuffDaño", menuName = "Habilidades/8. Buff Daño")]
+[CreateAssetMenu(fileName = "BuffDaï¿½o", menuName = "Habilidades/8. Buff Daï¿½o")]
 public class BuffDanoSO : HabilidadSO
 {
     public float multiplicador = 1.5f;
@@ -9,8 +9,8 @@ public class BuffDanoSO : HabilidadSO
 
     public override IEnumerator Ejecutar(HabilidadesJugador j)
     {
-        j.multiplicadorDañoActual = multiplicador;
+        j.multiplicadorDanoActual = multiplicador;
         yield return new WaitForSeconds(duracion);
-        j.multiplicadorDañoActual = 1f;
+        j.multiplicadorDanoActual = 1f;
     }
 }

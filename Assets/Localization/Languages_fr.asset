@@ -98,6 +98,42 @@ MonoBehaviour:
     m_Localized: Jeter
     m_Metadata:
       m_Items: []
+  - m_Id: 100695278075904
+    m_Localized: "Potion R\xE9utilisable"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101455667642368
+    m_Localized: Arme Secondaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102187762434048
+    m_Localized: "Vitesse augment\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102723794485248
+    m_Localized: "\xC9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103718918275072
+    m_Localized: "\xE9clat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104352857964544
+    m_Localized: Tiret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105212849668096
+    m_Localized: "D\xE9g\xE2ts augment\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105479217332224
+    m_Localized: Potions consommables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105932277661696
+    m_Localized: Bouclier de zone
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

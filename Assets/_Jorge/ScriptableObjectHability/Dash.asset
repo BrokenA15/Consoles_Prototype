@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a9a91b62148a0b439ca6a158bf654dc, type: 3}
-  m_Name: DashFisico
+  m_Name: Dash
   m_EditorClassIdentifier: Assembly-CSharp::DashFisicoSO
-  nombreHabilidad: 
+  LocalizationAbilityKey: Dash
+  nombreHabilidad: 'Dash '
   tiempoRecarga: 0
+  abilityIcon: {fileID: -4385656756721438503, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   fuerzaDash: 25
   duracionDash: 0.15
