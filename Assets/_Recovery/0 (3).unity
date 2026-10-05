@@ -433,7 +433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5538f16ffa5144a8deb8ce0aa35e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
-  velocidadBase: 8
+  velocidadBase: 15
   puedeMoverse: 1
   accionMover: {fileID: 1138200440}
   accionHabilidad: {fileID: 263846601}
@@ -452,17 +452,17 @@ MonoBehaviour:
   idHabilidadEquipada: 2
   fuerzaDashFisico: 25
   duracionDashFisico: 0.15
-  tiempoRecargaDashFisico: 1
+  tiempoRecargaDashFisico: 0.5
   distanciaTeleport: 4
-  duracionAnimacionDash: 0.15
-  tiempoRecargaTeleport: 1
+  duracionAnimacionDash: 0.1
+  tiempoRecargaTeleport: 0.5
   capaObstaculos:
     serializedVersion: 2
     m_Bits: 0
   curaConsumible: 30
   cantidadPociones: 3
   curaCooldown: 20
-  tiempoRecargaPocion: 8
+  tiempoRecargaPocion: 4
 --- !u!58 &319312592
 CircleCollider2D:
   m_ObjectHideFlags: 0
