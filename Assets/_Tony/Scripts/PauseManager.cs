@@ -1,14 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
     public static PauseManager Instance { get; private set; }
-    
-    [Header("Input")]
+
     [SerializeField]
     private InputActionReference pauseAction;
     public bool IsPaused { get; private set; }
+
+    [SerializeField] private GameObject pauseCanvas;
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     private void Awake()
     {
@@ -18,6 +22,16 @@ public class PauseManager : MonoBehaviour
             return;
         }
         Instance = this;
+
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(false);
+        }
+
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
     }
 
     private void OnEnable()
@@ -28,7 +42,7 @@ public class PauseManager : MonoBehaviour
             pauseAction.action.started += OnPausePressed;
         }
     }
-    
+
     private void OnDisable()
     {
         if (pauseAction != null && pauseAction.action != null)
@@ -37,12 +51,12 @@ public class PauseManager : MonoBehaviour
             pauseAction.action.Disable();
         }
     }
-    
+
     private void OnPausePressed(InputAction.CallbackContext context)
     {
         TogglePause();
     }
-    
+
     public void TogglePause()
     {
         if (IsPaused)
@@ -54,12 +68,24 @@ public class PauseManager : MonoBehaviour
             PauseGame();
         }
     }
+
     public void PauseGame()
     {
         if (IsPaused)
             return;
 
         IsPaused = true;
+        Time.timeScale = 0f;
+
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(true);
+        }
+
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
     }
 
     public void ResumeGame()
@@ -68,5 +94,44 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = false;
+        Time.timeScale = 1f;
+
+        if (pauseCanvas != null)
+        {
+            pauseCanvas.SetActive(false);
+        }
+
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+        }
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
+    }
+
+    public void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
