@@ -146,6 +146,10 @@ MonoBehaviour:
     m_Localized: Menu principal
     m_Metadata:
       m_Items: []
+  - m_Id: 335941488685056
+    m_Localized: "Quoi ? O\xF9 suis-je?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
