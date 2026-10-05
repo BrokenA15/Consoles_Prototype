@@ -34,6 +34,10 @@ public class RouletteChest : MonoBehaviour
     private MovimientoJugador playerMovementComponent;
     private HabilidadesJugador playerAbilitiesComponent;
 
+    public enum TipoDeCofre { Arma, Habilidad, Otro }
+    public TipoDeCofre tipoTutorial = TipoDeCofre.Arma;
+
+
     private void Start()
     {
         if (RouletteUiWindow != null) RouletteUiWindow.SetActive(false);
@@ -243,6 +247,22 @@ public class RouletteChest : MonoBehaviour
     {
         AssignItemDirectlyToPlayer(generatedWinningLoot);
         FinalizeChestInteraction();
+
+        if (NPC.InstanciaActual != null && currentPlayer != null)
+        {
+            MovimientoJugador mov = currentPlayer.GetComponent<MovimientoJugador>();
+
+            if (tipoTutorial == TipoDeCofre.Arma)
+            {
+                NPC.InstanciaActual.ExplicarArma(mov);
+            }
+            else if (tipoTutorial == TipoDeCofre.Habilidad)
+            {
+                NPC.InstanciaActual.ExplicarHabilidad(mov);
+            }
+        }
+
+
     }
 
     private void DiscardWinningItem()
