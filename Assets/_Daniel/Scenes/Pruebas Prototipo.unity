@@ -5742,7 +5742,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
-
 --- !u!1 &1543435580 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2994875049494091648, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
@@ -7744,6 +7743,10 @@ PrefabInstance:
       value: CofreHabilidad
       objectReference: {fileID: 0}
     - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: ChestLootTable
+      value: 
+      objectReference: {fileID: 11400000, guid: 59a9c34bd7e2d7c419e883c0f09574e9, type: 2}
+    - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: KeepWeaponButton
       value: 
       objectReference: {fileID: 326486106}
@@ -7816,8 +7819,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 359.2}
-  m_SizeDelta: {x: 150, y: 50}
+  m_AnchoredPosition: {x: 0, y: 371}
+  m_SizeDelta: {x: 600.8267, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2060848049
 MonoBehaviour:
