@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: IntercambioArmas
   m_EditorClassIdentifier: Assembly-CSharp::IntercambioArmasSO
   nombreHabilidad: 
-  iconoHabilidad: {fileID: 6169655921154393691, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 1.5
+  tiempoRecarga: 0

@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: PocionConsumible
   m_EditorClassIdentifier: Assembly-CSharp::PocionConsumibleSO
   nombreHabilidad: 
-  iconoHabilidad: {fileID: -8613987352776372446, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 0.5
+  tiempoRecarga: 0
   cura: 30

@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: MeleeLimpiador
   m_EditorClassIdentifier: Assembly-CSharp::MeleeLimpiadorSO
   nombreHabilidad: 
-  iconoHabilidad: {fileID: -8311662566895235786, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 1
-  prefabEfectoMelee: {fileID: 1423278510939612937, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
+  tiempoRecarga: 0
+  prefabEfectoMelee: {fileID: 0}
   duracionSwing: 0.2

@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: BuffDano
   m_EditorClassIdentifier: Assembly-CSharp::BuffDanoSO
   nombreHabilidad: 
-  iconoHabilidad: {fileID: 1144501957884923675, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 5
+  tiempoRecarga: 0
   multiplicador: 1.5
   duracion: 5

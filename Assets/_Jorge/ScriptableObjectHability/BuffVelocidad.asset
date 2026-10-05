@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: BuffVelocidad
   m_EditorClassIdentifier: Assembly-CSharp::BuffVelocidadSO
   nombreHabilidad: 
-  iconoHabilidad: {fileID: -566532717160118434, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 2
+  tiempoRecarga: 0
   multiplicador: 2
   duracion: 8

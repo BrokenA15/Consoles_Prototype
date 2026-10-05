@@ -15,11 +15,11 @@ MonoBehaviour:
   lootEntries:
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 8876413579992363540, guid: 9706c9c5ee36afe4abe3c176c444950e, type: 3}
-    habilidadData: {fileID: 11400000, guid: 553514ff21bdf6846b8a4bb479138fe0, type: 2}
+    habilidadData: {fileID: 11400000, guid: d016063da3c43174796d2d957149f759, type: 2}
     dropWeight: 25
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 7940333580652932656, guid: 8bacc7b2c9a375247bceb5cabda7f914, type: 3}
-    habilidadData: {fileID: 11400000, guid: d016063da3c43174796d2d957149f759, type: 2}
+    habilidadData: {fileID: 11400000, guid: 553514ff21bdf6846b8a4bb479138fe0, type: 2}
     dropWeight: 25
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 7324635169360028475, guid: 6632536beaaecb0409d049180f234436, type: 3}
@@ -39,7 +39,7 @@ MonoBehaviour:
     dropWeight: 25
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 2203171878501306435, guid: 1341e2e3a90ced84d8eed4d61bcb42d7, type: 3}
-    habilidadData: {fileID: 11400000, guid: 55590710ad9bbda40870c39c275486ba, type: 2}
+    habilidadData: {fileID: 11400000, guid: 1969ab1ad3f179a4c8db09f52aa000fb, type: 2}
     dropWeight: 25
   - weaponData: {fileID: 0}
     gameObjectPrefab: {fileID: 6518808691897073836, guid: f68a3f5f95325a846b7264a378eb1890, type: 3}

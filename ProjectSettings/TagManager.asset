@@ -11,8 +11,6 @@ TagManager:
   - Wall
   - SharkEnemy
   - EelBoss
-  - CofreArma
-  - CofreHabilidad
   layers:
   - Default
   - TransparentFX
