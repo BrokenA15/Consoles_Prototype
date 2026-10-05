@@ -94,26 +94,29 @@ public class HabilidadesJugador : MonoBehaviour
     // --- FUNCIONES DE APOYO PARA LAS HABILIDADES ---
     public void IntercambiarArma()
     {
-        if (weaponManager == null) return;
-        WeaponData armaEnMano = weaponManager.CurrentWeapon;
+        // 1. Leemos el arma directamente de PlayerShoot (que es quien recibe el arma del cofre)
+        if (scriptDisparo == null) return;
 
-        // FIX: Prohibimos usar el bolsillo si el jugador está desarmado.
-        // Esto obliga al jugador a recoger un arma del piso primero, 
-        // evitando que el bolsillo quede nulo y las armas se borren.
+        WeaponData armaEnMano = scriptDisparo.CurrentWeapon;
+
+        // 2. El seguro de manos vacías ahora sí sabrá que el cofre te dio un arma
         if (armaEnMano == null)
         {
             Debug.Log("<color=yellow>No puedes cambiar de arma si tienes las manos vacías.</color>");
             return;
         }
 
-        // Si el bolsillo está vacío o casualmente tiene la misma arma, generamos una distinta
+        // 3. Preparamos el bolsillo si está vacío o si tiene la misma arma por error
         if (armaEnBolsillo == null || armaEnBolsillo == armaEnMano)
         {
             armaEnBolsillo = ObtenerArmaDiferente(armaEnMano);
         }
 
-        // Ejecutamos el cambio
-        armaEnBolsillo = weaponManager.IntercambiarConSecundaria(armaEnBolsillo);
+        // 4. Hacemos el intercambio inyectando la nueva arma directo al PlayerShoot
+        scriptDisparo.SetWeapon(armaEnBolsillo);
+        armaEnBolsillo = armaEnMano;
+
+        Debug.Log($"¡Arma intercambiada! Ahora disparas con {scriptDisparo.CurrentWeapon.name}");
     }
 
     private WeaponData ObtenerArmaDiferente(WeaponData armaAEvitar)

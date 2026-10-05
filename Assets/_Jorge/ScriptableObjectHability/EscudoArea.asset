@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: EscudoArea
   m_EditorClassIdentifier: Assembly-CSharp::EscudoAreaSO
   nombreHabilidad: 
-  tiempoRecarga: 0
-  prefabEscudo: {fileID: 0}
+  iconoHabilidad: {fileID: -5303993267175664884, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  tiempoRecarga: 5
+  prefabEscudo: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
   duracionEscudo: 5
