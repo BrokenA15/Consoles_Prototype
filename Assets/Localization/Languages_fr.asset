@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Languages_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: af14a1656f765764bb323bc4c7fa700c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 198890209280
+    m_Localized: Jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1843460030464
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2340459888640
+    m_Localized: Quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2820879663104
+    m_Localized: Charger une partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6940629909504
+    m_Localized: L'AVENTURE DE GLOPBLIP'S
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28966732152832
+    m_Localized: Revenir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32681052585984
+    m_Localized: Pieuvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32615873101824
+    m_Localized: Requin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32543668158464
+    m_Localized: Hippocampe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32452718870528
+    m_Localized: Anguilles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32276675543040
+    m_Localized: Crabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31309255131136
+    m_Localized: "M\xE9duse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36899863904256
+    m_Localized: Gros ballon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37381642633216
+    m_Localized: Anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37928022032384
+    m_Localized: M16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38747459010560
+    m_Localized: Fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39443415678976
+    m_Localized: Fusil de chasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40043977097216
+    m_Localized: "Fusil de tireur d'\xE9lite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44769179320320
+    m_Localized: Garder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45621529001984
+    m_Localized: Jeter
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

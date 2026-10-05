@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Languages
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: af14a1656f765764bb323bc4c7fa700c, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: bcbcd7585d6eaa94c9b171354ca6ffbb, type: 2}
+  - {fileID: 11400000, guid: cd7cff553394eb94dac40f86027a6c0e, type: 2}
+  - {fileID: 11400000, guid: e53efce8c802fb24fa6471eecfd18035, type: 2}
+  - {fileID: 11400000, guid: d717b9f60f3ec3d4faaa011c7d9ae9de, type: 2}
+  - {fileID: 11400000, guid: 6d2aa0bad09ddf6489ab337987b2929f, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

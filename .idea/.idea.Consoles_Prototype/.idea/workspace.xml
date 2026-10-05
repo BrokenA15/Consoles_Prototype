@@ -5,161 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.XML" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.XML.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.dll" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.dll.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenIcon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenIcon.png.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenMiniIcon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenMiniIcon.png.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer.png.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer_dark.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer_dark.png.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleSprite.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleSprite.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUIToolkit.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUIToolkit.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUnityVersion.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUnityVersion.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUtils.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUtils.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/readme.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/readme.txt.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Resources.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/AsyncScene.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/AsyncScene.unity.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/LoadSceneManager.prefab" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/LoadSceneManager.prefab.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/RegularScene.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/RegularScene.unity.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Resources.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Resources/BlankSquare.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Resources/star.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/SceneSelector.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/SceneSelector.unity.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/LoadSceneButton.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/LoadSceneButton.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/LoadSceneManager.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/LoadSceneManager.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/Singleton.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Scripts/Singleton.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/TESTING.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/TESTING.unity.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/Pixel-MK-Template-P.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Prefab NPC.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Prefab NPC/Dialogos.prefab" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Prefab NPC/Dialogos.prefab.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Prefab NPC/NPC.prefab" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Prefab NPC/NPC.prefab.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Script.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Script/Dialogues.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Script/Dialogues.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Script/NPC.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/Dialogos/Script/NPC.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/BuffDano.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/BuffDano.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/BuffVelocidad.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/BuffVelocidad.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/DashFisico.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/DashFisico.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/DashSuave.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/DashSuave.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/EscudoArea.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/EscudoArea.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/IntercambioArmas.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/IntercambioArmas.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/MeleeLimpiador.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/MeleeLimpiador.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/PocionConsumible.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/PocionConsumible.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/PocionCooldown.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/PocionCooldown.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/HabilidadSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/HabilidadSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/BuffDanoSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/BuffDanoSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/BuffVelocidadSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/BuffVelocidadSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/DashFisicoSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/DashFisicoSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/DashSuaveSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/DashSuaveSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/EscudoAreaSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/EscudoAreaSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/IntercambioArmasSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/IntercambioArmasSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/MeleeLimpiadorSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/MeleeLimpiadorSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/PocionConsumibleSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/PocionConsumibleSO.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/PocionCooldownSO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Jorge/ScriptableObjectHability/Scripts/Habilidades/PocionCooldownSO.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/InputSystem_Actions.inputactions" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/InputSystem_Actions.inputactions" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/ItemHabilidad.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/ItemHabilidad.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/MovimientoJugador.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/MovimientoJugador.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Arma Secundaria.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Arma Secundaria.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Aumento de Daño .prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Aumento de Daño .prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Bomba de humo.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Bomba de humo.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Bonus de Velocidad.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Bonus de Velocidad.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Dash.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Dash.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Escudo.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Escudo.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Habilidades.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Habilidades.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Melee.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Melee.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Pocion consumible.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Pocion consumible.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Pocion recargable.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs habilidades/Pocion recargable.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scenes/Pruebas Prototipo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scenes/Pruebas Prototipo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scripts Cofres/LootTable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scripts Cofres/LootTable.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scripts Cofres/RouletteChest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scripts Cofres/RouletteChest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scripts Menu/HUDManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scripts Menu/HUDManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/COFRES XD.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/COFRES XD.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Resources/star.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/Cofre.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/Cofre.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/Pixel-MK-Template-P.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/treasure-chest-closed.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/SpritesPruebas/treasure-chest-closed.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Samples/Scene Management/1.0.0/Demo/Resources/BlankSquare.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Jorge/test/ppppppp.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Jorge/test/ppppppp.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/BigBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/BigBall.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Circular.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Circular.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/M16.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/M16.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Rifle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Rifle.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Shotgun.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Shotgun.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Sniper.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Prefabs Armas/Sniper.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scenes/BossSelector.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scenes/BossSelector.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -181,6 +40,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/SharkBoss/SharkTrailAttack/TrailBlood/SharkTrailBloodDrop.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Enemies/SharkEnemy/SharkEnemyHealth.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Enemies/SharkEnemy/SharkEnemyMovement.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/Localization/Languages.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Tony/Scripts/PauseUtility.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -198,7 +58,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "Merging Tony",
+    "git-widget-placeholder": "Tony",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -279,7 +139,7 @@
       <workItem from="1790883287437" duration="7033000" />
       <workItem from="1791045909814" duration="7929000" />
       <workItem from="1791127807755" duration="7022000" />
-      <workItem from="1791142497806" duration="10389000" />
+      <workItem from="1791142497806" duration="12992000" />
     </task>
     <servers />
   </component>

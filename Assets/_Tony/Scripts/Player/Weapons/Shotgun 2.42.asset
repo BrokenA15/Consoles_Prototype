@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
   m_Name: Shotgun 2.42
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Shotgun
+  weaponName: Pene5
   weaponIcon: {fileID: 349962937004767049, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 0.7
   bulletSpeed: 10
