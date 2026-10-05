@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Daniel/Scenes/StartScene.unity
     guid: 4f89a9b63bd076349882526a3c9f2745
   - enabled: 1
+    path: Assets/_Tony/Scenes/LocalizationPruebas.unity
+    guid: 4be4bc1c5eef3e547b10453fc6857490
+  - enabled: 0
     path: Assets/_Daniel/Scenes/MainMenu.unity
     guid: dec83a9928d427d4ebd5e5bfdd9ae2d3
   - enabled: 1

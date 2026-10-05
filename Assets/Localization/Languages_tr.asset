@@ -134,6 +134,18 @@ MonoBehaviour:
     m_Localized: "Alan Kalkan\u0131"
     m_Metadata:
       m_Items: []
+  - m_Id: 300405641166848
+    m_Localized: Devam etmek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 302359356358656
+    m_Localized: "Tekrar ba\u015Flat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 303178382295040
+    m_Localized: "Ana men\xFC"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

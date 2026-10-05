@@ -134,6 +134,18 @@ MonoBehaviour:
     m_Localized: Area Shield
     m_Metadata:
       m_Items: []
+  - m_Id: 300405641166848
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 302359356358656
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 303178382295040
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

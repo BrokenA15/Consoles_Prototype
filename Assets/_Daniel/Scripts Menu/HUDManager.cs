@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Localization.Settings;
 
 public class HUDManager : MonoBehaviour
 {
@@ -58,13 +59,23 @@ public class HUDManager : MonoBehaviour
     {
         if (playerShoot != null)
         {
-            WeaponData arma = playerShoot.GetType().GetField("currentWeapon", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(playerShoot) as WeaponData;
+            WeaponData arma = playerShoot.GetType().GetField("currentWeapon", 
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.
+                    BindingFlags.Instance)?.GetValue(playerShoot) as WeaponData;
 
             if (arma != null)
             {
                 if (textoArmaActual != null)
                 {
-                    textoArmaActual.text = string.IsNullOrEmpty(arma.weaponName) ? arma.name : arma.weaponName;
+                    if (!string.IsNullOrEmpty(arma.localizationKey))
+                    {
+                        textoArmaActual.text = LocalizationSettings.StringDatabase.GetLocalizedString(
+                            "Languages", arma.localizationKey);
+                    }
+                    else
+                    {
+                        textoArmaActual.text = !string.IsNullOrEmpty(arma.weaponName) ? arma.weaponName : arma.name;
+                    }
                 }
 
                 if (iconoArmaActual != null)
@@ -90,20 +101,31 @@ public class HUDManager : MonoBehaviour
     {
         if (habilidadesJugador != null)
         {
-            string nombreHabilidad = "";
+            string textoNombreFinal = "";
             Sprite spriteSeleccionado = iconoVacio;
             int idConvertido = 0;
 
             if (habilidadesJugador.habilidadEquipada != null)
             {
-                nombreHabilidad = habilidadesJugador.habilidadEquipada.nombreHabilidad;
-                spriteSeleccionado = habilidadesJugador.habilidadEquipada.abilityIcon != null ? habilidadesJugador.habilidadEquipada.abilityIcon : iconoVacio;
-
+                var habilidad = habilidadesJugador.habilidadEquipada;
+                if (!string.IsNullOrEmpty(habilidad.LocalizationAbilityKey))
+                {
+                    textoNombreFinal = LocalizationSettings.StringDatabase.GetLocalizedString(
+                        "Languages", habilidad.LocalizationAbilityKey);
+                }
+                else
+                {
+                    textoNombreFinal = habilidad.nombreHabilidad;
+                }
+                
+                spriteSeleccionado = habilidad.abilityIcon != null ? 
+                    habilidad.abilityIcon : iconoVacio;
+                
                 if (habilidadesJugador.listaDeHabilidades != null)
                 {
                     for (int i = 0; i < habilidadesJugador.listaDeHabilidades.Length; i++)
                     {
-                        if (habilidadesJugador.listaDeHabilidades[i] == habilidadesJugador.habilidadEquipada)
+                        if (habilidadesJugador.listaDeHabilidades[i] == habilidad)
                         {
                             idConvertido = i + 1;
                             break;
@@ -114,7 +136,7 @@ public class HUDManager : MonoBehaviour
 
             if (textoHabilidadActual != null)
             {
-                textoHabilidadActual.text = nombreHabilidad;
+                textoHabilidadActual.text = textoNombreFinal;
             }
 
             if (iconoHabilidadActual != null)
@@ -128,7 +150,7 @@ public class HUDManager : MonoBehaviour
                 if (idConvertido == 3)
                 {
                     textoCantidadPociones.gameObject.SetActive(true);
-                    textoCantidadPociones.text = "Pociones: " + habilidadesJugador.cantidadPociones;
+                    textoCantidadPociones.text = "" + habilidadesJugador.cantidadPociones;
                 }
                 else
                 {
