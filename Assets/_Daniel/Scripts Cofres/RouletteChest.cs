@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Localization.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -206,9 +207,11 @@ public class RouletteChest : MonoBehaviour
 
         if (WinningWeaponNameText != null)
         {
-            if (generatedWinningLoot.weaponData != null && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.weaponName))
+            if (generatedWinningLoot.weaponData != null && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.localizationKey))
             {
-                WinningWeaponNameText.text = generatedWinningLoot.weaponData.weaponName;
+                string localizedName = LocalizationSettings.StringDatabase.GetLocalizedString(
+                    "Languages", generatedWinningLoot.weaponData.localizationKey);
+                WinningWeaponNameText.text = localizedName;
             }
         }
     }
