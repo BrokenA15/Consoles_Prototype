@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f7389c9ac96c2b849a0977c1350d4472, type: 3}
-  m_Name: EscudoArea
+  m_Name: Area Shield
   m_EditorClassIdentifier: Assembly-CSharp::EscudoAreaSO
-  nombreHabilidad: 
-  iconoHabilidad: {fileID: -5303993267175664884, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 5
+  LocalizationAbilityKey: Area Shield
+  nombreHabilidad: Area Shield
+  tiempoRecarga: 0
+  abilityIcon: {fileID: 8871393434746673101, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   prefabEscudo: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
   duracionEscudo: 5

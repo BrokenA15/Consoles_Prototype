@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Languages_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: af14a1656f765764bb323bc4c7fa700c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 198890209280
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1843460030464
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2340459888640
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2820879663104
+    m_Localized: Cargar partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6940629909504
+    m_Localized: LA AVENTURA DE GLOPBLIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28966732152832
+    m_Localized: Regresar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31309255131136
+    m_Localized: Medusa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32276675543040
+    m_Localized: Cangrejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32452718870528
+    m_Localized: Anguilas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32543668158464
+    m_Localized: Caballo de mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32615873101824
+    m_Localized: Tiburon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32681052585984
+    m_Localized: Pulpo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36899863904256
+    m_Localized: Bolota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37381642633216
+    m_Localized: Aro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37928022032384
+    m_Localized: M16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38747459010560
+    m_Localized: Fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39443415678976
+    m_Localized: Escopeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40043977097216
+    m_Localized: Francotirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44769179320320
+    m_Localized: Quedarsela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45621529001984
+    m_Localized: Descartar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 100695278075904
+    m_Localized: Pocion Reutilizable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101455667642368
+    m_Localized: Arma Secundaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102187762434048
+    m_Localized: Aumento de Velocidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102723794485248
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103718918275072
+    m_Localized: Destello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104352857964544
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105212849668096
+    m_Localized: "Aumento de Da\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105479217332224
+    m_Localized: Pociones Consumibles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105932277661696
+    m_Localized: Escudo en Area
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

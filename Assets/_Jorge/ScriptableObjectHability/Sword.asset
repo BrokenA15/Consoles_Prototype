@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ebdcce51ec9b784b8e66d257fd4419b, type: 3}
-  m_Name: MeleeLimpiador
+  m_Name: Sword
   m_EditorClassIdentifier: Assembly-CSharp::MeleeLimpiadorSO
-  nombreHabilidad: 
-  iconoHabilidad: {fileID: -8311662566895235786, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 1
+  LocalizationAbilityKey: Sword
+  nombreHabilidad: Sword
+  tiempoRecarga: 0
+  abilityIcon: {fileID: 2658602103972524372, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   prefabEfectoMelee: {fileID: 1423278510939612937, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
   duracionSwing: 0.2

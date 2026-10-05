@@ -5,24 +5,27 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float damagePerHit = 20f;
     [SerializeField] private float currentHealth;
     [SerializeField] private GameObject player;
+
     [Header("Invulnerability")]
     [SerializeField] private float invulnerabilityDuration = 2f;
     [SerializeField] private float blinkInterval = 0.1f;
-    
+
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("UI / Game Over")]
     [SerializeField] private GameObject gameOverPanel;
-    
+
     private bool isInvulnerable;
     private Color originalColor;
     private bool isDead = false;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
+    public float DamagePerHit => damagePerHit;
     public bool IsDead => isDead;
 
     private void Start()
@@ -45,11 +48,12 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isDead)
             return;
-        
+
         if (isInvulnerable)
             return;
 
-        currentHealth -= damage;
+        float appliedDamage = damagePerHit > 0f ? damagePerHit : damage;
+        currentHealth -= appliedDamage;
         currentHealth = Mathf.Max(currentHealth, 0f);
 
         if (currentHealth <= 0f)
@@ -76,7 +80,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
-            
+
         isInvulnerable = false;
     }
 
@@ -91,7 +95,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth += cantidad;
         currentHealth = Mathf.Min(currentHealth, maxHealth);
-    
+
         StartCoroutine(EfectoCuracion());
     }
 
@@ -99,13 +103,13 @@ public class PlayerHealth : MonoBehaviour
     {
         if (spriteRenderer != null)
         {
-            spriteRenderer.color = Color.green; 
-            yield return new WaitForSeconds(0.2f); 
-            spriteRenderer.color = originalColor; 
+            spriteRenderer.color = Color.green;
+            yield return new WaitForSeconds(0.2f);
+            spriteRenderer.color = originalColor;
         }
     }
 
-   private void Die()
+    private void Die()
     {
         if (isDead) return;
         isDead = true;
@@ -119,7 +123,6 @@ public class PlayerHealth : MonoBehaviour
 
         DesactivarControlesJugador();
 
-        // ORDENAR AL BOSS QUE SE DETENGA Y PARE DE DISPARAR
         BossHealth boss = FindObjectOfType<BossHealth>();
         if (boss != null)
         {

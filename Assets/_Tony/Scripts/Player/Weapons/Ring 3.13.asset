@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a1f74a558157aa49bd836449df97a36, type: 3}
-  m_Name: Circular 3.13
+  m_Name: Ring 3.13
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Circular
+  localizationKey: Ring
+  weaponName: Ring
   weaponIcon: {fileID: 4178077655338566019, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 3.1
   bulletSpeed: 10

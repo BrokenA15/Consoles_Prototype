@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0eccc632d1d4db14a932554bfaa71555, type: 3}
-  m_Name: BuffDano
+  m_Name: Damage Increased
   m_EditorClassIdentifier: Assembly-CSharp::BuffDanoSO
-  nombreHabilidad: 
-  iconoHabilidad: {fileID: 1144501957884923675, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
-  tiempoRecarga: 5
+  LocalizationAbilityKey: Damage Increased
+  nombreHabilidad: Damage Increased
+  tiempoRecarga: 0
+  abilityIcon: {fileID: 2240666797140716163, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   multiplicador: 1.5
   duracion: 5
