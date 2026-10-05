@@ -14,8 +14,20 @@ public class Dialogues : MonoBehaviour
     [Tooltip("Arrastra aquí tu Action de saltar diálogo")]
     public InputActionReference saltarDialogoAction;
 
+    [Header("1. Botones de Saltar")]
+    public GameObject iconoSaltarTeclado;
+    public GameObject iconoSaltarControl;
+
+    [Header("2. Iconos de Tutorial en Diálogo (Opcional)")]
+    public GameObject iconoTutorialTeclado;
+    public GameObject iconoTutorialControl;
+
+    public int lineaMostrarTutorial = 2;
+
+    // LA SOLUCIÓN: "static" hace que esta variable sea compartida por todos los diálogos del juego
+    private static bool usandoControl = false;
+
     [Header("Eventos")]
-    [Tooltip("¿Qué debe pasar cuando este diálogo termine?")]
     public UnityEvent eventoAlTerminar;
 
     private int index;
@@ -39,6 +51,80 @@ public class Dialogues : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        DetectarDispositivo();
+        ActualizarIconos();
+    }
+
+    private void DetectarDispositivo()
+    {
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+        {
+            usandoControl = false;
+        }
+        else if (Mouse.current != null && (Mouse.current.delta.ReadValue().sqrMagnitude > 0.1f || Mouse.current.leftButton.wasPressedThisFrame))
+        {
+            usandoControl = false;
+        }
+
+        if (Gamepad.current != null)
+        {
+            bool movioJoystick = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.1f ||
+                                 Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f;
+
+            bool presionoBoton = Gamepad.current.buttonSouth.wasPressedThisFrame ||
+                                 Gamepad.current.buttonNorth.wasPressedThisFrame ||
+                                 Gamepad.current.buttonEast.wasPressedThisFrame ||
+                                 Gamepad.current.buttonWest.wasPressedThisFrame;
+
+            if (movioJoystick || presionoBoton)
+            {
+                usandoControl = true;
+            }
+        }
+    }
+
+    private void ActualizarIconos()
+    {
+        // 1. ICONOS DE SALTAR
+        if (usandoControl)
+        {
+            if (iconoSaltarTeclado != null && iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(false);
+            if (iconoSaltarControl != null && !iconoSaltarControl.activeSelf) iconoSaltarControl.SetActive(true);
+        }
+        else
+        {
+            if (iconoSaltarControl != null && iconoSaltarControl.activeSelf) iconoSaltarControl.SetActive(false);
+            if (iconoSaltarTeclado != null && !iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(true);
+        }
+
+        // 2. ICONOS DE TUTORIAL
+        bool yaPasoLinea = index > lineaMostrarTutorial;
+        bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == lines[index];
+
+        bool debeMostrarTutorial = yaPasoLinea || terminoDeEscribirLineaActual;
+
+        if (debeMostrarTutorial)
+        {
+            if (usandoControl)
+            {
+                if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
+                if (iconoTutorialControl != null && !iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(true);
+            }
+            else
+            {
+                if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
+                if (iconoTutorialTeclado != null && !iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(true);
+            }
+        }
+        else
+        {
+            if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
+            if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
+        }
+    }
+
     private void AlPresionarBoton(InputAction.CallbackContext ctx)
     {
         if (textComponent.text == lines[index])
@@ -54,7 +140,7 @@ public class Dialogues : MonoBehaviour
 
     public void ActivarDialogo(MovimientoJugador jugador)
     {
-        gameObject.SetActive(true); // Forzamos que se encienda
+        gameObject.SetActive(true);
 
         jugadorBloqueado = jugador;
 
@@ -62,6 +148,9 @@ public class Dialogues : MonoBehaviour
         {
             jugadorBloqueado.puedeMoverse = false;
             jugadorBloqueado.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+
+            PlayerShoot disparo = jugadorBloqueado.GetComponent<PlayerShoot>();
+            if (disparo != null) disparo.enabled = false;
         }
 
         textComponent.text = string.Empty;
@@ -91,10 +180,12 @@ public class Dialogues : MonoBehaviour
             if (jugadorBloqueado != null)
             {
                 jugadorBloqueado.puedeMoverse = true;
+                PlayerShoot disparo = jugadorBloqueado.GetComponent<PlayerShoot>();
+                if (disparo != null) disparo.enabled = true;
             }
 
             gameObject.SetActive(false);
-            eventoAlTerminar?.Invoke(); // Avisa que el diálogo terminó
+            eventoAlTerminar?.Invoke();
         }
     }
 }

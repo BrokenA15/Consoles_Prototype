@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: DashSuave
   m_EditorClassIdentifier: Assembly-CSharp::DashSuaveSO
   nombreHabilidad: 
-  tiempoRecarga: 0
+  iconoHabilidad: {fileID: -3714948485220532510, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  tiempoRecarga: 0.5
   distanciaTeleport: 4
   duracionAnimacion: 0.15
