@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class WeaponData : ScriptableObject
 {
     [Header("General")]
+    public string localizationKey;
     public string weaponName;
     public Sprite weaponIcon; 
     public float fireRate = 0.2f;
