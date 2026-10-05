@@ -6104,7 +6104,7 @@ PrefabInstance:
       objectReference: {fileID: 2023877501}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: 'lines.Array.data[0]'
-      value: Back
+      value: What? Where am I?
       objectReference: {fileID: 0}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: 'lines.Array.data[1]'
