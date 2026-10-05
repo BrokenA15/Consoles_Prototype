@@ -150,6 +150,38 @@ MonoBehaviour:
     m_Localized: Que? Donde estoy?
     m_Metadata:
       m_Items: []
+  - m_Id: 341079171813376
+    m_Localized: 'Que es esto? no reconozco el lugar '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 342160345944064
+    m_Localized: Hola tu debes de ser el nuevo que capturo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 344445272739840
+    m_Localized: 'Estamos en una dungeon donde encontraras cofres '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345273379344384
+    m_Localized: con armas y habilidades para ayudarte a escapar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345795557609472
+    m_Localized: Sigueme con
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345977556848640
+    m_Localized: 'Estos son los cofres que te mencionaba '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347501045501952
+    m_Localized: 'Para disparar es con '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347726430621696
+    m_Localized: Para usar las habilidades es con
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

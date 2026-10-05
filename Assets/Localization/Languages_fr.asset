@@ -150,6 +150,38 @@ MonoBehaviour:
     m_Localized: "Quoi ? O\xF9 suis-je?"
     m_Metadata:
       m_Items: []
+  - m_Id: 341079171813376
+    m_Localized: Qu'est-ce que c'est ? Je ne reconnais pas l'endroit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 342160345944064
+    m_Localized: "Salut, tu dois \xEAtre le nouveau que j'ai captur\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 344445272739840
+    m_Localized: "Nous sommes dans un donjon o\xF9 tu trouveras des coffres."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345273379344384
+    m_Localized: "avec des armes et des comp\xE9tences pour t'aider \xE0 t'\xE9chapper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345795557609472
+    m_Localized: Suis-moi avec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345977556848640
+    m_Localized: Voici les coffres dont je te parlais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347501045501952
+    m_Localized: Pour tirer, on utilise...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347726430621696
+    m_Localized: "Pour utiliser ces comp\xE9tences, vous devez"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

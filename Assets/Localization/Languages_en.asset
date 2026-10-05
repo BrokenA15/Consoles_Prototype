@@ -150,6 +150,38 @@ MonoBehaviour:
     m_Localized: What? Where am I?
     m_Metadata:
       m_Items: []
+  - m_Id: 341079171813376
+    m_Localized: What is this? I don't recognize the place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 342160345944064
+    m_Localized: Hi, you must be the new one he captured.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 344445272739840
+    m_Localized: We are in a dungeon where you will find chests.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345273379344384
+    m_Localized: with weapons and abilities to help you escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345795557609472
+    m_Localized: Follow me with
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345977556848640
+    m_Localized: These are the chests I was telling you about.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347501045501952
+    m_Localized: To shoot, you use...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347726430621696
+    m_Localized: To use the skills, you need to
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
