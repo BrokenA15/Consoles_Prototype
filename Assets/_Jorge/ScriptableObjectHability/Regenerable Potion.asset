@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PocionCooldownSO
   LocalizationAbilityKey: Regenerable Potion
   nombreHabilidad: Regenerable Potion
-  tiempoRecarga: 0
+  tiempoRecarga: 8
   abilityIcon: {fileID: -359308240746277106, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   cura: 20

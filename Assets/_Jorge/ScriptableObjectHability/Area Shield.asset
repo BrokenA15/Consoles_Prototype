@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscudoAreaSO
   LocalizationAbilityKey: Area Shield
   nombreHabilidad: Area Shield
-  tiempoRecarga: 0
+  tiempoRecarga: 6
   abilityIcon: {fileID: 8871393434746673101, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   prefabEscudo: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
   duracionEscudo: 5

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffVelocidadSO
   LocalizationAbilityKey: Speed Increased
   nombreHabilidad: Speed Increased
-  tiempoRecarga: 0
+  tiempoRecarga: 17
   abilityIcon: {fileID: 6885050643190963294, guid: 81230ad86e6dc574bb3123e73bbcc286, type: 3}
   multiplicador: 2
   duracion: 8

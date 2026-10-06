@@ -54,19 +54,29 @@ public class HabilidadesJugador : MonoBehaviour
 
     public void UsarHabilidad()
     {
+        // Si no hay nada equipado o estamos en recarga, no hacemos nada
         if (habilidadEquipada == null || enRecarga) return;
-        StartCoroutine(RutinaHabilidad());
+
+        // Le ENVIAMOS la habilidad directamente a la corrutina como parámetro
+        StartCoroutine(RutinaHabilidad(habilidadEquipada));
     }
 
-    private IEnumerator RutinaHabilidad()
+    // Al pedir un parámetro (HabilidadSO habilidadUsada), esta variable se vuelve independiente
+    private IEnumerator RutinaHabilidad(HabilidadSO habilidadUsada)
     {
         enRecarga = true;
 
-        // 1. Ejecutamos la lógica que esté escrita dentro del ScriptableObject actual
-        yield return StartCoroutine(habilidadEquipada.Ejecutar(this));
+        // Seguro extra anti-errores
+        if (habilidadUsada != null)
+        {
+            // 1. Ejecutamos usando la habilidad que nos enviaron al inicio
+            yield return StartCoroutine(habilidadUsada.Ejecutar(this));
 
-        // 2. Esperamos su cooldown
-        yield return new WaitForSeconds(habilidadEquipada.tiempoRecarga);
+            // 2. Esperamos su cooldown leyendo la misma habilidad del inicio
+            yield return new WaitForSeconds(habilidadUsada.tiempoRecarga);
+        }
+
+        // 3. Liberamos la recarga (incluso si la poción se acabó, esto se ejecutará)
         enRecarga = false;
     }
 
@@ -77,6 +87,13 @@ public class HabilidadesJugador : MonoBehaviour
         {
             habilidadEquipada = listaDeHabilidades[indice];
             enRecarga = false;
+
+            // NUEVO: Si la habilidad que acabamos de equipar es una poción, rellenamos el contador
+            if (habilidadEquipada is PocionConsumibleSO)
+            {
+                cantidadPociones = 3;
+            }
+
             Debug.Log($"<color=cyan>Habilidad Equipada: {habilidadEquipada.nombreHabilidad}</color>");
         }
     }
@@ -87,6 +104,13 @@ public class HabilidadesJugador : MonoBehaviour
         {
             habilidadEquipada = nuevaHabilidad;
             enRecarga = false;
+
+            // NUEVO: Si la habilidad que acabamos de equipar es una poción, rellenamos el contador
+            if (habilidadEquipada is PocionConsumibleSO)
+            {
+                cantidadPociones = 3;
+            }
+
             Debug.Log($"<color=cyan>Habilidad Equipada: {habilidadEquipada.nombreHabilidad}</color>");
         }
     }

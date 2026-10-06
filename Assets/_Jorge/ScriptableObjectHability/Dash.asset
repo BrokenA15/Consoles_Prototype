@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashFisicoSO
   LocalizationAbilityKey: Dash
   nombreHabilidad: 'Dash '
-  tiempoRecarga: 0
+  tiempoRecarga: 0.15
   abilityIcon: {fileID: -4385656756721438503, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   fuerzaDash: 25
   duracionDash: 0.15

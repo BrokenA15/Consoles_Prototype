@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PocionConsumibleSO
   LocalizationAbilityKey: Consumable Potions
   nombreHabilidad: Consumable Potions
-  tiempoRecarga: 0
+  tiempoRecarga: 0.15
   abilityIcon: {fileID: -8812078675848339548, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   cura: 40

@@ -183,6 +183,26 @@ MonoBehaviour:
       var:"
     m_Metadata:
       m_Items: []
+  - m_Id: 387578400362496
+    m_Localized: "Renk k\xF6rl\xFC\u011F\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388103422365696
+    m_Localized: "Varsay\u0131lan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388675164721152
+    m_Localized: Protanopi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388983198601216
+    m_Localized: Deuteranopi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389372656504832
+    m_Localized: Tritanopi
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

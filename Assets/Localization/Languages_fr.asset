@@ -182,6 +182,26 @@ MonoBehaviour:
     m_Localized: "Pour utiliser ces comp\xE9tences, vous devez"
     m_Metadata:
       m_Items: []
+  - m_Id: 387578400362496
+    m_Localized: Daltonisme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388103422365696
+    m_Localized: "D\xE9faut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388675164721152
+    m_Localized: Protanopie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388983198601216
+    m_Localized: "Deut\xE9ranopie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389372656504832
+    m_Localized: Tritanopie
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

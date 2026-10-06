@@ -1,22 +1,22 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Crucial for changing scenes!
+using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
     [Header("UI Panels")]
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
-    public GameObject loadGamePanel; // This is your 'LoadGameScreen' from the image
+    public GameObject loadGamePanel;
+    public GameObject colorBlindnessPanel; // <-- 1. Agregamos el nuevo panel aquí
 
     // --- SCENE LOADING (For your Boss Selector) ---
-    
-    public void LoadNewScene(string sceneName) // You wouldn't technically need the (string sceneName) here anymore if you hardcode it
+
+    public void LoadNewScene(string sceneName)
     {
-        // The quotation marks tell C# this is a text name, not a variable
         SceneManager.LoadScene("BossSelector");
     }
 
-    // --- PANEL TOGGLING (For Settings & Load Game) ---
+    // --- PANEL TOGGLING (For Settings, Load Game & Color Blindness) ---
 
     public void OpenSettings()
     {
@@ -30,19 +30,37 @@ public class MainMenuController : MonoBehaviour
         loadGamePanel.SetActive(true);
     }
 
+    // <-- 2. Nueva función para abrir el menú de Daltonismo
+    public void OpenColorBlindness()
+    {
+        mainMenuPanel.SetActive(false);
+        settingsPanel.SetActive(false); // Lo apago también por si tu botón está dentro de Settings
+        colorBlindnessPanel.SetActive(true);
+    }
+
     public void BackToMainMenu()
     {
-        // Closes both panels just to be safe, and turns the main menu back on
+        // <-- 3. Aseguramos que también se apague al volver al inicio
         settingsPanel.SetActive(false);
         loadGamePanel.SetActive(false);
+        colorBlindnessPanel.SetActive(false);
+
         mainMenuPanel.SetActive(true);
+    }
+
+    // (Opcional) Si tu menú de daltonismo se abre desde "Settings", 
+    // usa este botón para regresar a "Settings" en lugar del Main Menu
+    public void BackToSettings()
+    {
+        colorBlindnessPanel.SetActive(false);
+        settingsPanel.SetActive(true);
     }
 
     // --- QUIT GAME ---
 
     public void QuitGame()
     {
-        Debug.Log("Game is quitting!"); 
-        Application.Quit(); 
+        Debug.Log("Game is quitting!");
+        Application.Quit();
     }
 }

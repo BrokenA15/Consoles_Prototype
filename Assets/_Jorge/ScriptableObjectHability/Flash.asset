@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashSuaveSO
   LocalizationAbilityKey: Flash
   nombreHabilidad: Flash
-  tiempoRecarga: 0
+  tiempoRecarga: 0.15
   abilityIcon: {fileID: 303144795315789680, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   distanciaTeleport: 4
   duracionAnimacion: 0.15

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeLimpiadorSO
   LocalizationAbilityKey: Sword
   nombreHabilidad: Sword
-  tiempoRecarga: 0
+  tiempoRecarga: 1.5
   abilityIcon: {fileID: 2658602103972524372, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   prefabEfectoMelee: {fileID: 1423278510939612937, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
   duracionSwing: 0.2

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffDanoSO
   LocalizationAbilityKey: Damage Increased
   nombreHabilidad: Damage Increased
-  tiempoRecarga: 0
+  tiempoRecarga: 12
   abilityIcon: {fileID: 2240666797140716163, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   multiplicador: 1.5
   duracion: 5
