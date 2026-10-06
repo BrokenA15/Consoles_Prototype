@@ -182,29 +182,26 @@ MonoBehaviour:
     m_Localized: To use the skills, you need to
     m_Metadata:
       m_Items: []
-
-  - m_Id: 387578400362496
+  - m_Id: 719228784640
     m_Localized: Color-blindness
     m_Metadata:
       m_Items: []
-  - m_Id: 388103422365696
+  - m_Id: 1091531984896
     m_Localized: 'Default
 
 '
     m_Metadata:
       m_Items: []
-  - m_Id: 388675164721152
+  - m_Id: 1285178806272
     m_Localized: 'Protanopia '
     m_Metadata:
       m_Items: []
-  - m_Id: 388983198601216
+  - m_Id: 1577479852032
     m_Localized: 'Deuteranopia '
     m_Metadata:
       m_Items: []
-  - m_Id: 389372656504832
+  - m_Id: 1741347115008
     m_Localized: 'Tritanopia '
-  - m_Id: 353732874809344
-    m_Localized: Skip
     m_Metadata:
       m_Items: []
   references:

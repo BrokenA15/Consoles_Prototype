@@ -179,41 +179,36 @@ MonoBehaviour:
     m_Key: To use the skills, you need to
     m_Metadata:
       m_Items: []
-
-  - m_Id: 387578400362496
+  - m_Id: 719228784640
     m_Key: Color-blindness
     m_Metadata:
       m_Items: []
-  - m_Id: 388103422365696
+  - m_Id: 1091531984896
     m_Key: 'Default
 
 '
     m_Metadata:
       m_Items: []
-  - m_Id: 388675164721152
+  - m_Id: 1285178806272
     m_Key: 'Protanopia '
     m_Metadata:
       m_Items: []
-  - m_Id: 388983198601216
+  - m_Id: 1577479852032
     m_Key: 'Deuteranopia '
     m_Metadata:
       m_Items: []
-  - m_Id: 389372656504832
+  - m_Id: 1741347115008
     m_Key: 'Tritanopia '
-
-  - m_Id: 353732874809344
-    m_Key: Skip
-
     m_Metadata:
       m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 2071684525046366602
+    rid: 2003037640751841502
   references:
     version: 2
     RefIds:
-    - rid: 2071684525046366602
+    - rid: 2003037640751841502
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1791156350448
+        m_CustomEpoch: 1791252810505

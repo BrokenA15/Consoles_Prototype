@@ -201,9 +201,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Localized: Tritanopi
-
-  - m_Id: 353732874809344
-    m_Localized: Atlamak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719228784640
+    m_Localized: "Renk k\xF6rl\xFC\u011F\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091531984896
+    m_Localized: "Varsay\u0131lan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285178806272
+    m_Localized: Protanopi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1577479852032
+    m_Localized: Deuteranopi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1741347115008
+    m_Localized: Tritanopi
     m_Metadata:
       m_Items: []
   references:
