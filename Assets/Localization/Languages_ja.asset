@@ -200,8 +200,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Localized: "\u7B2C\u4E09\u8272\u76F2"
-  - m_Id: 353732874809344
-    m_Localized: "\u30B9\u30AD\u30C3\u30D7"
     m_Metadata:
       m_Items: []
   references:

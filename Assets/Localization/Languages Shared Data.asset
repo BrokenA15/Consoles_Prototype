@@ -179,7 +179,6 @@ MonoBehaviour:
     m_Key: To use the skills, you need to
     m_Metadata:
       m_Items: []
-
   - m_Id: 387578400362496
     m_Key: Color-blindness
     m_Metadata:
@@ -200,10 +199,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Key: 'Tritanopia '
-
-  - m_Id: 353732874809344
-    m_Key: Skip
-
     m_Metadata:
       m_Items: []
   m_Metadata:
