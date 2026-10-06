@@ -12,20 +12,19 @@ public class Dialogues : MonoBehaviour
     public float textSpeed;
 
     [Header("Controles")]
-    [Tooltip("Arrastra aqu� tu Action de saltar di�logo")]
+    [Tooltip("Arrastra aquí tu Action de saltar diálogo")]
     public InputActionReference saltarDialogoAction;
 
     [Header("1. Botones de Saltar")]
     public GameObject iconoSaltarTeclado;
     public GameObject iconoSaltarControl;
 
-    [Header("2. Iconos de Tutorial en Di�logo (Opcional)")]
+    [Header("2. Iconos de Tutorial en Diálogo (Opcional)")]
     public GameObject iconoTutorialTeclado;
     public GameObject iconoTutorialControl;
 
-    public int lineaMostrarTutorial = 2;
+    public int lineaMostrarTutorial = 3;
 
-    // LA SOLUCI�N: "static" hace que esta variable sea compartida por todos los di�logos del juego
     private static bool usandoControl = false;
 
     [Header("Eventos")]
@@ -33,6 +32,9 @@ public class Dialogues : MonoBehaviour
 
     private int index;
     private MovimientoJugador jugadorBloqueado;
+
+    // NUEVA VARIABLE: Guarda el texto ya traducido para compararlo correctamente
+    private string textoTraducidoActual = "";
 
     private void OnEnable()
     {
@@ -102,7 +104,9 @@ public class Dialogues : MonoBehaviour
 
         // 2. ICONOS DE TUTORIAL
         bool yaPasoLinea = index > lineaMostrarTutorial;
-        bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == lines[index];
+
+        // CORRECCIÓN: Ahora comparamos la pantalla contra la variable ya traducida
+        bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == textoTraducidoActual;
 
         bool debeMostrarTutorial = yaPasoLinea || terminoDeEscribirLineaActual;
 
@@ -128,25 +132,21 @@ public class Dialogues : MonoBehaviour
 
     private void AlPresionarBoton(InputAction.CallbackContext ctx)
     {
-        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
-        string translatedText = LocalizationSettings.StringDatabase.GetLocalizedString(
-            "Languages", lineToTranslate);
-
-        if (textComponent.text == translatedText)
+        // CORRECCIÓN: Autocompletar usa el texto ya traducido
+        if (textComponent.text == textoTraducidoActual)
         {
             NextLine();
         }
         else
         {
             StopAllCoroutines();
-            textComponent.text = translatedText;
+            textComponent.text = textoTraducidoActual;
         }
     }
 
     public void ActivarDialogo(MovimientoJugador jugador)
     {
         gameObject.SetActive(true);
-
         jugadorBloqueado = jugador;
 
         if (jugadorBloqueado != null)
@@ -160,15 +160,14 @@ public class Dialogues : MonoBehaviour
 
         textComponent.text = string.Empty;
         index = 0;
+        ObtenerTextoTraducido(); // Traduce la línea 0 antes de empezar
         StartCoroutine(TypeLine());
     }
 
     IEnumerator TypeLine()
     {
-        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
-        string translatedText = LocalizationSettings.StringDatabase.GetLocalizedString(
-            "Languages", lineToTranslate);
-        foreach (char c in translatedText.ToCharArray())
+        // CORRECCIÓN: Ya no pedimos la traducción aquí letra por letra, usamos la que ya guardamos
+        foreach (char c in textoTraducidoActual.ToCharArray())
         {
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
@@ -181,6 +180,7 @@ public class Dialogues : MonoBehaviour
         {
             index++;
             textComponent.text = string.Empty;
+            ObtenerTextoTraducido(); // Traduce la nueva línea al avanzar
             StartCoroutine(TypeLine());
         }
         else
@@ -195,5 +195,12 @@ public class Dialogues : MonoBehaviour
             gameObject.SetActive(false);
             eventoAlTerminar?.Invoke();
         }
+    }
+
+    // NUEVA FUNCIÓN: Consigue la traducción y la guarda temporalmente
+    private void ObtenerTextoTraducido()
+    {
+        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
+        textoTraducidoActual = LocalizationSettings.StringDatabase.GetLocalizedString("Languages", lineToTranslate);
     }
 }

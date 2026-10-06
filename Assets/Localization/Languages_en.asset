@@ -264,6 +264,18 @@ MonoBehaviour:
     m_Localized: (Tutorial)
     m_Metadata:
       m_Items: []
+  - m_Id: 223064224714752
+    m_Localized: You are missing a skill or weapon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223606715994112
+    m_Localized: Where are you going?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224273736159232
+    m_Localized: Oh, I see you already know about the chests.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

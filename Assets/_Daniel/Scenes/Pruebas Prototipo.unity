@@ -381,7 +381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1397585124706043848, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -56.77
+      value: -54.27
       objectReference: {fileID: 0}
     - target: {fileID: 1397585124706043848, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: m_LocalPosition.z
@@ -420,6 +420,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 37682776}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: velocidadNPC
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: scriptJugador
       value: 
       objectReference: {fileID: 2113475242}
@@ -452,13 +456,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2113475238}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: dialogoTeAlejaste
+      value: 
+      objectReference: {fileID: 1548769856}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: distanciaDeParada
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: lineaDePuertaJefe
+      value: 
+      objectReference: {fileID: 611691860}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: cajaDialogoInicial
       value: 
       objectReference: {fileID: 2117786496}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: limiteXPrimeraFase
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: limiteYPrimeraFase
+      value: -48
+      objectReference: {fileID: 0}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: puntoCofreHabilidad
       value: 
@@ -476,9 +496,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1180527307}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: iconoMovimientoTutorial
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: cajaPresentacionCofreArma
       value: 
       objectReference: {fileID: 1991330880}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: dialogoFaltaArmaYHabilidad
+      value: 
+      objectReference: {fileID: 564452230}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: dialogoSecuenciaAdelantada
+      value: 
+      objectReference: {fileID: 2053086508}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: limiteDistanciaAlejamiento
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: dialogoExplicacionHabilidad
       value: 
@@ -2542,6 +2578,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &560218963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: Player/Dialogues
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_ActionId: 9d3963ec-a4eb-493f-8b21-5638835894f6
+--- !u!114 &564452230 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+  m_PrefabInstance: {fileID: 1278565518}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e237eb019042e42891cd9bfbbffa27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogues
 --- !u!1 &585986190 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2994875049494091648, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
@@ -2724,6 +2785,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 601129074}
   m_CullTransparentMesh: 1
+--- !u!1 &611691859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 611691860}
+  m_Layer: 0
+  m_Name: LineaPuertaJefe
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &611691860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611691859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.41, y: -11.09, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &616786519
 GameObject:
   m_ObjectHideFlags: 0
@@ -3501,7 +3593,7 @@ Transform:
   m_GameObject: {fileID: 825302852}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.7, y: -15.1, z: 0}
+  m_LocalPosition: {x: 5.7, y: -14.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5007,6 +5099,18 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 1082530710}
+    - target: {fileID: 640852392644531861, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 699341106779414125, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1732076152931986513, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 699341106779414125, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 740376298076906164, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_Name
       value: Dialogos
@@ -5059,6 +5163,10 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: lineaMostrarTutorial
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
@@ -5115,6 +5223,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2125057195041477072, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1732076152931986513, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+    - target: {fileID: 2125057195041477072, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
@@ -5163,6 +5279,38 @@ PrefabInstance:
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: saltarDialogoAction
+      value: 
+      objectReference: {fileID: 560218963}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2043688708}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: IrAPuertaDelJefe
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NPC, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: 'lines.Array.data[0]'
       value: What? Where am I?
@@ -5192,12 +5340,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2023877501}
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: lineaMostrarTutorial
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2043688708}
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: IniciarHuida
+      objectReference: {fileID: 0}
+    - target: {fileID: 4761362337113283047, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4888437721704122745, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_Camera
@@ -5215,6 +5371,38 @@ PrefabInstance:
       propertyPath: m_PlaneDistance
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: saltarDialogoAction
+      value: 
+      objectReference: {fileID: 560218963}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2043688708}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReanudarEstadoAnterior
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NPC, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5194755099768683207, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
@@ -5223,11 +5411,23 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5600718167236497020, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5647891940309578873, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5734478485421078248, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5764671610737691083, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6108053625231380215, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
@@ -5311,7 +5511,51 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: saltarDialogoAction
+      value: 
+      objectReference: {fileID: 560218963}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2043688708}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReanudarEstadoAnterior
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: NPC, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7406296466077242630, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245219270222347480, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8294338244604584114, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8657738748355609134, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
@@ -6197,6 +6441,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1656515357}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1548769856 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+  m_PrefabInstance: {fileID: 1278565518}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e237eb019042e42891cd9bfbbffa27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogues
 --- !u!1 &1553517518
 GameObject:
   m_ObjectHideFlags: 0
@@ -8129,6 +8384,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 548417922976390889, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
   m_PrefabInstance: {fileID: 220339420}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2053086508 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+  m_PrefabInstance: {fileID: 1278565518}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e237eb019042e42891cd9bfbbffa27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogues
 --- !u!1001 &2053680140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8769,6 +9035,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 5470032106612244566, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5526372030652183224, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -8934,3 +9204,4 @@ SceneRoots:
   - {fileID: 1513176277}
   - {fileID: 369162699}
   - {fileID: 1114453465}
+  - {fileID: 611691860}

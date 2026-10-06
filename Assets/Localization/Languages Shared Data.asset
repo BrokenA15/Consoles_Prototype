@@ -261,6 +261,18 @@ MonoBehaviour:
     m_Key: (Tutorial)
     m_Metadata:
       m_Items: []
+  - m_Id: 223064224714752
+    m_Key: You are missing a skill or weapon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223606715994112
+    m_Key: Where are you going?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224273736159232
+    m_Key: Oh, I see you already know about the chests.
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

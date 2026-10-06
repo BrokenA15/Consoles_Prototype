@@ -258,6 +258,18 @@ MonoBehaviour:
     m_Localized: (Tutorial)
     m_Metadata:
       m_Items: []
+  - m_Id: 223064224714752
+    m_Localized: Te falta una habilidad o un arma.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223606715994112
+    m_Localized: Ah donde vas?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224273736159232
+    m_Localized: Oh veo que ya sabes lo  de los cofres
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
