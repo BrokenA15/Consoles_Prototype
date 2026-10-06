@@ -99,6 +99,10 @@ public class EelBossHealth : MonoBehaviour
                 EventSystem.current.SetSelectedGameObject(firstSelectedVictoryButton.gameObject);
             }
         }
+        if (PauseManager.Instance != null)
+        {
+            PauseManager.Instance.PauseGameWithoutMenu();
+        }
     }
 
     public void DetenerBoss()

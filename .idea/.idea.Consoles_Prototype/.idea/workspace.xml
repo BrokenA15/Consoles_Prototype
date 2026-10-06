@@ -5,11 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-ExtraBold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-ExtraBold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-ExtraLight SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-ExtraLight SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Light SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Light SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Medium SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Medium SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Regular SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-SemiBold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-SemiBold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Thin SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Thin SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerHealth.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scenes/BossSelector.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scenes/BossSelector.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/_Daniel/Scenes/Pruebas Prototipo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Daniel/Scenes/Pruebas Prototipo.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossAnguila.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossAnguila.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossTiburon.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scenes/BossTiburon.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/BossHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/BossHealth.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelBossHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Bosses/ElectricEelBoss/EelBossHealth.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/PauseManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/PauseManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Weapons/Rifle 3.30.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Tony/Scripts/Player/Weapons/Rifle 3.30.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ScriptableBuildPipeline.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ScriptableBuildPipeline.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,22 +69,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "Master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
+    <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../Builds/2DO Parcial\Glipblops Adventure.exe" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\PC\OneDrive\Desktop\Carpetony\Semestre 7\Consolas\Builds\2DO Parcial" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.5f2\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath &quot;C:\Users\PC\OneDrive\Desktop\Carpetony\Semestre 7\Consolas\Consoles_Prototype&quot; -debugCodeOptimization" />
@@ -134,6 +168,7 @@
       <workItem from="1791127807755" duration="7022000" />
       <workItem from="1791142497806" duration="12992000" />
       <workItem from="1791224857234" duration="3746000" />
+      <workItem from="1791295160978" duration="1352000" />
     </task>
     <servers />
   </component>

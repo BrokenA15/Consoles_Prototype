@@ -260,6 +260,10 @@ MonoBehaviour:
     m_Localized: Select
     m_Metadata:
       m_Items: []
+  - m_Id: 185829230624768
+    m_Localized: (Tutorial)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

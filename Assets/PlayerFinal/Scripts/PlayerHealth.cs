@@ -130,10 +130,14 @@ public class PlayerHealth : MonoBehaviour
 
         DesactivarControlesJugador();
 
-        BossHealth boss = FindObjectOfType<BossHealth>();
+        BossHealth boss =  FindFirstObjectByType<BossHealth>();
         if (boss != null)
         {
             boss.DetenerBoss();
+        }
+        if (PauseManager.Instance != null)
+        {
+            PauseManager.Instance.PauseGameWithoutMenu();
         }
     }
 

@@ -277,6 +277,10 @@ MonoBehaviour:
     m_Localized: "Se\xE7me"
     m_Metadata:
       m_Items: []
+  - m_Id: 185829230624768
+    m_Localized: "(E\u011Fitici)"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

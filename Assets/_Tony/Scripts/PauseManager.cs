@@ -110,6 +110,14 @@ public class PauseManager : MonoBehaviour
             controlsPanel.SetActive(false);
         }
     }
+    
+    public void PauseGameWithoutMenu()
+    {
+        if (IsPaused)
+            return;
+
+        IsPaused = true;
+    }
 
     public void ResumeGame()
     {

@@ -274,6 +274,10 @@ MonoBehaviour:
     m_Localized: "S\xE9lectionner"
     m_Metadata:
       m_Items: []
+  - m_Id: 185829230624768
+    m_Localized: (Tutoriel)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

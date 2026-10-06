@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Rifle
   weaponIcon: {fileID: -2625447550547992083, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 0.2
-  bulletSpeed: 10
+  bulletSpeed: 30
   bulletLifetime: 3.5
   damage: 8
   itemDropPrefab: {fileID: 7714932515975892206, guid: 7ae4ea924e9ef5d4b8d2c64385ac36f1, type: 3}

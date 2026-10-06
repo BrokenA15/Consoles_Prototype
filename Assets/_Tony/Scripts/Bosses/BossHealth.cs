@@ -95,8 +95,12 @@ public class BossHealth : MonoBehaviour
                 EventSystem.current.SetSelectedGameObject(firstSelectedVictoryButton.gameObject);
             }
         }
-
         CongelarYDesactivar();
+        
+        if (PauseManager.Instance != null)
+        {
+            PauseManager.Instance.PauseGameWithoutMenu();
+        }
     }
 
     public void DetenerBoss()
