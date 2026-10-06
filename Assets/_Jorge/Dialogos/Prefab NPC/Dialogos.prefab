@@ -322,7 +322,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   textComponent: {fileID: 6108053625231380215}
   lines:
-  - 'Para disparar es con '
+  - To shoot, you use...
   textSpeed: 0.1
   saltarDialogoAction: {fileID: 0}
   iconoSaltarTeclado: {fileID: 9021717083166805815}
@@ -859,7 +859,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 353732874809344
+      m_KeyId: 3779049050112
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1388,7 +1388,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 353732874809344
+      m_KeyId: 3779049050112
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1643,7 +1643,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 353732874809344
+      m_KeyId: 3779049050112
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2636,8 +2636,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   textComponent: {fileID: 699341106779414125}
   lines:
-  - 'Que donde estoy '
-  - 'Que es esto no reconozco el lugar '
+  - What? Where am I?
+  - What is this? I don't recognize the place.
   textSpeed: 0.1
   saltarDialogoAction: {fileID: 0}
   iconoSaltarTeclado: {fileID: 1503070414268485617}
@@ -2757,10 +2757,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   textComponent: {fileID: 8657738748355609134}
   lines:
-  - Hola tu debes de ser el nuevo que capturo
-  - 'Estamos en una dungeon donde encontraras cofres '
-  - con armas y habilidades para ayudarte a escapar
-  - Sigueme con
+  - Hi, you must be the new one he captured.
+  - We are in a dungeon where you will find chests.
+  - with weapons and abilities to help you escape
+  - Follow me with
   textSpeed: 0.1
   saltarDialogoAction: {fileID: 0}
   iconoSaltarTeclado: {fileID: 4057462709860135570}
@@ -2986,9 +2986,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Saltar
-
-'
+  m_text: Skip
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3076,7 +3074,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 353732874809344
+      m_KeyId: 3779049050112
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3497,7 +3495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   textComponent: {fileID: 342487995061000859}
   lines:
-  - Para usar las habilidades es con
+  - To use the skills, you need to
   textSpeed: 0.1
   saltarDialogoAction: {fileID: 0}
   iconoSaltarTeclado: {fileID: 4239894243647184346}
@@ -3603,7 +3601,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   textComponent: {fileID: 7578325023708622080}
   lines:
-  - 'Estos son los cofres que te mencionaba '
+  - These are the chests I was telling you about.
   textSpeed: 0.1
   saltarDialogoAction: {fileID: 0}
   iconoSaltarTeclado: {fileID: 364384488452598781}
@@ -4070,7 +4068,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 353732874809344
+      m_KeyId: 3779049050112
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
