@@ -1,37 +1,40 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class StartScreenController : MonoBehaviour
 {
-    [Header("Configuración")]
-    [Tooltip("Nombre de la escena del Menú Principal")]
-    [SerializeField] private string menuPrincipalEscena = "MainMenuScene";
+    [SerializeField] private string menuPrincipalSceneName = "Localization Pruebas";
+    private InputAction anyKeyAction;
 
-    void Update()
+    private void Awake()
     {
-        // Detecta si se presiona cualquier tecla del teclado O cualquier botón de un joystick/mando
-        if (Input.anyKeyDown || SePresionoBotonMando())
-        {
-            ContinuarAlMenu();
-        }
+        anyKeyAction = new InputAction(binding: "/*/<button>");
+        anyKeyAction.AddBinding("/*/<key>");
     }
 
-    bool SePresionoBotonMando()
+    private void OnEnable()
     {
-        // Unity solo soporta hasta el botón 19 (JoystickButton0 a JoystickButton19)
-        for (int i = 0; i < 20; i++)
-        {
-            if (Input.GetKeyDown("joystick button " + i))
-            {
-                return true;
-            }
-        }
-        return false;
+        anyKeyAction.Enable();
+        anyKeyAction.performed += OnAnyInputPressed;
     }
 
-    void ContinuarAlMenu()
+    private void OnDisable()
     {
-        // Aquí puedes añadir un efecto de sonido de "Start" si lo deseas
-        SceneManager.LoadScene(menuPrincipalEscena);
+        anyKeyAction.performed -= OnAnyInputPressed;
+        anyKeyAction.Disable();
+    }
+
+    private void OnAnyInputPressed(InputAction.CallbackContext context)
+    {
+        ProceedToMenu();
+    }
+
+    private void ProceedToMenu()
+    {
+        if (!string.IsNullOrEmpty(menuPrincipalSceneName))
+        {
+            SceneManager.LoadScene(menuPrincipalSceneName);
+        }
     }
 }
