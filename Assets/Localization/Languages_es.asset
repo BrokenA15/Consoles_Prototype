@@ -182,6 +182,7 @@ MonoBehaviour:
     m_Localized: Para usar las habilidades es con
     m_Metadata:
       m_Items: []
+
   - m_Id: 387578400362496
     m_Localized: Daltonismo
     m_Metadata:
@@ -200,6 +201,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Localized: "Tritanop\xEDa"
+  - m_Id: 353732874809344
+    m_Localized: Saltar
     m_Metadata:
       m_Items: []
   references:

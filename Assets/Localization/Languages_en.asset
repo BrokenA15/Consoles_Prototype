@@ -182,6 +182,7 @@ MonoBehaviour:
     m_Localized: To use the skills, you need to
     m_Metadata:
       m_Items: []
+
   - m_Id: 387578400362496
     m_Localized: Color-blindness
     m_Metadata:
@@ -202,6 +203,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Localized: 'Tritanopia '
+  - m_Id: 353732874809344
+    m_Localized: Skip
     m_Metadata:
       m_Items: []
   references:

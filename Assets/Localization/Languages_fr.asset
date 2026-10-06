@@ -200,6 +200,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389372656504832
     m_Localized: Tritanopie
+
+  - m_Id: 353732874809344
+    m_Localized: Sauter
     m_Metadata:
       m_Items: []
   references:
