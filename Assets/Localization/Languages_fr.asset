@@ -238,6 +238,18 @@ MonoBehaviour:
     m_Localized: "La cheffe est derri\xE8re cette porte, bonne chance."
     m_Metadata:
       m_Items: []
+  - m_Id: 48490604912640
+    m_Localized: Les boss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49664439607296
+    m_Localized: "Vous avez vaincu le boss\r\nD'autres niveaux arrivent bient\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50426485923840
+    m_Localized: "Le boss t'a tu\xE9.\r\nR\xE9essaie ):"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

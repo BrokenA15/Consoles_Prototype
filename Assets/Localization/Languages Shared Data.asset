@@ -217,6 +217,22 @@ MonoBehaviour:
     m_Key: The boss is behind this door; good luck.
     m_Metadata:
       m_Items: []
+  - m_Id: 48490604912640
+    m_Key: Bosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49664439607296
+    m_Key: 'You defeated the boss
+
+      More levels coming soon'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50426485923840
+    m_Key: 'The boss killed you.
+
+      Try again ):'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

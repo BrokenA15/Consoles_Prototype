@@ -13,6 +13,7 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject pauseCanvas;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string bossSelectorSceneName = "BossSelector";
 
     private void Awake()
     {
@@ -112,6 +113,7 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
+            
         }
     }
 
@@ -120,6 +122,7 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
+           
         }
     }
 
@@ -133,5 +136,11 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    public void LoadBossSelector()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(bossSelectorSceneName);
     }
 }

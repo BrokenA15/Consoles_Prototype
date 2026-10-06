@@ -239,6 +239,20 @@ MonoBehaviour:
     m_Localized: "Patron bu kap\u0131n\u0131n ard\u0131nda; bol \u015Fans."
     m_Metadata:
       m_Items: []
+  - m_Id: 48490604912640
+    m_Localized: patronlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49664439607296
+    m_Localized: "B\xF6l\xFCm sonu canavar\u0131n\u0131 yendin\r\nYak\u0131nda daha
+      fazla b\xF6l\xFCm geliyor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50426485923840
+    m_Localized: "B\xF6l\xFCm sonu canavar\u0131 seni \xF6ld\xFCrd\xFC.\r\nTekrar
+      dene ):"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -218,6 +218,18 @@ MonoBehaviour:
     m_Localized: "La jefa est\xE1 detr\xE1s de esta puerta, buena suerte."
     m_Metadata:
       m_Items: []
+  - m_Id: 48490604912640
+    m_Localized: Jefes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49664439607296
+    m_Localized: "Derrotaste al jefe\n Proximamente mas niveles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50426485923840
+    m_Localized: "Te mat\xF3 el jefe\nVuelve a intentarlo ):"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
