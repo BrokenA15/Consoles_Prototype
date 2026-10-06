@@ -126,6 +126,11 @@ public class RouletteChest : MonoBehaviour
 
         while (elapsedTime < safeSpinDuration)
         {
+            while (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
+            {
+                yield return null;
+            }
+
             elapsedTime += Time.unscaledDeltaTime;
             float animationProgress = elapsedTime / safeSpinDuration;
 
