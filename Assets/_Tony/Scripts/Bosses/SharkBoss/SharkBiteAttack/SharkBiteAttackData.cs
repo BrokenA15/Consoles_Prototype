@@ -44,7 +44,9 @@ public class SharkBiteAttackData : SharkAttackData
     public float biteBurstInterval = 0.5f;
 
     [Min(1)]
-    public int biteBulletsPerBurst = 16;
+    public int biteBulletsPerBurstP1 = 16;
+    [Min(1)]
+    public int biteBulletsPerBurstP2 = 32;
 
     [Min(0f)]
     public float biteBulletSpeed = 5f;

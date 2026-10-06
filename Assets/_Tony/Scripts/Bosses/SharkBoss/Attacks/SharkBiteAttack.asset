@@ -16,7 +16,7 @@ MonoBehaviour:
   weight: 1
   preparationTime: 3
   warningDuration: 4
-  warningFollowSpeed: 6.3
+  warningFollowSpeed: 5
   warningStartSize: 1
   warningEndSize: 4
   biteDuration: 1.5
@@ -24,7 +24,7 @@ MonoBehaviour:
   returnSpeed: 8
   biteBursts: 4
   biteBurstInterval: 0.5
-  biteBulletsPerBurst: 32
+  biteBulletsPerBurst: 16
   biteBulletSpeed: 13
   biteBulletDamage: 10
   biteGapSize: 0

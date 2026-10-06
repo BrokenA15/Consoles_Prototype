@@ -165,10 +165,21 @@ public class SharkBiteAttack : SharkAttack
         controller.SharkBiteWarning.SetSize(size);
     }
 
+    private int GetBulletCount()
+    {
+        BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
+
+        if (currentPhase == BossHealth.BossPhase.Phase1)
+        {
+            return Random.Range(data.biteBulletsPerBurstP1, data.biteBulletsPerBurstP1 + 1);
+        }
+        return Random.Range(data.biteBulletsPerBurstP2, data.biteBulletsPerBurstP2 + 1);
+    }
     private IEnumerator StartBite(Vector2 bitePosition)
     {
         biteGapAngle = 0f;
-        
+        BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
+        int bulletCount = GetBulletCount();
         for (int i = 0; i < data.biteBursts; i++)
         {
             if (controller.SharkBulletSpawner != null)
@@ -180,7 +191,7 @@ public class SharkBiteAttack : SharkAttack
                     continue;
                 }
                 controller.SharkBulletSpawner.SpawnBiteRing(
-                        bitePosition, data.biteBulletsPerBurst, data.biteBulletSpeed,
+                        bitePosition, bulletCount, data.biteBulletSpeed,
                         data.biteBulletDamage, data.biteGapSize, biteRotationAngle);
             }
             
