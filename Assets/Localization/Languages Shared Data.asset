@@ -205,6 +205,18 @@ MonoBehaviour:
     m_Key: Skip
     m_Metadata:
       m_Items: []
+  - m_Id: 32827938721792
+    m_Key: These are the skill chests.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33693055864832
+    m_Key: These are the weapon chests.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34050645446656
+    m_Key: The boss is behind this door; good luck.
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

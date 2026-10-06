@@ -226,6 +226,18 @@ MonoBehaviour:
     m_Localized: Passer
     m_Metadata:
       m_Items: []
+  - m_Id: 32827938721792
+    m_Localized: "Voici les coffres de comp\xE9tences."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33693055864832
+    m_Localized: Voici les coffres d'armes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34050645446656
+    m_Localized: "La cheffe est derri\xE8re cette porte, bonne chance."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

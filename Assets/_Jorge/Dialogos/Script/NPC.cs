@@ -1,41 +1,60 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 
 public class NPC : MonoBehaviour
 {
-    public static NPC InstanciaActual; // Para que los cofres lo encuentren r·pido
+    public static NPC InstanciaActual;
 
     [Header("Referencias")]
     public Transform jugadorTransform;
     public MovimientoJugador scriptJugador;
     public Transform puntoDeHuida;
 
-    [Header("ConfiguraciÛn")]
-    public float velocidadNPC = 4f;
-    public float distanciaDeParada = 1.5f;
+    [Header("Puntos del Recorrido (Tour)")]
+    public Transform puntoCofreHabilidad;
+    public Transform puntoCofreArma;
+    public Transform puntoIntermedio;
+    public Transform puntoPuertaJefe;
 
-    [Header("Di·logos del NPC")]
+    [Header("Configuraci√≥n de Distancias")]
+    public float velocidadNPC = 4f;
+    [Tooltip("A qu√© distancia se detiene el NPC cuando corre hacia ti por primera vez")]
+    public float distanciaPrimerAcercamiento = 1.5f;
+    [Tooltip("A qu√© distancia te detecta el NPC cuando te est√° esperando en los dem√°s puntos")]
+    public float distanciaDeParada = 4.0f;
+
+    [Header("1. Di√°logos del Tour")]
     public Dialogues cajaDialogoNPC;
     public Dialogues cajaDialogoFinal;
+    public Dialogues cajaPresentacionCofreHabilidad;
+    public Dialogues cajaPresentacionCofreArma;
+    public Dialogues cajaDialogoPuertaJefe;
 
-    [Header("Di·logos de Tutorial (Cofres)")]
+    [Header("2. Di√°logos de Tutorial (No se tocan)")]
     public Dialogues dialogoExplicacionArma;
     public Dialogues dialogoExplicacionHabilidad;
 
     [Header("Tutorial de Movimiento")]
     public GameObject iconoMovimientoTutorial;
 
-    private enum Estado { Quieto, Acercandose, Hablando, Yendose, EsperandoAlJugador, Terminado }
+    private enum Estado
+    {
+        Quieto, Acercandose, Hablando,
+        Yendose, EsperandoAlJugador,
+        YendoseCofreHabilidad, EsperandoCofreHabilidad,
+        YendoseCofreArma, EsperandoCofreArma,
+        YendoseIntermedio,
+        YendosePuertaJefe, EsperandoPuertaJefe,
+        Terminado
+    }
     private Estado estadoActual = Estado.Quieto;
 
     private void Awake()
     {
-        // El NPC de la escena actual se registra a sÌ mismo
         InstanciaActual = this;
     }
 
     private void Start()
     {
-        // Congela al jugador apenas inicia la escena para esperar al NPC
         if (scriptJugador != null)
         {
             scriptJugador.puedeMoverse = false;
@@ -46,8 +65,6 @@ public class NPC : MonoBehaviour
     public void IniciarAcercamiento()
     {
         estadoActual = Estado.Acercandose;
-
-        // Seguro extra por si lo llamas desde un Trigger
         if (scriptJugador != null)
         {
             scriptJugador.puedeMoverse = false;
@@ -57,58 +74,155 @@ public class NPC : MonoBehaviour
 
     void Update()
     {
-        if (estadoActual == Estado.Acercandose)
+        switch (estadoActual)
         {
-            transform.position = Vector2.MoveTowards(transform.position, jugadorTransform.position, velocidadNPC * Time.deltaTime);
+            case Estado.Acercandose:
+                MoverHacia(jugadorTransform);
+                // Aqu√≠ usamos la nueva distancia exclusiva para el primer acercamiento
+                if (DistanciaA(jugadorTransform) <= distanciaPrimerAcercamiento)
+                {
+                    estadoActual = Estado.Hablando;
+                    if (cajaDialogoNPC != null) cajaDialogoNPC.ActivarDialogo(scriptJugador);
+                }
+                break;
 
-            if (Vector2.Distance(transform.position, jugadorTransform.position) <= distanciaDeParada)
-            {
-                estadoActual = Estado.Hablando;
-                cajaDialogoNPC.ActivarDialogo(scriptJugador);
-            }
-        }
-        else if (estadoActual == Estado.Yendose)
-        {
-            transform.position = Vector2.MoveTowards(transform.position, puntoDeHuida.position, velocidadNPC * Time.deltaTime);
+            case Estado.Yendose:
+                MoverHacia(puntoDeHuida);
+                if (DistanciaA(puntoDeHuida) <= 0.1f) estadoActual = Estado.EsperandoAlJugador;
+                break;
 
-            if (Vector2.Distance(transform.position, puntoDeHuida.position) <= 0.1f)
-            {
-                estadoActual = Estado.EsperandoAlJugador;
-            }
+            case Estado.EsperandoAlJugador:
+                // A partir de aqu√≠, en todos los puntos de espera, usamos la distancia general (m√°s amplia)
+                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+                {
+                    estadoActual = Estado.Hablando;
+                    if (cajaDialogoFinal != null) cajaDialogoFinal.ActivarDialogo(scriptJugador);
+                }
+                break;
+
+            case Estado.YendoseCofreHabilidad:
+                MoverHacia(puntoCofreHabilidad);
+                if (DistanciaA(puntoCofreHabilidad) <= 0.1f) estadoActual = Estado.EsperandoCofreHabilidad;
+                break;
+
+            case Estado.EsperandoCofreHabilidad:
+                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+                {
+                    estadoActual = Estado.Hablando;
+                    if (cajaPresentacionCofreHabilidad != null) cajaPresentacionCofreHabilidad.ActivarDialogo(scriptJugador);
+                }
+                break;
+
+            case Estado.YendoseCofreArma:
+                MoverHacia(puntoCofreArma);
+                if (DistanciaA(puntoCofreArma) <= 0.1f) estadoActual = Estado.EsperandoCofreArma;
+                break;
+
+            case Estado.EsperandoCofreArma:
+                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+                {
+                    estadoActual = Estado.Hablando;
+                    if (cajaPresentacionCofreArma != null) cajaPresentacionCofreArma.ActivarDialogo(scriptJugador);
+                }
+                break;
+
+            case Estado.YendoseIntermedio:
+                MoverHacia(puntoIntermedio);
+                if (DistanciaA(puntoIntermedio) <= 0.1f)
+                {
+                    estadoActual = Estado.YendosePuertaJefe;
+                }
+                break;
+
+            case Estado.YendosePuertaJefe:
+                MoverHacia(puntoPuertaJefe);
+                if (DistanciaA(puntoPuertaJefe) <= 0.1f) estadoActual = Estado.EsperandoPuertaJefe;
+                break;
+
+            case Estado.EsperandoPuertaJefe:
+                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+                {
+                    estadoActual = Estado.Terminado;
+                    if (cajaDialogoPuertaJefe != null) cajaDialogoPuertaJefe.ActivarDialogo(scriptJugador);
+                }
+                break;
         }
-        else if (estadoActual == Estado.EsperandoAlJugador)
-        {
-            if (Vector2.Distance(transform.position, jugadorTransform.position) <= distanciaDeParada)
-            {
-                estadoActual = Estado.Terminado;
-                if (cajaDialogoFinal != null) cajaDialogoFinal.ActivarDialogo(scriptJugador);
-            }
-        }
+    }
+
+    private void MoverHacia(Transform objetivo)
+    {
+        if (objetivo == null) return;
+        Vector3 destino = objetivo.position;
+        destino.z = transform.position.z;
+        transform.position = Vector3.MoveTowards(transform.position, destino, velocidadNPC * Time.deltaTime);
+    }
+
+    private float DistanciaA(Transform objetivo)
+    {
+        if (objetivo == null) return 999f;
+        Vector2 posActual = new Vector2(transform.position.x, transform.position.y);
+        Vector2 posObjetivo = new Vector2(objetivo.position.x, objetivo.position.y);
+        return Vector2.Distance(posActual, posObjetivo);
     }
 
     public void IniciarHuida()
     {
         estadoActual = Estado.Yendose;
+        MostrarIcono();
+    }
+
+    public void IrACofreHabilidad()
+    {
+        estadoActual = Estado.YendoseCofreHabilidad;
+        MostrarIcono();
+    }
+
+    public void IrACofreArma()
+    {
+        estadoActual = Estado.YendoseCofreArma;
+        MostrarIcono();
+    }
+
+    public void IrAlPuntoIntermedio()
+    {
+        estadoActual = Estado.YendoseIntermedio;
+        MostrarIcono();
+    }
+
+    private void MostrarIcono()
+    {
         if (iconoMovimientoTutorial != null)
         {
             iconoMovimientoTutorial.SetActive(true);
-            Destroy(iconoMovimientoTutorial, 4f);
+            CancelInvoke("OcultarIcono");
+            Invoke("OcultarIcono", 4f);
         }
     }
 
+    private void OcultarIcono()
+    {
+        if (iconoMovimientoTutorial != null) iconoMovimientoTutorial.SetActive(false);
+    }
+
+    // =========================================================================
+    // FUNCIONES TUTORIALES (Con seguro para no interrumpir al final)
+    // =========================================================================
+
     public void ExplicarArma(MovimientoJugador jugador)
     {
-        Debug.Log("<color=green>[NPC] Intentando explicar el ARMA.</color>");
+        if (estadoActual == Estado.YendosePuertaJefe ||
+            estadoActual == Estado.EsperandoPuertaJefe ||
+            estadoActual == Estado.Terminado)
+        {
+            return;
+        }
 
-        // Fallback: Si no creaste la memoria, lanza el di·logo de todas formas
         if (MemoriaTutoriales.Instancia == null)
         {
-            Debug.LogWarning("No hay MemoriaTutoriales en la escena, pero mostrarÈ el di·logo igual.");
             if (dialogoExplicacionArma != null) dialogoExplicacionArma.ActivarDialogo(jugador);
             return;
         }
 
-        // Sistema normal con memoria
         if (!MemoriaTutoriales.Instancia.yaMostroArma)
         {
             MemoriaTutoriales.Instancia.yaMostroArma = true;
@@ -118,17 +232,19 @@ public class NPC : MonoBehaviour
 
     public void ExplicarHabilidad(MovimientoJugador jugador)
     {
-        Debug.Log("<color=green>[NPC] Intentando explicar la HABILIDAD.</color>");
+        if (estadoActual == Estado.YendosePuertaJefe ||
+            estadoActual == Estado.EsperandoPuertaJefe ||
+            estadoActual == Estado.Terminado)
+        {
+            return;
+        }
 
-        // Fallback: Si no creaste la memoria, lanza el di·logo de todas formas
         if (MemoriaTutoriales.Instancia == null)
         {
-            Debug.LogWarning("No hay MemoriaTutoriales en la escena, pero mostrarÈ el di·logo igual.");
             if (dialogoExplicacionHabilidad != null) dialogoExplicacionHabilidad.ActivarDialogo(jugador);
             return;
         }
 
-        // Sistema normal con memoria
         if (!MemoriaTutoriales.Instancia.yaMostroHabilidad)
         {
             MemoriaTutoriales.Instancia.yaMostroHabilidad = true;
