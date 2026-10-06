@@ -601,6 +601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb2b26b5562b5a5429dab7713290bc9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSelectorManager
+  firstSelectedBossButton: {fileID: 2134784219}
 --- !u!4 &153309587
 Transform:
   m_ObjectHideFlags: 0

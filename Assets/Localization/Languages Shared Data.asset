@@ -237,6 +237,26 @@ MonoBehaviour:
     m_Key: Available at the Demo Day
     m_Metadata:
       m_Items: []
+  - m_Id: 85150327627776
+    m_Key: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89695686483968
+    m_Key: Shoot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90153431851008
+    m_Key: Ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90442423590912
+    m_Key: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90703779061760
+    m_Key: Select
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

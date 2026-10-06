@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -18,6 +20,7 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("UI / Game Over")]
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private Button firstSelectedGameOverButton;
 
     private bool isInvulnerable;
     private Color originalColor;
@@ -114,11 +117,15 @@ public class PlayerHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        Debug.Log("Game Over");
-
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
+
+            if (firstSelectedGameOverButton != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedGameOverButton.gameObject);
+            }
         }
 
         DesactivarControlesJugador();

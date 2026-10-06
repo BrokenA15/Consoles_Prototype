@@ -1,66 +1,100 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using System.Collections;
 
 public class MainMenuController : MonoBehaviour
 {
     [Header("UI Panels")]
-    public GameObject mainMenuPanel;
-    public GameObject settingsPanel;
-    public GameObject loadGamePanel;
-    public GameObject colorBlindnessPanel; // <-- 1. Agregamos el nuevo panel aquí
+    public GameObject MainMenuPanel;
+    public GameObject SettingsPanel;
+    public GameObject LoadGamePanel;
+    public GameObject ColorBlindnessPanel;
 
-    // --- SCENE LOADING (For your Boss Selector) ---
+    [Header("First Selected Buttons")]
+    [SerializeField] private Button FirstSelectedMainMenuButton;
+    [SerializeField] private Button FirstSelectedSettingsButton;
+    [SerializeField] private Button FirstSelectedLoadGameButton;
+    [SerializeField] private Button FirstSelectedColorBlindnessButton;
+
+    private void Start()
+    {
+        BackToMainMenu();
+    }
 
     public void LoadNewScene(string sceneName)
     {
         SceneManager.LoadScene("BossSelector");
     }
 
-    // --- PANEL TOGGLING (For Settings, Load Game & Color Blindness) ---
-
     public void OpenSettings()
     {
-        mainMenuPanel.SetActive(false);
-        settingsPanel.SetActive(true);
+        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+        if (SettingsPanel != null)
+        {
+            SettingsPanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedSettingsButton));
+        }
     }
 
     public void OpenLoadGame()
     {
-        mainMenuPanel.SetActive(false);
-        loadGamePanel.SetActive(true);
+        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+        if (LoadGamePanel != null)
+        {
+            LoadGamePanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedLoadGameButton));
+        }
     }
 
-    // <-- 2. Nueva función para abrir el menú de Daltonismo
     public void OpenColorBlindness()
     {
-        mainMenuPanel.SetActive(false);
-        settingsPanel.SetActive(false); // Lo apago también por si tu botón está dentro de Settings
-        colorBlindnessPanel.SetActive(true);
+        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+        if (SettingsPanel != null) SettingsPanel.SetActive(false);
+        if (ColorBlindnessPanel != null)
+        {
+            ColorBlindnessPanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedColorBlindnessButton));
+        }
     }
 
     public void BackToMainMenu()
     {
-        // <-- 3. Aseguramos que también se apague al volver al inicio
-        settingsPanel.SetActive(false);
-        loadGamePanel.SetActive(false);
-        colorBlindnessPanel.SetActive(false);
+        if (SettingsPanel != null) SettingsPanel.SetActive(false);
+        if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
+        if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
 
-        mainMenuPanel.SetActive(true);
+        if (MainMenuPanel != null)
+        {
+            MainMenuPanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedMainMenuButton));
+        }
     }
 
-    // (Opcional) Si tu menú de daltonismo se abre desde "Settings", 
-    // usa este botón para regresar a "Settings" en lugar del Main Menu
     public void BackToSettings()
     {
-        colorBlindnessPanel.SetActive(false);
-        settingsPanel.SetActive(true);
+        if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+        if (SettingsPanel != null)
+        {
+            SettingsPanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedSettingsButton));
+        }
     }
-
-    // --- QUIT GAME ---
 
     public void QuitGame()
     {
-        Debug.Log("Game is quitting!");
         Application.Quit();
+    }
+
+    private IEnumerator SetSelectedButtonDelayed(Button targetButton)
+    {
+        yield return null;
+
+        if (targetButton != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(targetButton.gameObject);
+        }
     }
 }

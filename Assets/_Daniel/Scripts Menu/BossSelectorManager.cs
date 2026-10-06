@@ -1,19 +1,26 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class BossSelectorManager : MonoBehaviour
 {
-    // Escribe el nombre exacto de la escena en el botón de Unity
-    public void SeleccionarBoss(string nombreEscena)
+    [SerializeField] private Button firstSelectedBossButton;
+
+    private void Start()
     {
-        if (!string.IsNullOrEmpty(nombreEscena))
+        if (firstSelectedBossButton != null && EventSystem.current != null)
         {
-            Debug.Log($"Cargando escena: {nombreEscena}");
-            SceneManager.LoadScene(nombreEscena);
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedBossButton.gameObject);
         }
-        else
+    }
+
+    public void SelectBoss(string sceneName)
+    {
+        if (!string.IsNullOrEmpty(sceneName))
         {
-            Debug.LogWarning("El nombre de la escena está vacío.");
+            SceneManager.LoadScene(sceneName);
         }
     }
 }

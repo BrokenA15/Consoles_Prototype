@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.EventSystems;
 
 public class RouletteChest : MonoBehaviour
 {
@@ -36,7 +37,6 @@ public class RouletteChest : MonoBehaviour
 
     public enum TipoDeCofre { Arma, Habilidad, Otro }
     public TipoDeCofre tipoTutorial = TipoDeCofre.Arma;
-
 
     private void Start()
     {
@@ -204,6 +204,12 @@ public class RouletteChest : MonoBehaviour
         DecisionUiContainer.SetActive(true);
         KeepWeaponButton.onClick.AddListener(AcceptWinningItem);
         DiscardWeaponButton.onClick.AddListener(DiscardWinningItem);
+
+        if (KeepWeaponButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(KeepWeaponButton.gameObject);
+        }
     }
 
     private void UpdateWinningItemDisplay()
@@ -212,12 +218,12 @@ public class RouletteChest : MonoBehaviour
 
         if (WinningWeaponIconDisplay != null)
         {
-            if (generatedWinningLoot.weaponData != null 
+            if (generatedWinningLoot.weaponData != null
                 && generatedWinningLoot.weaponData.weaponIcon != null)
             {
                 WinningWeaponIconDisplay.sprite = generatedWinningLoot.weaponData.weaponIcon;
             }
-            else if (generatedWinningLoot.habilidadData != null 
+            else if (generatedWinningLoot.habilidadData != null
                      && generatedWinningLoot.habilidadData.abilityIcon != null)
             {
                 WinningWeaponIconDisplay.sprite = generatedWinningLoot.habilidadData.abilityIcon;
@@ -230,14 +236,14 @@ public class RouletteChest : MonoBehaviour
                 && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.localizationKey))
             {
                 WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
-                    StringDatabase.GetLocalizedString("Languages", 
+                    StringDatabase.GetLocalizedString("Languages",
                         generatedWinningLoot.weaponData.localizationKey);
             }
-            else if (generatedWinningLoot.habilidadData != null 
+            else if (generatedWinningLoot.habilidadData != null
                      && !string.IsNullOrEmpty(generatedWinningLoot.habilidadData.nombreHabilidad))
             {
                 WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
-                    StringDatabase.GetLocalizedString("Languages", 
+                    StringDatabase.GetLocalizedString("Languages",
                         generatedWinningLoot.habilidadData.LocalizationAbilityKey);
             }
         }
@@ -261,8 +267,6 @@ public class RouletteChest : MonoBehaviour
                 NPC.InstanciaActual.ExplicarHabilidad(mov);
             }
         }
-
-
     }
 
     private void DiscardWinningItem()

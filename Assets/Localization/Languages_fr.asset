@@ -254,6 +254,26 @@ MonoBehaviour:
     m_Localized: "Disponible lors de la journ\xE9e de d\xE9monstration"
     m_Metadata:
       m_Items: []
+  - m_Id: 85150327627776
+    m_Localized: Commandes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89695686483968
+    m_Localized: tirer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90153431851008
+    m_Localized: "Comp\xE9tence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90442423590912
+    m_Localized: "Se d\xE9placer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90703779061760
+    m_Localized: "S\xE9lectionner"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

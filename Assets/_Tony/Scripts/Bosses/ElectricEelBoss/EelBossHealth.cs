@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class EelBossHealth : MonoBehaviour
 {
@@ -30,6 +32,7 @@ public class EelBossHealth : MonoBehaviour
 
     [Header("UI / Victory")]
     [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private Button firstSelectedVictoryButton;
 
     public BossState CurrentState => currentState;
 
@@ -89,6 +92,12 @@ public class EelBossHealth : MonoBehaviour
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(true);
+
+            if (firstSelectedVictoryButton != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedVictoryButton.gameObject);
+            }
         }
     }
 
@@ -98,7 +107,5 @@ public class EelBossHealth : MonoBehaviour
             return;
 
         currentState = BossState.Idle;
-
-    
     }
 }

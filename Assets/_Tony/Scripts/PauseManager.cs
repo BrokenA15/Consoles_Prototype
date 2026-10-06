@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class PauseManager : MonoBehaviour
 {
@@ -12,8 +14,12 @@ public class PauseManager : MonoBehaviour
 
     [SerializeField] private GameObject pauseCanvas;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject controlsPanel;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string bossSelectorSceneName = "BossSelector";
+    [SerializeField] private Button firstSelectedPauseButton;
+    [SerializeField] private Button firstSelectedSettingsButton;
+    [SerializeField] private Button firstSelectedControlsButton;
 
     private void Awake()
     {
@@ -32,6 +38,11 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
+        }
+
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
         }
     }
 
@@ -81,11 +92,22 @@ public class PauseManager : MonoBehaviour
         if (pauseCanvas != null)
         {
             pauseCanvas.SetActive(true);
+
+            if (firstSelectedPauseButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+            }
         }
 
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
+        }
+
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
         }
     }
 
@@ -106,6 +128,11 @@ public class PauseManager : MonoBehaviour
         {
             settingsPanel.SetActive(false);
         }
+
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
+        }
     }
 
     public void OpenSettings()
@@ -113,7 +140,12 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
-            
+
+            if (firstSelectedSettingsButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedSettingsButton.gameObject);
+            }
         }
     }
 
@@ -122,7 +154,40 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
-           
+
+            if (firstSelectedPauseButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+            }
+        }
+    }
+
+    public void OpenControls()
+    {
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(true);
+
+            if (firstSelectedControlsButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedControlsButton.gameObject);
+            }
+        }
+    }
+
+    public void CloseControls()
+    {
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
+
+            if (firstSelectedPauseButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+            }
         }
     }
 
