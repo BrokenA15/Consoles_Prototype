@@ -255,6 +255,10 @@ MonoBehaviour:
       ):"
     m_Metadata:
       m_Items: []
+  - m_Id: 68990622228480
+    m_Localized: "\u30C7\u30E2\u30C7\u30FC\u306B\u3066\u3054\u5229\u7528\u3044\u305F\u3060\u3051\u307E\u3059"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

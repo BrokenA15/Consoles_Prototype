@@ -236,6 +236,10 @@ MonoBehaviour:
       Try again ):'
     m_Metadata:
       m_Items: []
+  - m_Id: 68990622228480
+    m_Localized: Available at the Demo Day
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

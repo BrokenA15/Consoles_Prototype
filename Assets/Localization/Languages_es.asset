@@ -230,6 +230,10 @@ MonoBehaviour:
     m_Localized: "Te mat\xF3 el jefe\nVuelve a intentarlo ):"
     m_Metadata:
       m_Items: []
+  - m_Id: 68990622228480
+    m_Localized: Disponible el DEMODAY
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

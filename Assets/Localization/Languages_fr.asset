@@ -250,6 +250,10 @@ MonoBehaviour:
     m_Localized: "Le boss t'a tu\xE9.\r\nR\xE9essaie ):"
     m_Metadata:
       m_Items: []
+  - m_Id: 68990622228480
+    m_Localized: "Disponible lors de la journ\xE9e de d\xE9monstration"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
