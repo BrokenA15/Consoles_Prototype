@@ -18,7 +18,7 @@ MonoBehaviour:
   fireRate: 1
   bulletSpeed: 25
   bulletLifetime: 3
-  damage: 10
+  damage: 15
   itemDropPrefab: {fileID: 3792773253778668873, guid: 5630331422c705149846bf332a62e995, type: 3}
   bulletPrefab: {fileID: 8465019526094802961, guid: 69331bf93fb510a4583f47e367aa312c, type: 3}
   shootPattern:
