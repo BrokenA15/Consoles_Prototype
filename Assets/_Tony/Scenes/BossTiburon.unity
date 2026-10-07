@@ -2471,6 +2471,9 @@ MonoBehaviour:
   sharkTrailBloodPool: {fileID: 1532738533}
   attacks:
   - {fileID: 11400000, guid: af6d81ea835cbc14dbe530849edb779d, type: 2}
+  - {fileID: 11400000, guid: a3d051631c06cb34c9b1ab847d770adf, type: 2}
+  - {fileID: 11400000, guid: 35bb9f5965cd6d0499d7b77b9b59aa70, type: 2}
+  - {fileID: 11400000, guid: 52ca2190c4637284e8e6a42e1889cee7, type: 2}
   attackInterval: 1
   trailPatterns:
   - {fileID: 1595450755}
