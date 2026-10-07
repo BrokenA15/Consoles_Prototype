@@ -87,7 +87,7 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = true;
-        Time.timeScale = 0f;
+        
 
         if (pauseCanvas != null)
         {
@@ -125,7 +125,7 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = false;
-        Time.timeScale = 1f;
+       
 
         if (pauseCanvas != null)
         {
@@ -201,19 +201,19 @@ public class PauseManager : MonoBehaviour
 
     public void RestartLevel()
     {
-        Time.timeScale = 1f;
+       
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void LoadMainMenu()
     {
-        Time.timeScale = 1f;
+       
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void LoadBossSelector()
     {
-        Time.timeScale = 1f;
+        
         SceneManager.LoadScene(bossSelectorSceneName);
     }
 }

@@ -5192,8 +5192,8 @@ MonoBehaviour:
   playerTransform: {fileID: 447166456}
   bulletPool: {fileID: 415079232}
   attacks:
-  - {fileID: 11400000, guid: 710b2292b2a0c4f43a3f23c517416496, type: 2}
   - {fileID: 11400000, guid: 4df7c189d990b4d4093ee9e63788f9a2, type: 2}
+  - {fileID: 11400000, guid: 710b2292b2a0c4f43a3f23c517416496, type: 2}
   - {fileID: 11400000, guid: 5adb83e0d91051f4aabb4394168274d5, type: 2}
   attackCooldown: 2
   initialAttackCooldown: 4
