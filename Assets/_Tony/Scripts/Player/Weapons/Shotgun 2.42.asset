@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Shotgun
   weaponIcon: {fileID: 349962937004767049, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 0.7
-  bulletSpeed: 10
+  bulletSpeed: 25
   bulletLifetime: 2.5
   damage: 10
   itemDropPrefab: {fileID: 6816149128067176827, guid: b38e0fb9ca6618f40a9e64e4e7618d18, type: 3}
