@@ -2529,7 +2529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200267a92afc77d449d9c095052ffd13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkEnemySpawner
-  enemyPrefab: {fileID: 6944627282392812586, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+  enemyPrefab: {fileID: 5598654606684241720, guid: ad0e51d5ae102b84ea243441aa8e54aa, type: 3}
   spawnMargin: 1
 --- !u!114 &697420852
 MonoBehaviour:
