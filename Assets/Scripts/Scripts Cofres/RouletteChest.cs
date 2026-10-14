@@ -302,5 +302,23 @@ public class RouletteChest : MonoBehaviour
         {
             playerAbilitiesComponent.EquiparHabilidad(winningLoot.habilidadData);
         }
+
+        string nombreArma = "Ninguna";
+        string nombreHabilidad = "Ninguna";
+
+        // Obtenemos el nombre del arma actual del jugador
+        if (playerShootComponent != null && playerShootComponent.CurrentWeapon != null)
+        {
+            nombreArma = playerShootComponent.CurrentWeapon.name;
+        }
+
+        // Obtenemos el nombre de la habilidad actual del jugador
+        if (playerAbilitiesComponent != null && playerAbilitiesComponent.habilidadEquipada != null)
+        {
+            nombreHabilidad = playerAbilitiesComponent.habilidadEquipada.name;
+        }
+
+        // Mandamos a guardar
+        SaveManager.GuardarProgresoJugador(nombreArma, nombreHabilidad);
     }
 }
