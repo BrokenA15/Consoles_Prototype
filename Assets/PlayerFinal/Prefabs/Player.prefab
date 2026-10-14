@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 2307346693994637401}
   - component: {fileID: 2583499126232940758}
   - component: {fileID: 8797457216971902337}
+  - component: {fileID: -5224529304041169742}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -203,12 +204,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+  damagePerHit: 20
   currentHealth: 0
   player: {fileID: 6263926111371449654}
   invulnerabilityDuration: 2
   blinkInterval: 0.1
   spriteRenderer: {fileID: 4004839151207860060}
   gameOverPanel: {fileID: 0}
+  firstSelectedGameOverButton: {fileID: 0}
 --- !u!50 &5516148570085498252
 Rigidbody2D:
   serializedVersion: 5
@@ -252,6 +255,7 @@ MonoBehaviour:
   puedeMoverse: 1
   accionMover: {fileID: 0}
   accionHabilidad: {fileID: 0}
+  scriptDialogoInicial: {fileID: 0}
   knockbackFriction: 10
 --- !u!114 &4814522294097002159
 MonoBehaviour:
@@ -332,20 +336,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a59f607a716223a4fb99104142707af2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HabilidadesJugador2
-  idHabilidadEquipada: 0
-  fuerzaDashFisico: 25
-  duracionDashFisico: 0.15
-  tiempoRecargaDashFisico: 1
-  distanciaTeleport: 4
-  duracionAnimacionDash: 0.15
-  tiempoRecargaTeleport: 1
-  capaObstaculos:
-    serializedVersion: 2
-    m_Bits: 0
-  curaConsumible: 30
+  listaDeHabilidades: []
+  habilidadEquipada: {fileID: 0}
   cantidadPociones: 3
-  curaCooldown: 20
-  tiempoRecargaPocion: 8
+  multiplicadorDanoActual: 1
   armasPosibles:
   - {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
   - {fileID: 11400000, guid: d744c0a1c06d4be4e93b2d2399d4b97f, type: 2}
@@ -353,16 +347,43 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
   - {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
   armaEnBolsillo: {fileID: 0}
-  puntoDisparo: {fileID: 4922675580599818275, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
-  tiempoRecargaMelee: 4
-  prefabEfectoMelee: {fileID: 271904812877647531, guid: 34d01cf220e5c1543b04fc4be8a651ef, type: 3}
-  prefabEscudoArea: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
-  duracionEscudoArea: 5
-  tiempoRecargaEscudoArea: 12
-  "multiplicadorDa\xF1o": 1.5
-  "duracionBuffDa\xF1o": 5
-  "tiempoRecargaBuffDa\xF1o": 10
-  "multiplicadorDa\xF1oActual": 1
-  multiplicadorVelocidad: 2
-  duracionBonusVel: 8
-  tiempoRecargaBonusVel: 12
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 0
+  rb: {fileID: 0}
+  movJugador: {fileID: 0}
+  saludJugador: {fileID: 0}
+  colJugador: {fileID: 0}
+  scriptDisparo: {fileID: 0}
+  weaponManager: {fileID: 0}
+  velocidadOriginal: 0
+--- !u!114 &-5224529304041169742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6263926111371449654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 597b72b3ce06da34e9d4b0fb55a4233d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargadorDeProgreso
+  todasLasArmas:
+  - {fileID: 11400000, guid: 7fe46b88a7de41449ba5c67861f3fe31, type: 2}
+  - {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
+  - {fileID: 11400000, guid: 1a05fcde78e1dda4e8b4cea5cbf12a13, type: 2}
+  - {fileID: 11400000, guid: 317a4ab54e8c36c4ab43a1a1bf7caa71, type: 2}
+  - {fileID: 11400000, guid: d744c0a1c06d4be4e93b2d2399d4b97f, type: 2}
+  - {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
+  - {fileID: 11400000, guid: 32f36d17e8301fb4f8a9581e30030e3f, type: 2}
+  todasLasHabilidades:
+  - {fileID: 11400000, guid: 1f2b4db7d069acc419d0f2c2d4f72d6b, type: 2}
+  - {fileID: 11400000, guid: 079c85df16932d446a193ff7274920b8, type: 2}
+  - {fileID: 11400000, guid: 55590710ad9bbda40870c39c275486ba, type: 2}
+  - {fileID: 11400000, guid: 553514ff21bdf6846b8a4bb479138fe0, type: 2}
+  - {fileID: 11400000, guid: d016063da3c43174796d2d957149f759, type: 2}
+  - {fileID: 11400000, guid: cfd9eb2d42f615f44a05c810d6ac7b94, type: 2}
+  - {fileID: 11400000, guid: c7d35fbc221572744b2510e3754cf55c, type: 2}
+  - {fileID: 11400000, guid: fc33e29fccc5c47469a665cf662ca101, type: 2}
+  - {fileID: 11400000, guid: c712122ad5f146448af83021be96fd22, type: 2}
