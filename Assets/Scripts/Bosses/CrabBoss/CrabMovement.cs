@@ -12,22 +12,29 @@ public class CrabMovement : MonoBehaviour
     [Header("Arena")]
     [Min(1f)]
     [SerializeField] private float arenaWidth = 20f;
-
     [Min(1f)]
     [SerializeField] private float arenaHeight = 12f;
-
     [Min(0f)]
     [SerializeField] private float wallMargin = 1f;
-
     [Min(0f)]
     [SerializeField] private float cornerRadius = 2f;
 
     [Header("Movement")]
     [Min(0f)]
-    [SerializeField] private float movementSpeed = 3f;    [Min(0f)]
+    [SerializeField] private float movementSpeed = 3f;
+    [SerializeField] private float slowMovementSpeed = 0.75f;
+    [Min(0f)]
     [SerializeField] private float wallDetectionDistance = 2f;
     [SerializeField] private bool movementEnabled = true;
-
+    
+    [Header("Chase Delay")]
+    [SerializeField, Min(0f)] private float chaseDelay = 1f;
+    [SerializeField, Min(0f)] private float centerTolerance = 0.5f;
+    [Min(0f)]
+    [SerializeField] private float minimumChaseDelay = 1f;
+    [Min(0f)]
+    [SerializeField] private float maximumChaseDelay = 4f;
+    
     [Header("Attack Range")]
     [Min(0f)]
     [SerializeField] private float attackRange = 5f;
@@ -46,6 +53,14 @@ public class CrabMovement : MonoBehaviour
 
     private float totalPathLength;
     private float pathDistance;
+    
+    private bool waitingToFollowPlayer;
+    private float followDelayTimer;
+    
+    private bool wasPlayerInAttackRange;
+    private bool waitingToResumeChase;
+    private float chaseDelayTimer;
+    private float currentChaseDelay;
     
     public bool MovementEnabled => movementEnabled;
     public float AttackRange => attackRange;
@@ -88,37 +103,109 @@ public class CrabMovement : MonoBehaviour
         {
             return;
         }
-
+    
         if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
         {
             return;
         }
-
+    
         if (playerTransform == null || totalPathLength <= 0f)
         {
             return;
         }
-
-        float targetDistance = pathDistance;
+    
         Vector2 playerPosition = playerTransform.position;
-        float distanceToPlayer = Vector2.Distance(transform.position, playerPosition);
-        bool nearTargetWall = TryGetWallTarget(playerPosition, out float wallTargetDistance);
+    
+        float distanceToPlayer = Vector2.Distance(transform.position,playerPosition);
+    
+        bool playerInAttackRange = distanceToPlayer <= attackRange;
+    
+        if (playerInAttackRange)
+        {
+            wasPlayerInAttackRange = true;
+            waitingToResumeChase = false;
+            chaseDelayTimer = 0f;
+    
+            float targetDistance = GetCenteredTargetDistance(playerPosition);
+            float distanceDifference = targetDistance - pathDistance;
 
-        if (nearTargetWall)
-        {
-            targetDistance = wallTargetDistance;
+            if (distanceDifference > totalPathLength * 0.5f)
+            {
+                distanceDifference -= totalPathLength;
+            }
+            else if (distanceDifference < -totalPathLength * 0.5f)
+            {
+                distanceDifference += totalPathLength;
+            }
+            
+            if (Mathf.Abs(distanceDifference) > centerTolerance)
+            {
+                if (!waitingToFollowPlayer)
+                {
+                    waitingToFollowPlayer = true;
+                    followDelayTimer = 0f;
+                }
+
+                followDelayTimer += Time.deltaTime;
+
+                if (followDelayTimer >= chaseDelay)
+                {
+                    MoveAlongPath(targetDistance, slowMovementSpeed);
+                }
+            }
+            else
+            {
+                waitingToFollowPlayer = false;
+                followDelayTimer = 0f;
+            }
+
+            return;
         }
-        else if (distanceToPlayer > attackRange)
+        waitingToFollowPlayer = false;
+        followDelayTimer = 0f;
+    
+        if (wasPlayerInAttackRange && !waitingToResumeChase)
         {
-            targetDistance = GetClosestPathDistance(playerPosition);
+            wasPlayerInAttackRange = false;
+            waitingToResumeChase = true;
+    
+            float minDelay = Mathf.Min(minimumChaseDelay,maximumChaseDelay);
+    
+            float maxDelay = Mathf.Max(minimumChaseDelay, maximumChaseDelay);
+    
+            currentChaseDelay = Random.Range(minDelay, maxDelay);
+            chaseDelayTimer = 0f;
+        }
+    
+        if (waitingToResumeChase)
+        {
+            chaseDelayTimer += Time.deltaTime;
+            if (chaseDelayTimer < currentChaseDelay)
+            {
+                return;
+            }
+    
+            waitingToResumeChase = false;
+        }
+    
+        float chaseTargetDistance;
+    
+        if (TryGetWallTarget(playerPosition, out float wallTarget))
+        {
+            chaseTargetDistance = wallTarget;
         }
         else
         {
-            return;
+            chaseTargetDistance = GetClosestPathDistance(playerPosition);
         }
-        
-        float distanceDifference = targetDistance - pathDistance;
+    
+        MoveAlongPath(chaseTargetDistance, movementSpeed);
+    }
 
+    private void MoveAlongPath(float targetDistance, float speed)
+    {
+        float distanceDifference = targetDistance - pathDistance;
+    
         if (distanceDifference > totalPathLength * 0.5f)
         {
             distanceDifference -= totalPathLength;
@@ -127,17 +214,20 @@ public class CrabMovement : MonoBehaviour
         {
             distanceDifference += totalPathLength;
         }
-
-        if (Mathf.Abs(distanceDifference) > 0.001f)
+    
+        if (Mathf.Abs(distanceDifference) <= 0.001f)
         {
-            float direction = Mathf.Sign(distanceDifference);
-            float movement = Mathf.Min(movementSpeed * Time.deltaTime, Mathf.Abs(distanceDifference));
-           
-            pathDistance = Mathf.Repeat(pathDistance + movement * direction, totalPathLength);
-
-            UpdatePosition();
-            UpdateRotation(direction);
+            return;
         }
+    
+        float direction = Mathf.Sign(distanceDifference);
+    
+        float movement = Mathf.Min(speed * Time.deltaTime,Mathf.Abs(distanceDifference));
+    
+        pathDistance = Mathf.Repeat(pathDistance + movement * direction,totalPathLength);
+    
+        UpdatePosition();
+        UpdateRotation(direction);
     }
 
     private void BuildPath()
@@ -234,6 +324,56 @@ public class CrabMovement : MonoBehaviour
 
         targetDistance = GetClosestPathDistance(targetPoint);
         return true;
+    }
+    
+    private float GetCenteredTargetDistance(Vector2 playerPosition)
+    {
+        Vector2 center = arenaCenter != null
+        ? arenaCenter.position : Vector2.zero;
+
+        float halfWidth = Mathf.Max(0.1f, (arenaWidth - wallMargin * 2f) * 0.5f);
+        float halfHeight = Mathf.Max(0.1f, (arenaHeight - wallMargin * 2f) * 0.5f);
+
+        float radius = Mathf.Clamp(
+        cornerRadius, 0f, Mathf.Min(halfWidth, halfHeight));
+
+        float left = center.x - halfWidth;
+        float right = center.x + halfWidth;
+        float top = center.y + halfHeight;
+        float bottom = center.y - halfHeight;
+
+        Vector2 crabPosition = transform.position;
+
+        float distanceTop = Mathf.Abs(crabPosition.y - top);
+        float distanceRight = Mathf.Abs(crabPosition.x - right);
+        float distanceBottom = Mathf.Abs(crabPosition.y - bottom);
+        float distanceLeft = Mathf.Abs(crabPosition.x - left);
+
+        Vector2 targetPoint;
+
+        if (distanceTop <= distanceRight && distanceTop <= distanceBottom &&
+        distanceTop <= distanceLeft)
+        {
+            targetPoint = new Vector2(Mathf.Clamp(playerPosition.x,
+                left + radius, right - radius), top);
+        }
+        else if (distanceRight <= distanceBottom && distanceRight <= distanceLeft)
+        {
+            targetPoint = new Vector2(right, Mathf.Clamp(playerPosition.y,
+                bottom + radius, top - radius));
+        }
+        else if (distanceBottom <= distanceLeft)
+        {
+            targetPoint = new Vector2(Mathf.Clamp(playerPosition.x,
+                left + radius, right - radius), bottom);
+        }
+        else
+        {
+            targetPoint = new Vector2(left, Mathf.Clamp(playerPosition.y,
+                bottom + radius, top - radius)); 
+        }
+
+        return GetClosestPathDistance(targetPoint);
     }
     
     private void AddPoint(Vector2 point)
