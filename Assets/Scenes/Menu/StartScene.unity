@@ -772,7 +772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95e395bab01b89b42bf81a39e0975646, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreenController
-  menuPrincipalSceneName: LocalizationPruebas
+  menuPrincipalSceneName: MainMenu
 --- !u!4 &1882676030
 Transform:
   m_ObjectHideFlags: 0

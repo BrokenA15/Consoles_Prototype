@@ -12,7 +12,8 @@ public class PauseManager : MonoBehaviour
     private InputActionReference pauseAction;
     public bool IsPaused { get; private set; }
 
-    [SerializeField] private GameObject pauseCanvas;
+    [SerializeField] private GameObject pauseCanvas; // El objeto HUD o Pause Panel principal
+    [SerializeField] private GameObject[] mainPauseButtons; // Arrastra aquí los GameObjects de los botones principales (Resume, Restart, Settings, MainMenu, Controles)
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject controlsPanel;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -33,16 +34,6 @@ public class PauseManager : MonoBehaviour
         if (pauseCanvas != null)
         {
             pauseCanvas.SetActive(false);
-        }
-
-        if (settingsPanel != null)
-        {
-            settingsPanel.SetActive(false);
-        }
-
-        if (controlsPanel != null)
-        {
-            controlsPanel.SetActive(false);
         }
     }
 
@@ -87,18 +78,13 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = true;
-        
 
         if (pauseCanvas != null)
         {
             pauseCanvas.SetActive(true);
-
-            if (firstSelectedPauseButton != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
-            }
         }
+
+        SetMainButtonsActive(true);
 
         if (settingsPanel != null)
         {
@@ -109,8 +95,14 @@ public class PauseManager : MonoBehaviour
         {
             controlsPanel.SetActive(false);
         }
+
+        if (firstSelectedPauseButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+        }
     }
-    
+
     public void PauseGameWithoutMenu()
     {
         if (IsPaused)
@@ -125,26 +117,17 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = false;
-       
 
         if (pauseCanvas != null)
         {
             pauseCanvas.SetActive(false);
         }
-
-        if (settingsPanel != null)
-        {
-            settingsPanel.SetActive(false);
-        }
-
-        if (controlsPanel != null)
-        {
-            controlsPanel.SetActive(false);
-        }
     }
 
     public void OpenSettings()
     {
+        SetMainButtonsActive(false);
+
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
@@ -162,17 +145,21 @@ public class PauseManager : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
+        }
 
-            if (firstSelectedPauseButton != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
-            }
+        SetMainButtonsActive(true);
+
+        if (firstSelectedPauseButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }
     }
 
     public void OpenControls()
     {
+        SetMainButtonsActive(false);
+
         if (controlsPanel != null)
         {
             controlsPanel.SetActive(true);
@@ -190,30 +177,42 @@ public class PauseManager : MonoBehaviour
         if (controlsPanel != null)
         {
             controlsPanel.SetActive(false);
+        }
 
-            if (firstSelectedPauseButton != null)
+        SetMainButtonsActive(true);
+
+        if (firstSelectedPauseButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+        }
+    }
+
+    private void SetMainButtonsActive(bool isActive)
+    {
+        if (mainPauseButtons == null) return;
+
+        foreach (GameObject buttonObj in mainPauseButtons)
+        {
+            if (buttonObj != null)
             {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+                buttonObj.SetActive(isActive);
             }
         }
     }
 
     public void RestartLevel()
     {
-       
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void LoadMainMenu()
     {
-       
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void LoadBossSelector()
     {
-        
         SceneManager.LoadScene(bossSelectorSceneName);
     }
 }
