@@ -584,7 +584,6 @@ public class CrabMovement : MonoBehaviour
 
         return center + new Vector2(
             Mathf.Cos(angle),
-            Mathf.Sin(angle)
-        ) * radius;
+            Mathf.Sin(angle)) * radius;
     }
 }

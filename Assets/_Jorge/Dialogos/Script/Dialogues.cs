@@ -35,6 +35,9 @@ public class Dialogues : MonoBehaviour
 
     // NUEVA VARIABLE: Guarda el texto ya traducido para compararlo correctamente
     private string textoTraducidoActual = "";
+    private bool IsPaused =>
+     PauseManager.Instance != null &&
+     PauseManager.Instance.IsPaused;
 
     private void OnEnable()
     {
@@ -132,6 +135,9 @@ public class Dialogues : MonoBehaviour
 
     private void AlPresionarBoton(InputAction.CallbackContext ctx)
     {
+        if (IsPaused)
+            return;
+
         // CORRECCIÓN: Autocompletar usa el texto ya traducido
         if (textComponent.text == textoTraducidoActual)
         {
@@ -169,13 +175,17 @@ public class Dialogues : MonoBehaviour
         // CORRECCIÓN: Ya no pedimos la traducción aquí letra por letra, usamos la que ya guardamos
         foreach (char c in textoTraducidoActual.ToCharArray())
         {
+          
+            yield return PauseUtility.WaitForSecondsPausable(textSpeed);
             textComponent.text += c;
-            yield return new WaitForSeconds(textSpeed);
         }
     }
 
     void NextLine()
     {
+        if (IsPaused)
+            return;
+
         if (index < lines.Length - 1)
         {
             index++;
