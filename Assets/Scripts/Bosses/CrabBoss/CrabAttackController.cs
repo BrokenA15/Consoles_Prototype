@@ -24,8 +24,7 @@ public class CrabAttackController : MonoBehaviour
     private bool isAttacking;
 
     private int pendingAnimations;
-
-
+    
     void Start()
     {
         if (crabMovement == null)
@@ -75,6 +74,11 @@ public class CrabAttackController : MonoBehaviour
         if (isAttacking)
             return;
 
+        attackTimer += Time.deltaTime;
+        
+        if (attackTimer < attackCooldown)
+            return;
+        
         if (playerInAttackRange)
         {
             SelectRandomAttack();
@@ -99,25 +103,28 @@ public class CrabAttackController : MonoBehaviour
         {
             case 0:
             {
-                    pendingAnimations = 2;
+                pendingAnimations = 2;
                 ClawAttackLeft();
                 break;
             }
 
             case 1:
             {
+                pendingAnimations = 2;
                 ClawAttackRight();
                 break;
             }
 
             case 2:
             {
+                pendingAnimations = 4;
                 ClawCloseBoth();
                 break;
             }
 
             case 3:
             {
+                pendingAnimations = 2;
                 ClawClap();
                 break;
             }
@@ -126,29 +133,43 @@ public class CrabAttackController : MonoBehaviour
 
         attackTimer = 0f;
     }
+    
+    public void NotifyAttackAnimationFinished()
+    {
+        if (!isAttacking || pendingAnimations <= 0)
+            return;
 
-    public void ClawAttackLeft()
+        pendingAnimations--;
+
+        if (pendingAnimations <= 0)
+        {
+            isAttacking = false;
+            attackTimer = 0f;
+        }
+    }
+
+    private void ClawAttackLeft()
     {
         ClawLeft.SetTrigger("ClawLAttack");
         ClawPivotLeft.SetTrigger("CloseLAttack");
     }
 
-    public void ClawAttackRight()
+    private void ClawAttackRight()
     {
         ClawRight.SetTrigger("ClawRAttack");
         ClawPivotRight.SetTrigger("CloseRAttack");
 
     }
 
-    public void ClawCloseBoth()
+    private void ClawCloseBoth()
     {
-        ClawRight.SetTrigger("ClawRAttack");
+        ClawRight.SetTrigger("ClawRBothClose");
         ClawPivotRight.SetTrigger("CloseRAttack");
-        ClawLeft.SetTrigger("ClawLAttack");
+        ClawLeft.SetTrigger("ClawLBothClose");
         ClawPivotLeft.SetTrigger("CloseLAttack");
     }
 
-    public void ClawClap()
+    private void ClawClap()
     {
         ClawPivotLeft.SetTrigger("ClapLAttack");
         ClawPivotRight.SetTrigger("ClapRAttack");

@@ -362,6 +362,10 @@ MonoBehaviour:
   ClawLeft: {fileID: 601883950}
   ClawPivotRight: {fileID: 1695420859}
   ClawPivotLeft: {fileID: 1345654599}
+  crabMovement: {fileID: 125336146}
+  playerTransform: {fileID: 81490842}
+  attackCooldown: 3
+  timeOutsideRangeToAttack: 10
 --- !u!114 &173829786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1528,6 +1532,7 @@ GameObject:
   m_Component:
   - component: {fileID: 601883949}
   - component: {fileID: 601883950}
+  - component: {fileID: 601883951}
   m_Layer: 0
   m_Name: ClawLeft
   m_TagString: Untagged
@@ -1574,6 +1579,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &601883951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601883948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d534c1328825224c92fe2f3e5b333e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabAttackAnimationEvent
+  attackController: {fileID: 125336148}
+  bulletPool: {fileID: 415079232}
+  bulletSpawnPoint: {fileID: 1038565941}
+  playerTransform: {fileID: 81490842}
+  halfMoonBulletsPerWave: 9
+  halfMoonWaveCount: 3
+  halfMoonWaveInterval: 0.35
+  halfMoonBulletSpeed: 5
+  halfMoonDamage: 10
+  halfMoonWaveAmplitude: 0.5
+  halfMoonWaveFrequency: 2
+  halfMoonAngleOffset: 0
+  screamBulletsPerWave: 15
+  screamWaveCount: 3
+  screamWaveInterval: 0.4
+  screamBulletSpeed: 5
+  screamDamage: 10
+  screamArc: 270
+  screamAngleOffset: 0
 --- !u!1 &665161017
 GameObject:
   m_ObjectHideFlags: 0
@@ -1838,6 +1874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 730300630}
   - component: {fileID: 730300631}
+  - component: {fileID: 730300632}
   m_Layer: 0
   m_Name: ClawRight
   m_TagString: Untagged
@@ -1884,6 +1921,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &730300632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730300629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d534c1328825224c92fe2f3e5b333e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabAttackAnimationEvent
+  attackController: {fileID: 125336148}
+  bulletPool: {fileID: 415079232}
+  bulletSpawnPoint: {fileID: 1585985546}
+  playerTransform: {fileID: 81490842}
+  halfMoonBulletsPerWave: 9
+  halfMoonWaveCount: 3
+  halfMoonWaveInterval: 0.35
+  halfMoonBulletSpeed: 5
+  halfMoonDamage: 10
+  halfMoonWaveAmplitude: 0.5
+  halfMoonWaveFrequency: 2
+  halfMoonAngleOffset: 0
+  screamBulletsPerWave: 15
+  screamWaveCount: 3
+  screamWaveInterval: 0.4
+  screamBulletSpeed: 5
+  screamDamage: 10
+  screamArc: 270
+  screamAngleOffset: 0
 --- !u!1 &732153112
 GameObject:
   m_ObjectHideFlags: 0
@@ -3049,6 +3117,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 999518215}
   m_CullTransparentMesh: 1
+--- !u!1 &1038565940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1038565941}
+  m_Layer: 0
+  m_Name: CrabSpawnPointL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1038565941
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038565940}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.61, y: -0.322, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1169332934}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1050894310
 GameObject:
   m_ObjectHideFlags: 0
@@ -3932,6 +4031,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1053064904}
+  - {fileID: 1038565941}
   m_Father: {fileID: 601883949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1201382415
@@ -4580,6 +4680,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1345654598}
   - component: {fileID: 1345654599}
+  - component: {fileID: 1345654600}
   m_Layer: 0
   m_Name: ClawPivotL 2
   m_TagString: Untagged
@@ -4625,6 +4726,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1345654600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345654597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d534c1328825224c92fe2f3e5b333e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabAttackAnimationEvent
+  attackController: {fileID: 125336148}
+  bulletPool: {fileID: 415079232}
+  bulletSpawnPoint: {fileID: 1038565941}
+  playerTransform: {fileID: 81490842}
+  halfMoonBulletsPerWave: 9
+  halfMoonWaveCount: 3
+  halfMoonWaveInterval: 0.35
+  halfMoonBulletSpeed: 5
+  halfMoonDamage: 10
+  halfMoonWaveAmplitude: 0.5
+  halfMoonWaveFrequency: 2
+  halfMoonAngleOffset: 0
+  screamBulletsPerWave: 15
+  screamWaveCount: 3
+  screamWaveInterval: 0.4
+  screamBulletSpeed: 5
+  screamDamage: 10
+  screamArc: 270
+  screamAngleOffset: 0
 --- !u!1 &1449402363
 GameObject:
   m_ObjectHideFlags: 0
@@ -5741,6 +5873,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1585985545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1585985546}
+  m_Layer: 0
+  m_Name: CrabSpawnPointR
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1585985546
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585985545}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: -0.639, y: -0.3220001, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1967516451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1608974065
 GameObject:
   m_ObjectHideFlags: 0
@@ -6286,6 +6449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1695420858}
   - component: {fileID: 1695420859}
+  - component: {fileID: 1695420860}
   m_Layer: 0
   m_Name: ClawPivotR 2
   m_TagString: Untagged
@@ -6319,7 +6483,7 @@ Animator:
   m_GameObject: {fileID: 1695420857}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5613123d093d1534b9fa0aa577c933bc, type: 2}
+  m_Controller: {fileID: 9100000, guid: 609c08086b75b0641828f407c2f3d452, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -6331,6 +6495,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1695420860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695420857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d534c1328825224c92fe2f3e5b333e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabAttackAnimationEvent
+  attackController: {fileID: 125336148}
+  bulletPool: {fileID: 415079232}
+  bulletSpawnPoint: {fileID: 1585985546}
+  playerTransform: {fileID: 81490842}
+  halfMoonBulletsPerWave: 9
+  halfMoonWaveCount: 3
+  halfMoonWaveInterval: 0.35
+  halfMoonBulletSpeed: 25
+  halfMoonDamage: 10
+  halfMoonWaveAmplitude: 0.5
+  halfMoonWaveFrequency: 2
+  halfMoonAngleOffset: 0
+  screamBulletsPerWave: 15
+  screamWaveCount: 3
+  screamWaveInterval: 0.4
+  screamBulletSpeed: 25
+  screamDamage: 10
+  screamArc: 270
+  screamAngleOffset: 0
 --- !u!1 &1698578322
 GameObject:
   m_ObjectHideFlags: 0
@@ -8030,6 +8225,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1687269849}
+  - {fileID: 1585985546}
   m_Father: {fileID: 730300630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1981961044
