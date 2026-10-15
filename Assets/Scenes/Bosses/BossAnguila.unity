@@ -1891,7 +1891,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2350798691081693269, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 216946213}
   m_SourcePrefab: {fileID: 100100000, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
 --- !u!114 &216946202 stripped
 MonoBehaviour:
@@ -1920,7 +1923,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4464259860053274141, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 216946201}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1154703690}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -1941,6 +1944,20 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3981982909205290269, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 216946201}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &216946213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216946205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29cdd11b1e6814644812f63679633d36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlPromptSwitcher
+  keyboardPromptContainer: {fileID: 503550615}
+  gamepadPromptContainer: {fileID: 654324754}
 --- !u!1 &249220961
 GameObject:
   m_ObjectHideFlags: 0
@@ -4368,6 +4385,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3534829999224508216, guid: fb7ad6362f9250b45a3254a0faf4252c, type: 3}
   m_PrefabInstance: {fileID: 492876545}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &503550615 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5399734777672931420, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &512071031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4958,6 +4980,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3534829999224508216, guid: fb7ad6362f9250b45a3254a0faf4252c, type: 3}
   m_PrefabInstance: {fileID: 636105274}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &654324754 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 655902972467375716, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &665179522
 GameObject:
@@ -8820,6 +8847,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138030779}
   m_CullTransparentMesh: 1
+--- !u!1 &1154703686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2982659629861581548, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1154703687 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6298491896262698266, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1154703688 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4421124056936325009, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1154703689 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7031475610526498094, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1154703690 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3118070841091065938, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1199841562
 GameObject:
   m_ObjectHideFlags: 0
@@ -15098,6 +15150,30 @@ PrefabInstance:
       propertyPath: firstSelectedSettingsButton
       value: 
       objectReference: {fileID: 216946203}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: mainPauseButtons.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1154703690}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1154703689}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1154703688}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1154703687}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1154703686}
     - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 960

@@ -21,10 +21,11 @@ public class PlayerShoot : MonoBehaviour
     private float nextShootTime;
     private bool isShooting;
     private bool isBursting;
+    private bool useGamepadAim = true;
 
     private Vector2 aimDirection = Vector2.right;
 
-    private HabilidadesJugador habilidades; //[cite: 9]
+    private HabilidadesJugador habilidades;
 
     private void OnEnable()
     {
@@ -72,7 +73,7 @@ public class PlayerShoot : MonoBehaviour
         {
             return;
         }
-        
+
         UpdateAim();
 
         if (isShooting)
@@ -83,24 +84,20 @@ public class PlayerShoot : MonoBehaviour
 
     private void UpdateAim()
     {
-        Vector2 direction;
+        Vector2 stickInput = aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
 
-        if (Gamepad.current != null)
+        if (stickInput.sqrMagnitude > 0.1f)
         {
-            Vector2 stickInput = 
-                aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
-
-            if (stickInput.sqrMagnitude > 0.01f)
-            {
-                direction = stickInput.normalized;
-                aimDirection = direction;
-            }
-            else
-            {
-                UpdateMouseAim();
-            }
+            useGamepadAim = true;
+            aimDirection = stickInput.normalized;
         }
-        else
+        else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame ||
+                 (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0.5f))
+        {
+            useGamepadAim = false;
+        }
+
+        if (!useGamepadAim)
         {
             UpdateMouseAim();
         }
@@ -135,7 +132,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         isShooting = true;
         Shoot();
     }
@@ -149,7 +146,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         if (currentWeapon == null || bulletPool == null)
             return;
 
@@ -247,7 +244,7 @@ public class PlayerShoot : MonoBehaviour
                 i--;
                 continue;
             }
-            
+
             ShootBurstShot(pattern);
 
             if (i < burstCount - 1)
@@ -263,7 +260,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         Vector2 baseDirection = aimDirection;
         int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
@@ -306,24 +303,24 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         Bullet bullet = bulletPool.GetBullet();
         if (bullet == null) return;
 
         bullet.transform.position = shootPoint.position;
         bullet.transform.rotation = Quaternion.identity;
 
-        float danoFinal = currentWeapon.damage;
+        float finalDamage = currentWeapon.damage;
         if (habilidades != null)
         {
-            danoFinal *= habilidades.multiplicadorDanoActual;
+            finalDamage *= habilidades.multiplicadorDanoActual;
         }
 
         bullet.Initialize(
             direction,
             currentWeapon.bulletSpeed,
             currentWeapon.bulletLifetime,
-            danoFinal,
+            finalDamage,
             currentWeapon.bulletBehaviors
         );
     }
@@ -342,7 +339,7 @@ public class PlayerShoot : MonoBehaviour
         enabled = true;
         nextShootTime = 0f;
     }
-    
+
     private bool IsPaused()
     {
         return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
