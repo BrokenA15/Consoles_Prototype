@@ -28,6 +28,48 @@ public class CrabAttackAnimationEvent : MonoBehaviour
     [SerializeField, Range(180f, 360f)] private float screamArc = 270f;
     [SerializeField] private float screamAngleOffset;
     
+    private Animator[] _animators;
+    private bool[] _animatorWasEnabled;
+    private bool[] _animatorWasPaused;
+    
+    private void Awake()
+    {
+        _animators = GetComponentsInChildren<Animator>(true);
+
+        _animatorWasEnabled = new bool[_animators.Length];
+        _animatorWasPaused = new bool[_animators.Length];
+    }
+
+    private void Update()
+    {
+        bool isPaused = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+
+        for (int i = 0; i < _animators.Length; i++)
+        {
+            Animator animator = _animators[i];
+
+            if (animator == null)
+                continue;
+
+            if (isPaused)
+            {
+                if (!_animatorWasPaused[i])
+                {
+                    _animatorWasEnabled[i] = animator.enabled;
+                    _animatorWasPaused[i] = true;
+                }
+
+                animator.speed = 0f;
+            }
+            else if (_animatorWasPaused[i])
+            {
+                animator.speed = 1f;
+                animator.enabled = _animatorWasEnabled[i];
+                _animatorWasPaused[i] = false;
+            }
+        }
+    }
+    
     public void AnimationFinished()
     {
         if (attackController != null)

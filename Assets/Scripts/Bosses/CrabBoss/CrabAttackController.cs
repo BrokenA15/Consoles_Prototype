@@ -18,12 +18,14 @@ public class CrabAttackController : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float timeOutsideRangeToAttack = 10f;
 
-    private float attackTimer;
-    private float timeOutsideRange;
-    private bool hasAttackedOutsideRange;
-    private bool isAttacking;
+    private float _attackTimer;
+    private float _timeOutsideRange;
+    private bool _hasAttackedOutsideRange;
+    private bool _isAttacking;
 
-    private int pendingAnimations;
+    private int _pendingAnimations;
+    private int _lastAttackIndex = -1;
+    private int _consecutiveAttackCount = 0;
     
     void Start()
     {
@@ -41,7 +43,7 @@ public class CrabAttackController : MonoBehaviour
                 playerTransform = player.transform;
             }
         }
-        attackTimer = attackCooldown;
+        _attackTimer = attackCooldown;
     }
 
 
@@ -63,88 +65,103 @@ public class CrabAttackController : MonoBehaviour
 
         if (playerInAttackRange)
         {
-            timeOutsideRange = 0f;
-            hasAttackedOutsideRange = false;
+            _timeOutsideRange = 0f;
+            _hasAttackedOutsideRange = false;
         }
         else
         {
-            timeOutsideRange += Time.deltaTime;
+            _timeOutsideRange += Time.deltaTime;
         }
 
-        if (isAttacking)
+        if (_isAttacking)
             return;
 
-        attackTimer += Time.deltaTime;
+        _attackTimer += Time.deltaTime;
         
-        if (attackTimer < attackCooldown)
+        if (_attackTimer < attackCooldown)
             return;
         
         if (playerInAttackRange)
         {
             SelectRandomAttack();
         }
-        else if (timeOutsideRange >= timeOutsideRangeToAttack && !hasAttackedOutsideRange)
+        else if (_timeOutsideRange >= timeOutsideRangeToAttack && !_hasAttackedOutsideRange)
         {
             SelectRandomAttack();
-            hasAttackedOutsideRange = true;
+            _hasAttackedOutsideRange = true;
         }
     }
 
     private void SelectRandomAttack()
     {
-        if (isAttacking)
+        if (_isAttacking)
             return;
 
         int attackIndex = Random.Range(0, 4);
-
-        isAttacking = true;
+        if (attackIndex == _lastAttackIndex && _consecutiveAttackCount >= 2)
+        {
+            do
+            {
+                attackIndex = Random.Range(0, 4);
+            }
+            while (attackIndex == _lastAttackIndex);
+        }
+        
+        if (attackIndex == _lastAttackIndex)
+        {
+            _consecutiveAttackCount++;
+        }
+        else
+        {   
+            _lastAttackIndex = attackIndex; 
+            _consecutiveAttackCount = 1; 
+        }
+        
+        _isAttacking = true;
 
         switch (attackIndex)
         {
             case 0:
             {
-                pendingAnimations = 2;
+                _pendingAnimations = 2;
                 ClawAttackLeft();
                 break;
             }
 
             case 1:
             {
-                pendingAnimations = 2;
+                _pendingAnimations = 2;
                 ClawAttackRight();
                 break;
             }
 
             case 2:
             {
-                pendingAnimations = 4;
+                _pendingAnimations = 4;
                 ClawCloseBoth();
                 break;
             }
 
             case 3:
             {
-                pendingAnimations = 2;
+                _pendingAnimations = 2;
                 ClawClap();
                 break;
             }
-               
         }
-
-        attackTimer = 0f;
     }
     
     public void NotifyAttackAnimationFinished()
     {
-        if (!isAttacking || pendingAnimations <= 0)
+        if (!_isAttacking || _pendingAnimations <= 0)
             return;
 
-        pendingAnimations--;
+        _pendingAnimations--;
 
-        if (pendingAnimations <= 0)
+        if (_pendingAnimations <= 0)
         {
-            isAttacking = false;
-            attackTimer = 0f;
+            _isAttacking = false;
+            _attackTimer = 0f;
         }
     }
 
