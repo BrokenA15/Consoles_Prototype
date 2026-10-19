@@ -850,6 +850,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -1221,6 +1227,7 @@ GameObject:
   - component: {fileID: 143364963}
   - component: {fileID: 143364962}
   - component: {fileID: 143364965}
+  - component: {fileID: 143364966}
   m_Layer: 0
   m_Name: Eel Azul
   m_TagString: EelBoss
@@ -1366,6 +1373,20 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &143364966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143364961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5de1dd9df98a34a8ac0fcf9e3b300e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EelDamageFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.12
 --- !u!1 &175679053
 GameObject:
   m_ObjectHideFlags: 0
@@ -1581,6 +1602,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -2263,6 +2290,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -2404,6 +2437,7 @@ GameObject:
   - component: {fileID: 276397770}
   - component: {fileID: 276397771}
   - component: {fileID: 276397769}
+  - component: {fileID: 276397772}
   m_Layer: 0
   m_Name: Eel Zuno <3
   m_TagString: EelBoss
@@ -2549,6 +2583,20 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &276397772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276397767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5de1dd9df98a34a8ac0fcf9e3b300e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EelDamageFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.12
 --- !u!1001 &290716736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2913,6 +2961,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -5338,6 +5392,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -7069,6 +7129,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -7331,6 +7397,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -9035,6 +9107,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -12342,6 +12420,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -13422,6 +13506,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}
@@ -14929,6 +15019,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 2000
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 0}

@@ -7297,7 +7297,7 @@ GameObject:
   - component: {fileID: 1681140689}
   - component: {fileID: 1681140688}
   m_Layer: 0
-  m_Name: Boss
+  m_Name: BossJellyFish
   m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7453,6 +7453,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 1200
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 1681140690}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 1023767510}

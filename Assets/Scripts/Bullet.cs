@@ -304,17 +304,23 @@ public class Bullet : MonoBehaviour
                 ReturnToPool();
             }
 
-            EelMovement eelMovement =
-     collision.GetComponentInParent<EelMovement>();
+            EelMovement eelMovement = collision.GetComponentInParent<EelMovement>();
 
             if (eelMovement != null)
             {
-                EelBossHealth eelBossHealth =
-                    pool.GetEelBossHealth();
+                EelBossHealth eelBossHealth = pool.GetEelBossHealth();
 
                 if (eelBossHealth != null)
                 {
                     eelBossHealth.TakeDamage(damage);
+                    
+                    EelDamageFlash damageFlash =
+                        eelMovement.GetComponentInParent<EelDamageFlash>();
+
+                    if (damageFlash != null)
+                    {
+                        damageFlash.PlayDamageFlash();
+                    }
                 }
 
                 ReturnToPool();
