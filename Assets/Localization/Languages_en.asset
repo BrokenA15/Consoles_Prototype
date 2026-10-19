@@ -276,6 +276,10 @@ MonoBehaviour:
     m_Localized: Oh, I see you already know about the chests.
     m_Metadata:
       m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: Gun
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

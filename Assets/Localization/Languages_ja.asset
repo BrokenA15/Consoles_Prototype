@@ -295,6 +295,10 @@ MonoBehaviour:
     m_Localized: "\u3042\u3042\u3001\u3082\u3046\u5B9D\u7BB1\u306E\u3053\u3068\u306F\u3054\u5B58\u3058\u306A\u3093\u3067\u3059\u306D\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: "\u30D4\u30B9\u30C8\u30EB"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

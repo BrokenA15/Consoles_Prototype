@@ -270,6 +270,10 @@ MonoBehaviour:
     m_Localized: Oh veo que ya sabes lo  de los cofres
     m_Metadata:
       m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: Pistola
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

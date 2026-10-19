@@ -8831,6 +8831,10 @@ PrefabInstance:
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 1201921699}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: currentWeapon
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: maxHealth
       value: 100
@@ -8855,6 +8859,10 @@ PrefabInstance:
       propertyPath: scriptDialogoInicial
       value: 
       objectReference: {fileID: 1503949514}
+    - target: {fileID: 4814522294097002159, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: currentWeapon
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6263926111371449654, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player

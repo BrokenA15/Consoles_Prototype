@@ -290,6 +290,10 @@ MonoBehaviour:
     m_Localized: "Ah, je vois que tu es d\xE9j\xE0 au courant pour les coffres."
     m_Metadata:
       m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: Pistolet
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

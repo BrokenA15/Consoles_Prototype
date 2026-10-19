@@ -293,6 +293,10 @@ MonoBehaviour:
     m_Localized: "Aa, sand\u0131klardan zaten haberin oldu\u011Funu g\xF6r\xFCyorum."
     m_Metadata:
       m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: Tabanca
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
