@@ -30,6 +30,7 @@ public class PlayerHealth : MonoBehaviour
     public float MaxHealth => maxHealth;
     public float DamagePerHit => damagePerHit;
     public bool IsDead => isDead;
+    public bool IsInvulnerable => isInvulnerable;
 
     private void Start()
     {

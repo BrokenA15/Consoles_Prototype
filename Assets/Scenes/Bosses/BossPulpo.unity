@@ -5288,7 +5288,7 @@ PrefabInstance:
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 32f36d17e8301fb4f8a9581e30030e3f, type: 2}
+      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
     - target: {fileID: 3439470190279051941, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player
@@ -5364,7 +5364,7 @@ PrefabInstance:
     - target: {fileID: 4814522294097002159, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 32f36d17e8301fb4f8a9581e30030e3f, type: 2}
+      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
     - target: {fileID: 6250176351511458979, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: aimAction
       value: 

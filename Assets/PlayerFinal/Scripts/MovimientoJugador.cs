@@ -141,6 +141,13 @@ public class MovimientoJugador : MonoBehaviour
         puedeMoverse = true;
         knockbackCoroutine = null;
     }
+    
+    public bool CanReceiveKnockback()
+    {
+        PlayerHealth playerHealth = GetComponent<PlayerHealth>();
+
+        return playerHealth != null && !playerHealth.IsInvulnerable;
+    }
 
     private void EjecutarHabilidad(InputAction.CallbackContext ctx)
     {
