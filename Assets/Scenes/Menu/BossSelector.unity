@@ -1317,7 +1317,7 @@ GameObject:
   - component: {fileID: 528455782}
   - component: {fileID: 528455781}
   m_Layer: 5
-  m_Name: Text (TMP) (7)
+  m_Name: DefeatSH
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1380,7 +1380,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1696,7 +1696,7 @@ GameObject:
   - component: {fileID: 637021084}
   - component: {fileID: 637021083}
   m_Layer: 5
-  m_Name: Text (TMP) (4)
+  m_Name: DefeatE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1759,7 +1759,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2376,7 +2376,7 @@ GameObject:
   - component: {fileID: 728062876}
   - component: {fileID: 728062875}
   m_Layer: 5
-  m_Name: Text (TMP) (3)
+  m_Name: DefeatC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2439,7 +2439,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2700,7 +2700,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127139068187811957, guid: 4d73dbb1c1168c24c9f39bc9e210b79e, type: 3}
       propertyPath: _asyncScenes.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8127139068187811957, guid: 4d73dbb1c1168c24c9f39bc9e210b79e, type: 3}
       propertyPath: '_asyncScenes.Array.data[0]'
@@ -2716,7 +2716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127139068187811957, guid: 4d73dbb1c1168c24c9f39bc9e210b79e, type: 3}
       propertyPath: '_asyncScenes.Array.data[3]'
-      value: AsyncScene
+      value: BossCangrejo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3110,7 +3110,7 @@ GameObject:
   - component: {fileID: 1155997197}
   - component: {fileID: 1155997196}
   m_Layer: 5
-  m_Name: Text (TMP) (2)
+  m_Name: DefeatJ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3173,7 +3173,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3311,7 +3311,7 @@ GameObject:
   - component: {fileID: 1384623429}
   - component: {fileID: 1384623428}
   m_Layer: 5
-  m_Name: Text (TMP) (5)
+  m_Name: DefeatS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3374,7 +3374,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3673,7 +3673,7 @@ GameObject:
   - component: {fileID: 1663936475}
   - component: {fileID: 1663936474}
   m_Layer: 5
-  m_Name: Text (TMP) (6)
+  m_Name: DefeatO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3736,7 +3736,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 31309255131136
+      m_KeyId: 5366488241876992
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4038,6 +4038,63 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &1981175439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1981175440}
+  - component: {fileID: 1981175441}
+  m_Layer: 0
+  m_Name: DefeatManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1981175440
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981175439}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.18287, y: 2.633, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1981175441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981175439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcd1407491abbf443a0a71c71d7ab568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossDefeatedManager
+  bosses:
+  - playerPrefsKey: BossJellyFishDefeated
+    defeatedText: {fileID: 1155997194}
+  - playerPrefsKey: BossCrabDefeated
+    defeatedText: {fileID: 728062873}
+  - playerPrefsKey: BossEelsDefeated
+    defeatedText: {fileID: 637021081}
+  - playerPrefsKey: BossSeaHorseDefeated
+    defeatedText: {fileID: 528455779}
+  - playerPrefsKey: BossSharkDefeated
+    defeatedText: {fileID: 1384623426}
+  - playerPrefsKey: BossOctopusDefeated
+    defeatedText: {fileID: 1663936472}
 --- !u!1 &2102157448
 GameObject:
   m_ObjectHideFlags: 0
@@ -4318,7 +4375,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134784217}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4438,3 +4495,4 @@ SceneRoots:
   - {fileID: 153309587}
   - {fileID: 469068352}
   - {fileID: 766244147}
+  - {fileID: 1981175440}

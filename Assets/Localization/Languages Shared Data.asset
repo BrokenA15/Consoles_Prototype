@@ -277,6 +277,10 @@ MonoBehaviour:
     m_Key: Gun
     m_Metadata:
       m_Items: []
+  - m_Id: 5366488241876992
+    m_Key: Defeated
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

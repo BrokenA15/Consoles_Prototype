@@ -245,7 +245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 1200
+  maxHealth: 2
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -257,6 +257,7 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossDefeatedKey: BossCrabDefeated
 --- !u!114 &125336146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -857,7 +858,7 @@ PrefabInstance:
       objectReference: {fileID: 1492372797}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: mainMenuSceneName
-      value: LocalizationPruebas
+      value: MainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: firstSelectedPauseButton

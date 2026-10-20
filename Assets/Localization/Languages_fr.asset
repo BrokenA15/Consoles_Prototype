@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 198890209280
-    m_Localized: Jouer
+    m_Localized: Nouvelle partie
     m_Metadata:
       m_Items: []
   - m_Id: 1843460030464
@@ -292,6 +292,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5012225732980736
     m_Localized: Pistolet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5366488241876992
+    m_Localized: Vaincue
     m_Metadata:
       m_Items: []
   references:
