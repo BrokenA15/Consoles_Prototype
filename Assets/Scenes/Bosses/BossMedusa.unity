@@ -7594,7 +7594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 1200
+  maxHealth: 1
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -7607,6 +7607,7 @@ MonoBehaviour:
   victoryPanel: {fileID: 1023767510}
   firstSelectedVictoryButton: {fileID: 369437111}
   bossID: BossJellyFish
+  defeatAchievements: []
 --- !u!50 &1681140688
 Rigidbody2D:
   serializedVersion: 5

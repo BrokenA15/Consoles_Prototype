@@ -186,4 +186,19 @@ public class AchievementManager : MonoBehaviour
             }
         }
     }
+
+    public void ResetAllAchievements()
+    {
+        foreach (AchievementData achievement in achievements)
+        {
+            if (achievement == null)
+                continue;
+
+            string key = "Achievement_" + achievement.AchievementId;
+            PlayerPrefs.DeleteKey(key);
+        }
+
+        PlayerPrefs.Save();
+
+    }
 }
