@@ -2441,10 +2441,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHealth: 1200
   currentHealth: 0
+  maxDamagePerHit: 200
+  maxAccumulatedDamage: 200
+  damageWindowDuration: 0.2
+  spriteRenderer: {fileID: 697420839}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 1256862926}
   firstSelectedVictoryButton: {fileID: 1699018718}
+  bossID: BossShark
 --- !u!114 &697420846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6462,7 +6469,7 @@ PrefabInstance:
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
     - target: {fileID: 3439470190279051941, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player
@@ -6538,7 +6545,7 @@ PrefabInstance:
     - target: {fileID: 4814522294097002159, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
     - target: {fileID: 6250176351511458979, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: aimAction
       value: 

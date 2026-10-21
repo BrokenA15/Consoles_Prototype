@@ -61,7 +61,7 @@ public class CrabMovement : MonoBehaviour
     private bool waitingToResumeChase;
     private float chaseDelayTimer;
     private float currentChaseDelay;
-    
+    private bool hasCenteredPlayer;
     public bool MovementEnabled => movementEnabled;
     public float AttackRange => attackRange;
 
@@ -138,31 +138,40 @@ public class CrabMovement : MonoBehaviour
                 distanceDifference += totalPathLength;
             }
             
-            if (Mathf.Abs(distanceDifference) > centerTolerance)
+            if (Mathf.Abs(distanceDifference) <= centerTolerance)
             {
-                if (!waitingToFollowPlayer)
-                {
-                    waitingToFollowPlayer = true;
-                    followDelayTimer = 0f;
-                }
-
-                followDelayTimer += Time.deltaTime;
-
-                if (followDelayTimer >= chaseDelay)
-                {
-                    MoveAlongPath(targetDistance, slowMovementSpeed);
-                }
+                hasCenteredPlayer = true;
+                waitingToFollowPlayer = false;
+                followDelayTimer = 0f;
             }
             else
             {
-                waitingToFollowPlayer = false;
-                followDelayTimer = 0f;
+                if (!hasCenteredPlayer)
+                {
+                    MoveAlongPath(targetDistance, slowMovementSpeed);
+                }
+                else
+                {
+                    if (!waitingToFollowPlayer)
+                    {
+                        waitingToFollowPlayer = true;
+                        followDelayTimer = 0f;
+                    }
+
+                    followDelayTimer += Time.deltaTime;
+
+                    if (followDelayTimer >= chaseDelay)
+                    {
+                        MoveAlongPath(targetDistance, slowMovementSpeed);
+                    }
+                }
             }
 
             return;
         }
         waitingToFollowPlayer = false;
         followDelayTimer = 0f;
+        hasCenteredPlayer = false;
     
         if (wasPlayerInAttackRange && !waitingToResumeChase)
         {

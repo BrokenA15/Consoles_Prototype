@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 198890209280
-    m_Localized: "T\u0131kla"
+    m_Localized: ' Yeni Oyun'
     m_Metadata:
       m_Items: []
   - m_Id: 1843460030464
@@ -291,6 +291,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 224273736159232
     m_Localized: "Aa, sand\u0131klardan zaten haberin oldu\u011Funu g\xF6r\xFCyorum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5012225732980736
+    m_Localized: Tabanca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5366488241876992
+    m_Localized: "Yenilmi\u015F"
     m_Metadata:
       m_Items: []
   references:

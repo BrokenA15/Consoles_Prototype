@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using TMPro;
@@ -44,6 +45,21 @@ public class RouletteChest : MonoBehaviour
         if (DecisionUiContainer != null) DecisionUiContainer.SetActive(false);
     }
 
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+    
+    private void OnLocaleChanged(Locale locale)
+    {
+        UpdateWinningWeaponName();
+    }
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && !hasBeenOpened)
@@ -237,20 +253,26 @@ public class RouletteChest : MonoBehaviour
 
         if (WinningWeaponNameText != null)
         {
-            if (generatedWinningLoot.weaponData != null
-                && !string.IsNullOrEmpty(generatedWinningLoot.weaponData.localizationKey))
-            {
-                WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
-                    StringDatabase.GetLocalizedString("Languages",
-                        generatedWinningLoot.weaponData.localizationKey);
-            }
-            else if (generatedWinningLoot.habilidadData != null
-                     && !string.IsNullOrEmpty(generatedWinningLoot.habilidadData.nombreHabilidad))
-            {
-                WinningWeaponNameText.text = UnityEngine.Localization.Settings.LocalizationSettings.
-                    StringDatabase.GetLocalizedString("Languages",
-                        generatedWinningLoot.habilidadData.LocalizationAbilityKey);
-            }
+            UpdateWinningWeaponName();
+        }
+    }
+    
+    private void UpdateWinningWeaponName()
+    {
+        if (WinningWeaponNameText == null || generatedWinningLoot == null)
+            return;
+
+        if (generatedWinningLoot.weaponData != null && !string.IsNullOrEmpty(
+                generatedWinningLoot.weaponData.localizationKey))
+        {
+            WinningWeaponNameText.text = LocalizationSettings.StringDatabase.GetLocalizedString(
+                    "Languages", generatedWinningLoot.weaponData.localizationKey);
+        }
+        else if (generatedWinningLoot.habilidadData != null && !string.IsNullOrEmpty(
+                     generatedWinningLoot.habilidadData.LocalizationAbilityKey))
+        {
+            WinningWeaponNameText.text = LocalizationSettings.StringDatabase.GetLocalizedString(
+                    "Languages", generatedWinningLoot.habilidadData.LocalizationAbilityKey);
         }
     }
 
