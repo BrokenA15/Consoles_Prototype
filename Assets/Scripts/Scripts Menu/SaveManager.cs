@@ -66,6 +66,13 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Arma");
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
 
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossCrab_Defeated");
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossShark_Defeated");
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossEel_Defeated");
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossJellyFish_Defeated");
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossSeaHorse_Defeated");
+        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossOctopus_Defeated");
+
         // 3. Guardamos los cambios en el disco
         PlayerPrefs.Save();
 
@@ -101,5 +108,39 @@ public class SaveManager : MonoBehaviour
 
         PlayerPrefs.Save();
         Debug.Log("Se guardó en el Slot " + slotActual + " el arma: " + nombreArma + " y habilidad: " + nombreHabilidad);
+    }
+
+    public static void GuardarJefeDerrotado(string bossID)
+    {
+        if (slotActual < 1 || slotActual > 3)
+        {
+            Debug.LogWarning(
+                "No hay una partida seleccionada para guardar la derrota."
+            );
+            return;
+        }
+
+        if (string.IsNullOrEmpty(bossID))
+            return;
+
+        string key = $"Slot{slotActual}_{bossID}_Defeated";
+
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+
+        Debug.Log($"Derrota guardada: {key}");
+    }
+
+    public static bool JefeDerrotado(string bossID)
+    {
+        if (slotActual < 1 || slotActual > 3)
+            return false;
+
+        if (string.IsNullOrEmpty(bossID))
+            return false;
+
+        string key = $"Slot{slotActual}_{bossID}_Defeated";
+
+        return PlayerPrefs.GetInt(key, 0) == 1;
     }
 }

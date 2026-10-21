@@ -7,8 +7,8 @@ public class BossDefeatedManager : MonoBehaviour
     [Serializable]
     public class BossDefeatedEntry
     {
-        [Tooltip("Clave de PlayerPrefs asociada al jefe")]
-        public string playerPrefsKey;
+        [Tooltip("Identificador único del jefe, por ejemplo BossCrab")]
+        public string bossID;
 
         [Tooltip("Texto DEFEATED de este jefe")]
         public GameObject defeatedText;
@@ -22,22 +22,27 @@ public class BossDefeatedManager : MonoBehaviour
         RefreshDefeatedTexts();
     }
 
-    public static void RegisterDefeat(string playerPrefsKey)
-    {
-        if (string.IsNullOrEmpty(playerPrefsKey))
-            return;
+    // =========================================================
+    // GUARDAR DERROTA
+    // =========================================================
 
-        PlayerPrefs.SetInt(playerPrefsKey, 1);
-        PlayerPrefs.Save();
+    public static void RegisterDefeat(string bossID)
+    {
+        SaveManager.GuardarJefeDerrotado(bossID);
     }
 
-    public static bool IsBossDefeated(string playerPrefsKey)
-    {
-        if (string.IsNullOrEmpty(playerPrefsKey))
-            return false;
+    // =========================================================
+    // CONSULTAR DERROTA
+    // =========================================================
 
-        return PlayerPrefs.GetInt(playerPrefsKey, 0) == 1;
+    public static bool IsBossDefeated(string bossID)
+    {
+        return SaveManager.JefeDerrotado(bossID);
     }
+
+    // =========================================================
+    // ACTUALIZAR TEXTOS DE LA SELECCIÓN DE JEFES
+    // =========================================================
 
     public void RefreshDefeatedTexts()
     {
@@ -50,23 +55,35 @@ public class BossDefeatedManager : MonoBehaviour
                 continue;
 
             boss.defeatedText.SetActive(
-                IsBossDefeated(boss.playerPrefsKey)
+                IsBossDefeated(boss.bossID)
             );
         }
     }
 
+    // =========================================================
+    // BORRAR PROGRESO DE JEFES DE LA PARTIDA ACTUAL
+    // =========================================================
+
     public void ClearAllDefeats()
     {
-        if (bosses == null)
+        if (SaveManager.slotActual < 1 ||
+            SaveManager.slotActual > 3)
+        {
+            Debug.LogWarning(
+                "No hay una partida seleccionada para borrar el progreso."
+            );
             return;
+        }
 
         foreach (BossDefeatedEntry boss in bosses)
         {
-            if (boss == null ||
-                string.IsNullOrEmpty(boss.playerPrefsKey))
+            if (boss == null || string.IsNullOrEmpty(boss.bossID))
                 continue;
 
-            PlayerPrefs.DeleteKey(boss.playerPrefsKey);
+            string key =
+                $"Slot{SaveManager.slotActual}_{boss.bossID}_Defeated";
+
+            PlayerPrefs.DeleteKey(key);
         }
 
         PlayerPrefs.Save();

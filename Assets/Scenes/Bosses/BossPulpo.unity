@@ -286,6 +286,7 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: BossOctopus
 --- !u!4 &125336147
 Transform:
   m_ObjectHideFlags: 0

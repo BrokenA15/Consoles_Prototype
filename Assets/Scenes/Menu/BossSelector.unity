@@ -4083,17 +4083,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossDefeatedManager
   bosses:
-  - playerPrefsKey: BossJellyFishDefeated
+  - bossID: BossJellyFish
     defeatedText: {fileID: 1155997194}
-  - playerPrefsKey: BossCrabDefeated
+  - bossID: BossCrab
     defeatedText: {fileID: 728062873}
-  - playerPrefsKey: BossEelsDefeated
+  - bossID: BossEels
     defeatedText: {fileID: 637021081}
-  - playerPrefsKey: BossSeaHorseDefeated
+  - bossID: BossSeaHorse
     defeatedText: {fileID: 528455779}
-  - playerPrefsKey: BossSharkDefeated
+  - bossID: BossShark
     defeatedText: {fileID: 1384623426}
-  - playerPrefsKey: BossOctopusDefeated
+  - bossID: BossOctopus
     defeatedText: {fileID: 1663936472}
 --- !u!1 &2102157448
 GameObject:

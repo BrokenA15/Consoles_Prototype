@@ -7557,6 +7557,7 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 1023767510}
   firstSelectedVictoryButton: {fileID: 369437111}
+  bossID: BossJellyFish
 --- !u!50 &1681140688
 Rigidbody2D:
   serializedVersion: 5

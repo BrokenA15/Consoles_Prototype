@@ -2422,6 +2422,7 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 1256862926}
   firstSelectedVictoryButton: {fileID: 1699018718}
+  bossID: BossShark
 --- !u!114 &697420846
 MonoBehaviour:
   m_ObjectHideFlags: 0

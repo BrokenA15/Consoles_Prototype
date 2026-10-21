@@ -48,8 +48,8 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private GameObject victoryPanel;
     [SerializeField] private Button firstSelectedVictoryButton;
 
-    [Header("Boss Progress")]
-    [SerializeField] private string bossDefeatedKey = "";
+    [Header("Progreso de jefes")]
+    [SerializeField] private string bossID = "";
     public BossState CurrentState => currentState;
 
     public BossPhase CurrentPhase =>
@@ -187,7 +187,7 @@ public class BossHealth : MonoBehaviour
 
         currentState = BossState.Dead;
 
-        BossDefeatedManager.RegisterDefeat(bossDefeatedKey);
+        BossDefeatedManager.RegisterDefeat(bossID);
         if (damageFlashCoroutine != null)
         {
             StopCoroutine(damageFlashCoroutine);
