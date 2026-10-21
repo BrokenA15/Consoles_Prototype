@@ -12,12 +12,14 @@ public class MainMenuController : MonoBehaviour
     public GameObject SettingsPanel;
     public GameObject LoadGamePanel;
     public GameObject ColorBlindnessPanel;
+    public GameObject AchievementsPanel;
 
     [Header("First Selected Buttons")]
     [SerializeField] private Button FirstSelectedMainMenuButton;
     [SerializeField] private Button FirstSelectedSettingsButton;
     [SerializeField] private Button FirstSelectedLoadGameButton;
     [SerializeField] private Button FirstSelectedColorBlindnessButton;
+    [SerializeField] private Button FirstSelectedAchievementsButton;
 
     private Button currentActiveDefaultButton;
 
@@ -137,10 +139,21 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+    public void OpenAchievements()
+    {
+        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+        if (AchievementsPanel != null)
+        {
+            AchievementsPanel.SetActive(true);
+            StartCoroutine(SetSelectedButtonDelayed(FirstSelectedAchievementsButton));
+        }
+    }
+
     public void BackToMainMenu()
     {
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
-        if (LoadGamePanel != null) SettingsPanel.SetActive(false);
+        if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
+        if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
         if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
 
         if (MainMenuPanel != null)

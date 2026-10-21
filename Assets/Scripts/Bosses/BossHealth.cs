@@ -1,7 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using System.Collections;
 
 public class BossHealth : MonoBehaviour
 {
@@ -50,6 +51,9 @@ public class BossHealth : MonoBehaviour
 
     [Header("Progreso de jefes")]
     [SerializeField] private string bossID = "";
+    [SerializeField] private List<AchievementData> defeatAchievements = new();
+
+
     public BossState CurrentState => currentState;
 
     public BossPhase CurrentPhase =>
@@ -188,6 +192,9 @@ public class BossHealth : MonoBehaviour
         currentState = BossState.Dead;
 
         BossDefeatedManager.RegisterDefeat(bossID);
+
+        UnlockDefeatAchievements();
+
         if (damageFlashCoroutine != null)
         {
             StopCoroutine(damageFlashCoroutine);
@@ -212,6 +219,34 @@ public class BossHealth : MonoBehaviour
         }
     }
 
+    private void UnlockDefeatAchievements()
+    {
+        if (defeatAchievements == null ||
+            defeatAchievements.Count == 0)
+        {
+            return;
+        }
+
+        if (AchievementManager.Instance == null)
+        {
+            Debug.LogWarning(
+                $"El jefe '{name}' murió, pero no existe " +
+                "una instancia de AchievementManager.",
+                this
+            );
+
+            return;
+        }
+
+        foreach (AchievementData achievement in defeatAchievements)
+        {
+            if (achievement == null)
+                continue;
+
+            AchievementManager.Instance.UnlockAchievement(achievement);
+        }
+    }
+
     public void DetenerBoss()
     {
         if (currentState == BossState.Dead) return;
@@ -233,7 +268,8 @@ public class BossHealth : MonoBehaviour
         MonoBehaviour[] scriptsComportamiento = GetComponents<MonoBehaviour>();
         foreach (var script in scriptsComportamiento)
         {
-            if (script != this && !(script is Canvas) && !(script is UnityEngine.EventSystems.EventSystem))
+            if (script != this && !(script is Canvas) 
+                && !(script is UnityEngine.EventSystems.EventSystem))
             {
                 script.enabled = false;
             }
