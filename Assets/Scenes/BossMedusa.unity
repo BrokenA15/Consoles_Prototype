@@ -8855,7 +8855,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: capaObstaculos.m_Bits
-      value: 1152
+      value: 417
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
