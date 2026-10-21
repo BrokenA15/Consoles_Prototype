@@ -301,6 +301,14 @@ MonoBehaviour:
     m_Localized: "Yenilmi\u015F"
     m_Metadata:
       m_Items: []
+  - m_Id: 5735796117196800
+    m_Localized: "M\xDCZ\u0130K"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5737055700242432
+    m_Localized: Ses Efektleri
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

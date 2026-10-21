@@ -281,6 +281,14 @@ MonoBehaviour:
     m_Key: Defeated
     m_Metadata:
       m_Items: []
+  - m_Id: 5735796117196800
+    m_Key: MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5737055700242432
+    m_Key: SFX
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

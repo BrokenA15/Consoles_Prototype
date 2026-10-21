@@ -284,6 +284,14 @@ MonoBehaviour:
     m_Localized: Defeated
     m_Metadata:
       m_Items: []
+  - m_Id: 5735796117196800
+    m_Localized: MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5737055700242432
+    m_Localized: SFX
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -278,6 +278,14 @@ MonoBehaviour:
     m_Localized: Derrotado
     m_Metadata:
       m_Items: []
+  - m_Id: 5735796117196800
+    m_Localized: "M\xDASICA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5737055700242432
+    m_Localized: Efectos de sonido
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
