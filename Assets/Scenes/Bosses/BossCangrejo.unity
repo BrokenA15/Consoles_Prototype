@@ -258,6 +258,8 @@ MonoBehaviour:
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
   bossID: BossCrab
+  defeatAchievements:
+  - {fileID: 11400000, guid: 22bc80a0b84c8f34baad16d227a00aaf, type: 2}
 --- !u!114 &125336146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4651,6 +4653,11 @@ MonoBehaviour:
   screamDamage: 10
   screamArc: 270
   screamAngleOffset: 0
+--- !u!225 &1438650981 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 14423967994369241, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1449402363
 GameObject:
   m_ObjectHideFlags: 0
@@ -5040,6 +5047,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4861871887457848713, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: canvasGroup
+      value: 
+      objectReference: {fileID: 1438650981}
     - target: {fileID: 5470032106612244566, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_Name
       value: HUD 1
