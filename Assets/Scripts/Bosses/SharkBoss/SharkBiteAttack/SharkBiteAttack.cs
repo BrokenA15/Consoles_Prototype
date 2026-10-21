@@ -5,7 +5,6 @@ public class SharkBiteAttack : SharkAttack
 {
     private SharkBiteAttackData data;
     
-    private float biteGapAngle;
     private float biteRotationAngle;
 
     
@@ -158,7 +157,6 @@ public class SharkBiteAttack : SharkAttack
     }
     private IEnumerator StartBite(Vector2 bitePosition)
     {
-        biteGapAngle = 0f;
         BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
         int bulletCount = GetBulletCount();
         for (int i = 0; i < data.biteBursts; i++)
