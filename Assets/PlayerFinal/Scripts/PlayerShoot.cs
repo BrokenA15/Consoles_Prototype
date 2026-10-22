@@ -21,6 +21,8 @@ public class PlayerShoot : MonoBehaviour
     private float nextShootTime;
     private bool isShooting;
     private bool isBursting;
+    private bool requiresShootRelease;
+    private bool shootButtonHeld;
 
     private Vector2 aimDirection = Vector2.right;
 
@@ -31,6 +33,11 @@ public class PlayerShoot : MonoBehaviour
         if (shootAction != null && shootAction.action != null)
         {
             shootAction.action.Enable();
+
+            shootButtonHeld = shootAction.action.IsPressed();
+            requiresShootRelease = shootButtonHeld;
+            isShooting = false;
+
             shootAction.action.started += OnShootStarted;
             shootAction.action.canceled += OnShootCanceled;
         }
@@ -72,10 +79,16 @@ public class PlayerShoot : MonoBehaviour
         {
             return;
         }
-        
+
+        if (requiresShootRelease && shootAction != null && shootAction.action != null && !shootAction.action.IsPressed())
+        {
+            requiresShootRelease = false;
+            shootButtonHeld = false;
+        }
+
         UpdateAim();
 
-        if (isShooting)
+        if (isShooting && !requiresShootRelease)
         {
             Shoot();
         }
@@ -133,16 +146,21 @@ public class PlayerShoot : MonoBehaviour
 
     private void OnShootStarted(InputAction.CallbackContext ctx)
     {
-        if (IsPaused())
+        shootButtonHeld = true;
+
+        if (IsPaused() || requiresShootRelease)
             return;
-        
+
         isShooting = true;
         Shoot();
     }
 
     private void OnShootCanceled(InputAction.CallbackContext ctx)
     {
+        shootButtonHeld = false;
         isShooting = false;
+
+        requiresShootRelease = false;
     }
 
     private void Shoot()
@@ -339,8 +357,15 @@ public class PlayerShoot : MonoBehaviour
             bulletPool.SetWeapon(currentWeapon);
         }
 
-        enabled = true;
         nextShootTime = 0f;
+
+        if (shootAction != null && shootAction.action != null && shootAction.action.IsPressed())
+        {
+            requiresShootRelease = true;
+            isShooting = false;
+        }
+
+        enabled = true;
     }
     
     private bool IsPaused()

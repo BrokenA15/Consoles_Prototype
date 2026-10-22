@@ -5,7 +5,6 @@ public class SharkBiteAttack : SharkAttack
 {
     private SharkBiteAttackData data;
     
-    private float biteGapAngle;
     private float biteRotationAngle;
 
     
@@ -23,7 +22,6 @@ public class SharkBiteAttack : SharkAttack
 
         Vector2 originalPosition =
             controller.SharkTransform.position;
-        
         Vector2 outsidePosition =
             controller.SharkMovement.GetOutsidePosition(
                 Vector2.left
@@ -103,46 +101,31 @@ public class SharkBiteAttack : SharkAttack
             yield return null;
         }
         
-        Vector2 bitePosition =
-            controller.SharkWarning.transform.position;
+        Vector2 bitePosition = controller.SharkWarning.transform.position;
         
-        controller.SharkMovement.SetPosition(
-            bitePosition
-        );
-        
+        controller.SharkMovement.SetPosition(bitePosition);
         controller.SharkBiteWarning.Hide();
-        
-        controller.SharkMovement.SetSharkVisible(
-            true
-        );
+        controller.SharkMovement.SetSharkVisible(true);
         controller.SharkMovement.SetContactHitbox(true);
-        yield return StartBite(
-            bitePosition
-        );
+        
+        yield return StartBite(bitePosition);
         
         controller.SharkMovement.SetSharkVisible(
             false
         );
         controller.SharkMovement.SetContactHitbox(false);
 
-        controller.SharkMovement.SetPosition(
-            outsidePosition
-        );
+        controller.SharkMovement.SetPosition(outsidePosition);
         
-        while (!controller.SharkMovement.HasReached(
-            originalPosition))
+        while (!controller.SharkMovement.HasReached(originalPosition))
         {
             controller.SharkMovement.MoveTo(
-                originalPosition,
-                data.returnSpeed
-            );
+                originalPosition, data.returnSpeed);
 
             yield return new WaitForFixedUpdate();
         }
 
-        controller.SharkMovement.SetPosition(
-            originalPosition
-        );
+        controller.SharkMovement.SetPosition(originalPosition);
         
         controller.SharkBiteWarning.Hide();
         controller.SharkMovement.SetSharkVisible(true);
@@ -154,10 +137,7 @@ public class SharkBiteAttack : SharkAttack
         float size
     )
     {
-        controller.SharkBiteWarning.Show(
-            position,
-            size
-        );
+        controller.SharkBiteWarning.Show(position, size);
     }
 
     private void SetWarningSize(float size)
@@ -177,7 +157,6 @@ public class SharkBiteAttack : SharkAttack
     }
     private IEnumerator StartBite(Vector2 bitePosition)
     {
-        biteGapAngle = 0f;
         BossHealth.BossPhase currentPhase = controller.BossHealth.CurrentPhase;
         int bulletCount = GetBulletCount();
         for (int i = 0; i < data.biteBursts; i++)

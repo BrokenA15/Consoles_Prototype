@@ -18,16 +18,15 @@ public class SharkContactDamage : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        PlayerHealth playerHealth =
-            other.GetComponent<PlayerHealth>();
-
-        MovimientoJugador playerMovement =
-            other.GetComponent<MovimientoJugador>();
+        PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+        MovimientoJugador playerMovement = other.GetComponent<MovimientoJugador>();
 
         if (playerHealth == null || playerMovement == null)
         {
             return;
         }
+        if (!playerMovement.CanReceiveKnockback())
+            return;
 
         playerHealth.TakeDamage(damage);
 

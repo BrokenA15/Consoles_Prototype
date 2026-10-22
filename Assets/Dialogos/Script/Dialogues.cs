@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization;
 
 public class Dialogues : MonoBehaviour
 {
@@ -41,6 +42,7 @@ public class Dialogues : MonoBehaviour
 
     private void OnEnable()
     {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         if (saltarDialogoAction != null && saltarDialogoAction.action != null)
         {
             saltarDialogoAction.action.Enable();
@@ -50,6 +52,7 @@ public class Dialogues : MonoBehaviour
 
     private void OnDisable()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         if (saltarDialogoAction != null && saltarDialogoAction.action != null)
         {
             saltarDialogoAction.action.started -= AlPresionarBoton;
@@ -57,6 +60,33 @@ public class Dialogues : MonoBehaviour
         }
     }
 
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (!gameObject.activeInHierarchy || lines == null || index < 0 || index >= lines.Length)
+        {
+            return;
+        }
+
+        int caracteresVisibles = textComponent != null ? textComponent.text.Length : 0;
+
+        ObtenerTextoTraducido();
+
+        if (textComponent == null)
+            return;
+
+        if (caracteresVisibles >= textoTraducidoActual.Length)
+        {
+            StopAllCoroutines();
+            textComponent.text = textoTraducidoActual;
+        }
+        else
+        {
+            StopAllCoroutines();
+            textComponent.text = string.Empty;
+            StartCoroutine(TypeLine());
+        }
+    }
+    
     private void Update()
     {
         DetectarDispositivo();
@@ -190,7 +220,7 @@ public class Dialogues : MonoBehaviour
         {
             index++;
             textComponent.text = string.Empty;
-            ObtenerTextoTraducido(); // Traduce la nueva línea al avanzar
+            ObtenerTextoTraducido(); 
             StartCoroutine(TypeLine());
         }
         else
@@ -207,10 +237,14 @@ public class Dialogues : MonoBehaviour
         }
     }
 
-    // NUEVA FUNCIÓN: Consigue la traducción y la guarda temporalmente
     private void ObtenerTextoTraducido()
     {
-        string lineToTranslate = (lines != null && index < lines.Length) ? lines[index] : string.Empty;
-        textoTraducidoActual = LocalizationSettings.StringDatabase.GetLocalizedString("Languages", lineToTranslate);
+        if (lines == null || index < 0 || index >= lines.Length || string.IsNullOrEmpty(lines[index]))
+        {
+            textoTraducidoActual = string.Empty; return; 
+        }
+       
+        textoTraducidoActual = LocalizationSettings.StringDatabase.GetLocalizedString(
+                   "Languages", lines[index] );
     }
 }

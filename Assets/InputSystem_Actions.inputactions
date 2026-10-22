@@ -107,6 +107,17 @@
                     "isPartOfComposite": false
                 },
                 {
+                    "name": "",
+                    "id": "3e5027bb-c4cc-43a9-95a0-87862d87eb75",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
                     "name": "2D Vector",
                     "id": "e4ba8fc4-779a-45e5-9619-f4756d98e03e",
                     "path": "2DVector",
