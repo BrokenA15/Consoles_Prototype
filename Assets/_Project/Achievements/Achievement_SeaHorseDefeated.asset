@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21ce0410e01002f45984105a851fef99, type: 3}
-  m_Name: Achievemen_CrabDefeated
+  m_Name: Achievement_SeaHorseDefeated
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
-  achievementId: Boss_Crab_Defeated
-  achievementName: Defeat Milenio
-  description: Defeat Milenio in his arena
-  icon: {fileID: 21300000, guid: 83438eb2cb2356c4a9cb519802c6c653, type: 3}
+  achievementId: Boss_SeaHorse_Defeated
+  achievementName: Defeat Nautilus
+  description: Defeat Nautilus in his arena
+  icon: {fileID: 4815476061570213978, guid: a70ae3b206aa7e84cad806f2cf3b1efc, type: 3}
   category: 1
   isSecret: 0

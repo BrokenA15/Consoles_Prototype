@@ -586,6 +586,11 @@ MonoBehaviour:
   achievements:
   - {fileID: 11400000, guid: 22bc80a0b84c8f34baad16d227a00aaf, type: 2}
   - {fileID: 11400000, guid: 8dbb05ee7eb8ecd4ea7f3fbc817682bb, type: 2}
+  - {fileID: 11400000, guid: 7d8817a3a68067a43a3bf4d41f7e843c, type: 2}
+  - {fileID: 11400000, guid: 75697101ac63563479cd80ee4d2e5032, type: 2}
+  - {fileID: 11400000, guid: 40212540bd7465a48b210ed6223d18e5, type: 2}
+  - {fileID: 11400000, guid: f15b23e26bd29d642ad7ae411b6fa0d9, type: 2}
+  - {fileID: 11400000, guid: 7de62b6db1b4ca446b1fc9f8e9eac0dd, type: 2}
 --- !u!4 &54615012
 Transform:
   m_ObjectHideFlags: 0

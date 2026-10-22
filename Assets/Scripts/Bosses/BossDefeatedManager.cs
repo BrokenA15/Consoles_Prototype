@@ -7,14 +7,11 @@ public class BossDefeatedManager : MonoBehaviour
     [Serializable]
     public class BossDefeatedEntry
     {
-        [Tooltip("Identificador único del jefe, por ejemplo BossCrab")]
         public string bossID;
-
-        [Tooltip("Texto DEFEATED de este jefe")]
         public GameObject defeatedText;
     }
 
-    [Header("Jefes")]
+    [Header("Bosses")]
     [SerializeField] private BossDefeatedEntry[] bosses;
 
     private void OnEnable()
@@ -22,27 +19,15 @@ public class BossDefeatedManager : MonoBehaviour
         RefreshDefeatedTexts();
     }
 
-    // =========================================================
-    // GUARDAR DERROTA
-    // =========================================================
-
     public static void RegisterDefeat(string bossID)
     {
         SaveManager.GuardarJefeDerrotado(bossID);
     }
 
-    // =========================================================
-    // CONSULTAR DERROTA
-    // =========================================================
-
     public static bool IsBossDefeated(string bossID)
     {
         return SaveManager.JefeDerrotado(bossID);
     }
-
-    // =========================================================
-    // ACTUALIZAR TEXTOS DE LA SELECCIÓN DE JEFES
-    // =========================================================
 
     public void RefreshDefeatedTexts()
     {
@@ -59,10 +44,6 @@ public class BossDefeatedManager : MonoBehaviour
             );
         }
     }
-
-    // =========================================================
-    // BORRAR PROGRESO DE JEFES DE LA PARTIDA ACTUAL
-    // =========================================================
 
     public void ClearAllDefeats()
     {

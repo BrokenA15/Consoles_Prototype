@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class EelBossHealth : MonoBehaviour
 {
@@ -33,6 +34,10 @@ public class EelBossHealth : MonoBehaviour
     [Header("UI / Victory")]
     [SerializeField] private GameObject victoryPanel;
     [SerializeField] private Button firstSelectedVictoryButton;
+
+    [Header("Progreso de jefes")]
+    [SerializeField] private string bossID = "";
+    [SerializeField] private List<AchievementData> defeatAchievements = new();
 
     public BossState CurrentState => currentState;
 
@@ -89,6 +94,9 @@ public class EelBossHealth : MonoBehaviour
 
         currentState = BossState.Dead;
 
+        BossDefeatedManager.RegisterDefeat(bossID);
+        UnlockDefeatAchievements();
+
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(true);
@@ -102,6 +110,27 @@ public class EelBossHealth : MonoBehaviour
         if (PauseManager.Instance != null)
         {
             PauseManager.Instance.PauseGameWithoutMenu();
+        }
+    }
+
+    private void UnlockDefeatAchievements()
+    {
+        if (defeatAchievements == null || defeatAchievements.Count == 0)
+        {
+            return;
+        }
+
+        if (AchievementManager.Instance == null)
+        {
+            return;
+        }
+
+        foreach (AchievementData achievement in defeatAchievements)
+        {
+            if (achievement == null)
+                continue;
+
+            AchievementManager.Instance.UnlockAchievement(achievement);
         }
     }
 

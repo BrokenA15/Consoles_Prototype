@@ -860,6 +860,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &73510205
 SpriteRenderer:
   serializedVersion: 2
@@ -1612,6 +1614,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &203070131
 SpriteRenderer:
   serializedVersion: 2
@@ -1882,6 +1886,10 @@ PrefabInstance:
     - target: {fileID: 6053974219720155807, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -487.52905
       objectReference: {fileID: 0}
     - target: {fileID: 7391266168833820950, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2317,6 +2325,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &270423320
 SpriteRenderer:
   serializedVersion: 2
@@ -2804,7 +2814,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 312678365}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2815,7 +2825,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.0009765625}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &312678367
@@ -2988,6 +2998,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &316218721
 SpriteRenderer:
   serializedVersion: 2
@@ -5429,6 +5441,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &695752967
 SpriteRenderer:
   serializedVersion: 2
@@ -7166,6 +7180,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &923399903
 SpriteRenderer:
   serializedVersion: 2
@@ -7434,6 +7450,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &973380415
 SpriteRenderer:
   serializedVersion: 2
@@ -9169,6 +9187,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &1216967257
 SpriteRenderer:
   serializedVersion: 2
@@ -12486,6 +12506,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &1732341522
 SpriteRenderer:
   serializedVersion: 2
@@ -13572,6 +13594,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &1858082693
 SpriteRenderer:
   serializedVersion: 2
@@ -14735,7 +14759,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2025273509}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -14746,7 +14770,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.0009765625}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2025273511
@@ -14885,12 +14909,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fd1153dcc233a4e84f8c17d61e9693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelBossHealth
-  maxHealth: 2000
+  maxHealth: 1
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
   victoryPanel: {fileID: 2025273509}
   firstSelectedVictoryButton: {fileID: 1624251880}
+  bossID: BossEels
+  defeatAchievements:
+  - {fileID: 11400000, guid: 7d8817a3a68067a43a3bf4d41f7e843c, type: 2}
 --- !u!1 &2069313642
 GameObject:
   m_ObjectHideFlags: 0
@@ -15085,6 +15112,8 @@ MonoBehaviour:
   currentState: 0
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
+  bossID: 
+  defeatAchievements: []
 --- !u!212 &2085315733
 SpriteRenderer:
   serializedVersion: 2
@@ -15485,11 +15514,11 @@ SceneRoots:
   - {fileID: 298912000}
   - {fileID: 876571011}
   - {fileID: 54174845}
-  - {fileID: 1836696021}
   - {fileID: 2120949639}
   - {fileID: 735160467}
   - {fileID: 1354080147}
   - {fileID: 418271378}
   - {fileID: 1687467799}
   - {fileID: 1228079136}
+  - {fileID: 1836696021}
   - {fileID: 216946201}
