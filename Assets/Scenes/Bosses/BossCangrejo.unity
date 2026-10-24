@@ -4964,9 +4964,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: iconoVacio
+      value: 
+      objectReference: {fileID: 592354052856364801, guid: 59578bd47998f9d4e84be93e455ffeb6, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: playerShoot
       value: 
       objectReference: {fileID: 1299533682}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: iconoArmaVacio
+      value: 
+      objectReference: {fileID: 592354052856364801, guid: 59578bd47998f9d4e84be93e455ffeb6, type: 3}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: habilidadesJugador
       value: 
@@ -4995,6 +5003,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: CloseControls
       objectReference: {fileID: 0}
+    - target: {fileID: 1420855986406326868, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2661980269898544671, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -5022,6 +5034,10 @@ PrefabInstance:
     - target: {fileID: 3683418862715214274, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 2.2960205
+      objectReference: {fileID: 0}
+    - target: {fileID: 3981982909205290269, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3991713099954113074, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -5194,6 +5210,14 @@ PrefabInstance:
     - target: {fileID: 8213188293364639461, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808719893917082331, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9180267519593671634, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5871,6 +5895,10 @@ PrefabInstance:
     - target: {fileID: 5413002659598488011, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: m_Name
       value: CofreRoulette Variant (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5413002659598488011, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: ChestLootTable

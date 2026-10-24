@@ -15,6 +15,7 @@ MonoBehaviour:
   LocalizationAbilityKey: Flash
   nombreHabilidad: Flash
   tiempoRecarga: 0.15
-  abilityIcon: {fileID: 303144795315789680, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  abilityIcon: {fileID: 1029882629, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   distanciaTeleport: 4
   duracionAnimacion: 0.15
+  nombreCapaDash: JugadorDash

@@ -9184,6 +9184,42 @@ PrefabInstance:
       propertyPath: habilidadesJugador
       value: 
       objectReference: {fileID: 2113475241}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[0].icono
+      value: 
+      objectReference: {fileID: -5382781631763418595, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[1].icono
+      value: 
+      objectReference: {fileID: 1029882629, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[2].icono
+      value: 
+      objectReference: {fileID: 1947017820, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[3].icono
+      value: 
+      objectReference: {fileID: -377216518, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[4].icono
+      value: 
+      objectReference: {fileID: -715962898, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[5].icono
+      value: 
+      objectReference: {fileID: 1561990777, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[6].icono
+      value: 
+      objectReference: {fileID: 472376538, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[7].icono
+      value: 
+      objectReference: {fileID: 199857307, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: catalogoHabilidades.Array.data[8].icono
+      value: 
+      objectReference: {fileID: 2098908300, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
     - target: {fileID: 460050929427406131, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

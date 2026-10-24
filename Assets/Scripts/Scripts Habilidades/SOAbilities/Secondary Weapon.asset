@@ -15,4 +15,4 @@ MonoBehaviour:
   LocalizationAbilityKey: Secondary Weapon
   nombreHabilidad: Secondary Weapon
   tiempoRecarga: 1
-  abilityIcon: {fileID: -5657550126151901804, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  abilityIcon: {fileID: -715962898, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
