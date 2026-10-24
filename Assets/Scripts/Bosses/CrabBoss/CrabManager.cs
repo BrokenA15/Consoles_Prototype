@@ -9,7 +9,7 @@ public class CrabManager : MonoBehaviour
     [SerializeField] private Animator wallAnimator;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Animator crabAnimator;
-    [SerializeField] private string enterAnimationTrigger = "EnterArena";
+    //[SerializeField] private string enterAnimationTrigger = "EnterArena";
     
     [Header("Arena")]
     [Min(0.1f)]
@@ -145,8 +145,6 @@ public class CrabManager : MonoBehaviour
 
         Vector2 currentPosition = transform.position;
         Vector2 targetPosition = entryPoint.position;
-
-        Vector2 direction = (targetPosition - currentPosition).normalized;
         
         transform.position = Vector2.MoveTowards(currentPosition,
             targetPosition, entrySpeed * Time.deltaTime);

@@ -18,8 +18,8 @@ public class EelManager : MonoBehaviour
     [SerializeField] private string openArenaParameter = "OpenArena";
     [SerializeField] private BulletPool bulletPool;
 
-    private bool combatStarted;
-    private bool combatFinished;
+    private bool _combatStarted;
+    private bool _combatFinished;
     public EelBossHealth EelBossHealth => bossHealth;
 
     private void Awake()
@@ -63,7 +63,7 @@ public class EelManager : MonoBehaviour
         if (bossHealth == null)
             return;
 
-        if (combatFinished)
+        if (_combatFinished)
             return;
 
         if (bossHealth.CurrentState == EelBossHealth.BossState.Dead)
@@ -72,7 +72,7 @@ public class EelManager : MonoBehaviour
             return;
         }
 
-        if (!combatStarted)
+        if (!_combatStarted)
         {
             CheckCombatStart();
         }
@@ -97,10 +97,10 @@ public class EelManager : MonoBehaviour
     
     private void StartCombat()
     {
-        if (combatStarted)
+        if (_combatStarted)
             return;
 
-        combatStarted = true;
+        _combatStarted = true;
 
         if (wallClose != null)
         {
@@ -146,10 +146,10 @@ public class EelManager : MonoBehaviour
     
     private void HandleDead()
     {
-        if (combatFinished)
+        if (_combatFinished)
             return;
 
-        combatFinished = true;
+        _combatFinished = true;
 
         StopEelMovement();
         if (attackController != null)

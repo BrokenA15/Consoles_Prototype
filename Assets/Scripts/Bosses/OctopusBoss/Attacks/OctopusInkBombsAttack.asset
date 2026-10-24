@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7da0808a81ee2e40bd742dbbb73faf8, type: 3}
+  m_Name: OctopusInkBombsAttack
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusInkBombsAttack
+  attackName: InkBombs
+  weight: 1
+  phase1BombCount: 4
+  phase2BombCount: 6
+  bombSpeed: 6
+  bombLifetime: 5
+  bombDamage: 15
+  startingAngle: 135
+  spawnRadius: 3
+  timeBetweenBombs: 0.15
+  waitAfterLastBomb: 0.5

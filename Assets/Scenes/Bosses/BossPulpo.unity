@@ -180,6 +180,7 @@ GameObject:
   - component: {fileID: 125336147}
   - component: {fileID: 125336148}
   - component: {fileID: 125336145}
+  - component: {fileID: 125336149}
   - component: {fileID: 125336144}
   - component: {fileID: 125336143}
   m_Layer: 0
@@ -287,6 +288,8 @@ MonoBehaviour:
   victoryPanel: {fileID: 0}
   firstSelectedVictoryButton: {fileID: 0}
   bossID: BossOctopus
+  defeatAchievements:
+  - {fileID: 11400000, guid: 75697101ac63563479cd80ee4d2e5032, type: 2}
 --- !u!4 &125336147
 Transform:
   m_ObjectHideFlags: 0
@@ -362,6 +365,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &125336149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 125336142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182c64b845dd5c843b0defeadc8973b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusAttackController
+  bossHealth: {fileID: 125336145}
+  playerTransform: {fileID: 81490842}
+  bulletPool: {fileID: 415079232}
+  attacks:
+  - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  initialAttackCooldown: 4
+  attackCooldown: 2
+  inkBombPool: {fileID: 476133869}
 --- !u!1 &156671059
 GameObject:
   m_ObjectHideFlags: 0
@@ -1658,6 +1683,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 472419613}
   m_CullTransparentMesh: 1
+--- !u!1 &476133868
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 476133870}
+  - component: {fileID: 476133869}
+  m_Layer: 0
+  m_Name: 'BossInkBulletPool '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &476133869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476133868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 443d343c2d638f64cb32f62ae8027b9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InkBombPool
+  bombPrefab: {fileID: -4135294301639147317, guid: 8563efb38916edf44841fc4724e5feed, type: 3}
+  initialPoolSize: 6
+--- !u!4 &476133870
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476133868}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.01188, y: 6.52968, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &610149105
 GameObject:
   m_ObjectHideFlags: 0
@@ -7132,6 +7203,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1940627777}
+  - component: {fileID: 1940627778}
   m_Layer: 0
   m_Name: OctopusManager
   m_TagString: Untagged
@@ -7148,12 +7220,30 @@ Transform:
   m_GameObject: {fileID: 1940627775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.9, y: 9.9, z: 0}
+  m_LocalPosition: {x: -4.68, y: 10.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1940627778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940627775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2643e4b20c6d608488ec4445cec2009a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusManager
+  bossHealth: {fileID: 125336145}
+  attackController: {fileID: 125336149}
+  wallClose: {fileID: 1862961123}
+  playerTransform: {fileID: 81490842}
+  openArenaParameter: OpenArena
+  combatRadius: 16.5
 --- !u!114 &1957530193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7317,7 +7407,7 @@ GameObject:
   - component: {fileID: 1982761755}
   m_Layer: 0
   m_Name: TargetPosition
-  m_TagString: Untagged
+  m_TagString: OctopusCenter
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7331,7 +7421,7 @@ Transform:
   m_GameObject: {fileID: 1982761754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.1, y: 9, z: -10}
+  m_LocalPosition: {x: -3.1, y: 9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7625,6 +7715,7 @@ SceneRoots:
   - {fileID: 249220964}
   - {fileID: 859175338}
   - {fileID: 415079233}
+  - {fileID: 476133870}
   - {fileID: 125336147}
   - {fileID: 1940627777}
   - {fileID: 1503666256}

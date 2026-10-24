@@ -13,6 +13,8 @@ TagManager:
   - EelBoss
   - CofreArma
   - CofreHabilidad
+  - OctoBullet
+  - OctopusCenter
   layers:
   - Default
   - TransparentFX
@@ -27,7 +29,7 @@ TagManager:
   - Shark
   - Filtros
   - JugadorDash
-  - 
+  - OctoBullet
   - 
   - 
   - 

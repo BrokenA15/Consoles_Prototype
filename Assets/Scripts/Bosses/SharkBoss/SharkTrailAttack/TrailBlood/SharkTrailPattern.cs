@@ -12,9 +12,7 @@ public class SharkTrailPattern : MonoBehaviour
 
     [Header("Gizmo")]
     [SerializeField] private bool showPath = true;
-
-    [SerializeField] private float lineWidth = 0.05f;
-
+    
     public string PatternName => patternName;
 
     public IReadOnlyList<SharkTrailPoint> Points =>

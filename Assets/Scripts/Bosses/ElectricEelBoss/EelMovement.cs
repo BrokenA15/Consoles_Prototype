@@ -22,18 +22,12 @@ public class EelMovement : MonoBehaviour
     [Min(1)]
     [SerializeField] private int maxInsidePoints = 2;
 
-    [Min(0.01f)]
-    [SerializeField] private float reachDistance = 0.1f;
-
     [Header("Wave")]
     [Min(0f)]
     [SerializeField] private float waveAmplitude = 1f;
 
     [Min(0.1f)]
     [SerializeField] private float waveFrequency = 2f;
-
-    [Min(0.01f)]
-    [SerializeField] private float waveSpeed = 5f;
 
     [Header("Rotation")]
     [SerializeField] private float rotationOffset = -90f;
@@ -45,26 +39,26 @@ public class EelMovement : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float waitAtInsidePoint = 0f;
 
-    private Coroutine movementCoroutine;
+    private Coroutine _movementCoroutine;
     public bool IsMoving { get; private set; }
     
     private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
     public void StartMovement()
     {
-        if (movementCoroutine != null)
+        if (_movementCoroutine != null)
             return;
 
-        movementCoroutine = StartCoroutine(MovementRoutine());
+        _movementCoroutine = StartCoroutine(MovementRoutine());
     }
     
     public void StopMovement()
     {
-        if (movementCoroutine == null)
+        if (_movementCoroutine == null)
             return;
 
-        StopCoroutine(movementCoroutine);
+        StopCoroutine(_movementCoroutine);
 
-        movementCoroutine = null;
+        _movementCoroutine = null;
         IsMoving = false;
     }
 
@@ -72,7 +66,7 @@ public class EelMovement : MonoBehaviour
     {
         if (head == null || insidePoints.Count == 0 || outsidePoints.Count < 2)
         {
-            movementCoroutine = null;
+            _movementCoroutine = null;
             IsMoving = false;
             yield break;
         }
