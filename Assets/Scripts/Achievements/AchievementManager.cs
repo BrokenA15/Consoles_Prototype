@@ -12,6 +12,7 @@ public class AchievementManager : MonoBehaviour
     [SerializeField] private List<AchievementData> achievements = new();
 
     public event Action<AchievementData> OnAchievementUnlocked;
+    public event Action OnAchievementsReset;
 
     public IReadOnlyList<AchievementData> Achievements => achievements;
 
@@ -31,23 +32,16 @@ public class AchievementManager : MonoBehaviour
     {
         if (achievement == null)
         {
-            Debug.LogWarning("No se puede desbloquear un logro nulo.", this);
-
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(achievement.AchievementId))
         {
-            Debug.LogWarning($"El logro '{achievement.name}' no tiene un ID válido.", achievement);
-
             return false;
         }
 
         if (!ContainsAchievement(achievement.AchievementId))
         {
-            Debug.LogWarning($"El logro '{achievement.AchievementId}' " 
-                             + "no está registrado en AchievementManager.", achievement);
-
             return false;
         }
 
@@ -61,7 +55,6 @@ public class AchievementManager : MonoBehaviour
         PlayerPrefs.SetInt(saveKey, 1);
         PlayerPrefs.Save();
 
-        Debug.Log($"Logro desbloqueado: {achievement.AchievementName}", achievement);
 
         OnAchievementUnlocked?.Invoke(achievement);
 
@@ -74,11 +67,6 @@ public class AchievementManager : MonoBehaviour
 
         if (achievement == null)
         {
-            Debug.LogWarning(
-                $"No se encontró el logro con ID '{achievementId}'.",
-                this
-            );
-
             return false;
         }
 
@@ -194,11 +182,20 @@ public class AchievementManager : MonoBehaviour
             if (achievement == null)
                 continue;
 
-            string key = "Achievement_" + achievement.AchievementId;
+            if (string.IsNullOrWhiteSpace(achievement.AchievementId))
+                continue;
+
+            string key = GetSaveKey(achievement.AchievementId);
             PlayerPrefs.DeleteKey(key);
         }
 
         PlayerPrefs.Save();
+        Debug.Log(
+            $"Logros reiniciados. Logro de prueba bloqueado: " +
+            $"{!IsAchievementUnlocked("ID_DE_TU_LOGRO")}"
+        );
+        OnAchievementsReset?.Invoke();
+
 
     }
 }

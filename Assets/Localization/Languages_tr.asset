@@ -309,6 +309,10 @@ MonoBehaviour:
     m_Localized: Ses Efektleri
     m_Metadata:
       m_Items: []
+  - m_Id: 6424753670176768
+    m_Localized: "Ba\u015Far\u0131mlar"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

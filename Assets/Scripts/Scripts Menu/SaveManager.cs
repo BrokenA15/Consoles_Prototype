@@ -4,10 +4,9 @@ using TMPro;
 
 public class SaveManager : MonoBehaviour
 {
-    // El slotActual sobrevive entre escenas automáticamente gracias a que es "static"
     public static int slotActual = -1;
 
-    [Header("Configuración")]
+    [Header("Configuracion")]
     public string nombreEscenaJuego = "Nivel1";
 
     [Header("Textos de los Botones Load")]
@@ -15,33 +14,49 @@ public class SaveManager : MonoBehaviour
     public TextMeshProUGUI textoSlot2;
     public TextMeshProUGUI textoSlot3;
 
+    private static readonly string[] bossIDs =
+    {
+        "BossCrab",
+        "BossShark",
+        "BossEels",
+        "BossJellyFish",
+        "BossSeaHorse",
+        "BossOctopus"
+    };
+
     private void Start()
     {
         ActualizarTextosMenuCarga();
     }
-
-    // =========================================================
-    // 1. FUNCIONES PARA EL MENÚ PRINCIPAL
-    // =========================================================
-
+    
     public void AlDarlePlay()
     {
-        // 1. Buscamos el primer slot vacío
         if (PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 0) slotActual = 1;
         else if (PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 0) slotActual = 2;
         else if (PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 0) slotActual = 3;
-        else slotActual = 1;
+        
+        else
+        {
+            Debug.LogWarning("No hay slots vacÃ­os. Borra una partida antes de crear otra.");
 
-        // 2. Marcamos que ESTE slot ahora tiene una partida en curso
+            return;
+        }
+        
+        LimpiarDerrotasJefes(slotActual);
+        PlayerPrefs.DeleteKey($"Slot{slotActual}_Arma");
+        PlayerPrefs.DeleteKey($"Slot{slotActual}_Habilidad");
+
         PlayerPrefs.SetInt("Slot" + slotActual + "_Ocupado", 1);
         PlayerPrefs.Save();
 
-        // 3. Actualizamos los textos 
         ActualizarTextosMenuCarga();
     }
 
     public void CargarPartida(int numeroDeSlot)
     {
+        if (numeroDeSlot < 1 || numeroDeSlot > 3)
+            return;
+        
         if (PlayerPrefs.GetInt("Slot" + numeroDeSlot + "_Ocupado", 0) == 1)
         {
             slotActual = numeroDeSlot;
@@ -49,39 +64,43 @@ public class SaveManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Este slot está Empty, no se puede cargar.");
+            Debug.Log("Este slot esta Empty, no se puede cargar.");
         }
     }
-
-    // =========================================================
-    // 3. FUNCIÓN PARA BORRAR PARTIDAS
-    // =========================================================
-
+    
     public void BorrarPartida(int numeroDeSlot)
     {
-        // 1. Regresamos el slot a 0 (desocupado)
+        if (numeroDeSlot < 1 || numeroDeSlot > 3)
+        {
+            return;
+        }
+        
         PlayerPrefs.SetInt("Slot" + numeroDeSlot + "_Ocupado", 0);
 
-        // 2. Borramos los datos de arma y habilidad asociados a este slot
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Arma");
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
 
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossCrab_Defeated");
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossShark_Defeated");
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossEel_Defeated");
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossJellyFish_Defeated");
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossSeaHorse_Defeated");
-        PlayerPrefs.DeleteKey($"Slot{numeroDeSlot}_BossOctopus_Defeated");
+        LimpiarDerrotasJefes(numeroDeSlot);
 
-        // 3. Guardamos los cambios en el disco
         PlayerPrefs.Save();
 
-        // 4. Actualizamos los textos para que el botón vuelva a decir "Empty" en la pantalla
+        if (slotActual == numeroDeSlot)
+            slotActual = -1;
+        
         ActualizarTextosMenuCarga();
-
-        Debug.Log("Se borró la partida del Slot " + numeroDeSlot);
     }
 
+    private static void LimpiarDerrotasJefes(int numeroDeSlot)
+    {
+        foreach (string bossID in bossIDs)
+        {
+            string key = $"Slot{numeroDeSlot}_{bossID}_Defeated";
+            PlayerPrefs.DeleteKey(key);
+        }
+
+        PlayerPrefs.Save();
+    }
+    
     public void ActualizarTextosMenuCarga()
     {
         if (textoSlot1 != null)
@@ -94,10 +113,6 @@ public class SaveManager : MonoBehaviour
             textoSlot3.text = PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 1 ? "Partida 3" : "Empty";
     }
 
-    // =========================================================
-    // 2. FUNCIONES PARA USAR DURANTE EL JUEGO (COFRES)
-    // =========================================================
-
     public static void GuardarProgresoJugador(string nombreArma, string nombreHabilidad)
     {
         if (slotActual == -1) return;
@@ -107,7 +122,6 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.SetInt("Slot" + slotActual + "_Ocupado", 1);
 
         PlayerPrefs.Save();
-        Debug.Log("Se guardó en el Slot " + slotActual + " el arma: " + nombreArma + " y habilidad: " + nombreHabilidad);
     }
 
     public static void GuardarJefeDerrotado(string bossID)
@@ -128,7 +142,6 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.SetInt(key, 1);
         PlayerPrefs.Save();
 
-        Debug.Log($"Derrota guardada: {key}");
     }
 
     public static bool JefeDerrotado(string bossID)
