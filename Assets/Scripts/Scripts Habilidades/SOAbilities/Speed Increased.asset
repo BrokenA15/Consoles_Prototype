@@ -15,6 +15,6 @@ MonoBehaviour:
   LocalizationAbilityKey: Speed Increased
   nombreHabilidad: Speed Increased
   tiempoRecarga: 17
-  abilityIcon: {fileID: 6885050643190963294, guid: 81230ad86e6dc574bb3123e73bbcc286, type: 3}
+  abilityIcon: {fileID: 2098908300, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   multiplicador: 2
   duracion: 8

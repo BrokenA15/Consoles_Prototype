@@ -15,6 +15,6 @@ MonoBehaviour:
   LocalizationAbilityKey: Dash
   nombreHabilidad: 'Dash '
   tiempoRecarga: 0.15
-  abilityIcon: {fileID: -4385656756721438503, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  abilityIcon: {fileID: -5382781631763418595, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   fuerzaDash: 25
   duracionDash: 0.15

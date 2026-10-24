@@ -1,35 +1,73 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class LanguageCarousel : MonoBehaviour
 {
     [SerializeField] private RectTransform[] languageButtons;
+    [SerializeField] private GameObject[] selectionFrames;
     [SerializeField] private float spacingOffset = 220f;
     [SerializeField] private float transitionSpeed = 12f;
     [SerializeField] private float selectedScale = 1.2f;
     [SerializeField] private float normalScale = 0.9f;
+    [SerializeField] private Button backButtonToRelease;
 
     private int currentIndex = 0;
+    private bool isLocked = false;
 
     private void Start()
     {
         UpdateCarouselPositions(true);
+        UpdateSelectionFrames();
     }
 
     private void Update()
     {
-        CheckCurrentSelection();
-        SmoothTransition();
-    }
-
-    private void CheckCurrentSelection()
-    {
         if (EventSystem.current == null) return;
 
         GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
-        if (currentSelected == null) return;
+        bool isCurrentSelectedInCarousel = IsObjectInCarousel(currentSelected);
 
+        if (isLocked)
+        {
+            if (isCurrentSelectedInCarousel && CheckConfirmInputPressed())
+            {
+                UnlockSelection();
+            }
+        }
+        else
+        {
+            if (isCurrentSelectedInCarousel)
+            {
+                CheckCurrentSelection(currentSelected);
+
+                if (CheckConfirmInputPressed())
+                {
+                    LockSelection();
+                }
+            }
+        }
+
+        SmoothTransition();
+    }
+
+    private bool IsObjectInCarousel(GameObject obj)
+    {
+        if (obj == null) return false;
+
+        for (int i = 0; i < languageButtons.Length; i++)
+        {
+            if (languageButtons[i] != null && languageButtons[i].gameObject == obj)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void CheckCurrentSelection(GameObject currentSelected)
+    {
         for (int i = 0; i < languageButtons.Length; i++)
         {
             if (languageButtons[i] != null && languageButtons[i].gameObject == currentSelected)
@@ -37,8 +75,46 @@ public class LanguageCarousel : MonoBehaviour
                 if (currentIndex != i)
                 {
                     currentIndex = i;
+                    UpdateSelectionFrames();
                 }
                 break;
+            }
+        }
+    }
+
+    private bool CheckConfirmInputPressed()
+    {
+        return (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame) ||
+               (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame) ||
+               (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+    }
+
+    public void LockSelection()
+    {
+        isLocked = true;
+
+        if (backButtonToRelease != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(backButtonToRelease.gameObject);
+        }
+    }
+
+    public void UnlockSelection()
+    {
+        isLocked = false;
+        SetSelectedIndex(currentIndex);
+    }
+
+    private void UpdateSelectionFrames()
+    {
+        if (selectionFrames == null) return;
+
+        for (int i = 0; i < selectionFrames.Length; i++)
+        {
+            if (selectionFrames[i] != null)
+            {
+                selectionFrames[i].SetActive(i == currentIndex);
             }
         }
     }
@@ -74,8 +150,12 @@ public class LanguageCarousel : MonoBehaviour
             if (canvasGroup != null)
             {
                 canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, targetAlpha, Time.unscaledDeltaTime * transitionSpeed);
-                canvasGroup.interactable = (Mathf.Abs(offset) <= 1);
-                canvasGroup.blocksRaycasts = (Mathf.Abs(offset) <= 1);
+
+                // El control puede navegar a los lados solo si no está bloqueado.
+                canvasGroup.interactable = isLocked ? isSelected : (Mathf.Abs(offset) <= 1);
+
+                // El ratón ignora por completo las banderas de los lados, evitando interacciones accidentales.
+                canvasGroup.blocksRaycasts = isSelected;
             }
 
             Vector3 targetScaleVector = Vector3.one * targetScale;
@@ -85,7 +165,6 @@ public class LanguageCarousel : MonoBehaviour
                 Time.unscaledDeltaTime * transitionSpeed
             );
 
-            // Asegura que el elemento seleccionado esté al frente en la jerarquía visual (Order in UI)
             if (isSelected)
             {
                 languageButtons[i].SetAsLastSibling();
@@ -122,8 +201,8 @@ public class LanguageCarousel : MonoBehaviour
                 if (canvasGroup != null)
                 {
                     canvasGroup.alpha = targetAlpha;
-                    canvasGroup.interactable = (Mathf.Abs(offset) <= 1);
-                    canvasGroup.blocksRaycasts = (Mathf.Abs(offset) <= 1);
+                    canvasGroup.interactable = isLocked ? isSelected : (Mathf.Abs(offset) <= 1);
+                    canvasGroup.blocksRaycasts = isSelected;
                 }
             }
         }
@@ -134,6 +213,7 @@ public class LanguageCarousel : MonoBehaviour
         if (index >= 0 && index < languageButtons.Length)
         {
             currentIndex = index;
+            UpdateSelectionFrames();
             if (languageButtons[currentIndex] != null && EventSystem.current != null)
             {
                 EventSystem.current.SetSelectedGameObject(null);

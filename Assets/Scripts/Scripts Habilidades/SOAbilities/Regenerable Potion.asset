@@ -15,5 +15,5 @@ MonoBehaviour:
   LocalizationAbilityKey: Regenerable Potion
   nombreHabilidad: Regenerable Potion
   tiempoRecarga: 8
-  abilityIcon: {fileID: -359308240746277106, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  abilityIcon: {fileID: -377216518, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   cura: 20
