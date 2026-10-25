@@ -7594,6 +7594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 8300000, guid: a4b5d4fd49470d94c8d54a17ea34bacc, type: 3}
   maxHealth: 1200
   currentHealth: 0
   maxDamagePerHit: 200

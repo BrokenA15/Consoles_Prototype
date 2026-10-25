@@ -2466,6 +2466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 8300000, guid: c4acf21cba4eb4b45bcb50463d93db3f, type: 3}
   maxHealth: 1200
   currentHealth: 0
   maxDamagePerHit: 200
@@ -6896,7 +6897,6 @@ MonoBehaviour:
   - {fileID: 359387177}
   - {fileID: 609049886}
   showPath: 0
-  lineWidth: 0
 --- !u!1 &1608974065
 GameObject:
   m_ObjectHideFlags: 0
@@ -7150,7 +7150,6 @@ MonoBehaviour:
   - {fileID: 2073067876}
   - {fileID: 0}
   showPath: 0
-  lineWidth: 0
 --- !u!1001 &1676460407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8010,7 +8009,6 @@ MonoBehaviour:
   - {fileID: 869492648}
   - {fileID: 248551166}
   showPath: 0
-  lineWidth: 0
 --- !u!1 &1771505656
 GameObject:
   m_ObjectHideFlags: 0

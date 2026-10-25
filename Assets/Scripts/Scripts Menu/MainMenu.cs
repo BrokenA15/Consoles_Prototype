@@ -26,6 +26,7 @@ public class MainMenuController : MonoBehaviour
     private Selectable currentActiveDefaultButton;
     private bool gamepadActivityDetected = false;
     private System.IDisposable buttonPressSubscription;
+    private GameObject lastSelectedObject;
 
     private void OnEnable()
     {
@@ -47,8 +48,11 @@ public class MainMenuController : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.instance.PlayMusic("Menu");
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+
+        AssignClickSounds();
 
         SetupCircularNavigation(MainMenuPanel);
         SetupCircularNavigation(SettingsPanel);
@@ -63,7 +67,38 @@ public class MainMenuController : MonoBehaviour
     {
         CheckInputDeviceSwitch();
         EnsureEventSystemHasSelection();
+        CheckForSelectionChange();
         ProcessBackNavigation();
+    }
+
+    private void AssignClickSounds()
+    {
+        Button[] allButtons = GetComponentsInChildren<Button>(true);
+        foreach (Button btn in allButtons)
+        {
+            btn.onClick.AddListener(() =>
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlayUiClick();
+                }
+            });
+        }
+    }
+
+    private void CheckForSelectionChange()
+    {
+        if (EventSystem.current == null) return;
+
+        GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
+        if (currentSelected != null && currentSelected != lastSelectedObject)
+        {
+            if (lastSelectedObject != null && AudioManager.instance != null)
+            {
+                AudioManager.instance.PlayUiHover();
+            }
+            lastSelectedObject = currentSelected;
+        }
     }
 
     private void ProcessBackNavigation()

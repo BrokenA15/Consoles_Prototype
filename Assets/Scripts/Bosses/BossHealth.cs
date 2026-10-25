@@ -20,6 +20,9 @@ public class BossHealth : MonoBehaviour
         Phase2
     }
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip bossTheme;
+
     [Header("Health")]
     [SerializeField] private float maxHealth = 5000f;
     [SerializeField] private float currentHealth;
@@ -29,7 +32,7 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private float damageWindowDuration = 0.20f;
     private float accumulatedDamage;
     private float damageWindowTimer;
-    
+
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color damageFlashColor = Color.white;
     [Min(0.01f)]
@@ -37,11 +40,11 @@ public class BossHealth : MonoBehaviour
 
     private Color originalColor;
     private Coroutine damageFlashCoroutine;
-    
+
     [Header("Phase")]
     [SerializeField, Range(0f, 1f)]
     private float phase2HealthThreshold = 0.5f;
-    
+
     [Header("State")]
     [SerializeField] private BossState currentState = BossState.Idle;
 
@@ -52,7 +55,6 @@ public class BossHealth : MonoBehaviour
     [Header("Progreso de jefes")]
     [SerializeField] private string bossID = "";
     [SerializeField] private List<AchievementData> defeatAchievements = new();
-
 
     public BossState CurrentState => currentState;
 
@@ -74,15 +76,20 @@ public class BossHealth : MonoBehaviour
         if (spriteRenderer != null)
             originalColor = spriteRenderer.color;
     }
-    
+
     private void Start()
     {
+        if (bossTheme != null && AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayMusicClip(bossTheme);
+        }
+
         currentHealth = maxHealth;
         currentState = BossState.Idle;
 
         accumulatedDamage = 0f;
         damageWindowTimer = 0f;
-        
+
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(false);
@@ -107,7 +114,7 @@ public class BossHealth : MonoBehaviour
             }
         }
     }
-    
+
     public void SetState(BossState newState)
     {
         if (currentState == BossState.Dead)
@@ -120,7 +127,7 @@ public class BossHealth : MonoBehaviour
     {
         if (currentState == BossState.Dead || damage <= 0f)
             return;
-        
+
         if (damageWindowTimer <= 0f)
         {
             accumulatedDamage = 0f;
@@ -128,9 +135,7 @@ public class BossHealth : MonoBehaviour
         }
 
         float limitedDamage = Mathf.Min(damage, maxDamagePerHit);
-
         float remainingDamage = Mathf.Max(0f, maxAccumulatedDamage - accumulatedDamage);
-
         float appliedDamage = Mathf.Min(limitedDamage, remainingDamage);
 
         if (appliedDamage <= 0f)
@@ -159,7 +164,6 @@ public class BossHealth : MonoBehaviour
     private IEnumerator DamageFlash()
     {
         spriteRenderer.color = damageFlashColor;
-
         float elapsed = 0f;
 
         while (elapsed < damageFlashDuration)
@@ -168,14 +172,13 @@ public class BossHealth : MonoBehaviour
             {
                 elapsed += Time.deltaTime;
             }
-
             yield return null;
         }
 
         RestoreOriginalColor();
         damageFlashCoroutine = null;
     }
-    
+
     private void RestoreOriginalColor()
     {
         if (spriteRenderer != null)
@@ -183,7 +186,7 @@ public class BossHealth : MonoBehaviour
 
         damageFlashCoroutine = null;
     }
-    
+
     private void Die()
     {
         if (currentState == BossState.Dead)
@@ -192,7 +195,6 @@ public class BossHealth : MonoBehaviour
         currentState = BossState.Dead;
 
         BossDefeatedManager.RegisterDefeat(bossID);
-
         UnlockDefeatAchievements();
 
         if (damageFlashCoroutine != null)
@@ -200,7 +202,7 @@ public class BossHealth : MonoBehaviour
             StopCoroutine(damageFlashCoroutine);
             RestoreOriginalColor();
         }
-        
+
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(true);
@@ -212,7 +214,7 @@ public class BossHealth : MonoBehaviour
             }
         }
         CongelarYDesactivar();
-        
+
         if (PauseManager.Instance != null)
         {
             PauseManager.Instance.PauseGameWithoutMenu();
@@ -221,8 +223,7 @@ public class BossHealth : MonoBehaviour
 
     private void UnlockDefeatAchievements()
     {
-        if (defeatAchievements == null ||
-            defeatAchievements.Count == 0)
+        if (defeatAchievements == null || defeatAchievements.Count == 0)
         {
             return;
         }
@@ -234,7 +235,6 @@ public class BossHealth : MonoBehaviour
                 "una instancia de AchievementManager.",
                 this
             );
-
             return;
         }
 
@@ -268,7 +268,7 @@ public class BossHealth : MonoBehaviour
         MonoBehaviour[] scriptsComportamiento = GetComponents<MonoBehaviour>();
         foreach (var script in scriptsComportamiento)
         {
-            if (script != this && !(script is Canvas) 
+            if (script != this && !(script is Canvas)
                 && !(script is UnityEngine.EventSystems.EventSystem))
             {
                 script.enabled = false;
