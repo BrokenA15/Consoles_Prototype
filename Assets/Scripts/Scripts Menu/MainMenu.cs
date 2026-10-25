@@ -170,7 +170,7 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    private void SetupCircularNavigation(GameObject panel)
+    public void SetupCircularNavigation(GameObject panel)
     {
         if (panel == null) return;
 
@@ -181,7 +181,7 @@ public class MainMenuController : MonoBehaviour
         {
             if (allSelectables[i].GetComponentInParent<LanguageCarousel>() != null) continue;
 
-            if (allSelectables[i].interactable)
+            if (allSelectables[i].interactable && allSelectables[i].gameObject.activeInHierarchy)
             {
                 validSelectables.Add(allSelectables[i]);
             }
@@ -280,6 +280,7 @@ public class MainMenuController : MonoBehaviour
         if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
         if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
         if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+        if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
 
         if (MainMenuPanel != null)
         {
@@ -292,6 +293,7 @@ public class MainMenuController : MonoBehaviour
     public void BackToSettings()
     {
         if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+        if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
         if (SettingsPanel != null)
         {
             SettingsPanel.SetActive(true);

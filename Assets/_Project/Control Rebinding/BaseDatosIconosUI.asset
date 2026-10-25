@@ -141,6 +141,8 @@ MonoBehaviour:
     iconoVisual: {fileID: -83550882008277949, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Gamepad>/leftShoulder
     iconoVisual: {fileID: -3843387033802883175, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <XInputController>/rightShoulder
+    iconoVisual: {fileID: 8121950786069560729, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Gamepad>/rightShoulder
     iconoVisual: {fileID: 8121950786069560729, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Gamepad>/leftTrigger
