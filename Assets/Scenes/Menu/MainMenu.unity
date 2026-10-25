@@ -8290,8 +8290,8 @@ MonoBehaviour:
   uiClickSound: {fileID: 8300000, guid: e6730ba9e0b0ce54d8c247b58707ca81, type: 3}
   uiHoverSound: {fileID: 8300000, guid: 751af6be5a93dcd4a90db4e334b24a95, type: 3}
   buySound: {fileID: 0}
-  chestOpenSound: {fileID: 0}
-  rouletteSpinSound: {fileID: 0}
+  chestOpenSound: {fileID: 8300000, guid: 5c47da48d1ade98459e9efe17cbfbb16, type: 3}
+  rouletteSpinSound: {fileID: 8300000, guid: 1f1b99f8b4cc13947b1835199a02b72f, type: 3}
   weaponFireSound: {fileID: 0}
   skillUseSound: {fileID: 0}
   gameOverSfx: {fileID: 0}

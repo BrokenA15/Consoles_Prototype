@@ -108,11 +108,30 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public void StartRouletteSpin()
+    {
+        if (sfxSource != null && rouletteSpinSound != null)
+        {
+            sfxSource.clip = rouletteSpinSound;
+            sfxSource.loop = true;
+            sfxSource.Play();
+        }
+    }
+
+    public void StopRouletteSpin()
+    {
+        if (sfxSource != null && sfxSource.clip == rouletteSpinSound)
+        {
+            sfxSource.Stop();
+            sfxSource.loop = false;
+            sfxSource.clip = null;
+        }
+    }
+
     public void PlayUiClick() => PlaySFX(uiClickSound);
     public void PlayUiHover() => PlaySFX(uiHoverSound);
     public void PlayBuyAction() => PlaySFX(buySound);
     public void PlayChestOpen() => PlaySFX(chestOpenSound);
-    public void PlayRouletteSpin() => PlaySFX(rouletteSpinSound);
     public void PlayWeaponFire() => PlaySFX(weaponFireSound);
     public void PlaySkillUse() => PlaySFX(skillUseSound);
     public void PlayGameOverSfx() => PlaySFX(gameOverSfx);
