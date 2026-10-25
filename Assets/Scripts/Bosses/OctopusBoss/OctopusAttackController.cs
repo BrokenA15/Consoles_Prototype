@@ -20,7 +20,17 @@ public class OctopusAttackController : MonoBehaviour
     [Header("Ink Bomb Pool")]
     [SerializeField] private InkBombPool inkBombPool;
 
-   
+    [Header("Ink Attack References")]
+    [SerializeField] private List<Transform> inkPoints = new List<Transform>();
+    [SerializeField] private OctopusEnemySpawner enemySpawner;
+    [SerializeField] private string centerPointTag = "OctopusCenter";
+
+    private Transform _arenaCenter;
+
+    public IReadOnlyList<Transform> InkPoints => inkPoints;
+    public OctopusEnemySpawner EnemySpawner => enemySpawner;
+    public Transform ArenaCenter => _arenaCenter;
+
     private Coroutine _attackRoutine;
     private OctopusAttackData _lastAttack;
     private int _consecutiveAttackCount;
@@ -49,6 +59,14 @@ public class OctopusAttackController : MonoBehaviour
                 playerTransform = playerObject.transform;
         }
 
+        GameObject centerObject = GameObject.FindWithTag(centerPointTag);
+
+        if (centerObject != null)
+            _arenaCenter = centerObject.transform;
+        
+        if (enemySpawner == null)
+            enemySpawner = FindFirstObjectByType<OctopusEnemySpawner>();
+        
         if (bulletPool == null)
             bulletPool = FindFirstObjectByType<BulletPool>();
         

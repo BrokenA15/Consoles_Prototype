@@ -16,10 +16,7 @@ public class EelElectricBurstAttack : EelAttackData
     [Header("Point Attack")]
     [Min(0f)]
     [SerializeField] private float pointWarningDuration = 1f;
-
-    [Min(0f)]
-    [SerializeField] private float pointDamageDuration = 1f;
-
+    
     [Header("Rectangle")]
     [Min(0f)]
     [SerializeField] private float rectangleWarningDuration = 1f;

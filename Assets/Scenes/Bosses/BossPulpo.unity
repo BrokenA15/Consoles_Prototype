@@ -275,6 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 1200
   currentHealth: 0
   maxDamagePerHit: 200
@@ -381,12 +382,27 @@ MonoBehaviour:
   playerTransform: {fileID: 81490842}
   bulletPool: {fileID: 415079232}
   attacks:
+  - {fileID: 11400000, guid: 7a47b7c0ad0fed043b540dc33e6d089b, type: 2}
+  - {fileID: 11400000, guid: 640791c67bdfa9047a52c3c3e2f1eadb, type: 2}
+  - {fileID: 11400000, guid: 19f823cf0d5211f409f88531a55c9fc6, type: 2}
   - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
-  - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
-  - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  - {fileID: 11400000, guid: fc65a5a274262de4a951e6b90e4e62b3, type: 2}
   initialAttackCooldown: 4
   attackCooldown: 2
   inkBombPool: {fileID: 476133869}
+  inkPoints:
+  - {fileID: 48367523}
+  - {fileID: 333888716}
+  - {fileID: 988022216}
+  - {fileID: 156671060}
+  - {fileID: 283071010}
+  - {fileID: 616672598}
+  - {fileID: 1443672504}
+  - {fileID: 313615398}
+  - {fileID: 694397230}
+  - {fileID: 1240955147}
+  enemySpawner: {fileID: 1916946229}
+  centerPointTag: OctopusCenter
 --- !u!1 &156671059
 GameObject:
   m_ObjectHideFlags: 0
@@ -7118,6 +7134,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1916946228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1916946230}
+  - component: {fileID: 1916946229}
+  m_Layer: 0
+  m_Name: OctopusEnemySpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1916946229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916946228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7530b40aee13a124d9f0b5b518c2c8ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusEnemySpawner
+  enemyPrefab: {fileID: 5598654606684241720, guid: ad0e51d5ae102b84ea243441aa8e54aa, type: 3}
+  spawnRadius: 0.75
+--- !u!4 &1916946230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916946228}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.68, y: 10.07, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1940512179
 GameObject:
   m_ObjectHideFlags: 0
@@ -7718,6 +7780,7 @@ SceneRoots:
   - {fileID: 476133870}
   - {fileID: 125336147}
   - {fileID: 1940627777}
+  - {fileID: 1916946230}
   - {fileID: 1503666256}
   - {fileID: 1079441860}
   - {fileID: 1982761755}

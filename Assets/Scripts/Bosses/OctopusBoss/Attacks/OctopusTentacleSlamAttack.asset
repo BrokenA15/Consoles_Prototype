@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d67b4af01481b684b9ef825d86afd6c6, type: 3}
+  m_Name: OctopusTentacleSlamAttack
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusTentacleSlamAttack
+  attackName: TentacleSlam
+  weight: 1
+  warningPrefab: {fileID: 4999311069203428797, guid: 3c8d4511019e5664eb92c8a77c87f4e9, type: 3}
+  tentacleSlamPrefab: {fileID: 3016663225415685756, guid: 12ba0b71b25f5d04aaba27371cc35c8e, type: 3}
+  warningDuration: 1
+  impactEffectDuration: 1
+  enemySpawnDelay: 0.3
+  arenaHeight: 50
+  rectangleBaseLength: 1
+  edgeSlamDepth: 1
+  phase1BulletCount: 10
+  phase1BulletSpeed: 15
+  phase1Damage: 10
+  phase1EnemiesPerImpact: 2
+  phase2BulletCount: 16
+  phase2BulletSpeed: 15
+  phase2Damage: 10
+  phase2EnemiesPerImpact: 3
