@@ -24,6 +24,7 @@ public class RouletteChest : MonoBehaviour
     public Image WinningWeaponIconDisplay;
     public TMP_Text WinningWeaponNameText;
 
+    public float DelayBeforeSpinAnimation = 0.6f;
     public float SpinDurationInSeconds = 4f;
     public float UiItemWidth = 150f;
     public int TotalItemsToGenerateInRoulette = 20;
@@ -54,12 +55,12 @@ public class RouletteChest : MonoBehaviour
     {
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
-    
+
     private void OnLocaleChanged(Locale locale)
     {
         UpdateWinningWeaponName();
     }
-    
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && !hasBeenOpened)
@@ -75,6 +76,11 @@ public class RouletteChest : MonoBehaviour
     public void TryOpenChest()
     {
         hasBeenOpened = true;
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayChestOpen();
+        }
 
         if (OpenChestSprite != null && ChestSpriteRenderer != null)
         {
@@ -126,7 +132,14 @@ public class RouletteChest : MonoBehaviour
 
     private IEnumerator ExecuteRouletteSpinAnimation()
     {
+        yield return new WaitForSeconds(DelayBeforeSpinAnimation);
+
         if (ChestLootTable == null) yield break;
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.StartRouletteSpin();
+        }
 
         generatedWinningLoot = ChestLootTable.GetRandomEntry();
         InitializeRouletteSequence(generatedWinningLoot);
@@ -158,6 +171,11 @@ public class RouletteChest : MonoBehaviour
 
             RouletteItemsContainer.anchoredPosition = Vector2.Lerp(initialContainerPosition, targetContainerPosition, easedProgress);
             yield return null;
+        }
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.StopRouletteSpin();
         }
 
         RouletteItemsContainer.anchoredPosition = targetContainerPosition;
@@ -256,7 +274,7 @@ public class RouletteChest : MonoBehaviour
             UpdateWinningWeaponName();
         }
     }
-    
+
     private void UpdateWinningWeaponName()
     {
         if (WinningWeaponNameText == null || generatedWinningLoot == null)
@@ -328,19 +346,16 @@ public class RouletteChest : MonoBehaviour
         string nombreArma = "Ninguna";
         string nombreHabilidad = "Ninguna";
 
-        // Obtenemos el nombre del arma actual del jugador
         if (playerShootComponent != null && playerShootComponent.CurrentWeapon != null)
         {
             nombreArma = playerShootComponent.CurrentWeapon.name;
         }
 
-        // Obtenemos el nombre de la habilidad actual del jugador
         if (playerAbilitiesComponent != null && playerAbilitiesComponent.habilidadEquipada != null)
         {
             nombreHabilidad = playerAbilitiesComponent.habilidadEquipada.name;
         }
 
-        // Mandamos a guardar
         SaveManager.GuardarProgresoJugador(nombreArma, nombreHabilidad);
     }
 }
