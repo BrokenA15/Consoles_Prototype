@@ -8,8 +8,9 @@ public abstract class HabilidadSO : ScriptableObject
     public string nombreHabilidad;
     public float tiempoRecarga;
     public Sprite abilityIcon;
-    
+    public AudioClip abilitySound;
 
-    // Obliga a cada habilidad a tener su propia l�gica
+
+   
     public abstract IEnumerator Ejecutar(HabilidadesJugador jugador);
 }

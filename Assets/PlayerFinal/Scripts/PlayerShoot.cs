@@ -4,18 +4,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
 {
-    [Header("Weapon")]
     [SerializeField] private WeaponData currentWeapon;
 
     public WeaponData CurrentWeapon => currentWeapon;
 
-    [Header("Shoot")]
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private Transform shootPoint;
     [SerializeField] private InputActionReference shootAction;
     [SerializeField] private float shootPointDistance = 0.5f;
 
-    [Header("Aim")]
     [SerializeField] private InputActionReference aimAction;
 
     private float nextShootTime;
@@ -26,7 +23,7 @@ public class PlayerShoot : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.right;
 
-    private HabilidadesJugador habilidades; //[cite: 9]
+    private HabilidadesJugador habilidades;
 
     private void OnEnable()
     {
@@ -100,7 +97,7 @@ public class PlayerShoot : MonoBehaviour
 
         if (Gamepad.current != null)
         {
-            Vector2 stickInput = 
+            Vector2 stickInput =
                 aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
 
             if (stickInput.sqrMagnitude > 0.01f)
@@ -167,7 +164,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         if (currentWeapon == null || bulletPool == null)
             return;
 
@@ -187,7 +184,16 @@ public class PlayerShoot : MonoBehaviour
         }
         else
         {
+            PlayShootSound();
             ExecutePattern(pattern);
+        }
+    }
+
+    private void PlayShootSound()
+    {
+        if (currentWeapon != null && currentWeapon.shootSound != null && AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySFX(currentWeapon.shootSound);
         }
     }
 
@@ -265,7 +271,8 @@ public class PlayerShoot : MonoBehaviour
                 i--;
                 continue;
             }
-            
+
+            PlayShootSound();
             ShootBurstShot(pattern);
 
             if (i < burstCount - 1)
@@ -281,7 +288,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         Vector2 baseDirection = aimDirection;
         int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
@@ -324,7 +331,7 @@ public class PlayerShoot : MonoBehaviour
     {
         if (IsPaused())
             return;
-        
+
         Bullet bullet = bulletPool.GetBullet();
         if (bullet == null) return;
 
@@ -367,7 +374,7 @@ public class PlayerShoot : MonoBehaviour
 
         enabled = true;
     }
-    
+
     private bool IsPaused()
     {
         return PauseManager.Instance != null && PauseManager.Instance.IsPaused;

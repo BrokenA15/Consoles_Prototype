@@ -16,5 +16,6 @@ MonoBehaviour:
   nombreHabilidad: Sword
   tiempoRecarga: 1.5
   abilityIcon: {fileID: 2098908300, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+  abilitySound: {fileID: 8300000, guid: 13eeba3202f61f346a41f058522b2e41, type: 3}
   prefabEfectoMelee: {fileID: 1423278510939612937, guid: ec18f4b02b6f26347b90e991fa3ebcde, type: 3}
   duracionSwing: 0.2

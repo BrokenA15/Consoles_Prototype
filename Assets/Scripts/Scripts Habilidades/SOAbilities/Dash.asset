@@ -16,5 +16,6 @@ MonoBehaviour:
   nombreHabilidad: 'Dash '
   tiempoRecarga: 0.15
   abilityIcon: {fileID: -5382781631763418595, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+  abilitySound: {fileID: 8300000, guid: ecd55af299b9d234d9e73ca2783f5ece, type: 3}
   fuerzaDash: 25
   duracionDash: 0.15
