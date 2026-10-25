@@ -16,5 +16,6 @@ MonoBehaviour:
   nombreHabilidad: Speed Increased
   tiempoRecarga: 17
   abilityIcon: {fileID: 2098908300, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+  abilitySound: {fileID: 8300000, guid: 9bd9457584dbc8344b3a05a3e2572274, type: 3}
   multiplicador: 2
   duracion: 8

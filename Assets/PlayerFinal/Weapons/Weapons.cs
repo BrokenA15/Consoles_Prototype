@@ -12,6 +12,7 @@ public class WeaponData : ScriptableObject
     public float bulletSpeed = 10f;
     public float bulletLifetime = 3.5f;
     public float damage = 10f;
+    public AudioClip shootSound;
 
     [Header("Loot")]
     public GameObject itemDropPrefab;

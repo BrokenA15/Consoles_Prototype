@@ -19,6 +19,7 @@ MonoBehaviour:
   bulletSpeed: 25
   bulletLifetime: 2.5
   damage: 10
+  shootSound: {fileID: 8300000, guid: 483805b56e5124546985055ab81a1c1d, type: 3}
   itemDropPrefab: {fileID: 6816149128067176827, guid: b38e0fb9ca6618f40a9e64e4e7618d18, type: 3}
   bulletPrefab: {fileID: 8465019526094802961, guid: 69331bf93fb510a4583f47e367aa312c, type: 3}
   shootPattern:

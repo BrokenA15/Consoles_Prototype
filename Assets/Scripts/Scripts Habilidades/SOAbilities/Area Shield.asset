@@ -16,5 +16,6 @@ MonoBehaviour:
   nombreHabilidad: Area Shield
   tiempoRecarga: 6
   abilityIcon: {fileID: 472376538, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+  abilitySound: {fileID: 8300000, guid: d576e5620d2ff6a44abe290fbb7d59a2, type: 3}
   prefabEscudo: {fileID: 6442650694796222091, guid: 44a3d744859502e44afb49d479b02717, type: 3}
   duracionEscudo: 5
