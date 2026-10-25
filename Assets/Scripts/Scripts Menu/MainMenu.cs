@@ -15,6 +15,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject LoadGamePanel;
     public GameObject ColorBlindnessPanel;
     public GameObject AchievementsPanel;
+    public GameObject ControlRebindingPanel;
 
     [Header("First Selected Buttons")]
     [SerializeField] private Button FirstSelectedMainMenuButton;
@@ -22,6 +23,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button FirstSelectedLoadGameButton;
     [SerializeField] private Button FirstSelectedColorBlindnessButton;
     [SerializeField] private Button FirstSelectedAchievementsButton;
+    [SerializeField] private Button FirstSelectedControlRebindingButton;
 
     private Selectable currentActiveDefaultButton;
     private bool gamepadActivityDetected = false;
@@ -59,6 +61,7 @@ public class MainMenuController : MonoBehaviour
         SetupCircularNavigation(LoadGamePanel);
         SetupCircularNavigation(ColorBlindnessPanel);
         SetupCircularNavigation(AchievementsPanel);
+        SetupCircularNavigation(ControlRebindingPanel);
 
         BackToMainMenu();
     }
@@ -108,7 +111,8 @@ public class MainMenuController : MonoBehaviour
 
         if (backPressed)
         {
-            if (ColorBlindnessPanel != null && ColorBlindnessPanel.activeInHierarchy)
+            if ((ColorBlindnessPanel != null && ColorBlindnessPanel.activeInHierarchy) ||
+                (ControlRebindingPanel != null && ControlRebindingPanel.activeInHierarchy))
             {
                 BackToSettings();
             }
@@ -243,6 +247,19 @@ public class MainMenuController : MonoBehaviour
             ColorBlindnessPanel.SetActive(true);
             currentActiveDefaultButton = FirstSelectedColorBlindnessButton;
             StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedColorBlindnessButton));
+        }
+    }
+
+
+    public void OpenControlRebinding()
+    {
+        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+        if (SettingsPanel != null) SettingsPanel.SetActive(false);
+        if (ControlRebindingPanel != null)
+        {
+            ControlRebindingPanel.SetActive(true);
+            currentActiveDefaultButton = FirstSelectedControlRebindingButton;
+            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedControlRebindingButton));
         }
     }
 

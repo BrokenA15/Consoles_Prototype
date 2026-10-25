@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9a7cce628199d46a693bb883f29782, type: 3}
+  m_Name: BaseDatosIconosUI
+  m_EditorClassIdentifier: Assembly-CSharp::BaseDeDatosIconosSO
+  listaDeIconos:
+  - rutaDelBoton: <Mouse>/leftButton
+    iconoVisual: {fileID: -359308240746277106, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Mouse>/rightButton
+    iconoVisual: {fileID: -2104984118760684059, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Mouse>/middleButton
+    iconoVisual: {fileID: -8812078675848339548, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Mouse>/scroll/up
+    iconoVisual: {fileID: 189522917704408116, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Mouse>/scroll/down
+    iconoVisual: {fileID: -8175884512801575199, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/upArrow
+    iconoVisual: {fileID: 1556469214632777353, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/downArrow
+    iconoVisual: {fileID: 2581215867945071908, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/leftArrow
+    iconoVisual: {fileID: 365964922796502929, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/rightArrow
+    iconoVisual: {fileID: 5955785732458370767, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/space
+    iconoVisual: {fileID: 8819480885726869991, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/enter
+    iconoVisual: {fileID: 8124734917813778221, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/shift
+    iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/ctrl
+    iconoVisual: {fileID: 8993997523407586087, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/alt
+    iconoVisual: {fileID: 2127417022785134153, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/tab
+    iconoVisual: {fileID: 2471375047834301965, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/escape
+    iconoVisual: {fileID: -319979387460900409, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/backspace
+    iconoVisual: {fileID: 8124734917813778221, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/capsLock
+    iconoVisual: {fileID: -1310298643540063886, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/windows
+    iconoVisual: {fileID: -5333697933897138056, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/q
+    iconoVisual: {fileID: -913959203892541796, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/w
+    iconoVisual: {fileID: 1420535307080776021, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/e
+    iconoVisual: {fileID: -1592237733124149367, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/r
+    iconoVisual: {fileID: -2759535501932670293, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/t
+    iconoVisual: {fileID: 960407851363416047, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/y
+    iconoVisual: {fileID: 1304598502076355766, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/u
+    iconoVisual: {fileID: 1754036839847402070, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/i
+    iconoVisual: {fileID: -4131610774505722381, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/o
+    iconoVisual: {fileID: -6213022172952238124, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/p
+    iconoVisual: {fileID: 3650532215444472440, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/a
+    iconoVisual: {fileID: -7424936611101899596, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/s
+    iconoVisual: {fileID: -7258170955720621276, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/d
+    iconoVisual: {fileID: 1790070345306634312, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/f
+    iconoVisual: {fileID: -7755617260332712825, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/g
+    iconoVisual: {fileID: 4742401966227290701, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/h
+    iconoVisual: {fileID: 2733518658676064261, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/j
+    iconoVisual: {fileID: -6342742297526244850, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/k
+    iconoVisual: {fileID: -1315618734846655169, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/l
+    iconoVisual: {fileID: 3307778969004508349, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/z
+    iconoVisual: {fileID: 8812392392254434549, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/x
+    iconoVisual: {fileID: 8239915044273420975, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/c
+    iconoVisual: {fileID: -9081637504241078759, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/v
+    iconoVisual: {fileID: 2829342442222481562, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/b
+    iconoVisual: {fileID: 1809289142630337964, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/n
+    iconoVisual: {fileID: 2424506555644847552, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/m
+    iconoVisual: {fileID: 1011460089773039618, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/1
+    iconoVisual: {fileID: 3607820943840359394, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/2
+    iconoVisual: {fileID: -4682861495859263662, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/3
+    iconoVisual: {fileID: 1363183904491081574, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/4
+    iconoVisual: {fileID: 7904247896129823985, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/5
+    iconoVisual: {fileID: 3783779025735364996, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/6
+    iconoVisual: {fileID: 3778069304607412122, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/7
+    iconoVisual: {fileID: -664756170442215668, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/8
+    iconoVisual: {fileID: 4910683569332301884, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/9
+    iconoVisual: {fileID: 649051577248972040, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/0
+    iconoVisual: {fileID: -615349231207564956, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/buttonSouth
+    iconoVisual: {fileID: 6248610603204509619, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/buttonEast
+    iconoVisual: {fileID: 5614228649659408275, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/buttonWest
+    iconoVisual: {fileID: 1160203226574001475, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/buttonNorth
+    iconoVisual: {fileID: -2595545194037268152, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/dpad/up
+    iconoVisual: {fileID: -7199887252182721401, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/dpad/down
+    iconoVisual: {fileID: -5657550126151901804, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/dpad/left
+    iconoVisual: {fileID: 8871393434746673101, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/dpad/right
+    iconoVisual: {fileID: -83550882008277949, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/leftShoulder
+    iconoVisual: {fileID: -3843387033802883175, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/rightShoulder
+    iconoVisual: {fileID: 8121950786069560729, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/leftTrigger
+    iconoVisual: {fileID: 40468922481818249, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/rightTrigger
+    iconoVisual: {fileID: 1983577950894352709, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/leftStickPress
+    iconoVisual: {fileID: 3258588925379555436, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/rightStickPress
+    iconoVisual: {fileID: 5677400547232892003, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/start
+    iconoVisual: {fileID: 7755492485744470977, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Gamepad>/select
+    iconoVisual: {fileID: 6591534064792047863, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}

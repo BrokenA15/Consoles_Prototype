@@ -1,5 +1,6 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.UI; // <-- Importante para usar Image
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
 
@@ -7,13 +8,20 @@ public class BotonRebind : MonoBehaviour
 {
     [Header("Configuración del Input")]
     public InputActionReference accionAReasignar;
+
+    [Tooltip("0 = Botón Normal. Para WASD: 1=Arriba, 2=Abajo, 3=Izquierda, 4=Derecha")]
     public int indiceBinding = 0;
+
+    [Tooltip("Escribe 'Keyboard&Mouse' o 'Gamepad'")]
     public string grupoDeControl = "Keyboard&Mouse";
 
     [Header("Elementos de la UI")]
-    public BaseDeDatosIconosSO baseDeDatosIconos; // <-- Tu nuevo Scriptable Object
-    public Image imagenDelBoton;                  // <-- El componente Image donde saldrá el icono
-    public TMP_Text textoDeLaTeclaActual;         // <-- Lo dejamos como respaldo
+    public BaseDeDatosIconosSO baseDeDatosIconos;
+    public Image imagenDelBoton;
+
+    [Tooltip("OPCIONAL: Déjalo vacío en el Inspector para que no borre tus títulos (como la palabra 'Disparo')")]
+    public TMP_Text textoDeLaTeclaActual;
+
     public GameObject pantallaDeEspera;
 
     private InputActionRebindingExtensions.RebindingOperation operacionRebind;
@@ -21,13 +29,14 @@ public class BotonRebind : MonoBehaviour
 
     private void Start()
     {
+        // 1. Cargamos las configuraciones guardadas previamente
         string teclasGuardadas = PlayerPrefs.GetString(rutaDeGuardado, string.Empty);
         if (!string.IsNullOrEmpty(teclasGuardadas))
         {
             accionAReasignar.action.actionMap.LoadBindingOverridesFromJson(teclasGuardadas);
         }
 
-        ActualizarUI(); // Actualizamos al cargar
+        ActualizarUI();
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
     }
 
@@ -36,8 +45,16 @@ public class BotonRebind : MonoBehaviour
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(true);
         accionAReasignar.action.Disable();
 
+        // 2. Iniciamos la pequeña pausa para evitar que el clic de la UI se asigne como botón
+        StartCoroutine(RutinaDeEspera());
+    }
+
+    private IEnumerator RutinaDeEspera()
+    {
+        yield return new WaitForSeconds(0.15f);
+
+        // 3. Ejecutamos el rebinding permitiendo cualquier tecla o clic del mouse
         operacionRebind = accionAReasignar.action.PerformInteractiveRebinding(indiceBinding)
-            .WithControlsExcluding("Mouse")
             .WithBindingGroup(grupoDeControl)
             .OnComplete(operacion => TerminarRebind())
             .OnCancel(operacion => TerminarRebind())
@@ -49,18 +66,18 @@ public class BotonRebind : MonoBehaviour
         operacionRebind.Dispose();
         accionAReasignar.action.Enable();
 
-        ActualizarUI(); // Actualizamos al terminar de presionar la nueva tecla
+        ActualizarUI();
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
 
+        // 4. Guardamos los cambios
         string nuevosControles = accionAReasignar.action.actionMap.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString(rutaDeGuardado, nuevosControles);
         PlayerPrefs.Save();
     }
 
-    // --- AQUÍ ESTÁ LA MAGIA VISUAL ---
-    private void ActualizarUI()
+    public void ActualizarUI()
     {
-        // Obtenemos cómo llama Unity a la tecla (ej. "<Keyboard>/shift")
+        // 5. Obtenemos la ruta y buscamos el icono en la Base de Datos
         string ruta = accionAReasignar.action.bindings[indiceBinding].effectivePath;
 
         if (baseDeDatosIconos != null && imagenDelBoton != null)
@@ -69,15 +86,15 @@ public class BotonRebind : MonoBehaviour
 
             if (iconoEncontrado != null)
             {
-                // Si encontramos el sprite, encendemos la imagen y apagamos el texto
                 imagenDelBoton.sprite = iconoEncontrado;
                 imagenDelBoton.enabled = true;
+
                 if (textoDeLaTeclaActual != null) textoDeLaTeclaActual.gameObject.SetActive(false);
             }
             else
             {
-                // Si cambiaste a una tecla rara que no dibujaste, mostramos el texto como plan B
                 imagenDelBoton.enabled = false;
+
                 if (textoDeLaTeclaActual != null)
                 {
                     textoDeLaTeclaActual.gameObject.SetActive(true);
