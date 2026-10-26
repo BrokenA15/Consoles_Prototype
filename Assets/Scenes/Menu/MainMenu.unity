@@ -584,6 +584,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResetControles
   archivoInputPrincipal: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  panelDeControles: {fileID: 0}
   listaTeclado: {fileID: 868580459}
   listaGamepad: {fileID: 800498491}
 --- !u!4 &35523063
