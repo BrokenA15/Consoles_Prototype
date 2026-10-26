@@ -19,7 +19,7 @@ MonoBehaviour:
   phase1BulletCount: 25
   phase2Duration: 12
   phase2BurstInterval: 1
-  phase2BulletCount: 35
+  phase2BulletCount: 33
   fanAngle: 180
   aimAngleOffset: 0
   bulletSpeed: 24

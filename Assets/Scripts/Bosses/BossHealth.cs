@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,16 +31,16 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private float maxDamagePerHit = 200f;
     [SerializeField] private float maxAccumulatedDamage = 200f;
     [SerializeField] private float damageWindowDuration = 0.20f;
-    private float accumulatedDamage;
-    private float damageWindowTimer;
+    private float _accumulatedDamage;
+    private float _damageWindowTimer;
 
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color damageFlashColor = Color.white;
     [Min(0.01f)]
     [SerializeField] private float damageFlashDuration = 0.12f;
 
-    private Color originalColor;
-    private Coroutine damageFlashCoroutine;
+    private Color _originalColor;
+    private Coroutine _damageFlashCoroutine;
 
     [Header("Phase")]
     [SerializeField, Range(0f, 1f)]
@@ -68,13 +69,18 @@ public class BossHealth : MonoBehaviour
 
     public bool IsDead => currentState == BossState.Dead;
 
+    private bool damageBlocked;
+    private bool specialPhaseTriggered;
+    private float specialPhaseThreshold = -1f;
+    private Action specialPhaseCallback;
+    
     private void Awake()
     {
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
 
         if (spriteRenderer != null)
-            originalColor = spriteRenderer.color;
+            _originalColor = spriteRenderer.color;
     }
 
     private void Start()
@@ -87,8 +93,8 @@ public class BossHealth : MonoBehaviour
         currentHealth = maxHealth;
         currentState = BossState.Idle;
 
-        accumulatedDamage = 0f;
-        damageWindowTimer = 0f;
+        _accumulatedDamage = 0f;
+        _damageWindowTimer = 0f;
 
         if (victoryPanel != null)
         {
@@ -103,14 +109,14 @@ public class BossHealth : MonoBehaviour
             return;
         }
 
-        if (damageWindowTimer > 0f)
+        if (_damageWindowTimer > 0f)
         {
-            damageWindowTimer -= Time.deltaTime;
+            _damageWindowTimer -= Time.deltaTime;
 
-            if (damageWindowTimer <= 0f)
+            if (_damageWindowTimer <= 0f)
             {
-                damageWindowTimer = 0f;
-                accumulatedDamage = 0f;
+                _damageWindowTimer = 0f;
+                _accumulatedDamage = 0f;
             }
         }
     }
@@ -125,25 +131,46 @@ public class BossHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (currentState == BossState.Dead || damage <= 0f)
+        if (currentState == BossState.Dead || damageBlocked || damage <= 0f)
             return;
 
-        if (damageWindowTimer <= 0f)
+        if (_damageWindowTimer <= 0f)
         {
-            accumulatedDamage = 0f;
-            damageWindowTimer = damageWindowDuration;
+            _accumulatedDamage = 0f;
+            _damageWindowTimer = damageWindowDuration;
         }
 
         float limitedDamage = Mathf.Min(damage, maxDamagePerHit);
-        float remainingDamage = Mathf.Max(0f, maxAccumulatedDamage - accumulatedDamage);
+        float remainingDamage = Mathf.Max(0f, maxAccumulatedDamage - _accumulatedDamage);
         float appliedDamage = Mathf.Min(limitedDamage, remainingDamage);
 
         if (appliedDamage <= 0f)
             return;
 
-        accumulatedDamage += appliedDamage;
+        if (specialPhaseThreshold >= 0f && !specialPhaseTriggered)
+        {
+            float damageUntilThreshold = currentHealth - specialPhaseThreshold;
+
+            if (damageUntilThreshold <= 0f)
+            {
+                TriggerSpecialPhase();
+                return;
+            }
+
+            appliedDamage = Mathf.Min(appliedDamage, damageUntilThreshold);
+        }
+        
+        _accumulatedDamage += appliedDamage;
         currentHealth = Mathf.Max(0f, currentHealth - appliedDamage);
 
+        if (specialPhaseThreshold >= 0f &&
+            !specialPhaseTriggered &&
+            currentHealth <= specialPhaseThreshold)
+        {
+            TriggerSpecialPhase();
+            return;
+        }
+        
         StartDamageFlash();
 
         if (currentHealth <= 0f)
@@ -155,10 +182,10 @@ public class BossHealth : MonoBehaviour
         if (spriteRenderer == null)
             return;
 
-        if (damageFlashCoroutine != null)
-            StopCoroutine(damageFlashCoroutine);
+        if (_damageFlashCoroutine != null)
+            StopCoroutine(_damageFlashCoroutine);
 
-        damageFlashCoroutine = StartCoroutine(DamageFlash());
+        _damageFlashCoroutine = StartCoroutine(DamageFlash());
     }
 
     private IEnumerator DamageFlash()
@@ -176,17 +203,28 @@ public class BossHealth : MonoBehaviour
         }
 
         RestoreOriginalColor();
-        damageFlashCoroutine = null;
+        _damageFlashCoroutine = null;
     }
 
     private void RestoreOriginalColor()
     {
         if (spriteRenderer != null)
-            spriteRenderer.color = originalColor;
+            spriteRenderer.color = _originalColor;
 
-        damageFlashCoroutine = null;
+        _damageFlashCoroutine = null;
     }
 
+    private void TriggerSpecialPhase()
+    {
+        if (specialPhaseTriggered)
+            return;
+
+        specialPhaseTriggered = true;
+        damageBlocked = true;
+
+        specialPhaseCallback?.Invoke();
+    }
+    
     private void Die()
     {
         if (currentState == BossState.Dead)
@@ -197,9 +235,9 @@ public class BossHealth : MonoBehaviour
         BossDefeatedManager.RegisterDefeat(bossID);
         UnlockDefeatAchievements();
 
-        if (damageFlashCoroutine != null)
+        if (_damageFlashCoroutine != null)
         {
-            StopCoroutine(damageFlashCoroutine);
+            StopCoroutine(_damageFlashCoroutine);
             RestoreOriginalColor();
         }
 
@@ -230,11 +268,6 @@ public class BossHealth : MonoBehaviour
 
         if (AchievementManager.Instance == null)
         {
-            Debug.LogWarning(
-                $"El jefe '{name}' murió, pero no existe " +
-                "una instancia de AchievementManager.",
-                this
-            );
             return;
         }
 
@@ -274,5 +307,37 @@ public class BossHealth : MonoBehaviour
                 script.enabled = false;
             }
         }
+    }
+    
+    public void BlockDamage()
+    {
+        if (currentState == BossState.Dead)
+            return;
+
+        _damageWindowTimer = 0f;
+        _accumulatedDamage = 0f;
+    }
+
+    public void CompleteSpecialDefeat()
+    {
+        if (currentState == BossState.Dead)
+            return;
+
+        damageBlocked = true;
+        currentHealth = 0f;
+        Die();
+    }
+    
+    public void ConfigureSpecialPhase(float healthThreshold, Action callback)
+    {
+        specialPhaseThreshold = Mathf.Max(0f, healthThreshold);
+        specialPhaseCallback = callback;
+        specialPhaseTriggered = false;
+        damageBlocked = false;
+    }
+
+    public void SetDamageBlocked(bool blocked)
+    {
+        damageBlocked = blocked;
     }
 }

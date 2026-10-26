@@ -15,6 +15,7 @@ TagManager:
   - CofreHabilidad
   - OctoBullet
   - OctopusCenter
+  - OctopusTentacle
   layers:
   - Default
   - TransparentFX
