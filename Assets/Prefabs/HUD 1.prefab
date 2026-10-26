@@ -453,7 +453,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7566779316173756449
 RectTransform:
   m_ObjectHideFlags: 0
@@ -844,6 +844,7 @@ GameObject:
   - component: {fileID: 5491920177823329176}
   - component: {fileID: 2831849396967500989}
   - component: {fileID: 2785005591423587827}
+  - component: {fileID: 1606618591838575583}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -909,6 +910,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1606618591838575583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286468391404375655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Shoot
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 0
+  indiceGamepad: 1
+  imagenUI: {fileID: 2785005591423587827}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &1420855986406326868
 GameObject:
   m_ObjectHideFlags: 0
@@ -1131,7 +1151,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1309,7 +1329,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 34.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1405,6 +1425,7 @@ GameObject:
   - component: {fileID: 4636541435837899589}
   - component: {fileID: 1435815639773569983}
   - component: {fileID: 1230602723726513796}
+  - component: {fileID: 490678006071535279}
   m_Layer: 5
   m_Name: Image (8)
   m_TagString: Untagged
@@ -1470,6 +1491,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &490678006071535279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119919965246067012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Move
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 3
+  indiceGamepad: 8
+  imagenUI: {fileID: 1230602723726513796}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &2268677339016880890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1481,6 +1521,7 @@ GameObject:
   - component: {fileID: 4169464920713555794}
   - component: {fileID: 7970948420840510400}
   - component: {fileID: 394262905258947588}
+  - component: {fileID: 284535205991618899}
   m_Layer: 5
   m_Name: Image (7)
   m_TagString: Untagged
@@ -1545,6 +1586,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &284535205991618899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2268677339016880890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Move
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 4
+  indiceGamepad: 9
+  imagenUI: {fileID: 394262905258947588}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &2282723675754502835
 GameObject:
   m_ObjectHideFlags: 0
@@ -2795,6 +2855,7 @@ GameObject:
   - component: {fileID: 7938403542961237380}
   - component: {fileID: 5633501721934936479}
   - component: {fileID: 5266428878161616258}
+  - component: {fileID: 7285337577180835304}
   m_Layer: 5
   m_Name: Image (1)
   m_TagString: Untagged
@@ -2860,6 +2921,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7285337577180835304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742509630870289744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Ability
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 0
+  indiceGamepad: 1
+  imagenUI: {fileID: 5266428878161616258}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &3943359815356705137
 GameObject:
   m_ObjectHideFlags: 0
@@ -4068,7 +4148,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 34.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4239,6 +4319,7 @@ GameObject:
   - component: {fileID: 487054756888512873}
   - component: {fileID: 8063815281878120269}
   - component: {fileID: 8506606172504399063}
+  - component: {fileID: 8061573573597993306}
   m_Layer: 5
   m_Name: Image (9)
   m_TagString: Untagged
@@ -4303,6 +4384,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8061573573597993306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5135309765394596962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Move
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 2
+  indiceGamepad: 7
+  imagenUI: {fileID: 8506606172504399063}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &5368446130128118465
 GameObject:
   m_ObjectHideFlags: 0
@@ -4496,7 +4596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2681407556602072864
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5098,6 +5198,7 @@ GameObject:
   - component: {fileID: 384751267090311652}
   - component: {fileID: 4761122268709781516}
   - component: {fileID: 7208878600853127688}
+  - component: {fileID: 8986668610655881540}
   m_Layer: 5
   m_Name: Image (4)
   m_TagString: Untagged
@@ -5163,6 +5264,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8986668610655881540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5910752795184306043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Shoot
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 0
+  indiceGamepad: 1
+  imagenUI: {fileID: 7208878600853127688}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &6298491896262698266
 GameObject:
   m_ObjectHideFlags: 0
@@ -5307,6 +5427,7 @@ GameObject:
   - component: {fileID: 1255019314542914612}
   - component: {fileID: 5409484164651258699}
   - component: {fileID: 2325765387902401404}
+  - component: {fileID: 9161547786128937662}
   m_Layer: 5
   m_Name: Image (10)
   m_TagString: Untagged
@@ -5372,6 +5493,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9161547786128937662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6371411789983548763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Ability
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 0
+  indiceGamepad: 1
+  imagenUI: {fileID: 2325765387902401404}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &6376163212148459306
 GameObject:
   m_ObjectHideFlags: 0
@@ -5956,6 +6096,7 @@ GameObject:
   - component: {fileID: 6059704544218941649}
   - component: {fileID: 8216290812303636961}
   - component: {fileID: 5877141528227970292}
+  - component: {fileID: 7559634783335286200}
   m_Layer: 5
   m_Name: Image (6)
   m_TagString: Untagged
@@ -6020,6 +6161,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7559634783335286200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6921589336316019851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540e4dde07138974d86865f442b4c780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IconoInGame
+  archivoDeControles: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  nombreDeLaAccion: Move
+  baseDeDatosIconos: {fileID: 11400000, guid: b67859a274439bb438884633f2e3eecc, type: 2}
+  indiceTeclado: 1
+  indiceGamepad: 6
+  imagenUI: {fileID: 5877141528227970292}
+  spriteEnMundo2D: {fileID: 0}
 --- !u!1 &6980747064631087597
 GameObject:
   m_ObjectHideFlags: 0
@@ -7533,7 +7693,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 34.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
