@@ -19,5 +19,6 @@ MonoBehaviour:
   warningDuration: 1
   streamDuration: 0.75
   timeBetweenPairs: 0.01
+  totalAttackDuration: 2.75
   arenaHeight: 40
   rectangleBaseLength: 1

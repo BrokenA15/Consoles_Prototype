@@ -382,13 +382,13 @@ MonoBehaviour:
   playerTransform: {fileID: 81490842}
   bulletPool: {fileID: 415079232}
   attacks:
-  - {fileID: 11400000, guid: 19f823cf0d5211f409f88531a55c9fc6, type: 2}
   - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  - {fileID: 11400000, guid: 19f823cf0d5211f409f88531a55c9fc6, type: 2}
   - {fileID: 11400000, guid: 640791c67bdfa9047a52c3c3e2f1eadb, type: 2}
   - {fileID: 11400000, guid: fc65a5a274262de4a951e6b90e4e62b3, type: 2}
   - {fileID: 11400000, guid: 7a47b7c0ad0fed043b540dc33e6d089b, type: 2}
   initialAttackCooldown: 4
-  attackCooldown: 2
+  attackCooldown: 1
   inkBombPool: {fileID: 476133869}
   inkPoints:
   - {fileID: 48367523}
@@ -1729,7 +1729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InkBombPool
   bombPrefab: {fileID: -4135294301639147317, guid: 8563efb38916edf44841fc4724e5feed, type: 3}
-  initialPoolSize: 6
+  initialPoolSize: 8
 --- !u!4 &476133870
 Transform:
   m_ObjectHideFlags: 0

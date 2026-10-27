@@ -848,6 +848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -1322,10 +1323,8 @@ MonoBehaviour:
   - {fileID: 1571174757}
   movementSpeed: 20
   maxInsidePoints: 2
-  reachDistance: 0.1
   waveAmplitude: 1
   waveFrequency: 2
-  waveSpeed: 5
   rotationOffset: -90
   rotationSpeed: 720
   waitAtInsidePoint: 1
@@ -1602,6 +1601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -2313,6 +2313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -2583,10 +2584,8 @@ MonoBehaviour:
   - {fileID: 1571174757}
   movementSpeed: 20
   maxInsidePoints: 2
-  reachDistance: 0.1
   waveAmplitude: 1
   waveFrequency: 2
-  waveSpeed: 5
   rotationOffset: -90
   rotationSpeed: 720
   waitAtInsidePoint: 1
@@ -2986,6 +2985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -4110,6 +4110,7 @@ MonoBehaviour:
   DiscardWeaponButton: {fileID: 761703367}
   WinningWeaponIconDisplay: {fileID: 1975097571}
   WinningWeaponNameText: {fileID: 40739844}
+  DelayBeforeSpinAnimation: 0.6
   SpinDurationInSeconds: 4
   UiItemWidth: 150
   TotalItemsToGenerateInRoulette: 20
@@ -5429,6 +5430,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -7168,6 +7170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -7438,6 +7441,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -9175,6 +9179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -10084,6 +10089,7 @@ MonoBehaviour:
   DiscardWeaponButton: {fileID: 761703367}
   WinningWeaponIconDisplay: {fileID: 1975097571}
   WinningWeaponNameText: {fileID: 40739844}
+  DelayBeforeSpinAnimation: 0.6
   SpinDurationInSeconds: 4
   UiItemWidth: 150
   TotalItemsToGenerateInRoulette: 20
@@ -12494,6 +12500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -13582,6 +13589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200
@@ -14909,7 +14917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fd1153dcc233a4e84f8c17d61e9693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelBossHealth
-  maxHealth: 1
+  maxHealth: 1200
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
@@ -15100,6 +15108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d301ec604fcc2534d93862d5d2a208cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
+  bossTheme: {fileID: 0}
   maxHealth: 2000
   currentHealth: 0
   maxDamagePerHit: 200

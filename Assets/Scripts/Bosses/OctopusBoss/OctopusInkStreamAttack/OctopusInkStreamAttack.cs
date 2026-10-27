@@ -16,6 +16,8 @@ public class OctopusInkStreamAttack : OctopusAttackData
     [SerializeField, Min(0f)] private float warningDuration = 1f;
     [SerializeField, Min(0.01f)] private float streamDuration = 0.75f;
     [SerializeField, Min(0f)] private float timeBetweenPairs = 0.1f;
+    [SerializeField, Min(0.1f)]
+    private float totalAttackDuration = 5f;
 
     [Header("Arena")]
     [SerializeField, Min(0.1f)] private float arenaHeight = 12f;
@@ -37,6 +39,16 @@ public class OctopusInkStreamAttack : OctopusAttackData
         yield break;
 
     int pairCount = points.Count / 2;
+    int timingCycles = Mathf.CeilToInt(pairCount / 2f);
+
+    float baseCycleDuration = warningDuration + streamDuration;
+    float baseAttackDuration = timingCycles * baseCycleDuration;
+
+    float timingMultiplier = baseAttackDuration > 0f
+            ? totalAttackDuration / baseAttackDuration : 1f;
+
+    float scaledWarningDuration = warningDuration * timingMultiplier;
+    float scaledStreamDuration = streamDuration * timingMultiplier;
 
     GameObject previousLeftStream = null;
     GameObject previousRightStream = null;
@@ -58,7 +70,7 @@ public class OctopusInkStreamAttack : OctopusAttackData
         GameObject rightWarning =
             CreateVerticalBeam(warningPrefab, rightPoint.position);
 
-        yield return PauseUtility.WaitForSecondsPausable(warningDuration);
+        yield return PauseUtility.WaitForSecondsPausable(scaledWarningDuration);
 
         if (leftWarning != null)
             Destroy(leftWarning);
@@ -95,7 +107,7 @@ public class OctopusInkStreamAttack : OctopusAttackData
                 GameObject nextRightWarning = CreateVerticalBeam(
                         warningPrefab, nextRightPoint.position);
 
-                yield return PauseUtility.WaitForSecondsPausable(streamDuration);
+                yield return PauseUtility.WaitForSecondsPausable(scaledStreamDuration);
 
                 if (nextLeftWarning != null)
                     Destroy(nextLeftWarning);
@@ -125,7 +137,7 @@ public class OctopusInkStreamAttack : OctopusAttackData
         }
         else
         {
-            yield return PauseUtility.WaitForSecondsPausable(streamDuration);
+            yield return PauseUtility.WaitForSecondsPausable(scaledStreamDuration);
 
             if (previousLeftStream != null)
                 Destroy(previousLeftStream);
