@@ -15,8 +15,9 @@ public class BotonRebind : MonoBehaviour
     public TMP_Text textoDeLaTeclaActual;
     public GameObject pantallaDeEspera;
 
-    private InputActionRebindingExtensions.RebindingOperation operacionRebind;
     private string rutaDeGuardado = "ControlesPersonalizados";
+    private string rutaAnterior;
+    private bool teniaOverride;
 
     private void Start()
     {
@@ -27,6 +28,10 @@ public class BotonRebind : MonoBehaviour
     public void IniciarRebind()
     {
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(true);
+
+        teniaOverride = !string.IsNullOrEmpty(accionAReasignar.action.bindings[indiceBinding].overridePath);
+        rutaAnterior = teniaOverride ? accionAReasignar.action.bindings[indiceBinding].overridePath : accionAReasignar.action.bindings[indiceBinding].path;
+
         accionAReasignar.action.Disable();
         StartCoroutine(RutinaDeEspera());
     }
@@ -34,32 +39,90 @@ public class BotonRebind : MonoBehaviour
     private IEnumerator RutinaDeEspera()
     {
         yield return new WaitForSeconds(0.15f);
-        operacionRebind = accionAReasignar.action.PerformInteractiveRebinding(indiceBinding)
+
+        accionAReasignar.action.PerformInteractiveRebinding(indiceBinding)
             .WithBindingGroup(grupoDeControl)
-            .OnComplete(operacion => TerminarRebind())
-            .OnCancel(operacion => TerminarRebind())
+            .OnComplete(operacion => TerminoRebind(operacion))
+            .OnCancel(operacion => TerminoRebind(operacion))
             .Start();
     }
 
-    private void TerminarRebind()
+    private void TerminoRebind(InputActionRebindingExtensions.RebindingOperation operacion)
     {
-        operacionRebind.Dispose();
-        accionAReasignar.action.Enable();
-        ActualizarUI();
-        if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
+        string nuevaRuta = accionAReasignar.action.bindings[indiceBinding].overridePath;
+        if (string.IsNullOrEmpty(nuevaRuta)) nuevaRuta = accionAReasignar.action.bindings[indiceBinding].path;
 
-        string nuevosControles = accionAReasignar.action.actionMap.SaveBindingOverridesAsJson();
-        PlayerPrefs.SetString(rutaDeGuardado, nuevosControles);
-        PlayerPrefs.Save();
+        bool teclaRechazada = false;
+
+        // Validación 1: ¿Existe en la BD?
+        if (baseDeDatosIconos != null && baseDeDatosIconos.ObtenerIcono(nuevaRuta) == null)
+        {
+            Debug.LogWarning("La tecla " + nuevaRuta + " no tiene ícono. Rechazada.");
+            teclaRechazada = true;
+        }
+
+        // Validación 2: ¿Duplicada?
+        if (!teclaRechazada && RevisarSiEsDuplicada(nuevaRuta))
+        {
+            Debug.LogWarning("La tecla " + nuevaRuta + " ya está en uso. Rechazada.");
+            teclaRechazada = true;
+        }
+
+        // Aplicamos el resultado
+        if (teclaRechazada)
+        {
+            if (teniaOverride)
+                accionAReasignar.action.ApplyBindingOverride(indiceBinding, rutaAnterior);
+            else
+                accionAReasignar.action.RemoveBindingOverride(indiceBinding);
+        }
+        else
+        {
+            string nuevosControles = accionAReasignar.action.actionMap.SaveBindingOverridesAsJson();
+            PlayerPrefs.SetString(rutaDeGuardado, nuevosControles);
+            PlayerPrefs.Save();
+        }
+
+        operacion.Dispose();
+        accionAReasignar.action.Enable();
+
+        if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
+        ActualizarUI();
+
+        // --- SOLUCIÓN DE NAVEGACIÓN ---
+        // Le decimos al EventSystem que vuelva a seleccionar este botón 
+        // para que el mando de la consola no se quede atorado sin saber a dónde ir.
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(this.gameObject);
+        }
+    }
+
+    private bool RevisarSiEsDuplicada(string rutaNueva)
+    {
+        foreach (InputAction accion in accionAReasignar.action.actionMap.actions)
+        {
+            for (int i = 0; i < accion.bindings.Count; i++)
+            {
+                if (accion.name == accionAReasignar.action.name && i == indiceBinding) continue;
+
+                string rutaAComparar = accion.bindings[i].overridePath;
+                if (string.IsNullOrEmpty(rutaAComparar)) rutaAComparar = accion.bindings[i].path;
+
+                if (!string.IsNullOrEmpty(rutaAComparar) && rutaAComparar == rutaNueva) return true;
+            }
+        }
+        return false;
     }
 
     public void ActualizarUI()
     {
         string ruta = accionAReasignar.action.bindings[indiceBinding].effectivePath;
-        Debug.Log("El botón " + gameObject.name + " está leyendo la ruta: " + ruta);
+
         if (baseDeDatosIconos != null && imagenDelBoton != null)
         {
             Sprite iconoEncontrado = baseDeDatosIconos.ObtenerIcono(ruta);
+
             if (iconoEncontrado != null)
             {
                 imagenDelBoton.sprite = iconoEncontrado;

@@ -37,9 +37,13 @@ MonoBehaviour:
     iconoVisual: {fileID: 8124734917813778221, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/shift
     iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
-  - rutaDelBoton: <Keyboard>/ctrl
+  - rutaDelBoton: <Keyboard>/leftShift
+    iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/rightShift
+    iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/leftCtrl
     iconoVisual: {fileID: 8993997523407586087, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
-  - rutaDelBoton: <Keyboard>/alt
+  - rutaDelBoton: <Keyboard>/leftAlt
     iconoVisual: {fileID: 2127417022785134153, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/tab
     iconoVisual: {fileID: 2471375047834301965, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
@@ -49,7 +53,7 @@ MonoBehaviour:
     iconoVisual: {fileID: 8124734917813778221, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/capsLock
     iconoVisual: {fileID: -1310298643540063886, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
-  - rutaDelBoton: <Keyboard>/windows
+  - rutaDelBoton: <Keyboard>/leftMeta
     iconoVisual: {fileID: -5333697933897138056, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/q
     iconoVisual: {fileID: -913959203892541796, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
