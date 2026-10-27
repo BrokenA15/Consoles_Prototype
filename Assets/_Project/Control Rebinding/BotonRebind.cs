@@ -54,27 +54,26 @@ public class BotonRebind : MonoBehaviour
 
         bool teclaRechazada = false;
 
-        
         if (baseDeDatosIconos != null && baseDeDatosIconos.ObtenerIcono(nuevaRuta) == null)
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " no tiene ícono. Rechazada.");
             teclaRechazada = true;
         }
 
-        
         if (!teclaRechazada && RevisarSiEsDuplicada(nuevaRuta))
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " ya está en uso. Rechazada.");
             teclaRechazada = true;
         }
 
-        
         if (teclaRechazada)
         {
             if (teniaOverride)
                 accionAReasignar.action.ApplyBindingOverride(indiceBinding, rutaAnterior);
             else
                 accionAReasignar.action.RemoveBindingOverride(indiceBinding);
+
+            StartCoroutine(MostrarErrorVisual());
         }
         else
         {
@@ -89,7 +88,6 @@ public class BotonRebind : MonoBehaviour
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
         ActualizarUI();
 
-       
         if (UnityEngine.EventSystems.EventSystem.current != null)
         {
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(this.gameObject);
@@ -137,5 +135,30 @@ public class BotonRebind : MonoBehaviour
                 }
             }
         }
+    }
+
+    private IEnumerator MostrarErrorVisual()
+    {
+        if (imagenDelBoton == null) yield break;
+
+        Color colorOriginal = imagenDelBoton.color;
+        Vector3 posicionOriginal = imagenDelBoton.transform.localPosition;
+
+        imagenDelBoton.color = new Color(1f, 0.3f, 0.3f);
+
+        float tiempoVibracion = 0.3f;
+        float tiempoTranscurrido = 0f;
+
+        while (tiempoTranscurrido < tiempoVibracion)
+        {
+            float desplazamientoX = Random.Range(-7f, 7f);
+            imagenDelBoton.transform.localPosition = posicionOriginal + new Vector3(desplazamientoX, 0, 0);
+
+            tiempoTranscurrido += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        imagenDelBoton.transform.localPosition = posicionOriginal;
+        imagenDelBoton.color = colorOriginal;
     }
 }

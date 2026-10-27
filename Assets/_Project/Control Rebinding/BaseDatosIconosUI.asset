@@ -41,8 +41,12 @@ MonoBehaviour:
     iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/rightShift
     iconoVisual: {fileID: 5248098220578781544, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/rightCtrl
+    iconoVisual: {fileID: 8993997523407586087, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/leftCtrl
     iconoVisual: {fileID: 8993997523407586087, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  - rutaDelBoton: <Keyboard>/rightAlt
+    iconoVisual: {fileID: 2127417022785134153, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/leftAlt
     iconoVisual: {fileID: 2127417022785134153, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
   - rutaDelBoton: <Keyboard>/tab
