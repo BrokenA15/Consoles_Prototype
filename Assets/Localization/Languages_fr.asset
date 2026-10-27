@@ -310,6 +310,82 @@ MonoBehaviour:
     m_Localized: "Succ\xE8s"
     m_Metadata:
       m_Items: []
+  - m_Id: 7660607470288896
+    m_Localized: "Red\xE9marrer les succ\xE8s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7685977598836736
+    m_Localized: "Vaincre Milenio dans son ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686713032294400
+    m_Localized: "Vaincre Zuno et Azul dans leur ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686906364542976
+    m_Localized: "Vaincre Galactopus dans son ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687075701178368
+    m_Localized: "Vaincre Eon dans son ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687209365258240
+    m_Localized: "Vaincre Nautilus dans son ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687684563124224
+    m_Localized: "Vaincre Leviatan dans son ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687801596788736
+    m_Localized: Terminer le tutoriel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7688817222336512
+    m_Localized: "Bien d\xE9buter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690464426180608
+    m_Localized: Briser la carapace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690462421303296
+    m_Localized: 'Danger : Haute tension'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691132218097664
+    m_Localized: Un cheval de bataille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691134390747136
+    m_Localized: "La fin d'une \xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691617826226176
+    m_Localized: Huit bras ne suffisaient pas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691621403967488
+    m_Localized: Sans dents
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7695958532407296
+    m_Localized: Partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7697071482585088
+    m_Localized: "Red\xE9finition des touches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7696392563179520
+    m_Localized: "Param\xE8tres par d\xE9faut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698063225765888
+    m_Localized: Supprimer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Achievement_EelsDefeated
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   achievementId: Boss_Eels_Defeated
-  achievementName: Defeat Zuno & Azul
+  achievementName: 'Danger: High Voltage'
   description: Defeat Zuno & Azul in their arena
   icon: {fileID: 4815476061570213978, guid: a70ae3b206aa7e84cad806f2cf3b1efc, type: 3}
   category: 1

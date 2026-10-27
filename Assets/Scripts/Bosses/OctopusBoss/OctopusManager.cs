@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -44,6 +43,7 @@ public class OctopusManager : MonoBehaviour
 
     public bool CombatStarted => _combatStarted;
     public bool CombatFinished => _combatFinished;
+    private readonly HashSet<GameObject> _spawnedObjects = new HashSet<GameObject>();
 
     private void Awake()
     {
@@ -172,19 +172,18 @@ public class OctopusManager : MonoBehaviour
         {
             return;
         }
-
         _finalPhaseActive = true;
         _defeatedTentacles = 0;
         _lastSpawnPointIndex = -1;
 
         bossHealth.SetDamageBlocked(true);
-
         if (attackController != null)
+        {
             attackController.StopAttacking();
-
-        if (attackController != null)
             attackController.enabled = false;
+        }
 
+        ClearSpawnedObjects();
         _finalPhaseRoutine = StartCoroutine(FinalPhaseRoutine());
     }
 
@@ -277,7 +276,6 @@ public class OctopusManager : MonoBehaviour
 
             if (i == _lastSpawnPointIndex)
                 continue;
-
             availablePoints.Add(i);
         }
 
@@ -290,14 +288,11 @@ public class OctopusManager : MonoBehaviour
 
                 if (usedPointsThisWave.Contains(i))
                     continue;
-
                 availablePoints.Add(i);
             }
         }
-
         if (availablePoints.Count == 0)
             return -1;
-
         return availablePoints[Random.Range(0, availablePoints.Count)];
     }
 
@@ -305,9 +300,7 @@ public class OctopusManager : MonoBehaviour
     {
         if (!_finalPhaseActive || _finalPhaseCompleted)
             return;
-
         _defeatedTentacles++;
-
         if (_defeatedTentacles >= totalTentaclesToDefeat)
             CompleteFinalPhase();
     }
@@ -316,7 +309,6 @@ public class OctopusManager : MonoBehaviour
     {
         if (_finalPhaseCompleted)
             return;
-
         _finalPhaseCompleted = true;
         _finalPhaseActive = false;
 
@@ -325,10 +317,36 @@ public class OctopusManager : MonoBehaviour
             StopCoroutine(_finalPhaseRoutine);
             _finalPhaseRoutine = null;
         }
-
         bossHealth.CompleteSpecialDefeat();
     }
 
+    public void RegisterSpawnedObject(GameObject spawnedObject)
+    {
+        if (spawnedObject == null || spawnedObject == gameObject)
+            return;
+        _spawnedObjects.Add(spawnedObject);
+    }
+
+    public void UnregisterSpawnedObject(GameObject spawnedObject)
+    {
+        if (spawnedObject == null)
+            return;
+        _spawnedObjects.Remove(spawnedObject);
+    }
+
+    private void ClearSpawnedObjects()
+    {
+        List<GameObject> objectsToDestroy =
+            new List<GameObject>(_spawnedObjects);
+        _spawnedObjects.Clear();
+
+        foreach (GameObject spawnedObject in objectsToDestroy)
+        {
+            if (spawnedObject != null)
+                Destroy(spawnedObject);
+        }
+    }
+    
     private IEnumerator WaitWhilePaused(float duration)
     {
         float elapsed = 0f;

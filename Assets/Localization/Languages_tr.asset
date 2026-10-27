@@ -313,6 +313,82 @@ MonoBehaviour:
     m_Localized: "Ba\u015Far\u0131mlar"
     m_Metadata:
       m_Items: []
+  - m_Id: 7660607470288896
+    m_Localized: "Ba\u015Far\u0131mlar\u0131 Yeniden Ba\u015Flat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7685977598836736
+    m_Localized: "Milenio'yu arenas\u0131nda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686713032294400
+    m_Localized: "Zuno ve Azul'\xFC arenas\u0131nnda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686906364542976
+    m_Localized: "Galactopus'u arenas\u0131nda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687075701178368
+    m_Localized: "Eon'u arenas\u0131nda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687209365258240
+    m_Localized: "Nautilus'u arenas\u0131nda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687684563124224
+    m_Localized: "Leviatan'\u0131 arenas\u0131nda yen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687801596788736
+    m_Localized: "E\u011Fitimi tamamla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7688817222336512
+    m_Localized: "Ba\u015Flang\u0131\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690464426180608
+    m_Localized: "Kabu\u011Fu K\u0131rmak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690462421303296
+    m_Localized: "Tehlike: Y\xFCksek Voltaj"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691132218097664
+    m_Localized: "Sava\u015F Denizat\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691134390747136
+    m_Localized: Bir Devrin Sonu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691617826226176
+    m_Localized: Sekiz Kol Yetmedi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691621403967488
+    m_Localized: "Di\u015Fsiz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7695958532407296
+    m_Localized: Oyun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7697071482585088
+    m_Localized: "Tu\u015F Atamalar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7696392563179520
+    m_Localized: "Kontrolleri S\u0131f\u0131rla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698063225765888
+    m_Localized: Sil
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

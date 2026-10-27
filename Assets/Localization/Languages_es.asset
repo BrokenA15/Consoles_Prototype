@@ -290,6 +290,82 @@ MonoBehaviour:
     m_Localized: Logros
     m_Metadata:
       m_Items: []
+  - m_Id: 7660607470288896
+    m_Localized: Reiniciar Logros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7685977598836736
+    m_Localized: Derrota a Milenio en su arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686713032294400
+    m_Localized: Derrota a Zuno y Azul en su arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686906364542976
+    m_Localized: Derrota a Galactopus en su arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687075701178368
+    m_Localized: Derrota a Eon en su arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687209365258240
+    m_Localized: Derrota a Nautilus en su arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687684563124224
+    m_Localized: "Derrota a Leviat\xE1n en su arena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687801596788736
+    m_Localized: Completa el tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7688817222336512
+    m_Localized: Primeros pasos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690464426180608
+    m_Localized: "Rompiendo el caparaz\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690462421303296
+    m_Localized: 'Peligro: Alto voltaje'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691134390747136
+    m_Localized: El fin de una era
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691132218097664
+    m_Localized: Un caballito de batalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691621403967488
+    m_Localized: Chimuelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691617826226176
+    m_Localized: Ocho manos no bastaron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7695958532407296
+    m_Localized: Partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7696392563179520
+    m_Localized: Restaurar controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7697071482585088
+    m_Localized: Cambiar controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698063225765888
+    m_Localized: Borrar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Achievement_SeaHorseDefeated
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   achievementId: Boss_SeaHorse_Defeated
-  achievementName: Defeat Nautilus
+  achievementName: A Battle Horse
   description: Defeat Nautilus in his arena
   icon: {fileID: 4815476061570213978, guid: a70ae3b206aa7e84cad806f2cf3b1efc, type: 3}
   category: 1

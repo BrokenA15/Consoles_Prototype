@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   achievementId: Tutorial_Complete
   achievementName: Getting Started
-  description: Finish the tutoriall
+  description: Finish the tutorial
   icon: {fileID: -3805945689972047102, guid: 59578bd47998f9d4e84be93e455ffeb6, type: 3}
   category: 3
   isSecret: 0

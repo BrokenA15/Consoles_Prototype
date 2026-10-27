@@ -296,6 +296,82 @@ MonoBehaviour:
     m_Localized: Achievements
     m_Metadata:
       m_Items: []
+  - m_Id: 7660607470288896
+    m_Localized: Restart Achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7685977598836736
+    m_Localized: Defeat Milenio in his arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686713032294400
+    m_Localized: Defeat Zuno & Azul in their arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7686906364542976
+    m_Localized: Defeat Galactopus in his arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687075701178368
+    m_Localized: Defeat Eon in her arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687209365258240
+    m_Localized: Defeat Nautilus in his arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687684563124224
+    m_Localized: Defeat Leviatan in his arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687801596788736
+    m_Localized: Finish the tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7688817222336512
+    m_Localized: Getting Started
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690464426180608
+    m_Localized: Cracking the Shell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7690462421303296
+    m_Localized: 'Danger: High Voltage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691132218097664
+    m_Localized: A Battle Horse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691134390747136
+    m_Localized: End of an Era
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691617826226176
+    m_Localized: Eight Hands Weren't Enough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7691621403967488
+    m_Localized: Toothless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7695958532407296
+    m_Localized: Save File
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7696392563179520
+    m_Localized: Reset Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7697071482585088
+    m_Localized: Control Rebinding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698063225765888
+    m_Localized: Delete
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
