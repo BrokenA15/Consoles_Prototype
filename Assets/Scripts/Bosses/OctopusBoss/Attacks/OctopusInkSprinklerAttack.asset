@@ -24,7 +24,7 @@ MonoBehaviour:
   phase2Duration: 16
   phase2FireInterval: 0.05
   phase2BulletCount: 5
-  phase2RotationSpeed: 280
+  phase2RotationSpeed: 230
   bulletSpeed: 24
   bulletDamage: 10
   startingAngle: 0

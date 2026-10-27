@@ -17,16 +17,16 @@ MonoBehaviour:
   warningPrefab: {fileID: 4999311069203428797, guid: 3c8d4511019e5664eb92c8a77c87f4e9, type: 3}
   tentacleSlamPrefab: {fileID: 3016663225415685756, guid: 12ba0b71b25f5d04aaba27371cc35c8e, type: 3}
   warningDuration: 1
-  impactEffectDuration: 1
+  impactEffectDuration: 0.01
   enemySpawnDelay: 0.3
   arenaHeight: 50
   rectangleBaseLength: 1
-  edgeSlamDepth: 1
-  phase1BulletCount: 10
+  edgeSlamDepth: 15
+  phase1BulletCount: 16
   phase1BulletSpeed: 15
   phase1Damage: 10
   phase1EnemiesPerImpact: 2
-  phase2BulletCount: 16
+  phase2BulletCount: 22
   phase2BulletSpeed: 15
   phase2Damage: 10
   phase2EnemiesPerImpact: 3

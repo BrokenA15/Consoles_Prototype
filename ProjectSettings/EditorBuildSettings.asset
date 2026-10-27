@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Bosses/BossCangrejo.unity
     guid: 2d001aade168b3741a310885314b56c6
+  - enabled: 1
+    path: Assets/Scenes/Bosses/BossPulpo.unity
+    guid: 0b19ac59021d95a4f924dc5db12b654b
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: f282388414ca8454f80e03d19ca146fd, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: eebe223dd0827134b92a4fe836c6d189, type: 2}

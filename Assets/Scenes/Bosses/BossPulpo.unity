@@ -382,11 +382,11 @@ MonoBehaviour:
   playerTransform: {fileID: 81490842}
   bulletPool: {fileID: 415079232}
   attacks:
-  - {fileID: 11400000, guid: 7a47b7c0ad0fed043b540dc33e6d089b, type: 2}
-  - {fileID: 11400000, guid: 640791c67bdfa9047a52c3c3e2f1eadb, type: 2}
   - {fileID: 11400000, guid: 19f823cf0d5211f409f88531a55c9fc6, type: 2}
   - {fileID: 11400000, guid: b3899203049056b49b237fc7855bca0e, type: 2}
+  - {fileID: 11400000, guid: 640791c67bdfa9047a52c3c3e2f1eadb, type: 2}
   - {fileID: 11400000, guid: fc65a5a274262de4a951e6b90e4e62b3, type: 2}
+  - {fileID: 11400000, guid: 7a47b7c0ad0fed043b540dc33e6d089b, type: 2}
   initialAttackCooldown: 4
   attackCooldown: 2
   inkBombPool: {fileID: 476133869}
@@ -7302,10 +7302,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OctopusManager
   bossHealth: {fileID: 125336145}
   attackController: {fileID: 125336149}
-  wallClose: {fileID: 1862961123}
+  octopusTransform: {fileID: 125336147}
   playerTransform: {fileID: 81490842}
+  wallAnimator: {fileID: 1862961123}
+  arenaCenter: {fileID: 1982761755}
+  combatRadius: 17.7
   openArenaParameter: OpenArena
-  combatRadius: 16.5
+  tentaclePrefab: {fileID: 803407464155886278, guid: f155ff180c7a18f42851807c4a72a825, type: 3}
+  inkPoints:
+  - {fileID: 48367523}
+  - {fileID: 333888716}
+  - {fileID: 988022216}
+  - {fileID: 156671060}
+  - {fileID: 283071010}
+  - {fileID: 616672598}
+  - {fileID: 1443672504}
+  - {fileID: 313615398}
+  - {fileID: 694397230}
+  - {fileID: 1240955147}
+  finalPhaseHealthThreshold: 100
+  totalTentaclesToDefeat: 8
+  delayBetweenWaves: 10
+  exitPosition: {x: -3.4, y: -20, z: 0}
+  exitSpeed: 10
 --- !u!114 &1957530193
 MonoBehaviour:
   m_ObjectHideFlags: 0

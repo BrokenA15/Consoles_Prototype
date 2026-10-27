@@ -22,74 +22,119 @@ public class OctopusInkStreamAttack : OctopusAttackData
 
     [SerializeField, Min(0.01f)] private float rectangleBaseLength = 1f;
 
-    public override IEnumerator Execute(OctopusAttackController controller)
+  public override IEnumerator Execute(OctopusAttackController controller)
+{
+    if (controller == null ||
+        warningPrefab == null ||
+        inkStreamPrefab == null)
     {
-        if (controller == null ||
-            warningPrefab == null ||
-            inkStreamPrefab == null)
-        {
+        yield break;
+    }
+
+    var points = controller.InkPoints;
+
+    if (points == null || points.Count < 2)
+        yield break;
+
+    int pairCount = points.Count / 2;
+
+    GameObject previousLeftStream = null;
+    GameObject previousRightStream = null;
+
+    for (int i = 0; i < pairCount; i++)
+    {
+        if (controller == null || controller.BossHealth == null)
             yield break;
-        }
 
-        var points = controller.InkPoints;
+        Transform leftPoint = points[i];
+        Transform rightPoint = points[points.Count - 1 - i];
 
-        if (points == null || points.Count < 2)
-        {
+        if (leftPoint == null || rightPoint == null)
+            continue;
+
+        GameObject leftWarning =
+            CreateVerticalBeam(warningPrefab, leftPoint.position);
+
+        GameObject rightWarning =
+            CreateVerticalBeam(warningPrefab, rightPoint.position);
+
+        yield return PauseUtility.WaitForSecondsPausable(warningDuration);
+
+        if (leftWarning != null)
+            Destroy(leftWarning);
+
+        if (rightWarning != null)
+            Destroy(rightWarning);
+
+        if (controller == null || controller.BossHealth == null)
             yield break;
-        }
 
-        int pairCount = points.Count / 2;
+        GameObject leftStream = CreateVerticalBeam(inkStreamPrefab, leftPoint.position);
 
-        for (int i = 0; i < pairCount; i++)
+        GameObject rightStream = CreateVerticalBeam(inkStreamPrefab, rightPoint.position);
+
+        if (previousLeftStream != null)
+            Destroy(previousLeftStream);
+
+        if (previousRightStream != null)
+            Destroy(previousRightStream);
+
+        previousLeftStream = leftStream;
+        previousRightStream = rightStream;
+
+        if (i < pairCount - 1)
         {
-            if (controller == null || controller.BossHealth == null)
+            Transform nextLeftPoint = points[i + 1];
+            Transform nextRightPoint = points[points.Count - 2 - i];
+
+            if (nextLeftPoint != null && nextRightPoint != null)
             {
-                yield break;
+                GameObject nextLeftWarning = CreateVerticalBeam(
+                    warningPrefab, nextLeftPoint.position);
+
+                GameObject nextRightWarning = CreateVerticalBeam(
+                        warningPrefab, nextRightPoint.position);
+
+                yield return PauseUtility.WaitForSecondsPausable(streamDuration);
+
+                if (nextLeftWarning != null)
+                    Destroy(nextLeftWarning);
+
+                if (nextRightWarning != null)
+                    Destroy(nextRightWarning);
+
+                if (controller == null || controller.BossHealth == null)
+                    yield break;
+
+                GameObject nextLeftStream = CreateVerticalBeam(
+                        inkStreamPrefab, nextLeftPoint.position);
+
+                GameObject nextRightStream = CreateVerticalBeam(
+                    inkStreamPrefab, nextRightPoint.position);
+
+                if (previousLeftStream != null)
+                    Destroy(previousLeftStream);
+
+                if (previousRightStream != null)
+                    Destroy(previousRightStream);
+
+                previousLeftStream = nextLeftStream;
+                previousRightStream = nextRightStream;
+                i++;
             }
-
-            Transform leftPoint = points[i];
-            Transform rightPoint = points[points.Count - 1 - i];
-
-            if (leftPoint == null || rightPoint == null)
-                continue;
-
-            GameObject leftWarning = CreateVerticalBeam(warningPrefab, leftPoint.position);
-
-            GameObject rightWarning = CreateVerticalBeam(
-                warningPrefab, rightPoint.position);
-
-            yield return PauseUtility.WaitForSecondsPausable(warningDuration);
-
-            if (leftWarning != null)
-                Destroy(leftWarning);
-
-            if (rightWarning != null)
-                Destroy(rightWarning);
-
-            if (controller == null || controller.BossHealth == null)
-            {
-                yield break;
-            }
-
-            GameObject leftStream = CreateVerticalBeam(inkStreamPrefab, leftPoint.position);
-
-            GameObject rightStream = CreateVerticalBeam(inkStreamPrefab, rightPoint.position);
-
+        }
+        else
+        {
             yield return PauseUtility.WaitForSecondsPausable(streamDuration);
 
-            if (leftStream != null)
-                Destroy(leftStream);
+            if (previousLeftStream != null)
+                Destroy(previousLeftStream);
 
-            if (rightStream != null)
-                Destroy(rightStream);
-
-            if (timeBetweenPairs > 0f &&
-                i < pairCount - 1)
-            {
-                yield return PauseUtility.WaitForSecondsPausable(timeBetweenPairs);
-            }
+            if (previousRightStream != null)
+                Destroy(previousRightStream);
         }
     }
+}
 
     private GameObject CreateVerticalBeam(GameObject prefab, Vector3 startPosition)
     {

@@ -24,47 +24,47 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float slowDownDuration = 1f;
     [SerializeField] private float finalSpeedMultiplier = 0f;
 
-    private Vector2 direction; 
-    private float speed;
-    private float originalSpeed;
-    private float remainingLifetime;
+    private Vector2 _direction; 
+    private float _speed;
+    private float _originalSpeed;
+    private float _remainingLifetime;
    
-    private BulletPool pool;
-    private float deathTime;
-    private float slowDownStartTime;
-    private int currentHits;
-    private bool canDestroyBossBullets;
-    private int bossBulletHitsRequired;
+    private BulletPool _pool;
+    private float _deathTime;
+    private float _slowDownStartTime;
+    private int _currentHits;
+    private bool _canDestroyBossBullets;
+    private int _bossBulletHitsRequired;
 
-    private bool hasWave;
-    private float waveAmplitude;
-    private float waveFrequency;
-    private float waveTime;
-    private float previousWaveOffset;
-    private Vector2 wavePerpendicular;
-    private EelBossHealth eelBossHealth;
+    private bool _hasWave;
+    private float _waveAmplitude;
+    private float _waveFrequency;
+    private float _waveTime;
+    private float _previousWaveOffset;
+    private Vector2 _wavePerpendicular;
+    private EelBossHealth _eelBossHealth;
 
-    private List<BulletBehavior> activeBehaviors =
+    private List<BulletBehavior> _activeBehaviors =
         new List<BulletBehavior>();
 
     public void SetPool(BulletPool pool)
     {
-        this.pool = pool;
+        this._pool = pool;
     }
 
     public void Initialize(Vector2 direction, float speed, float lifetime, float damage, List<BulletBehaviorData> behaviors)
     {
-        this.direction = direction.normalized;
+        this._direction = direction.normalized;
 
-        this.speed = speed;
-        this.originalSpeed = speed;
+        this._speed = speed;
+        this._originalSpeed = speed;
 
         this.lifetime = lifetime;
         this.damage = damage;
 
-        remainingLifetime = lifetime;
+        _remainingLifetime = lifetime;
 
-        currentHits = 0;
+        _currentHits = 0;
 
         ResetBehaviors();
         ResetWave();
@@ -82,20 +82,20 @@ public class Bullet : MonoBehaviour
 
     public void SetEelBossHealth( EelBossHealth health)
     {
-        eelBossHealth = health;
+        _eelBossHealth = health;
     }
     public void InitializeBoss(Vector2 direction, float speed, float damage)
     {
-        this.direction = direction.normalized;
+        this._direction = direction.normalized;
 
-        this.speed = speed;
-        this.originalSpeed = speed;
+        this._speed = speed;
+        this._originalSpeed = speed;
         this.damage = damage;
         
 
-        remainingLifetime = lifetime;
+        _remainingLifetime = lifetime;
 
-        currentHits = 0;
+        _currentHits = 0;
 
         ResetBehaviors();
         ResetWave();
@@ -105,7 +105,7 @@ public class Bullet : MonoBehaviour
     
     private void ResetBehaviors()
     {
-        activeBehaviors.Clear();
+        _activeBehaviors.Clear();
     }
 
     public void Rotate(float rotationSpeed)
@@ -119,34 +119,34 @@ public class Bullet : MonoBehaviour
 
     public void SetDestroyBossBullets(int hitsRequired)
     {
-        canDestroyBossBullets = true;
-        bossBulletHitsRequired = Mathf.Max(1, hitsRequired);
+        _canDestroyBossBullets = true;
+        _bossBulletHitsRequired = Mathf.Max(1, hitsRequired);
     }
 
     public void SetWave(float amplitude, float frequency)
     {
-        hasWave = true;
-        waveAmplitude = amplitude;
-        waveFrequency = frequency;
-        waveTime = 0f;
+        _hasWave = true;
+        _waveAmplitude = amplitude;
+        _waveFrequency = frequency;
+        _waveTime = 0f;
 
-        wavePerpendicular = new Vector2(
-            -direction.y,
-            direction.x
+        _wavePerpendicular = new Vector2(
+            -_direction.y,
+            _direction.x
         ).normalized;
     }
 
     private void ResetWave()
     {
-        hasWave = false;
+        _hasWave = false;
 
-        waveAmplitude = 0f;
-        waveFrequency = 0f;
+        _waveAmplitude = 0f;
+        _waveFrequency = 0f;
 
-        waveTime = 0f;
-        previousWaveOffset = 0f;
+        _waveTime = 0f;
+        _previousWaveOffset = 0f;
 
-        wavePerpendicular = Vector2.zero;
+        _wavePerpendicular = Vector2.zero;
     }
 
     private void Update()
@@ -156,19 +156,19 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        remainingLifetime -= Time.deltaTime;
+        _remainingLifetime -= Time.deltaTime;
         
         UpdateSpeed();
-        foreach (BulletBehavior behavior in activeBehaviors)
+        foreach (BulletBehavior behavior in _activeBehaviors)
         {
             behavior.UpdateBehavior(this);
         }
         
-        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        transform.position += (Vector3)(_direction * _speed * Time.deltaTime);
 
         UpdateWave();
         
-        if (remainingLifetime <= 0f)
+        if (_remainingLifetime <= 0f)
         {
             ReturnToPool();
         }
@@ -176,31 +176,31 @@ public class Bullet : MonoBehaviour
 
     private void UpdateWave()
     {
-        if (!hasWave)
+        if (!_hasWave)
             return;
 
-        waveTime += Time.deltaTime;
+        _waveTime += Time.deltaTime;
 
         float waveOffset =
             Mathf.Sin(
-                waveTime *
-                waveFrequency *
+                _waveTime *
+                _waveFrequency *
                 Mathf.PI *
                 2f
             ) *
-            waveAmplitude;
+            _waveAmplitude;
 
         float waveDelta =
             waveOffset -
-            previousWaveOffset;
+            _previousWaveOffset;
 
         transform.position +=
             (Vector3)(
-                wavePerpendicular *
+                _wavePerpendicular *
                 waveDelta
             );
 
-        previousWaveOffset = waveOffset;
+        _previousWaveOffset = waveOffset;
     }
 
 
@@ -209,19 +209,19 @@ public class Bullet : MonoBehaviour
         if (slowDownDuration <= 0f)
             return;
 
-        if (remainingLifetime > slowDownDuration)
+        if (_remainingLifetime > slowDownDuration)
         {
             return;
         }
 
-        float elapsed = slowDownDuration - remainingLifetime;
+        float elapsed = slowDownDuration - _remainingLifetime;
 
         float progress = elapsed / slowDownDuration;
         progress = Mathf.Clamp01(progress);
 
-        float targetSpeed = originalSpeed * finalSpeedMultiplier;
+        float targetSpeed = _originalSpeed * finalSpeedMultiplier;
 
-        speed = Mathf.Lerp(originalSpeed, targetSpeed, progress);
+        _speed = Mathf.Lerp(_originalSpeed, targetSpeed, progress);
     }
     
     public void ApplyBehavior(BulletBehaviorData data)
@@ -254,15 +254,15 @@ public class Bullet : MonoBehaviour
         if (behavior != null)
         {
             behavior.Initialize(this);
-            activeBehaviors.Add(behavior);
+            _activeBehaviors.Add(behavior);
         }
     }
     
     private void ReturnToPool()
     {
-        if (pool != null)
+        if (_pool != null)
         {
-            pool.ReturnBullet(this);
+            _pool.ReturnBullet(this);
         }
         else
         {
@@ -303,12 +303,27 @@ public class Bullet : MonoBehaviour
 
                 ReturnToPool();
             }
+            
+            if (collision.CompareTag("OctopusTentacle"))
+            {
+                OctopusTentacle tentacle =
+                    collision.GetComponent<OctopusTentacle>();
+
+                if (tentacle == null)
+                    tentacle = collision.GetComponentInParent<OctopusTentacle>();
+
+                if (tentacle != null)
+                    tentacle.TakeDamage(damage);
+
+                ReturnToPool();
+                return;
+            }
 
             EelMovement eelMovement = collision.GetComponentInParent<EelMovement>();
 
             if (eelMovement != null)
             {
-                EelBossHealth eelBossHealth = pool.GetEelBossHealth();
+                EelBossHealth eelBossHealth = _pool.GetEelBossHealth();
 
                 if (eelBossHealth != null)
                 {
@@ -365,9 +380,9 @@ public class Bullet : MonoBehaviour
     }
     private void TakeHit()
     {
-        currentHits++;
+        _currentHits++;
 
-        if (currentHits >= hitsRequired)
+        if (_currentHits >= hitsRequired)
         {
             ReturnToPool();
         }

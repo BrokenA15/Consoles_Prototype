@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Achievement_SharkDefeated
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   achievementId: Boss_Shark_Defeated
-  achievementName: Defeat Leviatan
+  achievementName: Toothless
   description: Defeat Leviatan in his arena
   icon: {fileID: 4815476061570213978, guid: a70ae3b206aa7e84cad806f2cf3b1efc, type: 3}
   category: 1
