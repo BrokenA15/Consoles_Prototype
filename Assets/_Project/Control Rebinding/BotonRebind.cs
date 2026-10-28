@@ -54,21 +54,21 @@ public class BotonRebind : MonoBehaviour
 
         bool teclaRechazada = false;
 
-        // Validación 1: ¿Existe en la BD?
+        
         if (baseDeDatosIconos != null && baseDeDatosIconos.ObtenerIcono(nuevaRuta) == null)
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " no tiene ícono. Rechazada.");
             teclaRechazada = true;
         }
 
-        // Validación 2: ¿Duplicada?
+        
         if (!teclaRechazada && RevisarSiEsDuplicada(nuevaRuta))
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " ya está en uso. Rechazada.");
             teclaRechazada = true;
         }
 
-        // Aplicamos el resultado
+        
         if (teclaRechazada)
         {
             if (teniaOverride)
@@ -91,7 +91,7 @@ public class BotonRebind : MonoBehaviour
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
         ActualizarUI();
 
-        // Le damos un frame de respiro a Unity antes de devolver el foco al gamepad
+        
         StartCoroutine(DevolverFoco());
     }
 

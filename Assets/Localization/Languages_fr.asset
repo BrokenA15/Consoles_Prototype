@@ -386,6 +386,26 @@ MonoBehaviour:
     m_Localized: Supprimer
     m_Metadata:
       m_Items: []
+  - m_Id: 8014755983806464
+    m_Localized: En haut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015625509163008
+    m_Localized: Gauche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015962236276736
+    m_Localized: En bas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8016513871138816
+    m_Localized: Droite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8024029413789696
+    m_Localized: Vide
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
