@@ -389,6 +389,26 @@ MonoBehaviour:
     m_Localized: Sil
     m_Metadata:
       m_Items: []
+  - m_Id: 8014755983806464
+    m_Localized: "Yukar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015625509163008
+    m_Localized: Sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015962236276736
+    m_Localized: "A\u015Fa\u011F\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8016513871138816
+    m_Localized: "Sa\u011F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8024029413789696
+    m_Localized: "Bo\u015F"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

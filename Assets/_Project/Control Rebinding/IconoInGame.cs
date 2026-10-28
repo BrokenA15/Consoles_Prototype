@@ -28,7 +28,7 @@ public class IconoInGame : MonoBehaviour
     {
         if (archivoDeControles != null)
         {
-            // Busca la acción por texto directamente en el archivo principal
+            
             accion = archivoDeControles.FindAction(nombreDeLaAccion);
             if (accion != null) accion.Enable();
         }
@@ -39,7 +39,7 @@ public class IconoInGame : MonoBehaviour
     {
         bool cambioDispositivo = false;
 
-        // Detecta mando
+        
         if (Gamepad.current != null && (
             Gamepad.current.buttonSouth.wasPressedThisFrame ||
             Gamepad.current.buttonEast.wasPressedThisFrame ||
@@ -55,7 +55,7 @@ public class IconoInGame : MonoBehaviour
             }
         }
 
-        // Detecta teclado/ratón
+        
         if ((Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
             (Mouse.current != null && (Mouse.current.delta.ReadValue().sqrMagnitude > 0.05f || Mouse.current.leftButton.wasPressedThisFrame)))
         {
