@@ -9,6 +9,11 @@ public class BossSelectorManager : MonoBehaviour
 
     private void Start()
     {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayMusic("BossSelector");
+        }
+
         if (firstSelectedBossButton != null && EventSystem.current != null)
         {
             EventSystem.current.SetSelectedGameObject(null);

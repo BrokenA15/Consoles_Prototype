@@ -409,6 +409,10 @@ MonoBehaviour:
     m_Localized: "Bo\u015F"
     m_Metadata:
       m_Items: []
+  - m_Id: 8270835975573504
+    m_Localized: Ana ses seviyesi
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

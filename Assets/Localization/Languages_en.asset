@@ -392,6 +392,10 @@ MonoBehaviour:
     m_Localized: Empty
     m_Metadata:
       m_Items: []
+  - m_Id: 8270835975573504
+    m_Localized: Master volume
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

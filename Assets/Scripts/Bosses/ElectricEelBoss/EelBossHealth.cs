@@ -19,27 +19,18 @@ public class EelBossHealth : MonoBehaviour
         Phase2
     }
 
-    [Header("Health")]
+    [SerializeField] private AudioClip bossTheme;
     [SerializeField] private float maxHealth = 5000f;
     [SerializeField] private float currentHealth;
-
-    [Header("Phase")]
-    [SerializeField, Range(0f, 1f)]
-    private float phase2HealthThreshold = 0.5f;
-
-    [Header("State")]
-    [SerializeField]
-    private BossState currentState = BossState.Idle;
-
-    [Header("Progreso de jefes")]
+    [SerializeField, Range(0f, 1f)] private float phase2HealthThreshold = 0.5f;
+    [SerializeField] private BossState currentState = BossState.Idle;
     [SerializeField] private string bossID = "";
     [SerializeField] private List<AchievementData> defeatAchievements = new();
 
     public BossState CurrentState => currentState;
 
     public BossPhase CurrentPhase =>
-        currentHealth <=
-        maxHealth * phase2HealthThreshold
+        currentHealth <= maxHealth * phase2HealthThreshold
             ? BossPhase.Phase2
             : BossPhase.Phase1;
 
@@ -51,6 +42,11 @@ public class EelBossHealth : MonoBehaviour
 
     private void Start()
     {
+        if (bossTheme != null && AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayMusicClip(bossTheme);
+        }
+
         currentHealth = maxHealth;
         currentState = BossState.Idle;
     }
@@ -69,7 +65,6 @@ public class EelBossHealth : MonoBehaviour
             return;
 
         currentHealth -= damage;
-
         currentHealth = Mathf.Max(currentHealth, 0f);
 
         if (currentHealth <= 0f)
@@ -90,9 +85,7 @@ public class EelBossHealth : MonoBehaviour
 
         if (BossDefeatSequenceManager.Instance != null)
         {
-            BossDefeatSequenceManager.Instance.BeginDefeatSequence(
-                transform
-            );
+            BossDefeatSequenceManager.Instance.BeginDefeatSequence(transform);
         }
     }
 

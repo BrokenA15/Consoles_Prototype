@@ -389,6 +389,10 @@ MonoBehaviour:
     m_Key: Empty
     m_Metadata:
       m_Items: []
+  - m_Id: 8270835975573504
+    m_Key: Master
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
