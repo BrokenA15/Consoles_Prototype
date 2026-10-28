@@ -356,7 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 0}
-  maxHealth: 100
+  maxHealth: 1200
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -1156,6 +1156,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
   bossVisualTransform: {fileID: 125336147}
+  secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
   shakeMagnitude: 0.15
   fadeGroup: {fileID: 1184447016}
@@ -1163,6 +1164,8 @@ MonoBehaviour:
   targetSceneName: BossSelector
   bossBehavioursToStop:
   - {fileID: 125336146}
+  eelMovementsToStop: []
+  eelAttackControllersToStop: []
 --- !u!4 &332053012
 Transform:
   m_ObjectHideFlags: 0

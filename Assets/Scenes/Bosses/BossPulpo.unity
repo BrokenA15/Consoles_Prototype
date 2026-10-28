@@ -202,6 +202,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1299533693}
   bossVisualTransform: {fileID: 125336147}
+  secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
   shakeMagnitude: 0.15
   fadeGroup: {fileID: 301350991}
@@ -209,6 +210,8 @@ MonoBehaviour:
   targetSceneName: BossSelector
   bossBehavioursToStop:
   - {fileID: 125336145}
+  eelMovementsToStop: []
+  eelAttackControllersToStop: []
 --- !u!4 &104370620
 Transform:
   m_ObjectHideFlags: 0

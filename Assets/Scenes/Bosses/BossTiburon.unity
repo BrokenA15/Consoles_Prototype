@@ -1356,11 +1356,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &431787901 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9180267519593671634, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
-  m_PrefabInstance: {fileID: 1492372788}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &437086413
 GameObject:
   m_ObjectHideFlags: 0
@@ -1445,28 +1440,6 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 14423967994369241, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 1492372788}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &442472556
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 431787901}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 89fde67a87d008144b2de1b55def70d0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &446698397
 GameObject:
   m_ObjectHideFlags: 0
@@ -2472,7 +2445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 8300000, guid: c4acf21cba4eb4b45bcb50463d93db3f, type: 3}
-  maxHealth: 200
+  maxHealth: 1200
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -5175,6 +5148,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
   bossVisualTransform: {fileID: 697420840}
+  secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
   shakeMagnitude: 0.15
   fadeGroup: {fileID: 239134703}
@@ -5182,6 +5156,8 @@ MonoBehaviour:
   targetSceneName: BossSelector
   bossBehavioursToStop:
   - {fileID: 697420845}
+  eelMovementsToStop: []
+  eelAttackControllersToStop: []
 --- !u!4 &1318120313
 Transform:
   m_ObjectHideFlags: 0
@@ -6236,10 +6212,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9180267519593671634, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 442472556}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
 --- !u!114 &1492372789 stripped
 MonoBehaviour:
