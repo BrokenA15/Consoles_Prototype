@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.Localization; 
+using UnityEngine.Localization.Settings; 
 
 public class SaveManager : MonoBehaviour
 {
@@ -24,24 +26,39 @@ public class SaveManager : MonoBehaviour
         "BossOctopus"
     };
 
+    
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLanguageChanged;
+        ActualizarTextosMenuCarga();
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(Locale locale)
+    {
+        ActualizarTextosMenuCarga();
+    }
+
     private void Start()
     {
         ActualizarTextosMenuCarga();
     }
-    
+
     public void AlDarlePlay()
     {
         if (PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 0) slotActual = 1;
         else if (PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 0) slotActual = 2;
         else if (PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 0) slotActual = 3;
-        
         else
         {
             Debug.LogWarning("No hay slots vacíos. Borra una partida antes de crear otra.");
-
             return;
         }
-        
+
         LimpiarDerrotasJefes(slotActual);
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Arma");
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Habilidad");
@@ -56,7 +73,7 @@ public class SaveManager : MonoBehaviour
     {
         if (numeroDeSlot < 1 || numeroDeSlot > 3)
             return;
-        
+
         if (PlayerPrefs.GetInt("Slot" + numeroDeSlot + "_Ocupado", 0) == 1)
         {
             slotActual = numeroDeSlot;
@@ -67,26 +84,21 @@ public class SaveManager : MonoBehaviour
             Debug.Log("Este slot esta Empty, no se puede cargar.");
         }
     }
-    
+
     public void BorrarPartida(int numeroDeSlot)
     {
-        if (numeroDeSlot < 1 || numeroDeSlot > 3)
-        {
-            return;
-        }
-        
-        PlayerPrefs.SetInt("Slot" + numeroDeSlot + "_Ocupado", 0);
+        if (numeroDeSlot < 1 || numeroDeSlot > 3) return;
 
+        PlayerPrefs.SetInt("Slot" + numeroDeSlot + "_Ocupado", 0);
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Arma");
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
 
         LimpiarDerrotasJefes(numeroDeSlot);
-
         PlayerPrefs.Save();
 
         if (slotActual == numeroDeSlot)
             slotActual = -1;
-        
+
         ActualizarTextosMenuCarga();
     }
 
@@ -97,20 +109,62 @@ public class SaveManager : MonoBehaviour
             string key = $"Slot{numeroDeSlot}_{bossID}_Defeated";
             PlayerPrefs.DeleteKey(key);
         }
-
         PlayerPrefs.Save();
+    }
+
+    
+    private string ObtenerTextoEmpty()
+    {
+        string idioma = "es";
+
+        
+        if (LocalizationSettings.SelectedLocale != null)
+        {
+            idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
+        }
+
+        switch (idioma)
+        {
+            case "en": return "Empty";
+            case "fr": return "Vide";
+            case "ja": return "空き";
+            case "tr": return "Boş";
+            default: return "Vacío"; 
+        }
+    }
+
+    private string ObtenerTextoPartida()
+    {
+        string idioma = "es";
+
+        if (LocalizationSettings.SelectedLocale != null)
+        {
+            idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
+        }
+
+        switch (idioma)
+        {
+            case "en": return "Save";
+            case "fr": return "Partie";
+            case "ja": return "データ";
+            case "tr": return "Kayıt";
+            default: return "Partida";
+        }
     }
     
     public void ActualizarTextosMenuCarga()
     {
+        string textoEmpty = ObtenerTextoEmpty();
+        string textoPartida = ObtenerTextoPartida();
+
         if (textoSlot1 != null)
-            textoSlot1.text = PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 1 ? "Partida 1" : "Empty";
+            textoSlot1.text = PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 1 ? $"{textoPartida} 1" : textoEmpty;
 
         if (textoSlot2 != null)
-            textoSlot2.text = PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 1 ? "Partida 2" : "Empty";
+            textoSlot2.text = PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 1 ? $"{textoPartida} 2" : textoEmpty;
 
         if (textoSlot3 != null)
-            textoSlot3.text = PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 1 ? "Partida 3" : "Empty";
+            textoSlot3.text = PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 1 ? $"{textoPartida} 3" : textoEmpty;
     }
 
     public static void GuardarProgresoJugador(string nombreArma, string nombreHabilidad)
@@ -128,32 +182,23 @@ public class SaveManager : MonoBehaviour
     {
         if (slotActual < 1 || slotActual > 3)
         {
-            Debug.LogWarning(
-                "No hay una partida seleccionada para guardar la derrota."
-            );
+            Debug.LogWarning("No hay una partida seleccionada para guardar la derrota.");
             return;
         }
 
-        if (string.IsNullOrEmpty(bossID))
-            return;
+        if (string.IsNullOrEmpty(bossID)) return;
 
         string key = $"Slot{slotActual}_{bossID}_Defeated";
-
         PlayerPrefs.SetInt(key, 1);
         PlayerPrefs.Save();
-
     }
 
     public static bool JefeDerrotado(string bossID)
     {
-        if (slotActual < 1 || slotActual > 3)
-            return false;
-
-        if (string.IsNullOrEmpty(bossID))
-            return false;
+        if (slotActual < 1 || slotActual > 3) return false;
+        if (string.IsNullOrEmpty(bossID)) return false;
 
         string key = $"Slot{slotActual}_{bossID}_Defeated";
-
         return PlayerPrefs.GetInt(key, 0) == 1;
     }
 }

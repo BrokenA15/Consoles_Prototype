@@ -8,16 +8,16 @@ public class AutoConectarNavegacion : MonoBehaviour
 {
     private void OnEnable()
     {
-        // Se ejecuta automáticamente cada vez que esta lista se prende
+        
         StartCoroutine(ArreglarNavegacion());
     }
 
     private IEnumerator ArreglarNavegacion()
     {
-        // Esperamos un frame para que Unity termine de apagar la lista anterior
+        
         yield return null;
 
-        // transform.parent será tu objeto "Control Rebinding", así incluimos Back y Restaurar
+        
         Transform panelPadre = transform.parent;
         if (panelPadre == null) yield break;
 
@@ -34,10 +34,9 @@ public class AutoConectarNavegacion : MonoBehaviour
 
         if (botonesVisibles.Count > 1)
         {
-            // Ordenamos estrictamente por altura de arriba hacia abajo
+            
             botonesVisibles.Sort((a, b) => b.transform.position.y.CompareTo(a.transform.position.y));
 
-            // Conectamos todos en círculo (modo Explícito)
             for (int i = 0; i < botonesVisibles.Count; i++)
             {
                 Navigation nav = botonesVisibles[i].navigation;
@@ -50,7 +49,6 @@ public class AutoConectarNavegacion : MonoBehaviour
             }
         }
 
-        // Obligamos al EventSystem a enfocar el botón más alto (Back)
         if (botonesVisibles.Count > 0 && EventSystem.current != null)
         {
             EventSystem.current.SetSelectedGameObject(botonesVisibles[0].gameObject);

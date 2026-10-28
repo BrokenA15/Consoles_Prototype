@@ -369,6 +369,26 @@ MonoBehaviour:
     m_Key: Delete
     m_Metadata:
       m_Items: []
+  - m_Id: 8014755983806464
+    m_Key: Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015625509163008
+    m_Key: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015962236276736
+    m_Key: Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8016513871138816
+    m_Key: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8024029413789696
+    m_Key: Empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

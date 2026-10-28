@@ -372,6 +372,26 @@ MonoBehaviour:
     m_Localized: Delete
     m_Metadata:
       m_Items: []
+  - m_Id: 8014755983806464
+    m_Localized: Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015625509163008
+    m_Localized: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8015962236276736
+    m_Localized: Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8016513871138816
+    m_Localized: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8024029413789696
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
