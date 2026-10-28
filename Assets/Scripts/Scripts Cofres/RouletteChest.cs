@@ -6,6 +6,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class RouletteChest : MonoBehaviour
 {
@@ -132,7 +133,13 @@ public class RouletteChest : MonoBehaviour
 
     private IEnumerator ExecuteRouletteSpinAnimation()
     {
-        yield return new WaitForSeconds(DelayBeforeSpinAnimation);
+        float delayTimer = 0f;
+        while (delayTimer < DelayBeforeSpinAnimation)
+        {
+            if (CheckSkipInput()) break;
+            delayTimer += Time.unscaledDeltaTime;
+            yield return null;
+        }
 
         if (ChestLootTable == null) yield break;
 
@@ -160,6 +167,11 @@ public class RouletteChest : MonoBehaviour
                 yield return null;
             }
 
+            if (CheckSkipInput())
+            {
+                break;
+            }
+
             elapsedTime += Time.unscaledDeltaTime;
             float animationProgress = elapsedTime / safeSpinDuration;
 
@@ -180,6 +192,14 @@ public class RouletteChest : MonoBehaviour
 
         RouletteItemsContainer.anchoredPosition = targetContainerPosition;
         PresentPlayerDecision();
+    }
+
+    private bool CheckSkipInput()
+    {
+        if (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame)) return true;
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+        if (Gamepad.current != null && (Gamepad.current.buttonSouth.wasPressedThisFrame || Gamepad.current.buttonEast.wasPressedThisFrame)) return true;
+        return false;
     }
 
     private void InitializeRouletteSequence(LootEntry winningLoot)

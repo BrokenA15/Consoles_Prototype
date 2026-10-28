@@ -5,8 +5,8 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
 
-    public AudioMixer musicMixer;
-    public AudioMixer sfxMixer;
+    [Header("Mixer Global")]
+    public AudioMixer mainMixer;
 
     public AudioSource musicSource;
     public AudioClip menuMusic;
@@ -42,22 +42,30 @@ public class AudioManager : MonoBehaviour
         LoadVolumeSettings();
     }
 
+    public void SetMasterVolume(float volume)
+    {
+        float db = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
+        mainMixer.SetFloat("MasterVol", db);
+        PlayerPrefs.SetFloat("MasterVolume", volume);
+    }
+
     public void SetMusicVolume(float volume)
     {
         float db = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
-        musicMixer.SetFloat("MusicVol", db);
+        mainMixer.SetFloat("MusicVol", db);
         PlayerPrefs.SetFloat("MusicVolume", volume);
     }
 
     public void SetSFXVolume(float volume)
     {
         float db = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
-        sfxMixer.SetFloat("SFXVol", db);
+        mainMixer.SetFloat("SFXVol", db);
         PlayerPrefs.SetFloat("SFXVolume", volume);
     }
 
     private void LoadVolumeSettings()
     {
+        SetMasterVolume(PlayerPrefs.GetFloat("MasterVolume", 0.75f));
         SetMusicVolume(PlayerPrefs.GetFloat("MusicVolume", 0.75f));
         SetSFXVolume(PlayerPrefs.GetFloat("SFXVolume", 0.75f));
     }
@@ -125,6 +133,22 @@ public class AudioManager : MonoBehaviour
             sfxSource.Stop();
             sfxSource.loop = false;
             sfxSource.clip = null;
+        }
+    }
+
+    public void PauseSFX()
+    {
+        if (sfxSource != null)
+        {
+            sfxSource.Pause();
+        }
+    }
+
+    public void ResumeSFX()
+    {
+        if (sfxSource != null)
+        {
+            sfxSource.UnPause();
         }
     }
 

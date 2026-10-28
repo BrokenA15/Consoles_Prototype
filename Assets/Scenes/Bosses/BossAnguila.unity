@@ -14998,6 +14998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fd1153dcc233a4e84f8c17d61e9693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelBossHealth
+  bossTheme: {fileID: 8300000, guid: b9b80217ea9a8c644a5a1d68dd390d6b, type: 3}
   maxHealth: 1200
   currentHealth: 0
   phase2HealthThreshold: 0.5

@@ -258,6 +258,11 @@ public class PauseManager : MonoBehaviour
 
         IsPaused = true;
 
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PauseSFX();
+        }
+
         if (pauseCanvas != null)
         {
             pauseCanvas.SetActive(true);
@@ -291,6 +296,11 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = true;
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PauseSFX();
+        }
     }
 
     public void ResumeGame()
@@ -299,6 +309,11 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = false;
+
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.ResumeSFX();
+        }
 
         if (pauseCanvas != null)
         {
