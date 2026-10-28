@@ -4116,6 +4116,11 @@ MonoBehaviour:
   TotalItemsToGenerateInRoulette: 20
   WinningItemIndexOffset: 3
   tipoTutorial: 0
+--- !u!225 &435908864 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1348908246758820920, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &439472993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9253,6 +9258,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1226452252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1226452254}
+  - component: {fileID: 1226452253}
+  m_Layer: 0
+  m_Name: BossDefeatedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1226452253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226452252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf1eaabaf1b7d34987d9ea6d2f8a2f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossDefeatSequenceManager
+  playerMovement: {fileID: 1544199685}
+  playerHealth: {fileID: 1564989058}
+  playerRigidbody: {fileID: 1544199686}
+  bossVisualTransform: {fileID: 276397768}
+  secondBossVisualTransform: {fileID: 143364964}
+  shakeDuration: 5
+  shakeMagnitude: 0.15
+  fadeGroup: {fileID: 435908864}
+  fadeDuration: 1
+  targetSceneName: BossSelector
+  bossBehavioursToStop: []
+  eelMovementsToStop:
+  - {fileID: 276397770}
+  - {fileID: 143364963}
+  eelAttackControllersToStop:
+  - {fileID: 690426870}
+--- !u!4 &1226452254
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226452252}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1228079136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10969,6 +11034,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5f403dfdf46cf944b993a8c84081748, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot2
+--- !u!114 &1544199685 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3774368863574305677, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1544199682}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5538f16ffa5144a8deb8ce0aa35e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
+--- !u!50 &1544199686 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 5516148570085498252, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1544199682}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1564989058 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
@@ -14921,8 +15002,6 @@ MonoBehaviour:
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 2025273509}
-  firstSelectedVictoryButton: {fileID: 1624251880}
   bossID: BossEels
   defeatAchievements:
   - {fileID: 11400000, guid: 7d8817a3a68067a43a3bf4d41f7e843c, type: 2}
@@ -15507,6 +15586,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 249220964}
   - {fileID: 2040451484}
+  - {fileID: 1226452254}
   - {fileID: 690426871}
   - {fileID: 276397768}
   - {fileID: 143364964}

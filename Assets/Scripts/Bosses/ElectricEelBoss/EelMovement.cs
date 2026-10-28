@@ -38,14 +38,15 @@ public class EelMovement : MonoBehaviour
     [Header("Timing")]
     [Min(0f)]
     [SerializeField] private float waitAtInsidePoint = 0f;
-
+    
+    private bool _movementLocked;
     private Coroutine _movementCoroutine;
     public bool IsMoving { get; private set; }
     
     private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
     public void StartMovement()
     {
-        if (_movementCoroutine != null)
+        if (_movementLocked || _movementCoroutine != null)
             return;
 
         _movementCoroutine = StartCoroutine(MovementRoutine());
@@ -61,7 +62,13 @@ public class EelMovement : MonoBehaviour
         _movementCoroutine = null;
         IsMoving = false;
     }
-
+    
+    public void StopMovementPermanently()
+    {
+        _movementLocked = true;
+        StopMovement();
+    }
+    
     private IEnumerator MovementRoutine()
     {
         if (head == null || insidePoints.Count == 0 || outsidePoints.Count < 2)

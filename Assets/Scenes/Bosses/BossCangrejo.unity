@@ -137,7 +137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &30377115
 RectTransform:
   m_ObjectHideFlags: 0
@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0.392}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -356,7 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 0}
-  maxHealth: 1200
+  maxHealth: 100
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -1123,6 +1123,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_ActionId: 7067fe2d-83d3-4d94-a2f6-9010d24d780d
+--- !u!1 &332053010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 332053012}
+  - component: {fileID: 332053011}
+  m_Layer: 0
+  m_Name: BossDefeatedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &332053011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332053010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf1eaabaf1b7d34987d9ea6d2f8a2f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossDefeatSequenceManager
+  playerMovement: {fileID: 1503666257}
+  playerHealth: {fileID: 1299533687}
+  playerRigidbody: {fileID: 1503666258}
+  bossVisualTransform: {fileID: 125336147}
+  shakeDuration: 5
+  shakeMagnitude: 0.15
+  fadeGroup: {fileID: 1184447016}
+  fadeDuration: 1
+  targetSceneName: BossSelector
+  bossBehavioursToStop:
+  - {fileID: 125336146}
+--- !u!4 &332053012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332053010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &373121012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4540,6 +4595,11 @@ Transform:
   - {fileID: 1038565941}
   m_Father: {fileID: 601883949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!225 &1184447016 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1348908246758820920, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1185147101
 GameObject:
   m_ObjectHideFlags: 0
@@ -6425,6 +6485,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+--- !u!114 &1503666257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3774368863574305677, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1503666256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5538f16ffa5144a8deb8ce0aa35e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
+--- !u!50 &1503666258 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 5516148570085498252, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1503666256}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1507799738
 GameObject:
   m_ObjectHideFlags: 0
@@ -9731,6 +9807,7 @@ SceneRoots:
   - {fileID: 125336147}
   - {fileID: 1656828806}
   - {fileID: 1940627777}
+  - {fileID: 332053012}
   - {fileID: 2132550495}
   - {fileID: 1503666256}
   - {fileID: 1079441860}

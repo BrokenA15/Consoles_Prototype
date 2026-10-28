@@ -6,7 +6,9 @@ public class BossMovement : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float movementSpeed = 4f;
+    [SerializeField] private float entryMovementSpeed = 4f;
 
+ 
     [Header("Movement Points")]
     [SerializeField] private List<Transform> movementPoints = new List<Transform>();
     [SerializeField] private float pointReachDistance = 0.3f;
@@ -20,29 +22,31 @@ public class BossMovement : MonoBehaviour
     [SerializeField] private Vector2 arenaMaxBounds = new Vector2(10f, 5f);
     [SerializeField] private float borderMargin = 0.5f;
 
-    private Rigidbody2D rb;
+    private Rigidbody2D _rb;
 
-    private bool movementEnabled = false;
-    private bool isMoving = false;
-    private bool isMovingDuringAttack = false;
+    private bool _movementEnabled = false;
+    private bool _isMoving = false;
+    private bool _isMovingDuringAttack = false;
+    private Vector2 _entryTargetPosition;
+    private Transform _currentMovementPoint;
+    private bool _isEntering = false;
 
-    private Transform currentMovementPoint;
-
-    public bool IsMoving => isMoving;
+    public bool IsEntering => _isEntering;
+    public bool IsMoving => _isMoving;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
     }
 
     public void SetMovementEnabled(bool enabled)
     {
-        movementEnabled = enabled;
+        _movementEnabled = enabled;
 
         if (!enabled)
         {
-            isMoving = false;
-            currentMovementPoint = null;
+            _isMoving = false;
+            _currentMovementPoint = null;
         }
         else
         {
@@ -52,51 +56,57 @@ public class BossMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!movementEnabled)
+        if (!_movementEnabled)
             return;
 
         if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
         {
-            rb.linearVelocity =  Vector2.zero;
+            _rb.linearVelocity =  Vector2.zero;
             return;
         }
+        if (_isEntering)
+        {
+            MoveToEntryPoint();
+            return;
+        }
+        
         MoveBetweenPoints();
     }
 
     private void MoveBetweenPoints()
     {
-        if (currentMovementPoint == null)
+        if (_currentMovementPoint == null)
         {
             ChooseMovementPoint();
 
-            if (currentMovementPoint == null)
+            if (_currentMovementPoint == null)
             {
-                isMoving = false;
+                _isMoving = false;
                 return;
             }
         }
 
-        Vector2 targetPosition = currentMovementPoint.position;
+        Vector2 targetPosition = _currentMovementPoint.position;
 
         float distance = Vector2.Distance(
-            rb.position,
+            _rb.position,
             targetPosition
         );
         
         if (distance <= pointReachDistance)
         {
-            rb.MovePosition(targetPosition);
+            _rb.MovePosition(targetPosition);
 
-            isMoving = false;
-            currentMovementPoint = null;
+            _isMoving = false;
+            _currentMovementPoint = null;
 
             return;
         }
 
         Vector2 direction =
-            (targetPosition - rb.position).normalized;
+            (targetPosition - _rb.position).normalized;
 
-        isMoving = true;
+        _isMoving = true;
 
         MoveWithBounds(direction);
     }
@@ -105,7 +115,7 @@ public class BossMovement : MonoBehaviour
     {
         if (movementPoints == null || movementPoints.Count == 0)
         {
-            currentMovementPoint = null;
+            _currentMovementPoint = null;
             return;
         }
 
@@ -120,13 +130,13 @@ public class BossMovement : MonoBehaviour
 
         if (validPoints.Count == 0)
         {
-            currentMovementPoint = null;
+            _currentMovementPoint = null;
             return;
         }
         
         if (validPoints.Count == 1)
         {
-            currentMovementPoint = validPoints[0];
+            _currentMovementPoint = validPoints[0];
             return;
         }
         Transform newPoint;
@@ -134,11 +144,28 @@ public class BossMovement : MonoBehaviour
         {
             newPoint = validPoints[Random.Range(0, validPoints.Count)];
 
-        } while (newPoint == currentMovementPoint);
+        } while (newPoint == _currentMovementPoint);
 
-        currentMovementPoint = newPoint;
+        _currentMovementPoint = newPoint;
     }
 
+    private void MoveToEntryPoint()
+    {
+        Vector2 newPosition = Vector2.MoveTowards(_rb.position,
+            _entryTargetPosition, entryMovementSpeed * Time.fixedDeltaTime);
+
+        _rb.MovePosition(newPosition);
+
+        if (Vector2.Distance(newPosition, _entryTargetPosition) <= 0.01f)
+        {
+            _rb.position = _entryTargetPosition;
+
+            _isEntering = false;
+            _isMoving = false;
+            _movementEnabled = false;
+        }
+    }
+    
     private void MoveWithBounds(Vector2 direction)
     {
         Vector2 safeDirection =
@@ -146,16 +173,30 @@ public class BossMovement : MonoBehaviour
 
         if (safeDirection == Vector2.zero)
         {
-            isMoving = false;
+            _isMoving = false;
             return;
         }
 
         Move(safeDirection);
     }
 
+    public void StartEntryMovement(Transform target)
+    {
+        if (target == null)
+            return;
+
+        _entryTargetPosition = target.position;
+
+        _isEntering = true;
+        _isMoving = true;
+
+        _currentMovementPoint = null;
+        _movementEnabled = true;
+    }
+    
     private Vector2 GetSafeDirection(Vector2 desiredDirection)
     {
-        Vector2 position = rb.position;
+        Vector2 position = _rb.position;
 
         bool nearLeft = position.x <= arenaMinBounds.x + borderMargin;
 
@@ -232,16 +273,16 @@ public class BossMovement : MonoBehaviour
     {
         float speed = movementSpeed;
 
-        if (isMovingDuringAttack)
+        if (_isMovingDuringAttack)
         {
             speed *= attackMovementSpeedMultiplier;
         }
 
-        Vector2 targetPosition = rb.position + direction * speed * Time.fixedDeltaTime;
+        Vector2 targetPosition = _rb.position + direction * speed * Time.fixedDeltaTime;
 
         targetPosition = ClampToArena(targetPosition);
 
-        rb.MovePosition(targetPosition);
+        _rb.MovePosition(targetPosition);
     }
 
     private Vector2 ClampToArena(Vector2 position)
@@ -255,14 +296,16 @@ public class BossMovement : MonoBehaviour
 
     public void SetMovementState(bool duringAttack)
     {
-        isMovingDuringAttack = duringAttack;
+        _isMovingDuringAttack = duringAttack;
     }
 
     public void StopMovement()
     {
-        isMoving = false;
-        isMovingDuringAttack = false;
-        currentMovementPoint = null;
+        _isEntering = false;
+        _isMoving = false;
+        _isMovingDuringAttack = false;
+        _currentMovementPoint = null;
+        _rb.linearVelocity = Vector2.zero;
     }
 
     private void OnDrawGizmosSelected()

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class BossManager : MonoBehaviour
@@ -23,11 +24,16 @@ public class BossManager : MonoBehaviour
     [Header("Phase 2")]
     [SerializeField] private float phase2PatternDelay = 0.5f;
     
-    private Transform player;
+    [Header("Boss Entry")]
+    [SerializeField] private Transform entryPoint;
+    [SerializeField] private float entryWaitTime = 1f;
 
-    private int patternsRemaining;
-    private float patternDelayTimer;
-    private bool isWaitingBetweenPatterns;
+    private bool _isStartingEncounter;
+    private Transform _player;
+
+    private int _patternsRemaining;
+    private float _patternDelayTimer;
+    private bool _isWaitingBetweenPatterns;
 
     private void Awake()
     {
@@ -37,7 +43,7 @@ public class BossManager : MonoBehaviour
 
         if (playerObject != null)
         {
-            player = playerObject.transform;
+            _player = playerObject.transform;
         }
 
         if (bossHealth == null)
@@ -77,20 +83,18 @@ public class BossManager : MonoBehaviour
 
     private void HandleIdle()
     {
-        if (player == null)
+        if (_player == null || _isStartingEncounter)
             return;
 
-        float distanceToPlayer =
-            Vector2.Distance(
-                transform.position,
-                player.position
-            );
+        float distanceToPlayer = Vector2.Distance(
+                transform.position, _player.position);
 
         if (distanceToPlayer <= combatRadius)
         {
+            _isStartingEncounter = true;
             wallClose.SetBool("OpenArena", true);
 
-            StartAttackCycle();
+            StartCoroutine(StartEncounterSequence());
         }
     }
 
@@ -100,12 +104,12 @@ public class BossManager : MonoBehaviour
         if (bossShoot == null)
             return;
 
-        if (isWaitingBetweenPatterns)
+        if (_isWaitingBetweenPatterns)
         {
-            if (Time.time < patternDelayTimer)
+            if (Time.time < _patternDelayTimer)
                 return;
 
-            isWaitingBetweenPatterns = false;
+            _isWaitingBetweenPatterns = false;
 
             StartNextPattern();
 
@@ -115,9 +119,9 @@ public class BossManager : MonoBehaviour
         if (!bossShoot.IsPatternFinished)
             return;
 
-        patternsRemaining--;
+        _patternsRemaining--;
 
-        if (patternsRemaining > 0)
+        if (_patternsRemaining > 0)
         {
             StartPatternDelay();
         }
@@ -146,9 +150,9 @@ public class BossManager : MonoBehaviour
             return;
         }
 
-        isWaitingBetweenPatterns = true;
+        _isWaitingBetweenPatterns = true;
 
-        patternDelayTimer =
+        _patternDelayTimer =
             Time.time + delay;
     }
 
@@ -159,6 +163,28 @@ public class BossManager : MonoBehaviour
 
         if (bossMovement.IsMoving)
             return;
+
+        StartAttackCycle();
+    }
+    
+    private IEnumerator StartEncounterSequence()
+    {
+        if (bossMovement != null && entryPoint != null)
+        {
+            bossMovement.StartEntryMovement(entryPoint);
+
+            while (bossMovement.IsEntering)
+            {
+                if (bossHealth.CurrentState == BossHealth.BossState.Dead)
+                    yield break;
+
+                yield return null;
+            }
+        }
+        
+        yield return PauseUtility.WaitForSecondsPausable(entryWaitTime);
+        if (bossHealth.CurrentState == BossHealth.BossState.Dead)
+            yield break;
 
         StartAttackCycle();
     }
@@ -191,7 +217,7 @@ public class BossManager : MonoBehaviour
         bossMovement.SetMovementEnabled(true);
         bossMovement.SetMovementState(true);
 
-        patternsRemaining = Random.Range(
+        _patternsRemaining = Random.Range(
             minPatternsPerCycle,
             maxPatternsPerCycle + 1
         );

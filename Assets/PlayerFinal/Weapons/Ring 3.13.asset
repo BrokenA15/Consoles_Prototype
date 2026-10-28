@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Ring
   weaponIcon: {fileID: 4178077655338566019, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
   fireRate: 3.1
-  bulletSpeed: 10
+  bulletSpeed: 14
   bulletLifetime: 3
   damage: 20
   shootSound: {fileID: 8300000, guid: 8e514c41de353d649b6b24a9206956a3, type: 3}

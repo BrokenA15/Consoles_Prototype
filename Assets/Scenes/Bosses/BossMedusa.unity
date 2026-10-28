@@ -1805,7 +1805,9 @@ MonoBehaviour:
   minPatternsPerCycle: 1
   maxPatternsPerCycle: 3
   phase1PatternDelay: 4
-  phase2PatternDelay: 0.5
+  phase2PatternDelay: 1
+  entryPoint: {fileID: 776400948}
+  entryWaitTime: 1
 --- !u!4 &427905847
 Transform:
   m_ObjectHideFlags: 0
@@ -2647,6 +2649,7 @@ MonoBehaviour:
   DiscardWeaponButton: {fileID: 468060200}
   WinningWeaponIconDisplay: {fileID: 1261222569}
   WinningWeaponNameText: {fileID: 2060848049}
+  DelayBeforeSpinAnimation: 0.6
   SpinDurationInSeconds: 4
   UiItemWidth: 150
   TotalItemsToGenerateInRoulette: 20
@@ -3369,6 +3372,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e237eb019042e42891cd9bfbbffa27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
+--- !u!1 &776400947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 776400948}
+  m_Layer: 0
+  m_Name: Destiny point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &776400948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776400947}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.05, y: 13.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &782577018
 GameObject:
   m_ObjectHideFlags: 0
@@ -5018,6 +5052,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_ActionId: d5ea363a-9762-4157-859a-7bdfcc697261
+--- !u!1 &1238129508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1238129510}
+  - component: {fileID: 1238129509}
+  m_Layer: 0
+  m_Name: BossDefeatedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1238129509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238129508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf1eaabaf1b7d34987d9ea6d2f8a2f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossDefeatSequenceManager
+  playerMovement: {fileID: 2113475242}
+  playerHealth: {fileID: 2113475246}
+  playerRigidbody: {fileID: 2205456401673816262}
+  bossVisualTransform: {fileID: 1681140691}
+  shakeDuration: 5
+  shakeMagnitude: 0.15
+  fadeGroup: {fileID: 6005239536082374324}
+  fadeDuration: 1
+  targetSceneName: BossSelector
+  bossBehavioursToStop:
+  - {fileID: 1681140687}
+--- !u!4 &1238129510
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238129508}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1253353309
 GameObject:
   m_ObjectHideFlags: 0
@@ -6245,6 +6334,7 @@ MonoBehaviour:
   DiscardWeaponButton: {fileID: 468060200}
   WinningWeaponIconDisplay: {fileID: 1261222569}
   WinningWeaponNameText: {fileID: 2060848049}
+  DelayBeforeSpinAnimation: 0.6
   SpinDurationInSeconds: 4
   UiItemWidth: 150
   TotalItemsToGenerateInRoulette: 20
@@ -7459,6 +7549,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMovement
   movementSpeed: 6.5
+  entryMovementSpeed: 4
   movementPoints:
   - {fileID: 782577019}
   - {fileID: 458628806}
@@ -7752,7 +7843,7 @@ Transform:
   m_GameObject: {fileID: 1681140684}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 10.8, z: 0}
+  m_LocalPosition: {x: -0.3, y: 32.7, z: 0}
   m_LocalScale: {x: 2.7420104, y: 2.7420104, z: 2.7420104}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9064,6 +9155,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+--- !u!50 &2205456401673816262 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 5516148570085498252, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 2205456401673816261}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4512603209604780362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9385,6 +9481,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -487.52905
+      objectReference: {fileID: 0}
     - target: {fileID: 7391266168833820950, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9425,6 +9525,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1761437336}
   m_SourcePrefab: {fileID: 100100000, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+--- !u!225 &6005239536082374324 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1348908246758820920, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9436,6 +9541,7 @@ SceneRoots:
   - {fileID: 2205456401673816261}
   - {fileID: 1634557585}
   - {fileID: 427905847}
+  - {fileID: 1238129510}
   - {fileID: 4512603209604780362}
   - {fileID: 2053680140}
   - {fileID: 307183629}
@@ -9458,3 +9564,4 @@ SceneRoots:
   - {fileID: 6005239536082374323}
   - {fileID: 1114453465}
   - {fileID: 1561056007}
+  - {fileID: 776400948}

@@ -31,10 +31,6 @@ public class EelBossHealth : MonoBehaviour
     [SerializeField]
     private BossState currentState = BossState.Idle;
 
-    [Header("UI / Victory")]
-    [SerializeField] private GameObject victoryPanel;
-    [SerializeField] private Button firstSelectedVictoryButton;
-
     [Header("Progreso de jefes")]
     [SerializeField] private string bossID = "";
     [SerializeField] private List<AchievementData> defeatAchievements = new();
@@ -57,11 +53,6 @@ public class EelBossHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         currentState = BossState.Idle;
-
-        if (victoryPanel != null)
-        {
-            victoryPanel.SetActive(false);
-        }
     }
 
     public void SetState(BossState newState)
@@ -97,19 +88,11 @@ public class EelBossHealth : MonoBehaviour
         BossDefeatedManager.RegisterDefeat(bossID);
         UnlockDefeatAchievements();
 
-        if (victoryPanel != null)
+        if (BossDefeatSequenceManager.Instance != null)
         {
-            victoryPanel.SetActive(true);
-
-            if (firstSelectedVictoryButton != null && EventSystem.current != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedVictoryButton.gameObject);
-            }
-        }
-        if (PauseManager.Instance != null)
-        {
-            PauseManager.Instance.PauseGameWithoutMenu();
+            BossDefeatSequenceManager.Instance.BeginDefeatSequence(
+                transform
+            );
         }
     }
 

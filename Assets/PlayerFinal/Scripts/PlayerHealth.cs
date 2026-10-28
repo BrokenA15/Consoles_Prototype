@@ -22,24 +22,24 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private Button firstSelectedGameOverButton;
 
-    private bool isInvulnerable;
-    private Color originalColor;
-    private bool isDead = false;
+    private bool _isInvulnerable;
+    private Color _originalColor;
+    private bool _isDead = false;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
     public float DamagePerHit => damagePerHit;
-    public bool IsDead => isDead;
-    public bool IsInvulnerable => isInvulnerable;
+    public bool IsDead => _isDead;
+    public bool IsInvulnerable => _isInvulnerable;
 
     private void Start()
     {
         currentHealth = maxHealth;
-        isDead = false;
+        _isDead = false;
 
         if (spriteRenderer != null)
         {
-            originalColor = spriteRenderer.color;
+            _originalColor = spriteRenderer.color;
         }
 
         if (gameOverPanel != null)
@@ -50,10 +50,10 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (isDead)
+        if (_isDead)
             return;
 
-        if (isInvulnerable)
+        if (_isInvulnerable)
             return;
 
         float appliedDamage = damagePerHit > 0f ? damagePerHit : damage;
@@ -70,7 +70,7 @@ public class PlayerHealth : MonoBehaviour
 
     private IEnumerator Invulnerability()
     {
-        isInvulnerable = true;
+        _isInvulnerable = true;
         float timer = 0f;
 
         while (timer < invulnerabilityDuration)
@@ -85,17 +85,17 @@ public class PlayerHealth : MonoBehaviour
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
 
-        isInvulnerable = false;
+        _isInvulnerable = false;
     }
 
-    public void EstablecerInvulnerabilidad(bool estado)
+    public void SetInvulnerable(bool value)
     {
-        isInvulnerable = estado;
+        _isInvulnerable = value;
     }
 
     public void Curar(float cantidad)
     {
-        if (isDead) return;
+        if (_isDead) return;
 
         currentHealth += cantidad;
         currentHealth = Mathf.Min(currentHealth, maxHealth);
@@ -109,14 +109,14 @@ public class PlayerHealth : MonoBehaviour
         {
             spriteRenderer.color = Color.green;
             yield return new WaitForSeconds(0.2f);
-            spriteRenderer.color = originalColor;
+            spriteRenderer.color = _originalColor;
         }
     }
 
     private void Die()
     {
-        if (isDead) return;
-        isDead = true;
+        if (_isDead) return;
+        _isDead = true;
 
         if (gameOverPanel != null)
         {

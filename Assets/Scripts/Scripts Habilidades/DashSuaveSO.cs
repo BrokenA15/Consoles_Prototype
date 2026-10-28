@@ -7,8 +7,7 @@ public class DashSuaveSO : HabilidadSO
     public float distanciaTeleport = 4f;
     public float duracionAnimacion = 0.15f;
 
-    [Header("Configuración Fantasma")]
-    [Tooltip("El nombre exacto de la capa que crearás en Unity")]
+    [Header("Configuraciï¿½n Fantasma")]
     public string nombreCapaDash = "JugadorDash";
 
     public override IEnumerator Ejecutar(HabilidadesJugador j)
@@ -20,7 +19,7 @@ public class DashSuaveSO : HabilidadSO
         int capaOriginal = j.gameObject.layer;
         j.gameObject.layer = LayerMask.NameToLayer(nombreCapaDash);
 
-        if (j.saludJugador != null) j.saludJugador.EstablecerInvulnerabilidad(true);
+        if (j.saludJugador != null) j.saludJugador.SetInvulnerable(true);
 
         Vector2 posInicial = j.transform.position;
         Vector2 posDestino = posInicial + (dirDash.normalized * distanciaTeleport);
@@ -53,7 +52,7 @@ public class DashSuaveSO : HabilidadSO
 
         
         j.gameObject.layer = capaOriginal;
-        if (j.saludJugador != null) j.saludJugador.EstablecerInvulnerabilidad(false);
+        if (j.saludJugador != null) j.saludJugador.SetInvulnerable(false);
         if (j.movJugador != null) j.movJugador.puedeMoverse = true;
     }
 }

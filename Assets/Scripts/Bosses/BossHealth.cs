@@ -241,21 +241,9 @@ public class BossHealth : MonoBehaviour
             RestoreOriginalColor();
         }
 
-        if (victoryPanel != null)
+        if (BossDefeatSequenceManager.Instance != null)
         {
-            victoryPanel.SetActive(true);
-
-            if (firstSelectedVictoryButton != null && EventSystem.current != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedVictoryButton.gameObject);
-            }
-        }
-        CongelarYDesactivar();
-
-        if (PauseManager.Instance != null)
-        {
-            PauseManager.Instance.PauseGameWithoutMenu();
+            BossDefeatSequenceManager.Instance.BeginDefeatSequence(transform);
         }
     }
 

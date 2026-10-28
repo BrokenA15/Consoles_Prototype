@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +7,11 @@ public class OctopusTentacle : MonoBehaviour
     [SerializeField, Min(1f)] private float maxHealth = 150f;
     private float _currentHealth;
 
+    [Header("Damage Flash")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Color damageFlashColor = Color.white;
+    [SerializeField, Min(0.01f)] private float damageFlashDuration = 0.12f;
+    
     [Header("Movement")]
     [SerializeField, Min(0f)] private float movementSpeed = 2.5f;
     [SerializeField, Min(0f)] private float waveAmplitude = 2f;
@@ -26,6 +30,8 @@ public class OctopusTentacle : MonoBehaviour
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private OctopusManager octopusManager;
 
+    private Color originalColor;
+    private Coroutine damageFlashCoroutine;
     private Vector3 _movementCenter;
     private float _waveTime;
     private bool _isDead;
@@ -37,7 +43,13 @@ public class OctopusTentacle : MonoBehaviour
     {
         _currentHealth = maxHealth;
         _movementCenter = transform.position;
+        
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
 
+        if (spriteRenderer != null)
+            originalColor = spriteRenderer.color;
+        
         if (bulletPool == null)
             bulletPool = FindFirstObjectByType<BulletPool>();
 
@@ -88,11 +100,46 @@ public class OctopusTentacle : MonoBehaviour
             return;
 
         _currentHealth = Mathf.Max(0f, _currentHealth - damage);
-
         if (_currentHealth <= 0f)
+        {
             Die();
+            return;
+        }
+        StartDamageFlash();
+    }
+    
+    private void StartDamageFlash()
+    {
+        if (spriteRenderer == null)
+            return;
+        if (damageFlashCoroutine != null)
+            StopCoroutine(damageFlashCoroutine);
+
+        damageFlashCoroutine = StartCoroutine(DamageFlash());
     }
 
+    private IEnumerator DamageFlash()
+    {
+        spriteRenderer.color = damageFlashColor;
+        float elapsed = 0f;
+
+        while (elapsed < damageFlashDuration)
+        {
+            if (!IsPaused())
+                elapsed += Time.deltaTime;
+
+            yield return null;
+        }
+        RestoreOriginalColor();
+        damageFlashCoroutine = null;
+    }
+
+    private void RestoreOriginalColor()
+    {
+        if (spriteRenderer != null)
+            spriteRenderer.color = originalColor;
+    }
+    
     private IEnumerator AttackRoutine()
     {
         yield return WaitWhilePaused(initialAttackDelay);

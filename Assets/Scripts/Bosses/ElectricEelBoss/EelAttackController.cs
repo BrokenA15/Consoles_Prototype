@@ -30,11 +30,12 @@ public class EelAttackController : MonoBehaviour
     [Header("Passive Bullet Burst")]
     [SerializeField]
     private EelBulletBurstAttack passiveBulletBurstAttack;
-    private Coroutine attackCoroutine;
-    private Coroutine passiveBulletBurstCoroutine;
-    private bool combatActive;
-    private EelAttackData lastAttack;
-    private int consecutiveAttackCount;
+    private Coroutine _attackCoroutine;
+    private Coroutine _passiveBulletBurstCoroutine;
+    private bool _combatActive;
+    private EelAttackData _lastAttack;
+    private int _consecutiveAttackCount;
+    private bool _attacksLocked;
     public IReadOnlyList<Transform> ElectricWarningPatterns => electricWarningPatterns;
 
     private void Start()
@@ -51,26 +52,32 @@ public class EelAttackController : MonoBehaviour
     
     public void StartAttacking()
     {
-        if (combatActive)
+        if (_combatActive || _attacksLocked)
             return;
 
-        combatActive = true;
-        attackCoroutine = StartCoroutine(AttackRoutine());
+        _combatActive = true;
+        _attackCoroutine = StartCoroutine(AttackRoutine());
         StartPassiveBulletBurst();
     }
 
     public void StopAttacking()
     {
-        combatActive = false;
+        _combatActive = false;
 
-        if (attackCoroutine != null)
+        if (_attackCoroutine != null)
         {
-            StopCoroutine(attackCoroutine);
-            attackCoroutine = null;
+            StopCoroutine(_attackCoroutine);
+            _attackCoroutine = null;
         }
 
         StopPassiveBulletBurst();
         IsAttacking = false;
+    }
+    
+    public void StopAttackingPermanently()
+    {
+        _attacksLocked = true;
+        StopAttacking();
     }
     
     private IEnumerator AttackRoutine()
@@ -80,7 +87,7 @@ public class EelAttackController : MonoBehaviour
             yield return PauseUtility.WaitForSecondsPausable(initialAttackCooldown);
         }
 
-        while (combatActive)
+        while (_combatActive)
         {
             EelAttackData selectedAttack = SelectRandomAttack();
 
@@ -96,7 +103,7 @@ public class EelAttackController : MonoBehaviour
 
             IsAttacking = false;
             
-            if (!combatActive)
+            if (!_combatActive)
                 yield break;
                         
             if (attackCooldown > 0f)
@@ -118,7 +125,7 @@ public class EelAttackController : MonoBehaviour
             if (attack == null)
                 continue;
             
-            if (attack == lastAttack && consecutiveAttackCount >= 2)
+            if (attack == _lastAttack && _consecutiveAttackCount >= 2)
             {
                 continue;
             }
@@ -134,7 +141,7 @@ public class EelAttackController : MonoBehaviour
             if (attack == null)
                 continue;
 
-            if (attack == lastAttack && consecutiveAttackCount >= 2)
+            if (attack == _lastAttack && _consecutiveAttackCount >= 2)
             {
                 continue;
             }
@@ -152,14 +159,14 @@ public class EelAttackController : MonoBehaviour
     
     private void UpdateAttackHistory(EelAttackData selectedAttack)
     {
-        if (selectedAttack == lastAttack)
+        if (selectedAttack == _lastAttack)
         {
-            consecutiveAttackCount++;
+            _consecutiveAttackCount++;
         }
         else
         {
-            lastAttack = selectedAttack;
-            consecutiveAttackCount = 1;
+            _lastAttack = selectedAttack;
+            _consecutiveAttackCount = 1;
         }
     }
     
@@ -168,20 +175,20 @@ public class EelAttackController : MonoBehaviour
         if (passiveBulletBurstAttack == null)
             return;
 
-        if (passiveBulletBurstCoroutine != null)
+        if (_passiveBulletBurstCoroutine != null)
             return;
 
-        passiveBulletBurstCoroutine =
+        _passiveBulletBurstCoroutine =
             StartCoroutine(passiveBulletBurstAttack.ExecutePassive(this));
     }
     
     private void StopPassiveBulletBurst()
     {
-        if (passiveBulletBurstCoroutine == null)
+        if (_passiveBulletBurstCoroutine == null)
             return;
 
-        StopCoroutine(passiveBulletBurstCoroutine);
+        StopCoroutine(_passiveBulletBurstCoroutine);
 
-        passiveBulletBurstCoroutine = null;
+        _passiveBulletBurstCoroutine = null;
     }
 }

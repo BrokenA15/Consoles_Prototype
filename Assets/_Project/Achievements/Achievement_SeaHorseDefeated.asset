@@ -15,6 +15,6 @@ MonoBehaviour:
   achievementId: Boss_SeaHorse_Defeated
   achievementName: A Battle Horse
   description: Defeat Nautilus in his arena
-  icon: {fileID: 4815476061570213978, guid: a70ae3b206aa7e84cad806f2cf3b1efc, type: 3}
+  icon: {fileID: 6008661872662770497, guid: d4148d3c1a7387140b99cb26e3ac540f, type: 3}
   category: 1
   isSecret: 0

@@ -143,12 +143,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusTentacle
   maxHealth: 150
-  movementSpeed: 4
-  waveAmplitude: 2
-  waveFrequency: 1
+  spriteRenderer: {fileID: 0}
+  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashDuration: 0.12
+  movementSpeed: 3
+  waveAmplitude: 4
+  waveFrequency: 2
   movementOffset: {x: 0, y: 0}
   attackInterval: 2
-  bulletCount: 12
+  bulletCount: 15
   bulletSpeed: 16
   bulletDamage: 10
   initialAttackDelay: 1

@@ -24,7 +24,9 @@ public class OctopusManager : MonoBehaviour
     [SerializeField, Min(1f)] private float finalPhaseHealthThreshold = 100f;
     [SerializeField, Min(1)] private int totalTentaclesToDefeat = 8;
     [SerializeField, Min(0f)] private float delayBetweenWaves = 2f;
-
+    [SerializeField] private Transform arenaReturnPoint;
+    [SerializeField, Min(0.1f)] private float returnSpeed = 5f;
+    
     [Header("Octopus Exit")]
     [SerializeField] private Vector3 exitPosition = new Vector3(0f, 12f, 0f);
     [SerializeField, Min(0.1f)] private float exitSpeed = 5f;
@@ -38,7 +40,9 @@ public class OctopusManager : MonoBehaviour
     private bool _combatFinished;
     private bool _finalPhaseActive;
     private bool _finalPhaseCompleted;
-
+    
+    private Vector3 _returnPosition;
+    private Coroutine _returnOctopusRoutine;
     private Coroutine _finalPhaseRoutine;
 
     public bool CombatStarted => _combatStarted;
@@ -89,7 +93,9 @@ public class OctopusManager : MonoBehaviour
             enabled = false;
             return;
         }
-
+        _returnPosition = arenaReturnPoint != null
+            ? arenaReturnPoint.position : octopusTransform.position;
+        
         bossHealth.ConfigureSpecialPhase(
             finalPhaseHealthThreshold, BeginFinalPhase);
     }
@@ -317,9 +323,34 @@ public class OctopusManager : MonoBehaviour
             StopCoroutine(_finalPhaseRoutine);
             _finalPhaseRoutine = null;
         }
-        bossHealth.CompleteSpecialDefeat();
+        _returnOctopusRoutine = StartCoroutine(
+            ReturnOctopusAndCompleteDefeat());
     }
 
+    private IEnumerator ReturnOctopusAndCompleteDefeat()
+    {
+        if (attackController != null)
+        {
+            attackController.StopAttacking();
+            attackController.enabled = false;
+        }
+        while (octopusTransform != null && Vector3.Distance(
+                   octopusTransform.position, _returnPosition) > 0.05f)
+        {
+            if (!IsPaused())
+            {
+                octopusTransform.position = Vector3.MoveTowards(octopusTransform.position,
+                    _returnPosition, returnSpeed * Time.deltaTime);
+            }
+            yield return null;
+        }
+        if (octopusTransform != null)
+            octopusTransform.position = _returnPosition;
+
+        _returnOctopusRoutine = null;
+        bossHealth.CompleteSpecialDefeat();
+    }
+    
     public void RegisterSpawnedObject(GameObject spawnedObject)
     {
         if (spawnedObject == null || spawnedObject == gameObject)
