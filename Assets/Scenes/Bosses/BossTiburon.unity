@@ -166,7 +166,13 @@ MonoBehaviour:
   bossHealth: {fileID: 697420845}
   sharkAttackController: {fileID: 697420848}
   wallClose: {fileID: 1807098643}
-  combatRadius: 15
+  player: {fileID: 81490842}
+  sharkTransform: {fileID: 697420840}
+  combatRadius: 14.2
+  entryPoint: {fileID: 994382929}
+  exitPosition: {x: 16.1, y: 9.9, z: 0}
+  entrySpeed: 5
+  attackStartDelay: 1
 --- !u!1 &33964145
 GameObject:
   m_ObjectHideFlags: 0
@@ -2396,7 +2402,7 @@ Transform:
   m_GameObject: {fileID: 697420838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -27.27, y: 8.43, z: 0}
+  m_LocalPosition: {x: -45, y: 8.43, z: 0}
   m_LocalScale: {x: 2.7420104, y: 2.7420104, z: 2.7420104}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3630,6 +3636,37 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4421124056936325009, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 1492372788}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &994382928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 994382929}
+  m_Layer: 0
+  m_Name: EntryPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &994382929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994382928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -27.27, y: 8.43, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &998094709
 GameObject:
   m_ObjectHideFlags: 0
@@ -9640,3 +9677,4 @@ SceneRoots:
   - {fileID: 2051534512}
   - {fileID: 1492372788}
   - {fileID: 252893880}
+  - {fileID: 994382929}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 734053736076884993}
   - component: {fileID: 5856719413770308471}
   - component: {fileID: 4268510197240361274}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (8)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   - component: {fileID: 2736703364287866531}
   - component: {fileID: 5283682152904088144}
   - component: {fileID: 8478141514434544481}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (7)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -365,7 +365,7 @@ GameObject:
   - component: {fileID: 6789471870515340699}
   - component: {fileID: 4274845446524772692}
   - component: {fileID: 4829235219355887646}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (6)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -541,7 +541,7 @@ GameObject:
   - component: {fileID: 528162632205325968}
   - component: {fileID: 2712617951845639607}
   - component: {fileID: 1415237252051514746}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (3)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -717,7 +717,7 @@ GameObject:
   - component: {fileID: 5412749073357602979}
   - component: {fileID: 4710797709389876648}
   - component: {fileID: 7549721334495912238}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (1)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -893,7 +893,7 @@ GameObject:
   - component: {fileID: 1249399829035070832}
   - component: {fileID: 4199410534115371479}
   - component: {fileID: 4080061547857629706}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (4)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -1069,7 +1069,7 @@ GameObject:
   - component: {fileID: 3099836532991745080}
   - component: {fileID: 2042245466904375948}
   - component: {fileID: 275542390792737158}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (5)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}
@@ -1245,9 +1245,9 @@ GameObject:
   - component: {fileID: -4135294301639147317}
   - component: {fileID: 2688454239375510903}
   - component: {fileID: -7968714841361252037}
-  m_Layer: 13
+  m_Layer: 6
   m_Name: OctoBullet
-  m_TagString: OctoBullet
+  m_TagString: PlayerBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1436,7 +1436,7 @@ GameObject:
   - component: {fileID: 3144679417933958482}
   - component: {fileID: 2831968723443385640}
   - component: {fileID: 2691071829524060022}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: BossBullet (2)
   m_TagString: BossBullet
   m_Icon: {fileID: 0}

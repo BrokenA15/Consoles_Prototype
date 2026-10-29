@@ -21,7 +21,7 @@ MonoBehaviour:
   damage: 75
   shootSound: {fileID: 8300000, guid: 28e73d1de65f8b446bfcc58d6ad79f5a, type: 3}
   itemDropPrefab: {fileID: 6816149128067176827, guid: 791e4bc48f2b1994c929e3bb6ab6e44b, type: 3}
-  bulletPrefab: {fileID: 8465019526094802961, guid: 8563efb38916edf44841fc4724e5feed, type: 3}
+  bulletPrefab: {fileID: 8465019526094802961, guid: 0a6a61dc199bc2147be9c0eb330e3082, type: 3}
   shootPattern:
     patternType: 0
     bulletCount: 1

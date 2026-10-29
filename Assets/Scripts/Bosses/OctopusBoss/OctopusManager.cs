@@ -16,6 +16,11 @@ public class OctopusManager : MonoBehaviour
     [SerializeField, Min(0.1f)] private float combatRadius = 15f;
     [SerializeField] private string openArenaParameter = "OpenArena";
 
+    [Header("Octopus Entrance")]
+    [SerializeField] private Transform entryPoint;
+    [SerializeField, Min(0.1f)] private float entrySpeed = 5f;
+    [SerializeField, Min(0f)] private float attackStartDelay = 1f;
+
     [Header("Tentacles")]
     [SerializeField] private GameObject tentaclePrefab;
     [SerializeField] private List<Transform> inkPoints = new List<Transform>();
@@ -42,6 +47,7 @@ public class OctopusManager : MonoBehaviour
     private bool _finalPhaseCompleted;
     
     private Vector3 _returnPosition;
+    private Coroutine _entryRoutine;
     private Coroutine _returnOctopusRoutine;
     private Coroutine _finalPhaseRoutine;
 
@@ -95,7 +101,9 @@ public class OctopusManager : MonoBehaviour
         }
         _returnPosition = arenaReturnPoint != null
             ? arenaReturnPoint.position : octopusTransform.position;
-        
+
+        octopusTransform.position = exitPosition;
+
         bossHealth.ConfigureSpecialPhase(
             finalPhaseHealthThreshold, BeginFinalPhase);
     }
@@ -137,14 +145,52 @@ public class OctopusManager : MonoBehaviour
         if (wallAnimator != null)
             wallAnimator.SetBool(openArenaParameter, true);
 
-        if (bossHealth != null)
-            bossHealth.SetState(BossHealth.BossState.Attacking);
+        _entryRoutine = StartCoroutine(EnterArenaRoutine());
+    }
+
+    private IEnumerator EnterArenaRoutine()
+    {
+        Vector3 targetPosition = entryPoint != null
+            ? entryPoint.position : _returnPosition;
+
+        while (octopusTransform != null && Vector3.Distance(
+                   octopusTransform.position, targetPosition) > 0.05f)
+        {
+            if (_combatFinished)
+                yield break;
+
+            if (!IsPaused())
+            {
+                octopusTransform.position = Vector3.MoveTowards( octopusTransform.position,
+                    targetPosition, entrySpeed * Time.deltaTime);
+            }
+
+            yield return null;
+        }
+
+        if (_combatFinished)
+            yield break;
+
+        if (octopusTransform != null)
+            octopusTransform.position = targetPosition;
+
+        yield return WaitWhilePaused(attackStartDelay);
+
+        if (_combatFinished || bossHealth.IsDead)
+        {
+            _entryRoutine = null;
+            yield break;
+        }
+
+        bossHealth.SetState(BossHealth.BossState.Attacking);
 
         if (attackController != null)
         {
             attackController.enabled = true;
             attackController.StartAttacking();
         }
+
+        _entryRoutine = null;
     }
 
     private void HandleDead()
@@ -153,6 +199,12 @@ public class OctopusManager : MonoBehaviour
             return;
 
         _combatFinished = true;
+
+        if (_entryRoutine != null)
+        {
+            StopCoroutine(_entryRoutine);
+            _entryRoutine = null;
+        }
 
         if (attackController != null)
             attackController.enabled = false;
