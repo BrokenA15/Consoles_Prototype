@@ -3,23 +3,30 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class LanguageCarousel : MonoBehaviour
+public class LanguageCarousel : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private RectTransform[] languageButtons;
     [SerializeField] private GameObject[] selectionFrames;
+    [SerializeField] private GameObject visualIndicator;
     [SerializeField] private float spacingOffset = 220f;
     [SerializeField] private float transitionSpeed = 12f;
     [SerializeField] private float selectedScale = 1.2f;
     [SerializeField] private float normalScale = 0.9f;
-    [SerializeField] private Button backButtonToRelease;
+    [SerializeField] private Button carouselContainerButton;
 
     private int currentIndex = 0;
     private bool isLocked = false;
+    private bool isHoveredOrSelected = false;
 
     private void Start()
     {
         UpdateCarouselPositions(true);
         UpdateSelectionFrames();
+
+        if (visualIndicator != null)
+        {
+            visualIndicator.SetActive(false);
+        }
     }
 
     private void Update()
@@ -29,19 +36,30 @@ public class LanguageCarousel : MonoBehaviour
         GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
         bool isCurrentSelectedInCarousel = IsObjectInCarousel(currentSelected);
 
-        if (isLocked)
+        // Verificamos si el elemento contenedor está seleccionado actualmente por teclado/mando
+        bool isContainerSelected = (carouselContainerButton != null && currentSelected == carouselContainerButton.gameObject);
+
+        if (visualIndicator != null)
         {
-            if (isCurrentSelectedInCarousel && CheckConfirmInputPressed())
-            {
-                UnlockSelection();
-            }
+            visualIndicator.SetActive((isContainerSelected || isHoveredOrSelected) && !isLocked);
         }
-        else
+
+        if (isLocked)
         {
             if (isCurrentSelectedInCarousel)
             {
                 CheckCurrentSelection(currentSelected);
 
+                if (CheckConfirmInputPressed())
+                {
+                    UnlockSelection();
+                }
+            }
+        }
+        else
+        {
+            if (isContainerSelected)
+            {
                 if (CheckConfirmInputPressed())
                 {
                     LockSelection();
@@ -50,6 +68,26 @@ public class LanguageCarousel : MonoBehaviour
         }
 
         SmoothTransition();
+    }
+
+    public void OnSelect(BaseEventData eventData)
+    {
+        isHoveredOrSelected = true;
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        isHoveredOrSelected = false;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHoveredOrSelected = true;
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        isHoveredOrSelected = false;
     }
 
     private bool IsObjectInCarousel(GameObject obj)
@@ -93,17 +131,27 @@ public class LanguageCarousel : MonoBehaviour
     {
         isLocked = true;
 
-        if (backButtonToRelease != null && EventSystem.current != null)
+        if (visualIndicator != null)
+        {
+            visualIndicator.SetActive(false);
+        }
+
+        if (languageButtons[currentIndex] != null && EventSystem.current != null)
         {
             EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(backButtonToRelease.gameObject);
+            EventSystem.current.SetSelectedGameObject(languageButtons[currentIndex].gameObject);
         }
     }
 
     public void UnlockSelection()
     {
         isLocked = false;
-        SetSelectedIndex(currentIndex);
+
+        if (carouselContainerButton != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(carouselContainerButton.gameObject);
+        }
     }
 
     private void UpdateSelectionFrames()
@@ -114,7 +162,7 @@ public class LanguageCarousel : MonoBehaviour
         {
             if (selectionFrames[i] != null)
             {
-                selectionFrames[i].SetActive(i == currentIndex);
+                selectionFrames[i].SetActive(i == currentIndex && isLocked);
             }
         }
     }
@@ -150,12 +198,8 @@ public class LanguageCarousel : MonoBehaviour
             if (canvasGroup != null)
             {
                 canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, targetAlpha, Time.unscaledDeltaTime * transitionSpeed);
-
-                // El control puede navegar a los lados solo si no está bloqueado.
-                canvasGroup.interactable = isLocked ? isSelected : (Mathf.Abs(offset) <= 1);
-
-                // El ratón ignora por completo las banderas de los lados, evitando interacciones accidentales.
-                canvasGroup.blocksRaycasts = isSelected;
+                canvasGroup.interactable = isLocked;
+                canvasGroup.blocksRaycasts = isLocked;
             }
 
             Vector3 targetScaleVector = Vector3.one * targetScale;
@@ -201,8 +245,8 @@ public class LanguageCarousel : MonoBehaviour
                 if (canvasGroup != null)
                 {
                     canvasGroup.alpha = targetAlpha;
-                    canvasGroup.interactable = isLocked ? isSelected : (Mathf.Abs(offset) <= 1);
-                    canvasGroup.blocksRaycasts = isSelected;
+                    canvasGroup.interactable = isLocked;
+                    canvasGroup.blocksRaycasts = isLocked;
                 }
             }
         }
@@ -214,7 +258,7 @@ public class LanguageCarousel : MonoBehaviour
         {
             currentIndex = index;
             UpdateSelectionFrames();
-            if (languageButtons[currentIndex] != null && EventSystem.current != null)
+            if (languageButtons[currentIndex] != null && EventSystem.current != null && isLocked)
             {
                 EventSystem.current.SetSelectedGameObject(null);
                 EventSystem.current.SetSelectedGameObject(languageButtons[currentIndex].gameObject);

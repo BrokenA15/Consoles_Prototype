@@ -461,6 +461,31 @@ MonoBehaviour:
   - {fileID: 1240955147}
   enemySpawner: {fileID: 1916946229}
   centerPointTag: OctopusCenter
+--- !u!1 &153925491 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2982659629861581548, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &153925492 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6298491896262698266, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &153925493 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4421124056936325009, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &153925494 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7031475610526498094, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &153925495 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3118070841091065938, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &156671059
 GameObject:
   m_ObjectHideFlags: 0
@@ -1014,6 +1039,30 @@ PrefabInstance:
       propertyPath: firstSelectedSettingsButton
       value: 
       objectReference: {fileID: 1492372794}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: mainPauseButtons.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 153925495}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 153925494}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 153925493}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 153925492}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: 'mainPauseButtons.Array.data[4]'
+      value: 
+      objectReference: {fileID: 153925491}
     - target: {fileID: 3338407718784838246, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.51496
@@ -5221,7 +5270,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4464259860053274141, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 1492372788}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 153925495}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
