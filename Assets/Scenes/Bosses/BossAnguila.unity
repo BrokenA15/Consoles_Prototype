@@ -10970,7 +10970,7 @@ PrefabInstance:
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
+      objectReference: {fileID: 11400000, guid: 8e2c7e2836964de44b94eb7fdfd92593, type: 2}
     - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: maxHealth
       value: 100
@@ -10994,7 +10994,7 @@ PrefabInstance:
     - target: {fileID: 4814522294097002159, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
+      objectReference: {fileID: 11400000, guid: 8e2c7e2836964de44b94eb7fdfd92593, type: 2}
     - target: {fileID: 6263926111371449654, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player
