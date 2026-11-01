@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem.Utilities;
+using System;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -63,11 +64,26 @@ public class MainMenuController : MonoBehaviour
         SetupCircularNavigation(AchievementsPanel);
         SetupCircularNavigation(ControlRebindingPanel);
 
-        BackToMainMenu();
+        // Fuerza el estado inicial sin transición
+        if (SettingsPanel != null) SettingsPanel.SetActive(false);
+        if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
+        if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
+        if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+        if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
+
+        if (MainMenuPanel != null)
+        {
+            MainMenuPanel.SetActive(true);
+            currentActiveDefaultButton = FirstSelectedMainMenuButton;
+            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
+        }
     }
 
     private void Update()
     {
+        // Bloquea input durante la transición
+        if (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning) return;
+
         CheckInputDeviceSwitch();
         EnsureEventSystemHasSelection();
         CheckForSelectionChange();
@@ -213,98 +229,137 @@ public class MainMenuController : MonoBehaviour
 
     public void LoadNewScene(string sceneName)
     {
-        SceneManager.LoadScene("BossSelector");
+        TransitionManager.Instance.PlayTransition(() =>
+        {
+            SceneManager.LoadScene("BossSelector");
+        });
     }
 
     public void OpenSettings()
     {
-        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-        if (SettingsPanel != null)
-        {
-            SettingsPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedSettingsButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (SettingsPanel != null) SettingsPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedSettingsButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
+            }
+        );
     }
 
     public void OpenLoadGame()
     {
-        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-        if (LoadGamePanel != null)
-        {
-            LoadGamePanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedLoadGameButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedLoadGameButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (LoadGamePanel != null) LoadGamePanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedLoadGameButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedLoadGameButton));
+            }
+        );
     }
 
     public void OpenColorBlindness()
     {
-        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-        if (SettingsPanel != null) SettingsPanel.SetActive(false);
-        if (ColorBlindnessPanel != null)
-        {
-            ColorBlindnessPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedColorBlindnessButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedColorBlindnessButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (SettingsPanel != null) SettingsPanel.SetActive(false);
+                if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedColorBlindnessButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedColorBlindnessButton));
+            }
+        );
     }
-
 
     public void OpenControlRebinding()
     {
-        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-        if (SettingsPanel != null) SettingsPanel.SetActive(false);
-        if (ControlRebindingPanel != null)
-        {
-            ControlRebindingPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedControlRebindingButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedControlRebindingButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (SettingsPanel != null) SettingsPanel.SetActive(false);
+                if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedControlRebindingButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedControlRebindingButton));
+            }
+        );
     }
 
     public void OpenAchievements()
     {
-        if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-        if (AchievementsPanel != null)
-        {
-            AchievementsPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedAchievementsButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedAchievementsButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (AchievementsPanel != null) AchievementsPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedAchievementsButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedAchievementsButton));
+            }
+        );
     }
 
     public void BackToMainMenu()
     {
-        if (SettingsPanel != null) SettingsPanel.SetActive(false);
-        if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
-        if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
-        if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
-        if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
-
-        if (MainMenuPanel != null)
-        {
-            MainMenuPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedMainMenuButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (SettingsPanel != null) SettingsPanel.SetActive(false);
+                if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
+                if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
+                if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+                if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedMainMenuButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
+            }
+        );
     }
 
     public void BackToSettings()
     {
-        if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
-        if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
-        if (SettingsPanel != null)
-        {
-            SettingsPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedSettingsButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
-        }
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
+                if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
+                if (SettingsPanel != null) SettingsPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                currentActiveDefaultButton = FirstSelectedSettingsButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
+            }
+        );
     }
 
     public void QuitGame()
     {
-        Application.Quit();
+        TransitionManager.Instance.PlayTransition(() =>
+        {
+            Application.Quit();
+        });
     }
 
     private IEnumerator SetSelectedSelectableDelayed(Selectable targetSelectable)
