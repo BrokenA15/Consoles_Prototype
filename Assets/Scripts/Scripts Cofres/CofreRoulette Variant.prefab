@@ -109,6 +109,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CofreRoulette Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4512237154783403475, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4512237154783403475, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2.31
+      objectReference: {fileID: 0}
     - target: {fileID: 5956289397245688802, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.998632
@@ -161,6 +169,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8101907360929166027, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -211,7 +223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteChest
   ChestLootTable: {fileID: 11400000, guid: 97d7b8497a86422488b3c03a0ef9f369, type: 2}
   ChestSpriteRenderer: {fileID: 1368801892076123264}
-  OpenChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  OpenChestSprite: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
   RouletteUiWindow: {fileID: 0}
   RouletteItemsContainer: {fileID: 0}
   RouletteItemUiPrefab: {fileID: 5417851903954208390, guid: 717feec32ba0bc8428997b21e0d6e721, type: 3}
@@ -226,7 +238,9 @@ MonoBehaviour:
   DiscardWeaponButton: {fileID: 0}
   WinningWeaponIconDisplay: {fileID: 0}
   WinningWeaponNameText: {fileID: 0}
+  DelayBeforeSpinAnimation: 0.6
   SpinDurationInSeconds: 4
   UiItemWidth: 150
   TotalItemsToGenerateInRoulette: 20
   WinningItemIndexOffset: 3
+  tipoTutorial: 0

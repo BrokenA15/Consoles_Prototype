@@ -948,6 +948,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 8101907360929166027, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -2634,7 +2638,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteChest
   ChestLootTable: {fileID: 11400000, guid: 97d7b8497a86422488b3c03a0ef9f369, type: 2}
   ChestSpriteRenderer: {fileID: 585986193}
-  OpenChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  OpenChestSprite: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
   RouletteUiWindow: {fileID: 1723739201}
   RouletteItemsContainer: {fileID: 616786520}
   RouletteItemUiPrefab: {fileID: 5417851903954208390, guid: 717feec32ba0bc8428997b21e0d6e721, type: 3}
@@ -5925,6 +5929,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 8101907360929166027, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -6322,7 +6330,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteChest
   ChestLootTable: {fileID: 11400000, guid: 59a9c34bd7e2d7c419e883c0f09574e9, type: 2}
   ChestSpriteRenderer: {fileID: 1419765505}
-  OpenChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  OpenChestSprite: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
   RouletteUiWindow: {fileID: 1723739201}
   RouletteItemsContainer: {fileID: 616786520}
   RouletteItemUiPrefab: {fileID: 5417851903954208390, guid: 717feec32ba0bc8428997b21e0d6e721, type: 3}
@@ -8685,6 +8693,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1368801892076123264, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 3475031127400086953, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13
@@ -8741,6 +8753,10 @@ PrefabInstance:
       propertyPath: ChestLootTable
       value: 
       objectReference: {fileID: 11400000, guid: 59a9c34bd7e2d7c419e883c0f09574e9, type: 2}
+    - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: OpenChestSprite
+      value: 
+      objectReference: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: KeepWeaponButton
       value: 
@@ -9171,6 +9187,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1368801892076123264, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 3475031127400086953, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13
@@ -9219,6 +9239,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: CofreArma
       objectReference: {fileID: 0}
+    - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
+      propertyPath: OpenChestSprite
+      value: 
+      objectReference: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 6030096199864953446, guid: 4ea198a6d8fb6464480e772bbf633afc, type: 3}
       propertyPath: KeepWeaponButton
       value: 

@@ -5869,7 +5869,7 @@ PrefabInstance:
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: iconoVacio
       value: 
-      objectReference: {fileID: 592354052856364801, guid: 59578bd47998f9d4e84be93e455ffeb6, type: 3}
+      objectReference: {fileID: 7916879278400159349, guid: 5cd41dd92ff0fee499363460095febfb, type: 3}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: playerShoot
       value: 
@@ -5877,7 +5877,7 @@ PrefabInstance:
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: iconoArmaVacio
       value: 
-      objectReference: {fileID: 592354052856364801, guid: 59578bd47998f9d4e84be93e455ffeb6, type: 3}
+      objectReference: {fileID: 8995154407686431259, guid: 5cd41dd92ff0fee499363460095febfb, type: 3}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: habilidadesJugador
       value: 

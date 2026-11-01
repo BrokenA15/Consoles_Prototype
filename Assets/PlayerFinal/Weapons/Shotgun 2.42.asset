@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   localizationKey: Shotgun
   weaponName: Shotgun
-  weaponIcon: {fileID: 349962937004767049, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  weaponIcon: {fileID: -223114385829370851, guid: 55557994ba3a9714784066b68458521e, type: 3}
   fireRate: 0.7
   bulletSpeed: 25
   bulletLifetime: 2.5
