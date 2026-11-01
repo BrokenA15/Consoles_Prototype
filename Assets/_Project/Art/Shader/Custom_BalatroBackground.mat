@@ -26,13 +26,13 @@ Material:
     m_Ints: []
     m_Floats:
     - _Contrast: 6.34
-    - _IsRotate: 0.3
+    - _IsRotate: -15.81
     - _Lighting: 103.19
     - _PixelFilter: 556.81
     - _SpinAmount: -0.14
-    - _SpinEase: -2.4
+    - _SpinEase: -0.72
     - _SpinRotation: -2
-    - _SpinSpeed: 7
+    - _SpinSpeed: 50
     m_Colors:
     - _Colour1: {r: 0.28586686, g: 0.8247482, b: 0.8301887, a: 1}
     - _Colour2: {r: 0.380429, g: 0.61974645, b: 0.7830189, a: 1}
