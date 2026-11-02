@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OctopusInkStreamAttack
   m_EditorClassIdentifier: Assembly-CSharp::OctopusInkStreamAttack
   attackName: InkStream
-  weight: 1
+  weight: 0.7
   warningPrefab: {fileID: 4999311069203428797, guid: 3c8d4511019e5664eb92c8a77c87f4e9, type: 3}
   inkStreamPrefab: {fileID: 3016663225415685756, guid: 12ba0b71b25f5d04aaba27371cc35c8e, type: 3}
   warningDuration: 1

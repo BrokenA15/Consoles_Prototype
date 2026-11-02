@@ -49,10 +49,6 @@ public class BossHealth : MonoBehaviour
     [Header("State")]
     [SerializeField] private BossState currentState = BossState.Idle;
 
-    [Header("UI / Victory")]
-    [SerializeField] private GameObject victoryPanel;
-    [SerializeField] private Button firstSelectedVictoryButton;
-
     [Header("Progreso de jefes")]
     [SerializeField] private string bossID = "";
     [SerializeField] private List<AchievementData> defeatAchievements = new();
@@ -69,10 +65,10 @@ public class BossHealth : MonoBehaviour
 
     public bool IsDead => currentState == BossState.Dead;
 
-    private bool damageBlocked;
-    private bool specialPhaseTriggered;
-    private float specialPhaseThreshold = -1f;
-    private Action specialPhaseCallback;
+    private bool _damageBlocked;
+    private bool _specialPhaseTriggered;
+    private float _specialPhaseThreshold = -1f;
+    private Action _specialPhaseCallback;
     
     private void Awake()
     {
@@ -95,11 +91,6 @@ public class BossHealth : MonoBehaviour
 
         _accumulatedDamage = 0f;
         _damageWindowTimer = 0f;
-
-        if (victoryPanel != null)
-        {
-            victoryPanel.SetActive(false);
-        }
     }
 
     private void Update()
@@ -131,7 +122,7 @@ public class BossHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (currentState == BossState.Dead || damageBlocked || damage <= 0f)
+        if (currentState == BossState.Dead || _damageBlocked || damage <= 0f)
             return;
 
         if (_damageWindowTimer <= 0f)
@@ -147,9 +138,9 @@ public class BossHealth : MonoBehaviour
         if (appliedDamage <= 0f)
             return;
 
-        if (specialPhaseThreshold >= 0f && !specialPhaseTriggered)
+        if (_specialPhaseThreshold >= 0f && !_specialPhaseTriggered)
         {
-            float damageUntilThreshold = currentHealth - specialPhaseThreshold;
+            float damageUntilThreshold = currentHealth - _specialPhaseThreshold;
 
             if (damageUntilThreshold <= 0f)
             {
@@ -163,9 +154,9 @@ public class BossHealth : MonoBehaviour
         _accumulatedDamage += appliedDamage;
         currentHealth = Mathf.Max(0f, currentHealth - appliedDamage);
 
-        if (specialPhaseThreshold >= 0f &&
-            !specialPhaseTriggered &&
-            currentHealth <= specialPhaseThreshold)
+        if (_specialPhaseThreshold >= 0f &&
+            !_specialPhaseTriggered &&
+            currentHealth <= _specialPhaseThreshold)
         {
             TriggerSpecialPhase();
             return;
@@ -216,13 +207,13 @@ public class BossHealth : MonoBehaviour
 
     private void TriggerSpecialPhase()
     {
-        if (specialPhaseTriggered)
+        if (_specialPhaseTriggered)
             return;
 
-        specialPhaseTriggered = true;
-        damageBlocked = true;
+        _specialPhaseTriggered = true;
+        _damageBlocked = true;
 
-        specialPhaseCallback?.Invoke();
+        _specialPhaseCallback?.Invoke();
     }
     
     private void Die()
@@ -311,21 +302,21 @@ public class BossHealth : MonoBehaviour
         if (currentState == BossState.Dead)
             return;
 
-        damageBlocked = true;
+        _damageBlocked = true;
         currentHealth = 0f;
         Die();
     }
     
     public void ConfigureSpecialPhase(float healthThreshold, Action callback)
     {
-        specialPhaseThreshold = Mathf.Max(0f, healthThreshold);
-        specialPhaseCallback = callback;
-        specialPhaseTriggered = false;
-        damageBlocked = false;
+        _specialPhaseThreshold = Mathf.Max(0f, healthThreshold);
+        _specialPhaseCallback = callback;
+        _specialPhaseTriggered = false;
+        _damageBlocked = false;
     }
 
     public void SetDamageBlocked(bool blocked)
     {
-        damageBlocked = blocked;
+        _damageBlocked = blocked;
     }
 }

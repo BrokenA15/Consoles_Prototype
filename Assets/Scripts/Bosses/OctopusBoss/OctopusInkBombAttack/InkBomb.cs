@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -25,7 +24,8 @@ public class InkBomb : MonoBehaviour
     private float _remainingLifetime;
     private float _currentDamage;
     private bool _isActive;
-
+    private Vector3[] _childBulletOriginalScales;
+    
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
@@ -33,6 +33,17 @@ public class InkBomb : MonoBehaviour
         _rb.bodyType = RigidbodyType2D.Kinematic;
         _rb.gravityScale = 0f;
 
+        _childBulletOriginalScales = new Vector3[childBullets.Length];
+
+        for (int i = 0; i < childBullets.Length; i++)
+        {
+            if (childBullets[i] != null)
+            {
+                _childBulletOriginalScales[i] =
+                    childBullets[i].transform.localScale;
+            }
+        }
+        
         PrepareChildBullets();
     }
 
@@ -62,6 +73,8 @@ public class InkBomb : MonoBehaviour
 
             bullet.transform.SetParent(transform, false);
             bullet.transform.localPosition = Vector3.zero;
+            bullet.transform.localScale = _childBulletOriginalScales[
+                System.Array.IndexOf(childBullets, bullet)];
             bullet.gameObject.SetActive(false);
         }
     }

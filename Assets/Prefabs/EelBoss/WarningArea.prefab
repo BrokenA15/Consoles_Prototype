@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 3928450742553090249}
   - component: {fileID: -2684802279860258374}
   - component: {fileID: 3971642112557593718}
+  - component: {fileID: 4837546506188574052}
   m_Layer: 0
   m_Name: WarningArea
   m_TagString: Untagged
@@ -274,3 +275,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4837546506188574052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3714641970744199458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb3c1c169f7c404eb39945af1d2d602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusSpawnedObject

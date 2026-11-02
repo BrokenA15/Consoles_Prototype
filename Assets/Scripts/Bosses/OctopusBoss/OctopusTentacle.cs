@@ -3,6 +3,12 @@ using UnityEngine;
 
 public class OctopusTentacle : MonoBehaviour
 {
+    public enum AttackType
+    {
+        Circular,
+        Burst
+    }
+    
     [Header("Health")]
     [SerializeField, Min(1f)] private float maxHealth = 150f;
     private float _currentHealth;
@@ -19,19 +25,24 @@ public class OctopusTentacle : MonoBehaviour
     [SerializeField] private Vector2 movementOffset;
 
     [Header("Circular Attack")]
+    [SerializeField] private AttackType attackType = AttackType.Circular;
     [SerializeField, Min(0.1f)] private float attackInterval = 2f;
     [SerializeField, Min(1)] private int bulletCount = 12;
     [SerializeField, Min(0f)] private float bulletSpeed = 5f;
     [SerializeField, Min(0f)] private float bulletDamage = 10f;
     [SerializeField, Min(0f)] private float initialAttackDelay = 1f;
 
+    [Header("Burst Settings")]
+    [SerializeField, Min(1)] private int burstCount = 3;
+    [SerializeField, Min(0.01f)] private float burstInterval = 0.2f;
+    
     [Header("References")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private OctopusManager octopusManager;
 
-    private Color originalColor;
-    private Coroutine damageFlashCoroutine;
+    private Color _originalColor;
+    private Coroutine _damageFlashCoroutine;
     private Vector3 _movementCenter;
     private float _waveTime;
     private bool _isDead;
@@ -48,7 +59,7 @@ public class OctopusTentacle : MonoBehaviour
             spriteRenderer = GetComponent<SpriteRenderer>();
 
         if (spriteRenderer != null)
-            originalColor = spriteRenderer.color;
+            _originalColor = spriteRenderer.color;
         
         if (bulletPool == null)
             bulletPool = FindFirstObjectByType<BulletPool>();
@@ -112,10 +123,10 @@ public class OctopusTentacle : MonoBehaviour
     {
         if (spriteRenderer == null)
             return;
-        if (damageFlashCoroutine != null)
-            StopCoroutine(damageFlashCoroutine);
+        if (_damageFlashCoroutine != null)
+            StopCoroutine(_damageFlashCoroutine);
 
-        damageFlashCoroutine = StartCoroutine(DamageFlash());
+        _damageFlashCoroutine = StartCoroutine(DamageFlash());
     }
 
     private IEnumerator DamageFlash()
@@ -131,13 +142,13 @@ public class OctopusTentacle : MonoBehaviour
             yield return null;
         }
         RestoreOriginalColor();
-        damageFlashCoroutine = null;
+        _damageFlashCoroutine = null;
     }
 
     private void RestoreOriginalColor()
     {
         if (spriteRenderer != null)
-            spriteRenderer.color = originalColor;
+            spriteRenderer.color = _originalColor;
     }
     
     private IEnumerator AttackRoutine()
@@ -147,12 +158,42 @@ public class OctopusTentacle : MonoBehaviour
         while (!_isDead)
         {
             if (!IsPaused())
-                ShootCircularPattern();
+            {
+                switch (attackType)
+                {
+                    case AttackType.Circular:
+                        ShootCircularPattern();
+                        break;
+
+                    case AttackType.Burst:
+                        yield return StartCoroutine(ShootBurstPattern());
+                        break;
+                }
+            }
 
             yield return WaitWhilePaused(attackInterval);
         }
     }
 
+    private IEnumerator ShootBurstPattern()
+    {
+        for (int i = 0; i < burstCount; i++)
+        {
+            if (_isDead)
+                yield break;
+
+            yield return WaitWhilePaused(0f);
+
+            if (_isDead)
+                yield break;
+
+            ShootCircularPattern();
+
+            if (i < burstCount - 1)
+                yield return WaitWhilePaused(burstInterval);
+        }
+    }
+    
     private void ShootCircularPattern()
     {
         if (bulletPool == null || bulletCount <= 0)

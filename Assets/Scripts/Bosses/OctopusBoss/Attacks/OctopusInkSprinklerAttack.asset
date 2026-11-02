@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: OctopusInkSprinklerAttack
   m_EditorClassIdentifier: Assembly-CSharp::OctopusInkSprinklerAttack
   attackName: InkSprinkler
-  weight: 1
+  weight: 0.8
   centerPointTag: OctopusCenter
   movementSpeed: 6
   positionTolerance: 0.05
-  phase1Duration: 10
+  phase1Duration: 7
   phase1FireInterval: 0.05
   phase1BulletCount: 3
   phase1RotationSpeed: 220
-  phase2Duration: 16
+  phase2Duration: 10
   phase2FireInterval: 0.05
   phase2BulletCount: 3
   phase2RotationSpeed: 1020

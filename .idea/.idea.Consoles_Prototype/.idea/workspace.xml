@@ -9,34 +9,20 @@
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerHealth.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Gun.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Gun.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Ring 3.13.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Ring 3.13.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Sniper 1.30.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Sniper 1.30.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/HUD 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/HUD 1.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctoBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctoBullet.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelExpandingCircle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelExpandingCircle.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/WarningArea.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/WarningArea.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossAnguila.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossAnguila.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossPulpo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossPulpo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Achievements/AchievementNotificationUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Achievements/AchievementNotificationUI.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossHealth.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelAttackController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelAttackController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelBossHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelBossHealth.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelMovement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusInkSprinklerAttack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusInkSprinklerAttack.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusInkStreamAttack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusInkStreamAttack.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusScreamBurstAttack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusScreamBurstAttack.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusTentacleSlamAttack.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/Attacks/OctopusTentacleSlamAttack.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusInkBombAttack/InkBomb.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusInkBombAttack/InkBomb.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusTentacle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusTentacle.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Habilidades/DashSuaveSO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Habilidades/DashSuaveSO.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_EelsDefeated.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_EelsDefeated.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_JellyFishDefeated.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_JellyFishDefeated.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_OctopusDefeated.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_OctopusDefeated.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_SeaHorseDefeated.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_SeaHorseDefeated.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_SharkDefeated.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Achievements/Achievement_SharkDefeated.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/SpritesPruebas/Bosses/Gemini_Generated_Image_b1vd8ab1vd8ab1vd.jpg.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/SpritesPruebas/Bosses/Gemini_Generated_Image_b1vd8ab1vd8ab1vd.jpg.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/SpritesPruebas/Bosses/Gemini_Generated_Image_wdc5mswdc5mswdc5 (1).jpg.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/SpritesPruebas/Bosses/Gemini_Generated_Image_wdc5mswdc5mswdc5 (1).jpg.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,21 +54,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "Master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="$PROJECT_DIR$/../Builds/Glipblops\Glipblops Adventure.exe" />
@@ -184,6 +170,10 @@
       <workItem from="1792997592581" duration="1770000" />
       <workItem from="1793077944000" duration="3699000" />
       <workItem from="1793165387479" duration="12266000" />
+      <workItem from="1793310358853" duration="678000" />
+      <workItem from="1793468377480" duration="2068000" />
+      <workItem from="1793552154233" duration="1687000" />
+      <workItem from="1793597667477" duration="614000" />
     </task>
     <servers />
   </component>

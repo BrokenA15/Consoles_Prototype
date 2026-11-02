@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3468437673653406158}
   - component: {fileID: 1625012619203637797}
   - component: {fileID: 9099889371434510899}
+  - component: {fileID: -8091536360017651877}
   m_Layer: 0
   m_Name: EelExpandingCircle
   m_TagString: Untagged
@@ -144,3 +145,15 @@ MonoBehaviour:
   damage: 10
   knockbackForce: 75
   knockbackDuration: 0.15
+--- !u!114 &-8091536360017651877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3166539064703981068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfb3c1c169f7c404eb39945af1d2d602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OctopusSpawnedObject

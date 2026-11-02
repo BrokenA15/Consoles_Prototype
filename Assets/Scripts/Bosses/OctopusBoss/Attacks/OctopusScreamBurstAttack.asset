@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OctopusScreamBurstAttack
   m_EditorClassIdentifier: Assembly-CSharp::OctopusScreamBurstAttack
   attackName: ScreamBurst
-  weight: 1
+  weight: 0.8
   phase1Duration: 8
   phase1BurstInterval: 1.5
   phase1BulletCount: 25

@@ -10,7 +10,8 @@ public class OctopusManager : MonoBehaviour
     [SerializeField] private Transform octopusTransform;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Animator wallAnimator;
-
+    [SerializeField] private OctopusTurretSpawner turretSpawner;
+    
     [Header("Arena")]
     [SerializeField] private Transform arenaCenter;
     [SerializeField, Min(0.1f)] private float combatRadius = 15f;
@@ -188,6 +189,7 @@ public class OctopusManager : MonoBehaviour
         {
             attackController.enabled = true;
             attackController.StartAttacking();
+            turretSpawner.StartSpawning();
         }
 
         _entryRoutine = null;
@@ -309,14 +311,11 @@ public class OctopusManager : MonoBehaviour
         {
             if (!IsPaused())
             {
-                octopusTransform.position = Vector3.MoveTowards(
-                    octopusTransform.position,
+                octopusTransform.position = Vector3.MoveTowards(octopusTransform.position,
                     exitPosition, exitSpeed * Time.deltaTime);
             }
-
             yield return null;
         }
-
         octopusTransform.position = exitPosition;
     }
 
@@ -400,6 +399,7 @@ public class OctopusManager : MonoBehaviour
             octopusTransform.position = _returnPosition;
 
         _returnOctopusRoutine = null;
+        turretSpawner.StopSpawning();
         bossHealth.CompleteSpecialDefeat();
     }
     

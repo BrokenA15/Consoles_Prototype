@@ -15,8 +15,8 @@ public class AchievementNotificationUI : MonoBehaviour
     [SerializeField] private TMP_Text achievementDescription;
 
     [Header("Animation")]
-    [SerializeField] private Vector2 visiblePosition = new(-30f, -30f);
-    [SerializeField] private Vector2 hiddenOffset = new(500f, 0f);
+    [SerializeField] private Vector2 visiblePosition = new(-30f, 30f);
+    [SerializeField] private Vector2 hiddenOffset = new(650f, 0f);
     [Min(0.01f)]
     [SerializeField] private float animationDuration = 0.3f;
 
@@ -49,7 +49,6 @@ public class AchievementNotificationUI : MonoBehaviour
 
     private void Start()
     {
-        // Respaldo por si el gestor aún no existía en OnEnable.
         SubscribeToAchievementManager();
     }
 
@@ -107,12 +106,8 @@ public class AchievementNotificationUI : MonoBehaviour
 
             UpdateNotificationContent(achievement);
 
-            yield return AnimateNotification(
-                hiddenPosition,
-                visiblePosition,
-                0f,
-                1f
-            );
+            yield return AnimateNotification(hiddenPosition,
+                visiblePosition, 0f, 1f);
 
             float elapsed = 0f;
 
@@ -122,12 +117,8 @@ public class AchievementNotificationUI : MonoBehaviour
                 yield return null;
             }
 
-            yield return AnimateNotification(
-                visiblePosition,
-                hiddenPosition,
-                1f,
-                0f
-            );
+            yield return AnimateNotification(visiblePosition,
+                hiddenPosition, 1f, 0f);
         }
 
         HideNotification();
@@ -149,11 +140,8 @@ public class AchievementNotificationUI : MonoBehaviour
         }
     }
 
-    private IEnumerator AnimateNotification(
-        Vector2 startPosition,
-        Vector2 targetPosition,
-        float startAlpha,
-        float targetAlpha)
+    private IEnumerator AnimateNotification(Vector2 startPosition,
+        Vector2 targetPosition, float startAlpha, float targetAlpha)
     {
         if (notificationPanel == null || canvasGroup == null)
             yield break;
@@ -174,17 +162,11 @@ public class AchievementNotificationUI : MonoBehaviour
             float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
 
             notificationPanel.anchoredPosition = Vector2.Lerp(
-                startPosition,
-                targetPosition,
-                easedProgress
-            );
+                startPosition, targetPosition, easedProgress);
 
-            canvasGroup.alpha = Mathf.Lerp(
-                startAlpha,
-                targetAlpha,
-                easedProgress
-            );
-
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, 
+                targetAlpha, easedProgress);
+            
             yield return null;
         }
 
