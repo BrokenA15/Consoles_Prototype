@@ -1731,6 +1731,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: CloseControls
       objectReference: {fileID: 0}
+    - target: {fileID: 1172502249490397903, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 143.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 1172502249490397903, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 27.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 1172502249490397903, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1172502249490397903, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -75.51
+      objectReference: {fileID: 0}
     - target: {fileID: 2661980269898544671, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1738,6 +1754,14 @@ PrefabInstance:
     - target: {fileID: 2661980269898544671, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RestartLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3040381942047849458, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -629.1994
+      objectReference: {fileID: 0}
+    - target: {fileID: 3040381942047849458, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -403.1
       objectReference: {fileID: 0}
     - target: {fileID: 3263002997377237624, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: playerHealth
@@ -1758,6 +1782,14 @@ PrefabInstance:
     - target: {fileID: 3991713099954113074, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: LoadMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300956836357636533, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -24.649963
+      objectReference: {fileID: 0}
+    - target: {fileID: 4300956836357636533, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7.6033325
       objectReference: {fileID: 0}
     - target: {fileID: 4434375113415393084, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_Camera
@@ -1806,6 +1838,22 @@ PrefabInstance:
     - target: {fileID: 5526372030652183224, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692182559134304660, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692182559134304660, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692182559134304660, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -837.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692182559134304660, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -400.5
       objectReference: {fileID: 0}
     - target: {fileID: 6053974219720155807, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_Pivot.x
@@ -1922,6 +1970,14 @@ PrefabInstance:
     - target: {fileID: 8213188293364639461, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8372866622896537679, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -30.820007
+      objectReference: {fileID: 0}
+    - target: {fileID: 8372866622896537679, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7.6033325
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4045,6 +4101,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 8101907360929166027, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -4095,7 +4155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteChest
   ChestLootTable: {fileID: 11400000, guid: 97d7b8497a86422488b3c03a0ef9f369, type: 2}
   ChestSpriteRenderer: {fileID: 418271380}
-  OpenChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  OpenChestSprite: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
   RouletteUiWindow: {fileID: 680983445}
   RouletteItemsContainer: {fileID: 1484947736}
   RouletteItemUiPrefab: {fileID: 5417851903954208390, guid: 717feec32ba0bc8428997b21e0d6e721, type: 3}
@@ -10089,6 +10149,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 8101907360929166027, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8662153464250193692, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
     - target: {fileID: 8765391269511216838, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.17
@@ -10139,7 +10203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouletteChest
   ChestLootTable: {fileID: 11400000, guid: 59a9c34bd7e2d7c419e883c0f09574e9, type: 2}
   ChestSpriteRenderer: {fileID: 1354080149}
-  OpenChestSprite: {fileID: 5501545723155376450, guid: 8aa7daa768929274e84334b4319426d9, type: 3}
+  OpenChestSprite: {fileID: 8795312200671586297, guid: cb95b8b478ba98c468602c6343f7ef19, type: 3}
   RouletteUiWindow: {fileID: 680983445}
   RouletteItemsContainer: {fileID: 1484947736}
   RouletteItemUiPrefab: {fileID: 5417851903954208390, guid: 717feec32ba0bc8428997b21e0d6e721, type: 3}

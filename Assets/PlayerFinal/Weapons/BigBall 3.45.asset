@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   localizationKey: BigBall
   weaponName: BigBall
-  weaponIcon: {fileID: 1004983413818885793, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  weaponIcon: {fileID: 4714487056718736885, guid: 55557994ba3a9714784066b68458521e, type: 3}
   fireRate: 1.5
   bulletSpeed: 20
   bulletLifetime: 3.5

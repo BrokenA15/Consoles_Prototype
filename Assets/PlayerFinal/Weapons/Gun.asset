@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   localizationKey: Gun
   weaponName: Gun
-  weaponIcon: {fileID: 5277902064852841138, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  weaponIcon: {fileID: 21300000, guid: 1d6d81ba4486e5543865d680cd8c0904, type: 3}
   fireRate: 0.85
   bulletSpeed: 25
   bulletLifetime: 3.5

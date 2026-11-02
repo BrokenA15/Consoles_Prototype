@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   localizationKey: Ring
   weaponName: Ring
-  weaponIcon: {fileID: 4178077655338566019, guid: fa137a1fdf210a24db0ccba904864217, type: 3}
+  weaponIcon: {fileID: 3290918344438294741, guid: 55557994ba3a9714784066b68458521e, type: 3}
   fireRate: 3.1
   bulletSpeed: 14
   bulletLifetime: 3
