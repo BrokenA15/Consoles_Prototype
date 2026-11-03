@@ -6885,7 +6885,7 @@ GameObject:
   - component: {fileID: 823761934}
   - component: {fileID: 823761933}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Si
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8425,7 +8425,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &956723735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8941,7 +8941,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 10209970702274560
+      m_KeyId: 10219509254213632
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -11334,7 +11334,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 10210300580089856
+      m_KeyId: 10219652359671808
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -13502,7 +13502,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
     m_TableEntryReference:
-      m_KeyId: 10208214639464448
+      m_KeyId: 10219279859339264
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -16146,7 +16146,7 @@ GameObject:
   - component: {fileID: 1843398704}
   - component: {fileID: 1843398703}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: No
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
