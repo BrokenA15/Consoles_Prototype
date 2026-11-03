@@ -74,6 +74,7 @@ public class HabilidadesJugador : MonoBehaviour
         if (indice >= 0 && indice < listaDeHabilidades.Length)
         {
             habilidadEquipada = listaDeHabilidades[indice];
+            BestiaryManager.Instance?.DiscoverAbility(habilidadEquipada);
             enRecarga = false;
 
             if (habilidadEquipada is PocionConsumibleSO)
@@ -88,6 +89,7 @@ public class HabilidadesJugador : MonoBehaviour
         if (nuevaHabilidad != null)
         {
             habilidadEquipada = nuevaHabilidad;
+            BestiaryManager.Instance?.DiscoverAbility(nuevaHabilidad);
             enRecarga = false;
 
             if (habilidadEquipada is PocionConsumibleSO)

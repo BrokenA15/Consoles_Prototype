@@ -15,15 +15,16 @@ public class PlayerShoot : MonoBehaviour
 
     [SerializeField] private InputActionReference aimAction;
 
-    private float nextShootTime;
-    private bool isShooting;
-    private bool isBursting;
-    private bool requiresShootRelease;
-    private bool shootButtonHeld;
+    private float _nextShootTime;
+    private bool _isShooting;
+    private bool _isBursting;
+    private bool _requiresShootRelease;
+    private bool _shootButtonHeld;
+    private bool _shootingLocked;
+    
+    private Vector2 _aimDirection = Vector2.right;
 
-    private Vector2 aimDirection = Vector2.right;
-
-    private HabilidadesJugador habilidades;
+    private HabilidadesJugador _habilidades;
 
     private void OnEnable()
     {
@@ -31,9 +32,9 @@ public class PlayerShoot : MonoBehaviour
         {
             shootAction.action.Enable();
 
-            shootButtonHeld = shootAction.action.IsPressed();
-            requiresShootRelease = shootButtonHeld;
-            isShooting = false;
+            _shootButtonHeld = shootAction.action.IsPressed();
+            _requiresShootRelease = _shootButtonHeld;
+            _isShooting = false;
 
             shootAction.action.started += OnShootStarted;
             shootAction.action.canceled += OnShootCanceled;
@@ -67,25 +68,23 @@ public class PlayerShoot : MonoBehaviour
             bulletPool.SetWeapon(currentWeapon);
         }
 
-        habilidades = GetComponent<HabilidadesJugador>();
+        _habilidades = GetComponent<HabilidadesJugador>();
     }
 
     private void Update()
     {
-        if (IsPaused())
-        {
+        if (_shootingLocked || IsPaused())
             return;
-        }
 
-        if (requiresShootRelease && shootAction != null && shootAction.action != null && !shootAction.action.IsPressed())
+        if (_requiresShootRelease && shootAction != null && shootAction.action != null && !shootAction.action.IsPressed())
         {
-            requiresShootRelease = false;
-            shootButtonHeld = false;
+            _requiresShootRelease = false;
+            _shootButtonHeld = false;
         }
 
         UpdateAim();
 
-        if (isShooting && !requiresShootRelease)
+        if (_isShooting && !_requiresShootRelease)
         {
             Shoot();
         }
@@ -103,7 +102,7 @@ public class PlayerShoot : MonoBehaviour
             if (stickInput.sqrMagnitude > 0.01f)
             {
                 direction = stickInput.normalized;
-                aimDirection = direction;
+                _aimDirection = direction;
             }
             else
             {
@@ -118,9 +117,9 @@ public class PlayerShoot : MonoBehaviour
         if (shootPoint != null)
         {
             Vector2 playerPosition = transform.position;
-            shootPoint.position = playerPosition + aimDirection * shootPointDistance;
+            shootPoint.position = playerPosition + _aimDirection * shootPointDistance;
 
-            float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(_aimDirection.y, _aimDirection.x) * Mathf.Rad2Deg;
             shootPoint.rotation = Quaternion.Euler(0f, 0f, angle);
         }
     }
@@ -137,38 +136,41 @@ public class PlayerShoot : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.01f)
         {
-            aimDirection = direction.normalized;
+            _aimDirection = direction.normalized;
         }
     }
 
     private void OnShootStarted(InputAction.CallbackContext ctx)
     {
-        shootButtonHeld = true;
+        if (_shootingLocked)
+            return;
+        
+        _shootButtonHeld = true;
 
-        if (IsPaused() || requiresShootRelease)
+        if (IsPaused() || _requiresShootRelease)
             return;
 
-        isShooting = true;
+        _isShooting = true;
         Shoot();
     }
 
     private void OnShootCanceled(InputAction.CallbackContext ctx)
     {
-        shootButtonHeld = false;
-        isShooting = false;
+        _shootButtonHeld = false;
+        _isShooting = false;
 
-        requiresShootRelease = false;
+        _requiresShootRelease = false;
     }
 
     private void Shoot()
     {
-        if (IsPaused())
+        if (_shootingLocked || IsPaused())
             return;
 
         if (currentWeapon == null || bulletPool == null)
             return;
 
-        if (Time.time < nextShootTime)
+        if (Time.time < _nextShootTime)
             return;
 
         ShootPattern pattern = currentWeapon.shootPattern;
@@ -176,7 +178,7 @@ public class PlayerShoot : MonoBehaviour
         if (pattern == null)
             return;
 
-        nextShootTime = Time.time + currentWeapon.fireRate;
+        _nextShootTime = Time.time + currentWeapon.fireRate;
 
         if (pattern.patternType == ShootPattern.PatternType.Burst)
         {
@@ -217,12 +219,12 @@ public class PlayerShoot : MonoBehaviour
 
     private void ShootSingle(ShootPattern pattern)
     {
-        ShootBullet(aimDirection);
+        ShootBullet(_aimDirection);
     }
 
     private void ShootSpread(ShootPattern pattern)
     {
-        Vector2 baseDirection = aimDirection;
+        Vector2 baseDirection = _aimDirection;
         int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
         if (bulletCount == 1)
@@ -257,10 +259,10 @@ public class PlayerShoot : MonoBehaviour
 
     private IEnumerator ShootBurst(ShootPattern pattern)
     {
-        if (isBursting)
+        if (_isBursting)
             yield break;
 
-        isBursting = true;
+        _isBursting = true;
         int burstCount = Mathf.Max(1, pattern.burstCount);
 
         for (int i = 0; i < burstCount; i++)
@@ -281,7 +283,7 @@ public class PlayerShoot : MonoBehaviour
             }
         }
 
-        isBursting = false;
+        _isBursting = false;
     }
 
     private void ShootBurstShot(ShootPattern pattern)
@@ -289,7 +291,7 @@ public class PlayerShoot : MonoBehaviour
         if (IsPaused())
             return;
 
-        Vector2 baseDirection = aimDirection;
+        Vector2 baseDirection = _aimDirection;
         int bulletCount = Mathf.Max(1, pattern.bulletCount);
 
         if (bulletCount == 1)
@@ -339,9 +341,9 @@ public class PlayerShoot : MonoBehaviour
         bullet.transform.rotation = Quaternion.identity;
 
         float danoFinal = currentWeapon.damage;
-        if (habilidades != null)
+        if (_habilidades != null)
         {
-            danoFinal *= habilidades.multiplicadorDanoActual;
+            danoFinal *= _habilidades.multiplicadorDanoActual;
         }
 
         bullet.Initialize(
@@ -353,6 +355,18 @@ public class PlayerShoot : MonoBehaviour
         );
     }
 
+    public void StopShootingPermanently()
+    {
+        _shootingLocked = true;
+
+        _isShooting = false;
+        _isBursting = false;
+        _shootButtonHeld = false;
+        _requiresShootRelease = true;
+
+        StopAllCoroutines();
+    }
+    
     public void SetWeapon(WeaponData newWeapon)
     {
         if (newWeapon == null) return;
@@ -364,12 +378,12 @@ public class PlayerShoot : MonoBehaviour
             bulletPool.SetWeapon(currentWeapon);
         }
 
-        nextShootTime = 0f;
+        _nextShootTime = 0f;
 
         if (shootAction != null && shootAction.action != null && shootAction.action.IsPressed())
         {
-            requiresShootRelease = true;
-            isShooting = false;
+            _requiresShootRelease = true;
+            _isShooting = false;
         }
 
         enabled = true;

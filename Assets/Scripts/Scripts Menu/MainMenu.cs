@@ -26,26 +26,26 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button FirstSelectedAchievementsButton;
     [SerializeField] private Button FirstSelectedControlRebindingButton;
 
-    private Selectable currentActiveDefaultButton;
-    private bool gamepadActivityDetected = false;
-    private System.IDisposable buttonPressSubscription;
-    private GameObject lastSelectedObject;
+    private Selectable _currentActiveDefaultButton;
+    private bool _gamepadActivityDetected = false;
+    private System.IDisposable _buttonPressSubscription;
+    private GameObject _lastSelectedObject;
 
     private void OnEnable()
     {
-        buttonPressSubscription = InputSystem.onAnyButtonPress.Call(ctrl => OnAnyControllerInput(ctrl));
+        _buttonPressSubscription = InputSystem.onAnyButtonPress.Call(ctrl => OnAnyControllerInput(ctrl));
     }
 
     private void OnDisable()
     {
-        buttonPressSubscription?.Dispose();
+        _buttonPressSubscription?.Dispose();
     }
 
     private void OnAnyControllerInput(InputControl control)
     {
         if (control.device is Gamepad)
         {
-            gamepadActivityDetected = true;
+            _gamepadActivityDetected = true;
         }
     }
 
@@ -64,7 +64,6 @@ public class MainMenuController : MonoBehaviour
         SetupCircularNavigation(AchievementsPanel);
         SetupCircularNavigation(ControlRebindingPanel);
 
-        // Fuerza el estado inicial sin transición
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
         if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
@@ -74,14 +73,13 @@ public class MainMenuController : MonoBehaviour
         if (MainMenuPanel != null)
         {
             MainMenuPanel.SetActive(true);
-            currentActiveDefaultButton = FirstSelectedMainMenuButton;
+            _currentActiveDefaultButton = FirstSelectedMainMenuButton;
             StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
         }
     }
 
     private void Update()
     {
-        // Bloquea input durante la transición
         if (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning) return;
 
         CheckInputDeviceSwitch();
@@ -110,13 +108,13 @@ public class MainMenuController : MonoBehaviour
         if (EventSystem.current == null) return;
 
         GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
-        if (currentSelected != null && currentSelected != lastSelectedObject)
+        if (currentSelected != null && currentSelected != _lastSelectedObject)
         {
-            if (lastSelectedObject != null && AudioManager.instance != null)
+            if (_lastSelectedObject != null && AudioManager.instance != null)
             {
                 AudioManager.instance.PlayUiHover();
             }
-            lastSelectedObject = currentSelected;
+            _lastSelectedObject = currentSelected;
         }
     }
 
@@ -148,7 +146,7 @@ public class MainMenuController : MonoBehaviour
             bool gamepadUsed = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.1f ||
                                 Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f ||
                                 Gamepad.current.dpad.ReadValue().sqrMagnitude > 0.1f ||
-                                gamepadActivityDetected;
+                                _gamepadActivityDetected;
 
             if (gamepadUsed)
             {
@@ -160,7 +158,7 @@ public class MainMenuController : MonoBehaviour
             }
         }
 
-        gamepadActivityDetected = false;
+        _gamepadActivityDetected = false;
 
         if ((Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0.05f) ||
             (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame))
@@ -179,9 +177,9 @@ public class MainMenuController : MonoBehaviour
 
         if (EventSystem.current.currentSelectedGameObject == null)
         {
-            if (currentActiveDefaultButton != null && currentActiveDefaultButton.gameObject.activeInHierarchy)
+            if (_currentActiveDefaultButton != null && _currentActiveDefaultButton.gameObject.activeInHierarchy)
             {
-                EventSystem.current.SetSelectedGameObject(currentActiveDefaultButton.gameObject);
+                EventSystem.current.SetSelectedGameObject(_currentActiveDefaultButton.gameObject);
             }
         }
     }
@@ -245,7 +243,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedSettingsButton;
+                _currentActiveDefaultButton = FirstSelectedSettingsButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
             }
         );
@@ -261,7 +259,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedLoadGameButton;
+                _currentActiveDefaultButton = FirstSelectedLoadGameButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedLoadGameButton));
             }
         );
@@ -278,7 +276,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedColorBlindnessButton;
+                _currentActiveDefaultButton = FirstSelectedColorBlindnessButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedColorBlindnessButton));
             }
         );
@@ -295,7 +293,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedControlRebindingButton;
+                _currentActiveDefaultButton = FirstSelectedControlRebindingButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedControlRebindingButton));
             }
         );
@@ -311,7 +309,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedAchievementsButton;
+                _currentActiveDefaultButton = FirstSelectedAchievementsButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedAchievementsButton));
             }
         );
@@ -331,7 +329,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedMainMenuButton;
+                _currentActiveDefaultButton = FirstSelectedMainMenuButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
             }
         );
@@ -348,7 +346,7 @@ public class MainMenuController : MonoBehaviour
             },
             onTransitionEnd: () =>
             {
-                currentActiveDefaultButton = FirstSelectedSettingsButton;
+                _currentActiveDefaultButton = FirstSelectedSettingsButton;
                 StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedSettingsButton));
             }
         );

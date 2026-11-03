@@ -26,6 +26,7 @@ public class PlayerWeaponManager : MonoBehaviour
             else
             {
                 playerShoot.SetWeapon(currentWeapon); //[cite: 7]
+                BestiaryManager.Instance?.DiscoverWeapon(currentWeapon);
                 playerShoot.enabled = true; //[cite: 7]
             }
         }
@@ -36,7 +37,7 @@ public class PlayerWeaponManager : MonoBehaviour
         if (newWeapon == null) return;
 
         currentWeapon = newWeapon;
-        Debug.Log("¡Arma equipada en mano!: " + currentWeapon.name);
+        BestiaryManager.Instance?.DiscoverWeapon(currentWeapon);
 
         if (playerShoot != null) //[cite: 7]
         {

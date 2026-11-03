@@ -357,6 +357,9 @@ public class RouletteChest : MonoBehaviour
         if (winningLoot.weaponData != null && playerShootComponent != null)
         {
             playerShootComponent.SetWeapon(winningLoot.weaponData);
+            
+            if (BestiaryManager.Instance != null)
+                BestiaryManager.Instance.DiscoverWeapon(winningLoot.weaponData);
         }
         else if (winningLoot.habilidadData != null && playerAbilitiesComponent != null)
         {

@@ -9,8 +9,8 @@ public class CrabManager : MonoBehaviour
     [SerializeField] private Animator wallAnimator;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Animator crabAnimator;
-    //[SerializeField] private string enterAnimationTrigger = "EnterArena";
-    
+    [SerializeField] private string bossBestiaryID = "";
+
     [Header("Arena")]
     [Min(0.1f)]
     [SerializeField] private float combatRadius = 15f;
@@ -164,6 +164,8 @@ public class CrabManager : MonoBehaviour
         if (_combatFinished)
             return;
 
+        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
+        
         if (crabMovement != null)
             crabMovement.enabled = true;
 

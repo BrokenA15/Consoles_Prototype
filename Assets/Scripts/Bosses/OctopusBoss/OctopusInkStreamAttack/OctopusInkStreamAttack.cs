@@ -15,7 +15,6 @@ public class OctopusInkStreamAttack : OctopusAttackData
     [Header("Timing")]
     [SerializeField, Min(0f)] private float warningDuration = 1f;
     [SerializeField, Min(0.01f)] private float streamDuration = 0.75f;
-    [SerializeField, Min(0f)] private float timeBetweenPairs = 0.1f;
     [SerializeField, Min(0.1f)]
     private float totalAttackDuration = 5f;
 

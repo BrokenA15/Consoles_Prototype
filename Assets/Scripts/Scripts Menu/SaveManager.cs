@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.Localization; 
 using UnityEngine.Localization.Settings; 
+using System.Collections.Generic;
 
 public class SaveManager : MonoBehaviour
 {
@@ -26,6 +27,11 @@ public class SaveManager : MonoBehaviour
         "BossOctopus"
     };
 
+    [System.Serializable]
+    private class BestiarySaveData
+    {
+        public List<string> discoveredIDs = new List<string>();
+    }
     
     private void OnEnable()
     {
@@ -60,6 +66,7 @@ public class SaveManager : MonoBehaviour
         }
 
         LimpiarDerrotasJefes(slotActual);
+        CleanBestiary(slotActual);
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Arma");
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Habilidad");
 
@@ -94,6 +101,7 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
 
         LimpiarDerrotasJefes(numeroDeSlot);
+        CleanBestiary(numeroDeSlot);
         PlayerPrefs.Save();
 
         if (slotActual == numeroDeSlot)
@@ -200,5 +208,89 @@ public class SaveManager : MonoBehaviour
 
         string key = $"Slot{slotActual}_{bossID}_Defeated";
         return PlayerPrefs.GetInt(key, 0) == 1;
+    }
+    
+    private static string GetBestiarySaveKey(int slot)
+    {
+        return $"Slot{slot}_Bestiary";
+    }
+
+    private static BestiarySaveData LoadBestiaryData(int slot)
+    {
+        string json = PlayerPrefs.GetString(
+            GetBestiarySaveKey(slot),
+            ""
+        );
+
+        if (string.IsNullOrEmpty(json))
+            return new BestiarySaveData();
+
+        BestiarySaveData data =
+            JsonUtility.FromJson<BestiarySaveData>(json);
+
+        if (data == null)
+            data = new BestiarySaveData();
+
+        if (data.discoveredIDs == null)
+            data.discoveredIDs = new List<string>();
+
+        return data;
+    }
+
+    public static bool RegisterKnownCreature(string creatureID)
+    {
+        if (slotActual < 1 || slotActual > 3)
+            return false;
+
+        if (string.IsNullOrWhiteSpace(creatureID))
+            return false;
+
+        BestiarySaveData data = LoadBestiaryData(slotActual);
+
+        if (data.discoveredIDs.Contains(creatureID))
+            return false;
+
+        data.discoveredIDs.Add(creatureID);
+
+        string json = JsonUtility.ToJson(data);
+
+        PlayerPrefs.SetString(
+            GetBestiarySaveKey(slotActual), json);
+
+        PlayerPrefs.Save();
+
+        return true;
+    }
+
+    public static bool DiscoverCreature(string creatureID)
+    {
+        if (slotActual < 1 || slotActual > 3)
+            return false;
+
+        if (string.IsNullOrWhiteSpace(creatureID))
+            return false;
+
+        BestiarySaveData data = LoadBestiaryData(slotActual);
+
+        return data.discoveredIDs.Contains(creatureID);
+    }
+
+    public static List<string> ObtainKnownCreatures()
+    {
+        if (slotActual < 1 || slotActual > 3)
+            return new List<string>();
+
+        BestiarySaveData data = LoadBestiaryData(slotActual);
+
+        return new List<string>(data.discoveredIDs);
+    }
+
+    public static void CleanBestiary(int slot)
+    {
+        if (slot < 1 || slot > 3)
+            return;
+
+        PlayerPrefs.DeleteKey(GetBestiarySaveKey(slot));
+        PlayerPrefs.Save();
     }
 }

@@ -10,7 +10,8 @@ public class BossDefeatSequenceManager : MonoBehaviour
     [SerializeField] private MovimientoJugador playerMovement;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private Rigidbody2D playerRigidbody;
-
+    [SerializeField] private PlayerShoot playerShoot;
+    
     [Header("Boss Shake")]
     [SerializeField] private Transform bossVisualTransform;
     [SerializeField] private Transform secondBossVisualTransform;
@@ -49,6 +50,9 @@ public class BossDefeatSequenceManager : MonoBehaviour
         if (playerRigidbody == null && playerMovement != null)
             playerRigidbody = playerMovement.GetComponent<Rigidbody2D>();
 
+        if (playerShoot == null)
+            playerShoot = FindFirstObjectByType<PlayerShoot>();
+        
         if (fadeGroup != null)
         {
             fadeGroup.alpha = 0f;
@@ -85,6 +89,12 @@ public class BossDefeatSequenceManager : MonoBehaviour
         if (playerMovement != null)
             playerMovement.enabled = false;
 
+        if (playerShoot == null)
+            playerShoot = FindFirstObjectByType<PlayerShoot>();
+
+        if (playerShoot != null)
+            playerShoot.StopShootingPermanently();
+        
         if (playerRigidbody != null)
         {
             playerRigidbody.linearVelocity = Vector2.zero;

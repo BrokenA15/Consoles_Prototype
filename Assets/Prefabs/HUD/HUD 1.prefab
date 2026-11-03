@@ -8131,11 +8131,11 @@ RectTransform:
   - {fileID: 2841397358315812946}
   m_Father: {fileID: 6053974219720155807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 803.25195, y: -487.52905}
-  m_SizeDelta: {x: -1606.5039, y: -975.058}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.000061035156}
+  m_SizeDelta: {x: 313.4961, y: 104.94202}
+  m_Pivot: {x: 1, y: 0}
 --- !u!222 &7486411817362343351
 CanvasRenderer:
   m_ObjectHideFlags: 0
