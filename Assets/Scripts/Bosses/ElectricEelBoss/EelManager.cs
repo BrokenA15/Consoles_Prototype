@@ -9,6 +9,7 @@ public class EelManager : MonoBehaviour
     [SerializeField] private Animator wallClose;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private List<EelMovement> eelMovements = new List<EelMovement>();
+    [SerializeField] private string bossBestiaryID = "";
 
     [Header("Combat")]
     [Min(0.1f)]
@@ -115,6 +116,7 @@ public class EelManager : MonoBehaviour
         }
 
         StartEelMovement();
+        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
 
         if (attackController != null)
         {

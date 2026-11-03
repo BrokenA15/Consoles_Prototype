@@ -9,6 +9,7 @@ public class SharkManager : MonoBehaviour
     [SerializeField] private Animator wallClose;
     [SerializeField] private Transform player;
     [SerializeField] private Transform sharkTransform;
+    [SerializeField] private string bossBestiaryID = "";
 
     [Header("Player Detection")]
 
@@ -182,6 +183,7 @@ public class SharkManager : MonoBehaviour
         }
 
         bossHealth.SetState(BossHealth.BossState.Attacking);
+        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
 
         if (sharkAttackController != null)
         {

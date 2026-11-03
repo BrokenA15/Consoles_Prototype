@@ -6,25 +6,27 @@
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerWeaponManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerWeaponManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/HUD/HUD 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/HUD/HUD 1.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/HUD/PauseManager.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/HUD/PauseManager.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Menu/MainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Menu/MainMenu.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/CrabBoss/CrabManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/CrabBoss/CrabManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusInkStreamAttack/OctopusInkStreamAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusInkStreamAttack/OctopusInkStreamAttack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/RouletteChest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/RouletteChest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Menu/MainMenu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Menu/MainMenu.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Menu/SaveManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Menu/SaveManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Animations/UI/TransitionPanels/Bubbles.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Animations/UI/TransitionPanels/Bubbles.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Animations/UI/TransitionPanels/TransicionBurbujas.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Animations/UI/TransitionPanels/TransicionBurbujas.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Pause/PauseManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Pause/PauseManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Bestiary/Creatures/BestiaryEntry.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Bestiary/Creatures/BestiaryEntry.asset.meta" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -393,20 +393,32 @@ MonoBehaviour:
     m_Key: Master
     m_Metadata:
       m_Items: []
-  - m_Id: 10202742293286912
-    m_Key: Press any key to assign
+  - m_Id: 10175530045784064
+    m_Key: Bestiary
     m_Metadata:
       m_Items: []
-  - m_Id: 10208214639464448
-    m_Key: Are you sure you want to overwrite the save file?
+  - m_Id: 10189540619173888
+    m_Key: All Entries
     m_Metadata:
       m_Items: []
-  - m_Id: 10209970702274560
-    m_Key: Yes
+  - m_Id: 10190151506968576
+    m_Key: Enemies
     m_Metadata:
       m_Items: []
-  - m_Id: 10210300580089856
-    m_Key: No
+  - m_Id: 10190323087556608
+    m_Key: Weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Key: Abilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Key: BESTIARY_UNKNOWN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Key: BESTIARY_UNKNOWN_DESC
     m_Metadata:
       m_Items: []
   m_Metadata:

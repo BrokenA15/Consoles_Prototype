@@ -45,3 +45,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseManager
   pauseAction: {fileID: 0}
+  pauseCanvas: {fileID: 0}
+  mainPauseButtons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  settingsPanel: {fileID: 0}
+  controlsPanel: {fileID: 0}
+  bestiaryPanel: {fileID: 0}
+  mainMenuSceneName: MainMenu
+  bossSelectorSceneName: BossSelector
+  firstSelectedPauseButton: {fileID: 0}
+  firstSelectedSettingsButton: {fileID: 0}
+  firstSelectedControlsButton: {fileID: 0}
+  firstSelectedBestiaryButton: {fileID: 0}

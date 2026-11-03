@@ -859,8 +859,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &73510205
@@ -1612,8 +1610,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &203070131
@@ -1819,6 +1815,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4591781614171524040, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591781614171524040, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5470032106612244566, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_Name
       value: HUD 1
@@ -1854,6 +1858,18 @@ PrefabInstance:
     - target: {fileID: 5692182559134304660, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -400.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708213766452500292, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708213766452500292, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5708213766452500292, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6053974219720155807, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_Pivot.x
@@ -2380,8 +2396,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &270423320
@@ -3052,8 +3066,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &316218721
@@ -5506,8 +5518,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &695752967
@@ -7246,8 +7256,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &923399903
@@ -7517,8 +7525,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &973380415
@@ -9255,8 +9261,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &1216967257
@@ -9350,6 +9354,7 @@ MonoBehaviour:
   playerMovement: {fileID: 1544199685}
   playerHealth: {fileID: 1564989058}
   playerRigidbody: {fileID: 1544199686}
+  playerShoot: {fileID: 0}
   bossVisualTransform: {fileID: 276397768}
   secondBossVisualTransform: {fileID: 143364964}
   shakeDuration: 5
@@ -12656,8 +12661,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &1732341522
@@ -13745,8 +13748,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &1858082693
@@ -15032,6 +15033,7 @@ MonoBehaviour:
   eelMovements:
   - {fileID: 276397770}
   - {fileID: 143364963}
+  bossBestiaryID: EelsBestiary
   combatRadius: 18
   openArenaParameter: OpenArena
   bulletPool: {fileID: 859175337}
@@ -15263,8 +15265,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 0}
   bossID: 
   defeatAchievements: []
 --- !u!212 &2085315733

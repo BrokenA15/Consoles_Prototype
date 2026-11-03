@@ -410,20 +410,32 @@ MonoBehaviour:
     m_Localized: ' Volume principal'
     m_Metadata:
       m_Items: []
-  - m_Id: 10202742293286912
-    m_Localized: Appuyez sur une touche pour assigner
+  - m_Id: 10175530045784064
+    m_Localized: Bestiaire
     m_Metadata:
       m_Items: []
-  - m_Id: 10208214639464448
-    m_Localized: "Voulez-vous vraiment \xE9craser la sauvegarde?"
+  - m_Id: 10189540619173888
+    m_Localized: "Toutes les Entr\xE9es"
     m_Metadata:
       m_Items: []
-  - m_Id: 10209970702274560
-    m_Localized: Oui
+  - m_Id: 10190151506968576
+    m_Localized: Ennemis
     m_Metadata:
       m_Items: []
-  - m_Id: 10210300580089856
-    m_Localized: Non
+  - m_Id: 10190323087556608
+    m_Localized: Armes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Localized: "Capacit\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Localized: Nom inconnu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Localized: Description inconnue
     m_Metadata:
       m_Items: []
   references:

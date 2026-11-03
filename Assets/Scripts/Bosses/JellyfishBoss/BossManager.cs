@@ -8,6 +8,8 @@ public class BossManager : MonoBehaviour
     [SerializeField] private BossShoot bossShoot;
     [SerializeField] private BossMovement bossMovement;
     [SerializeField] private Animator wallClose;
+    [SerializeField] private string bossBestiaryID = "";
+
     [Header("Player Detection")]
     [SerializeField] private float combatRadius = 15f;
 
@@ -38,8 +40,7 @@ public class BossManager : MonoBehaviour
     private void Awake()
     {
         wallClose.SetBool("OpenArena", false);
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
         {
@@ -216,6 +217,7 @@ public class BossManager : MonoBehaviour
 
         bossMovement.SetMovementEnabled(true);
         bossMovement.SetMovementState(true);
+        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
 
         _patternsRemaining = Random.Range(
             minPatternsPerCycle,

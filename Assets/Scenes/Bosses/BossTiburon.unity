@@ -168,6 +168,7 @@ MonoBehaviour:
   wallClose: {fileID: 1807098643}
   player: {fileID: 81490842}
   sharkTransform: {fileID: 697420840}
+  bossBestiaryID: SharkBestiary
   combatRadius: 14.2
   entryPoint: {fileID: 994382929}
   exitPosition: {x: 16.1, y: 9.9, z: 0}
@@ -2461,8 +2462,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 1256862926}
-  firstSelectedVictoryButton: {fileID: 1699018718}
   bossID: BossShark
   defeatAchievements:
   - {fileID: 11400000, guid: 8dbb05ee7eb8ecd4ea7f3fbc817682bb, type: 2}
@@ -5184,6 +5183,7 @@ MonoBehaviour:
   playerMovement: {fileID: 1503666257}
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
+  playerShoot: {fileID: 0}
   bossVisualTransform: {fileID: 697420840}
   secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
