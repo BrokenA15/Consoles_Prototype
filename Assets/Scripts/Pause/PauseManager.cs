@@ -442,7 +442,6 @@ public class PauseManager : MonoBehaviour
             }
         }
     }
-
     public void CloseBestiary()
     {
         if (bestiaryPanel != null)
