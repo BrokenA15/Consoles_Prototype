@@ -201,6 +201,7 @@ MonoBehaviour:
   playerMovement: {fileID: 1299533692}
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1299533693}
+  playerShoot: {fileID: 0}
   bossVisualTransform: {fileID: 125336147}
   secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
@@ -7631,6 +7632,7 @@ MonoBehaviour:
   playerTransform: {fileID: 81490842}
   wallAnimator: {fileID: 1862961123}
   turretSpawner: {fileID: 2069275851}
+  bossBestiaryID: OctopusBestiary
   arenaCenter: {fileID: 1982761755}
   combatRadius: 17.7
   openArenaParameter: OpenArena

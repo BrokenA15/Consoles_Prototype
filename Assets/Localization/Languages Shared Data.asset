@@ -393,6 +393,34 @@ MonoBehaviour:
     m_Key: Master
     m_Metadata:
       m_Items: []
+  - m_Id: 10175530045784064
+    m_Key: Bestiary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10189540619173888
+    m_Key: All Entries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190151506968576
+    m_Key: Enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190323087556608
+    m_Key: Weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Key: Abilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Key: BESTIARY_UNKNOWN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Key: BESTIARY_UNKNOWN_DESC
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

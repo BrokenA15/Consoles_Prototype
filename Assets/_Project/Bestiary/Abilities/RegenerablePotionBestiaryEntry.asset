@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 394df7e5755cd9f4ab4e0b3feb12e83a, type: 3}
-  m_Name: BestiaryEntry
+  m_Name: RegenerablePotionBestiaryEntry
   m_EditorClassIdentifier: Assembly-CSharp::BestiaryData
-  entryID: 
-  category: 0
-  titleLocalizationKey: 
-  icon: {fileID: 0}
+  entryID: RegenerablePotionBestiary
+  category: 2
+  titleLocalizationKey: Regenerable Potion
+  icon: {fileID: -377216518, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   weaponData: {fileID: 0}
-  abilityData: {fileID: 0}
-  descriptionLocalizationKey: 
+  abilityData: {fileID: 11400000, guid: cfd9eb2d42f615f44a05c810d6ac7b94, type: 2}
+  descriptionLocalizationKey: Regenerable Potion

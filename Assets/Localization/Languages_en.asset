@@ -396,6 +396,34 @@ MonoBehaviour:
     m_Localized: Master volume
     m_Metadata:
       m_Items: []
+  - m_Id: 10175530045784064
+    m_Localized: Bestiary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10189540619173888
+    m_Localized: All Entries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190151506968576
+    m_Localized: Enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190323087556608
+    m_Localized: Weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Localized: Abilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Localized: Unknown Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Localized: Unknown Description
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

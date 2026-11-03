@@ -11,7 +11,8 @@ public class OctopusManager : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Animator wallAnimator;
     [SerializeField] private OctopusTurretSpawner turretSpawner;
-    
+    [SerializeField] private string bossBestiaryID = "";
+
     [Header("Arena")]
     [SerializeField] private Transform arenaCenter;
     [SerializeField, Min(0.1f)] private float combatRadius = 15f;
@@ -184,6 +185,7 @@ public class OctopusManager : MonoBehaviour
         }
 
         bossHealth.SetState(BossHealth.BossState.Attacking);
+        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
 
         if (attackController != null)
         {

@@ -18,11 +18,13 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject[] mainPauseButtons;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject controlsPanel;
+    [SerializeField] private GameObject bestiaryPanel;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string bossSelectorSceneName = "BossSelector";
     [SerializeField] private Button firstSelectedPauseButton;
     [SerializeField] private Button firstSelectedSettingsButton;
     [SerializeField] private Button firstSelectedControlsButton;
+    [SerializeField] private Button firstSelectedBestiaryButton;
 
     private Selectable currentActiveDefaultButton;
     private bool gamepadActivityDetected = false;
@@ -281,6 +283,12 @@ public class PauseManager : MonoBehaviour
             controlsPanel.SetActive(false);
             ToggleCanvasGroup(controlsPanel, false);
         }
+        
+        if (bestiaryPanel != null)
+        {
+            bestiaryPanel.SetActive(false);
+            ToggleCanvasGroup(bestiaryPanel, false);
+        }
 
         if (firstSelectedPauseButton != null)
         {
@@ -405,6 +413,54 @@ public class PauseManager : MonoBehaviour
         }
     }
 
+    public void OpenBestiary()
+    {
+        SetMainButtonsActive(false);
+
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+            ToggleCanvasGroup(settingsPanel, false);
+        }
+
+        if (controlsPanel != null)
+        {
+            controlsPanel.SetActive(false);
+            ToggleCanvasGroup(controlsPanel, false);
+        }
+        
+        if (bestiaryPanel != null)
+        {
+            bestiaryPanel.SetActive(true);
+            ToggleCanvasGroup(bestiaryPanel, true);
+
+            if (firstSelectedBestiaryButton != null)
+            {
+                currentActiveDefaultButton = firstSelectedBestiaryButton;
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(firstSelectedBestiaryButton.gameObject);
+            }
+        }
+    }
+
+    public void CloseBestiary()
+    {
+        if (bestiaryPanel != null)
+        {
+            bestiaryPanel.SetActive(false);
+            ToggleCanvasGroup(bestiaryPanel, false);
+        }
+
+        SetMainButtonsActive(true);
+
+        if (firstSelectedPauseButton != null)
+        {
+            currentActiveDefaultButton = firstSelectedPauseButton;
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
+        }
+    }
+    
     private void SetMainButtonsActive(bool isActive)
     {
         if (mainPauseButtons == null) return;

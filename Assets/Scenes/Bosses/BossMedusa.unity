@@ -1805,6 +1805,7 @@ MonoBehaviour:
   bossShoot: {fileID: 1681140686}
   bossMovement: {fileID: 1681140685}
   wallClose: {fileID: 1315436273}
+  bossBestiaryID: JellyFishBestiary
   combatRadius: 15
   minPatternsPerCycle: 1
   maxPatternsPerCycle: 3
@@ -5088,6 +5089,7 @@ MonoBehaviour:
   playerMovement: {fileID: 2113475242}
   playerHealth: {fileID: 2113475246}
   playerRigidbody: {fileID: 2205456401673816262}
+  playerShoot: {fileID: 0}
   bossVisualTransform: {fileID: 1681140691}
   secondBossVisualTransform: {fileID: 0}
   shakeDuration: 5
@@ -7707,8 +7709,6 @@ MonoBehaviour:
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
-  victoryPanel: {fileID: 0}
-  firstSelectedVictoryButton: {fileID: 369437111}
   bossID: BossJellyFish
   defeatAchievements:
   - {fileID: 11400000, guid: 7de62b6db1b4ca446b1fc9f8e9eac0dd, type: 2}

@@ -18009,6 +18009,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8557e00db2b2f234ea0e4bed7d0130ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RestartAchievementsButton
+--- !u!1 &2093071798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2093071800}
+  - component: {fileID: 2093071799}
+  m_Layer: 0
+  m_Name: BestiaryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2093071799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093071798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 257c58dbaf9fac5449e0f1033eb2e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BestiaryManager
+  entries:
+  - {fileID: 11400000, guid: f9fe2386b28bbcd4eaf6d33e4095e9cb, type: 2}
+  - {fileID: 11400000, guid: 9bb02f0ef928b6747939e468c5a96b8c, type: 2}
+  - {fileID: 11400000, guid: 7a832d69c6e4f3c49b7a6bd0df2c2598, type: 2}
+  - {fileID: 11400000, guid: 2bc2078507f90df42afbc4b037d95fa0, type: 2}
+  - {fileID: 11400000, guid: d1ea10cc2b9c84f4ea240ffff1cb4670, type: 2}
+  - {fileID: 11400000, guid: 9a062975507f7bd4fae79adf85423d2c, type: 2}
+  - {fileID: 11400000, guid: 0434fb25da44be340927cea1168ade1c, type: 2}
+  - {fileID: 11400000, guid: 549060a8c3933e14796bc386e2944b30, type: 2}
+  - {fileID: 11400000, guid: e623d2fa6341b18469a256e42ac5b4cf, type: 2}
+  - {fileID: 11400000, guid: 7caa224c18ceb0f459b08dd942e59c14, type: 2}
+  - {fileID: 11400000, guid: db7cb16a3a98ba343939f0b6d94db2d1, type: 2}
+  - {fileID: 11400000, guid: 088dee030b73e5c4ea6c1d453bdd58a4, type: 2}
+  - {fileID: 11400000, guid: 1dc6d254a0b129b429c19ad7055f2420, type: 2}
+  - {fileID: 11400000, guid: ff66209c1a377f5449bff548aec40625, type: 2}
+  - {fileID: 11400000, guid: 7522e9b402cf04744bef25097150512b, type: 2}
+  - {fileID: 11400000, guid: 160f2db215e20dd418166c16af5e41f7, type: 2}
+  - {fileID: 11400000, guid: 51cf4b6e6c128e74998ef4e9bd891d5a, type: 2}
+  - {fileID: 11400000, guid: 8235b013a7e10e142aabe08c5fd03d31, type: 2}
+  - {fileID: 11400000, guid: bf2da220dc2b7824fb915daffaaaffbf, type: 2}
+  - {fileID: 11400000, guid: d604bd0bd302d9e42858696071321356, type: 2}
+  - {fileID: 11400000, guid: 68ab37d84b6b34d48b29c03ef2b76243, type: 2}
+  - {fileID: 11400000, guid: b20b389dfccafea4f84f757bc9ade3dc, type: 2}
+--- !u!4 &2093071800
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093071798}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1089.5876, y: 384.11557, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2095597064
 GameObject:
   m_ObjectHideFlags: 0
@@ -18500,3 +18567,4 @@ SceneRoots:
   - {fileID: 54615012}
   - {fileID: 3682555120414882123}
   - {fileID: 35523063}
+  - {fileID: 2093071800}

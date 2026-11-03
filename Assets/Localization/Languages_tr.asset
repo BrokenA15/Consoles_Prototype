@@ -413,6 +413,34 @@ MonoBehaviour:
     m_Localized: Ana ses seviyesi
     m_Metadata:
       m_Items: []
+  - m_Id: 10175530045784064
+    m_Localized: "Yarat\u0131k Ansiklopedisi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10189540619173888
+    m_Localized: "T\xFCm Kay\u0131tlar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190151506968576
+    m_Localized: "D\xFC\u015Fmanlar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190323087556608
+    m_Localized: Silahlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Localized: Yetenekler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Localized: "Bilinmeyen \u0130sim"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Localized: "Bilinmeyen A\xE7\u0131klama"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

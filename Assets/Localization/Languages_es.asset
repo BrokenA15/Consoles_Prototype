@@ -390,6 +390,34 @@ MonoBehaviour:
     m_Localized: Volumen maestro
     m_Metadata:
       m_Items: []
+  - m_Id: 10175530045784064
+    m_Localized: Bestiario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10189540619173888
+    m_Localized: Todas las Entradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190151506968576
+    m_Localized: Enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190323087556608
+    m_Localized: Armas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10190498036170752
+    m_Localized: Habilidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194118848790528
+    m_Localized: Nombre desconocido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10194351024488448
+    m_Localized: "Descripci\xF3n desconocida"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
