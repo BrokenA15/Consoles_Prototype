@@ -4092,6 +4092,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_ActionId: 1018132c-f94f-4763-ade1-810755ebca4c
+--- !u!212 &1143041698 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4995226544442127881, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1503666256}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1143041699 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3292474190029400629, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1503666256}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1163627544
 GameObject:
   m_ObjectHideFlags: 0
@@ -6141,21 +6151,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1957530193}
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-      propertyPath: currentWeapon
+      propertyPath: playerVisual
       value: 
-      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
+      objectReference: {fileID: 1143041699}
     - target: {fileID: 3439470190279051941, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-      propertyPath: maxHealth
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: gameOverPanel
       value: 
       objectReference: {fileID: 1052756876}
+    - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: spriteRenderer
+      value: 
+      objectReference: {fileID: 1143041698}
     - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: firstSelectedGameOverButton
       value: 
@@ -6168,6 +6178,14 @@ PrefabInstance:
       propertyPath: accionHabilidad
       value: 
       objectReference: {fileID: 173829786}
+    - target: {fileID: 4004839151207860060, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004839151207860060, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4323970691572831390, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: accionMover
       value: 
@@ -6216,10 +6234,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4814522294097002159, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-      propertyPath: currentWeapon
-      value: 
-      objectReference: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
     - target: {fileID: 6250176351511458979, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: aimAction
       value: 
@@ -6232,10 +6246,6 @@ PrefabInstance:
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 1746396255}
-    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-      propertyPath: habilidadEquipada
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: idHabilidadEquipada
       value: 1

@@ -12,9 +12,9 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Transform shootPoint;
     [SerializeField] private InputActionReference shootAction;
     [SerializeField] private float shootPointDistance = 0.5f;
-
     [SerializeField] private InputActionReference aimAction;
-
+    [SerializeField] private Transform playerVisual;
+    
     private float _nextShootTime;
     private bool _isShooting;
     private bool _isBursting;
@@ -121,6 +121,10 @@ public class PlayerShoot : MonoBehaviour
 
             float angle = Mathf.Atan2(_aimDirection.y, _aimDirection.x) * Mathf.Rad2Deg;
             shootPoint.rotation = Quaternion.Euler(0f, 0f, angle);
+            if (playerVisual != null)
+            {
+                playerVisual.rotation = Quaternion.Euler(0f, 0f, angle - 90);
+            }
         }
     }
 
