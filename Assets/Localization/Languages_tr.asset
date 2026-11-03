@@ -441,6 +441,18 @@ MonoBehaviour:
     m_Localized: "Bilinmeyen A\xE7\u0131klama"
     m_Metadata:
       m_Items: []
+  - m_Id: 10219279859339264
+    m_Localized: "Kayd\u0131n \xFCzerine yazmak istedi\u011Finizden emin misiniz?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219509254213632
+    m_Localized: Evet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219652359671808
+    m_Localized: "Hay\u0131r"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

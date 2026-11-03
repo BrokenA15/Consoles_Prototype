@@ -421,6 +421,18 @@ MonoBehaviour:
     m_Key: BESTIARY_UNKNOWN_DESC
     m_Metadata:
       m_Items: []
+  - m_Id: 10219279859339264
+    m_Key: Are you sure you want to overwrite the save file?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219509254213632
+    m_Key: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219652359671808
+    m_Key: No
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

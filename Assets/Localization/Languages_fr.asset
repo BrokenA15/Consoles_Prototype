@@ -438,6 +438,18 @@ MonoBehaviour:
     m_Localized: Description inconnue
     m_Metadata:
       m_Items: []
+  - m_Id: 10219279859339264
+    m_Localized: "Voulez-vous vraiment \xE9craser la sauvegarde ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219509254213632
+    m_Localized: Oui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10219652359671808
+    m_Localized: Non
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
