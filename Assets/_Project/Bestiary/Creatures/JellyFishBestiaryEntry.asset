@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BestiaryData
   entryID: JellyFishBestiary
   category: 0
-  titleLocalizationKey: JellyFish
+  titleLocalizationKey: Jellyfish
   icon: {fileID: -598540219, guid: d4148d3c1a7387140b99cb26e3ac540f, type: 3}
   weaponData: {fileID: 0}
   abilityData: {fileID: 0}
-  descriptionLocalizationKey: JellyFish
+  descriptionLocalizationKey: Jellyfish

@@ -1695,6 +1695,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 69120064}
+    - target: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseBestiary
+      objectReference: {fileID: 0}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: playerShoot
       value: 
@@ -1742,6 +1750,14 @@ PrefabInstance:
     - target: {fileID: 1172502249490397903, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -75.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 2452891638525775780, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 69120064}
+    - target: {fileID: 2452891638525775780, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenBestiary
       objectReference: {fileID: 0}
     - target: {fileID: 2661980269898544671, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -4758,6 +4774,22 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3534829999224508216, guid: fb7ad6362f9250b45a3254a0faf4252c, type: 3}
   m_PrefabInstance: {fileID: 564174301}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &570546055 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &570546056 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7759033988719119019, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &599158941
 GameObject:
@@ -15409,6 +15441,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 216946207}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: bestiaryPanel
+      value: 
+      objectReference: {fileID: 570546056}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: controlsPanel
       value: 
       objectReference: {fileID: 216946205}
@@ -15424,6 +15460,10 @@ PrefabInstance:
       propertyPath: firstSelectedPauseButton
       value: 
       objectReference: {fileID: 216946204}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: firstSelectedBestiaryButton
+      value: 
+      objectReference: {fileID: 570546055}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: firstSelectedControlsButton
       value: 

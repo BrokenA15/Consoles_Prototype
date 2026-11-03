@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BestiaryData
   entryID: SeaHorseBestiary
   category: 0
-  titleLocalizationKey: SeaHorse
+  titleLocalizationKey: Seahorse
   icon: {fileID: 6008661872662770497, guid: d4148d3c1a7387140b99cb26e3ac540f, type: 3}
   weaponData: {fileID: 0}
   abilityData: {fileID: 0}
-  descriptionLocalizationKey: SeaHorse
+  descriptionLocalizationKey: Seahorse

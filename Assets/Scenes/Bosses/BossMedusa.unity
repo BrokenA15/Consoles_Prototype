@@ -6560,6 +6560,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 641916292}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: bestiaryPanel
+      value: 
+      objectReference: {fileID: 6005239536082374326}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: controlsPanel
       value: 
       objectReference: {fileID: 1761437332}
@@ -6579,6 +6583,10 @@ PrefabInstance:
       propertyPath: firstSelectedPauseButton
       value: 
       objectReference: {fileID: 1079835905}
+    - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
+      propertyPath: firstSelectedBestiaryButton
+      value: 
+      objectReference: {fileID: 6005239536082374325}
     - target: {fileID: 37621284049243381, guid: 4de99f5d96987074e87005783b3df3bf, type: 3}
       propertyPath: firstSelectedControlsButton
       value: 
@@ -9300,6 +9308,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 848781568}
+    - target: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseBestiary
+      objectReference: {fileID: 0}
     - target: {fileID: 28222159647932349, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: playerShoot
       value: 
@@ -9359,6 +9375,14 @@ PrefabInstance:
     - target: {fileID: 2350798691081693269, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2452891638525775780, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 848781568}
+    - target: {fileID: 2452891638525775780, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenBestiary
       objectReference: {fileID: 0}
     - target: {fileID: 2661980269898544671, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -9555,6 +9579,22 @@ PrefabInstance:
 --- !u!225 &6005239536082374324 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 1348908246758820920, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6005239536082374325 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 26314539943288973, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &6005239536082374326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7759033988719119019, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 6005239536082374323}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
