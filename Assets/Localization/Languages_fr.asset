@@ -450,6 +450,10 @@ MonoBehaviour:
     m_Localized: Non
     m_Metadata:
       m_Items: []
+  - m_Id: 10413918503587840
+    m_Localized: Appuyez sur une touche pour assigner
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
