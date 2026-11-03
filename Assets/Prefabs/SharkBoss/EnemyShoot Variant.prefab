@@ -48,6 +48,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8465019526094802961, guid: db56590648890fa40b1080002fbaaa6c, type: 3}
     - target: {fileID: -4210394221653386693, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: stopDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4210394221653386693, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
       propertyPath: movementSpeed
       value: 6
       objectReference: {fileID: 0}

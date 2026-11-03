@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: cec4bcab4fab3fc43b6b1d213250c555
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 247322870859103152
+    second: "Atlas de proyectiles m\xE1gicos brillantes_0"
+  - first:
+      213: 6256678742260173046
+    second: "Atlas de proyectiles m\xE1gicos brillantes_1"
+  - first:
+      213: -4697686737232508039
+    second: "Atlas de proyectiles m\xE1gicos brillantes_2"
+  - first:
+      213: -1440628856578668646
+    second: "Atlas de proyectiles m\xE1gicos brillantes_3"
+  - first:
+      213: -1341247121073714518
+    second: "Atlas de proyectiles m\xE1gicos brillantes_4"
+  - first:
+      213: 1651787847617140223
+    second: "Atlas de proyectiles m\xE1gicos brillantes_5"
+  - first:
+      213: 2463107338678987334
+    second: "Atlas de proyectiles m\xE1gicos brillantes_6"
+  - first:
+      213: 9044460162877656210
+    second: "Atlas de proyectiles m\xE1gicos brillantes_7"
+  - first:
+      213: -5289318860750570801
+    second: "Atlas de proyectiles m\xE1gicos brillantes_8"
+  - first:
+      213: -8440688322936715901
+    second: "Atlas de proyectiles m\xE1gicos brillantes_9"
+  - first:
+      213: 2367611103995936151
+    second: "Atlas de proyectiles m\xE1gicos brillantes_10"
+  - first:
+      213: 1254922286538479840
+    second: "Atlas de proyectiles m\xE1gicos brillantes_11"
+  - first:
+      213: 6026234247689986267
+    second: "Atlas de proyectiles m\xE1gicos brillantes_12"
+  - first:
+      213: -2276393922692033770
+    second: "Atlas de proyectiles m\xE1gicos brillantes_13"
+  - first:
+      213: 4400592894613918007
+    second: "Atlas de proyectiles m\xE1gicos brillantes_14"
+  - first:
+      213: 3605882160520341859
+    second: "Atlas de proyectiles m\xE1gicos brillantes_15"
+  - first:
+      213: 2329674454164526526
+    second: "Atlas de proyectiles m\xE1gicos brillantes_16"
+  - first:
+      213: 8406084903312925593
+    second: "Atlas de proyectiles m\xE1gicos brillantes_17"
+  - first:
+      213: -976533173193705852
+    second: "Atlas de proyectiles m\xE1gicos brillantes_18"
+  - first:
+      213: -1259962275185709496
+    second: "Atlas de proyectiles m\xE1gicos brillantes_19"
+  - first:
+      213: 391708545772147782
+    second: "Atlas de proyectiles m\xE1gicos brillantes_20"
+  - first:
+      213: -2748980827717521678
+    second: "Atlas de proyectiles m\xE1gicos brillantes_21"
+  - first:
+      213: 5800468504512770283
+    second: "Atlas de proyectiles m\xE1gicos brillantes_22"
+  - first:
+      213: 5967876263676760640
+    second: "Atlas de proyectiles m\xE1gicos brillantes_23"
+  - first:
+      213: -5160609419689693545
+    second: "Atlas de proyectiles m\xE1gicos brillantes_24"
+  - first:
+      213: -5261605880819711015
+    second: "Atlas de proyectiles m\xE1gicos brillantes_25"
+  - first:
+      213: -3642853382358224336
+    second: "Atlas de proyectiles m\xE1gicos brillantes_26"
+  - first:
+      213: -5959244311873668905
+    second: "Atlas de proyectiles m\xE1gicos brillantes_27"
+  - first:
+      213: -3463087259760332011
+    second: "Atlas de proyectiles m\xE1gicos brillantes_28"
+  - first:
+      213: 1968846018500925229
+    second: "Atlas de proyectiles m\xE1gicos brillantes_29"
+  - first:
+      213: -7424112984377342717
+    second: "Atlas de proyectiles m\xE1gicos brillantes_30"
+  - first:
+      213: 3663094036696325242
+    second: "Atlas de proyectiles m\xE1gicos brillantes_31"
+  - first:
+      213: 5476710134035679825
+    second: "Atlas de proyectiles m\xE1gicos brillantes_32"
+  - first:
+      213: -5837592688993157251
+    second: "Atlas de proyectiles m\xE1gicos brillantes_33"
+  - first:
+      213: -7314749017769043138
+    second: "Atlas de proyectiles m\xE1gicos brillantes_34"
+  - first:
+      213: 2021797077700139182
+    second: "Atlas de proyectiles m\xE1gicos brillantes_35"
+  - first:
+      213: 7434739382413717613
+    second: "Atlas de proyectiles m\xE1gicos brillantes_36"
+  - first:
+      213: 8762012631455014966
+    second: "Atlas de proyectiles m\xE1gicos brillantes_37"
+  - first:
+      213: -4270529720657825507
+    second: "Atlas de proyectiles m\xE1gicos brillantes_38"
+  - first:
+      213: 4829118787157930205
+    second: "Atlas de proyectiles m\xE1gicos brillantes_39"
+  - first:
+      213: 3474308795211986786
+    second: "Atlas de proyectiles m\xE1gicos brillantes_40"
+  - first:
+      213: 688466832462281320
+    second: "Atlas de proyectiles m\xE1gicos brillantes_41"
+  - first:
+      213: 8211431071579516672
+    second: "Atlas de proyectiles m\xE1gicos brillantes_42"
+  - first:
+      213: 3265765765434735223
+    second: "Atlas de proyectiles m\xE1gicos brillantes_43"
+  - first:
+      213: -7171978105671299776
+    second: "Atlas de proyectiles m\xE1gicos brillantes_44"
+  - first:
+      213: 1748996848151687774
+    second: "Atlas de proyectiles m\xE1gicos brillantes_45"
+  - first:
+      213: -350203188559798645
+    second: "Atlas de proyectiles m\xE1gicos brillantes_46"
+  - first:
+      213: 1791047749006308165
+    second: "Atlas de proyectiles m\xE1gicos brillantes_47"
+  - first:
+      213: -32495904335862729
+    second: "Atlas de proyectiles m\xE1gicos brillantes_48"
+  - first:
+      213: -3278989606477833270
+    second: "Atlas de proyectiles m\xE1gicos brillantes_49"
+  - first:
+      213: 2345160434310416014
+    second: "Atlas de proyectiles m\xE1gicos brillantes_50"
+  - first:
+      213: -1738310030249876183
+    second: "Atlas de proyectiles m\xE1gicos brillantes_51"
+  - first:
+      213: -5544730001266283785
+    second: "Atlas de proyectiles m\xE1gicos brillantes_52"
+  - first:
+      213: 3915871032667072955
+    second: "Atlas de proyectiles m\xE1gicos brillantes_53"
+  - first:
+      213: 3960507255138071500
+    second: "Atlas de proyectiles m\xE1gicos brillantes_54"
+  - first:
+      213: 8734073858834173385
+    second: "Atlas de proyectiles m\xE1gicos brillantes_55"
+  - first:
+      213: -8597367230974638520
+    second: "Atlas de proyectiles m\xE1gicos brillantes_56"
+  - first:
+      213: 4174504634492240072
+    second: "Atlas de proyectiles m\xE1gicos brillantes_57"
+  - first:
+      213: 494346940477422650
+    second: "Atlas de proyectiles m\xE1gicos brillantes_58"
+  - first:
+      213: 8185750002412174891
+    second: "Atlas de proyectiles m\xE1gicos brillantes_59"
+  - first:
+      213: 2716542238438527476
+    second: "Atlas de proyectiles m\xE1gicos brillantes_60"
+  - first:
+      213: 8878041477548140943
+    second: "Atlas de proyectiles m\xE1gicos brillantes_61"
+  - first:
+      213: 6240312490957191233
+    second: "Atlas de proyectiles m\xE1gicos brillantes_62"
+  - first:
+      213: -6516511979835478840
+    second: "Atlas de proyectiles m\xE1gicos brillantes_63"
+  - first:
+      213: 5466235453659100185
+    second: "Atlas de proyectiles m\xE1gicos brillantes_64"
+  - first:
+      213: -7360820107698493291
+    second: "Atlas de proyectiles m\xE1gicos brillantes_65"
+  - first:
+      213: -1037509630571165859
+    second: "Atlas de proyectiles m\xE1gicos brillantes_66"
+  - first:
+      213: -8968302360989689089
+    second: "Atlas de proyectiles m\xE1gicos brillantes_67"
+  - first:
+      213: 5734903252378013151
+    second: "Atlas de proyectiles m\xE1gicos brillantes_68"
+  - first:
+      213: 1013143078665243945
+    second: "Atlas de proyectiles m\xE1gicos brillantes_69"
+  - first:
+      213: -858754439784712727
+    second: "Atlas de proyectiles m\xE1gicos brillantes_70"
+  - first:
+      213: 1181557438116206347
+    second: "Atlas de proyectiles m\xE1gicos brillantes_71"
+  - first:
+      213: -2256111986586297505
+    second: "Atlas de proyectiles m\xE1gicos brillantes_72"
+  - first:
+      213: -5489449111759393553
+    second: "Atlas de proyectiles m\xE1gicos brillantes_73"
+  - first:
+      213: 5174861852769869295
+    second: "Atlas de proyectiles m\xE1gicos brillantes_74"
+  - first:
+      213: 7910544774371862877
+    second: "Atlas de proyectiles m\xE1gicos brillantes_75"
+  - first:
+      213: 5305249963767104870
+    second: "Atlas de proyectiles m\xE1gicos brillantes_76"
+  - first:
+      213: 3976098477415166262
+    second: "Atlas de proyectiles m\xE1gicos brillantes_77"
+  - first:
+      213: -3560381107196229834
+    second: "Atlas de proyectiles m\xE1gicos brillantes_78"
+  - first:
+      213: 5981698764614533469
+    second: "Atlas de proyectiles m\xE1gicos brillantes_79"
+  - first:
+      213: 4326422182866349559
+    second: "Atlas de proyectiles m\xE1gicos brillantes_80"
+  - first:
+      213: -8404024281937160506
+    second: "Atlas de proyectiles m\xE1gicos brillantes_81"
+  - first:
+      213: 6250810160662877202
+    second: "Atlas de proyectiles m\xE1gicos brillantes_82"
+  - first:
+      213: 2416465165458923466
+    second: "Atlas de proyectiles m\xE1gicos brillantes_83"
+  - first:
+      213: 4407063034435045307
+    second: "Atlas de proyectiles m\xE1gicos brillantes_84"
+  - first:
+      213: -654128802174658048
+    second: "Atlas de proyectiles m\xE1gicos brillantes_85"
+  - first:
+      213: -9124860112516362084
+    second: "Atlas de proyectiles m\xE1gicos brillantes_86"
+  - first:
+      213: -1199542301386471543
+    second: "Atlas de proyectiles m\xE1gicos brillantes_87"
+  - first:
+      213: -685235865995656184
+    second: "Atlas de proyectiles m\xE1gicos brillantes_88"
+  - first:
+      213: 8158963431794703188
+    second: "Atlas de proyectiles m\xE1gicos brillantes_89"
+  - first:
+      213: -2378368793511629090
+    second: "Atlas de proyectiles m\xE1gicos brillantes_90"
+  - first:
+      213: 6408967449720464735
+    second: "Atlas de proyectiles m\xE1gicos brillantes_91"
+  - first:
+      213: -6267215241769902585
+    second: "Atlas de proyectiles m\xE1gicos brillantes_92"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_0"
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 855
+        width: 165
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbf26637daae6300800000000000000
+      internalID: 247322870859103152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_1"
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 854
+        width: 163
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14d8ab0ee360bf74d9bd3d8fa5568161
+      internalID: 6256678742260173046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_2"
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 854
+        width: 162
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 054889a06ffe85243ae936fa8cc73a26
+      internalID: -4697686737232508039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_3"
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 859
+        width: 154
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c86edbac6ba41244a106d2fa11f6d7e
+      internalID: -1440628856578668646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_4"
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 869
+        width: 148
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e1b2159ff86a8a44847458d380b073c
+      internalID: -1341247121073714518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_5"
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 715
+        width: 127
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a09540e2182792d47b81897bc38169ca
+      internalID: 1651787847617140223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de proyectiles m\xE1gicos brillantes_6"
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 714
+        width: 126
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 709ab90667759064f9ae7c1e53ea015f
+      internalID: 2463107338678987334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7084e0b7102e5214f9e2a5ccfd1368d0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1124.0,"y":563.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Atlas de proyectiles m\xE1gicos brillantes_0": 247322870859103152
+      "Atlas de proyectiles m\xE1gicos brillantes_1": 6256678742260173046
+      "Atlas de proyectiles m\xE1gicos brillantes_2": -4697686737232508039
+      "Atlas de proyectiles m\xE1gicos brillantes_3": -1440628856578668646
+      "Atlas de proyectiles m\xE1gicos brillantes_4": -1341247121073714518
+      "Atlas de proyectiles m\xE1gicos brillantes_5": 1651787847617140223
+      "Atlas de proyectiles m\xE1gicos brillantes_6": 2463107338678987334
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

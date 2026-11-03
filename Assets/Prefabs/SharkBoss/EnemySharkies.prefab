@@ -125,6 +125,13 @@ MonoBehaviour:
   waveAmplitude: 1
   waveFrequency: 3
   player: {fileID: 0}
+  bulletPrefab: {fileID: 0}
+  shootPoint: {fileID: 0}
+  shootInterval: 3
+  stopDuration: 0
+  coneAngle: 25
+  bulletSpeed: 7
+  bulletDamage: 10
 --- !u!114 &1074111929023911793
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,1272 @@
+fileFormatVersion: 2
+guid: ca9f91e98835c204dbca230de602b7d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7451485344644419090
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_0"
+  - first:
+      213: -1567569679019042272
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_1"
+  - first:
+      213: -2591585009377466952
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_2"
+  - first:
+      213: -6290171120296581044
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_3"
+  - first:
+      213: -1140913454588411349
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_4"
+  - first:
+      213: -8478211265474636931
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_5"
+  - first:
+      213: -8031706302771252168
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_6"
+  - first:
+      213: 4817839383137996802
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_7"
+  - first:
+      213: -4911297856185615530
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_8"
+  - first:
+      213: -8794952292296840619
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_9"
+  - first:
+      213: 4233457533961449264
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_10"
+  - first:
+      213: -2470176732932295669
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_11"
+  - first:
+      213: -5889440516199574884
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_12"
+  - first:
+      213: 4322093595482554380
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_13"
+  - first:
+      213: -9042575673556706308
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_14"
+  - first:
+      213: -3527323514264037032
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_15"
+  - first:
+      213: 6572203692113698827
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_16"
+  - first:
+      213: -5072403696742088678
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_17"
+  - first:
+      213: -6058191467336530335
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_18"
+  - first:
+      213: 9089125006003312473
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_19"
+  - first:
+      213: -7322189021001782889
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_20"
+  - first:
+      213: -3841504066538008282
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_21"
+  - first:
+      213: -2233987559286974495
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_22"
+  - first:
+      213: 7741618529685829376
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_23"
+  - first:
+      213: -8975183766034479429
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_24"
+  - first:
+      213: 3557656932915679848
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_25"
+  - first:
+      213: -878307766673898529
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_26"
+  - first:
+      213: -3642646991470629586
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_27"
+  - first:
+      213: -4504161635373044195
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_28"
+  - first:
+      213: -1464929426355513241
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_29"
+  - first:
+      213: 8344649364752694797
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_30"
+  - first:
+      213: -3145752631195338168
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_31"
+  - first:
+      213: -3485469930735162702
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_32"
+  - first:
+      213: -5066453068553598502
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_33"
+  - first:
+      213: -8172797603156749292
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_34"
+  - first:
+      213: -6269939149662586281
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_35"
+  - first:
+      213: 6354026411142945406
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_36"
+  - first:
+      213: 4468904353710431101
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_37"
+  - first:
+      213: 3051231192557537353
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_38"
+  - first:
+      213: -1205123752316627542
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_39"
+  - first:
+      213: 4814671296900970165
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_40"
+  - first:
+      213: -3030465936439483947
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_41"
+  - first:
+      213: -564522095783790040
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_42"
+  - first:
+      213: -7600899250619742994
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_43"
+  - first:
+      213: -1823260718613955094
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_44"
+  - first:
+      213: -390549633107491084
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_45"
+  - first:
+      213: -538442717195318694
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_46"
+  - first:
+      213: 976124643679725773
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_47"
+  - first:
+      213: 2972918280634295596
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_48"
+  - first:
+      213: 2559903140772825798
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_49"
+  - first:
+      213: 6167172845922600154
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_50"
+  - first:
+      213: -1152040487067708007
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_51"
+  - first:
+      213: 4793769312336553149
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_52"
+  - first:
+      213: 7725079359005740674
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_53"
+  - first:
+      213: -7378610454831589327
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_54"
+  - first:
+      213: 8888392631178578175
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_55"
+  - first:
+      213: -2377710496405788925
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_56"
+  - first:
+      213: 344743362955952579
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_57"
+  - first:
+      213: -1457736245822481328
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_58"
+  - first:
+      213: -1560054524913291330
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_59"
+  - first:
+      213: 3055690066982037149
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_60"
+  - first:
+      213: -729119264091988648
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_61"
+  - first:
+      213: 8523923943172918444
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_62"
+  - first:
+      213: 9000543974230500065
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_63"
+  - first:
+      213: 1653090640010399723
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_64"
+  - first:
+      213: 4887712796336288447
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_65"
+  - first:
+      213: 473570177313358838
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_66"
+  - first:
+      213: 3698596345853898735
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_67"
+  - first:
+      213: 6687669592200229865
+    second: "Hoja de sprites de energ\xEDa y tinta eluida_68"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Electric & Ink_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 836
+        width: 146
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 446486680a30ae046b559dfa52f56e43
+      internalID: 1188858607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 833
+        width: 157
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc34ce64a6b41b4cb2a3fed59ffbb91
+      internalID: 362235508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_2
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 837
+        width: 164
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ed73d1c1563cfb498a8ca6c080ac81f
+      internalID: 2073036779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_3
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 831
+        width: 163
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 170db5fd29313044f8ffaa76645f7e7c
+      internalID: -1313381190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_4
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 834
+        width: 171
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d8d156af696fa4398622fab78c6162
+      internalID: 300739898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_5
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 829
+        width: 175
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be43eb78ebc4f0848bd6677f1f37023e
+      internalID: 919603984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_6
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 826
+        width: 183
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09b66bddefcd79a41a6613f000fc3f26
+      internalID: -1647814005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_7
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 630
+        width: 162
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18274e349e4355f4f9458b2858ab3b4a
+      internalID: 1658964618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_8
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 628
+        width: 167
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fbb4ae6a484c454c961d73d9878ad75
+      internalID: -1520114485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_9
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 629
+        width: 141
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72edab1473296b94da707a86d4d86075
+      internalID: 860324976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_10
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 628
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c857b91140aa9c847b3a54c3368ba3c2
+      internalID: -919637088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_11
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 628
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ccdabd6a3398fb468fda7c265cd6cb7
+      internalID: -1319164315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_12
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 628
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69e843e19be5414baf69b1bb12c7318
+      internalID: 847140460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_13
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 628
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07de845042e2f8744b893ba28a6aa848
+      internalID: 415378904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_14
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 457
+        width: 132
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4210a15e6f971a943abc388110301717
+      internalID: 1069217732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_15
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 457
+        width: 139
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a148a7053e0976458a2ae9ff484a86e
+      internalID: -224468579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_16
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 457
+        width: 155
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73442a0ee7064084b9a1c853453cf7e5
+      internalID: -1894505482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_17
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 457
+        width: 165
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19fc66e6e36b774499d0cd7a3a7665a2
+      internalID: 1033725605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_18
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 430
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2bc550869632b846b336d1b575f3ec6
+      internalID: 1382786286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_19
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 430
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f026aa29e94c90941bacd006373f2210
+      internalID: 250537499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_20
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 430
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415cd8f15f3361c44b87abb2dfb82da6
+      internalID: 1535941128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dfe918caaa7ee148872066259dd50b4
+      internalID: -1827003534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_22
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f3afe755a8ed564e84eb716ea53200b
+      internalID: -382044528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_23
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0d192e1e2878445a13a9c6eb5cc6a4
+      internalID: 1518912860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_24
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5235536cddb508443ad048e8c6c6590c
+      internalID: -298846321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_25
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 040627506af00ae4591b3a6afc2b05b1
+      internalID: 1962650288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_26
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bef92f5687dafd4c8f88819e7e12627
+      internalID: 198343281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_27
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 232
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13364c0306fb7e1438665be53bd1aa4b
+      internalID: 926697473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 598010ac0a149024ca831d610f6183d4
+      internalID: 1553556205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_29
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66c27fa5b8d5034590a9bc238703afc
+      internalID: 154768931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_30
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7394d4c2ff9cbed458cddd9395e85e3d
+      internalID: -9945612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_31
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3fab0db466251846ba41f218311b4c5
+      internalID: 16866270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_32
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343a0304375d9254eb99c17863feec14
+      internalID: 1629330884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_33
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f66256950d695240ba85c25a4d33147
+      internalID: -1547312754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_34
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 34
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef396fff86012a74d87d470ef389ae87
+      internalID: -178128704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_35
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 825
+        width: 178
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6227d2cae73f14790e7a30617c4175
+      internalID: 1215081743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_36
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 633
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 206a68927d4a2e143898cfca3784d973
+      internalID: 1293122261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_37
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 460
+        width: 140
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8e4dc0d20c951f4a92dcfa6549d6ce8
+      internalID: 1439739418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_38
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 280
+        width: 133
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62e091a229ed90d4f8a2ca6f6fa7da5e
+      internalID: -1639371901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Electric & Ink_39
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 86
+        width: 136
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25813ea0099fb6a4dbbe8aca62002a0f
+      internalID: 958027048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 064cd59a55e190e41999bdbfa91b0d77
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":194.0,"y":198.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Electric & Ink_0: 1188858607
+      Electric & Ink_1: 362235508
+      Electric & Ink_10: -919637088
+      Electric & Ink_11: -1319164315
+      Electric & Ink_12: 847140460
+      Electric & Ink_13: 415378904
+      Electric & Ink_14: 1069217732
+      Electric & Ink_15: -224468579
+      Electric & Ink_16: -1894505482
+      Electric & Ink_17: 1033725605
+      Electric & Ink_18: 1382786286
+      Electric & Ink_19: 250537499
+      Electric & Ink_2: 2073036779
+      Electric & Ink_20: 1535941128
+      Electric & Ink_21: -1827003534
+      Electric & Ink_22: -382044528
+      Electric & Ink_23: 1518912860
+      Electric & Ink_24: -298846321
+      Electric & Ink_25: 1962650288
+      Electric & Ink_26: 198343281
+      Electric & Ink_27: 926697473
+      Electric & Ink_28: 1553556205
+      Electric & Ink_29: 154768931
+      Electric & Ink_3: -1313381190
+      Electric & Ink_30: -9945612
+      Electric & Ink_31: 16866270
+      Electric & Ink_32: 1629330884
+      Electric & Ink_33: -1547312754
+      Electric & Ink_34: -178128704
+      Electric & Ink_35: 1215081743
+      Electric & Ink_36: 1293122261
+      Electric & Ink_37: 1439739418
+      Electric & Ink_38: -1639371901
+      Electric & Ink_39: 958027048
+      Electric & Ink_4: 300739898
+      Electric & Ink_5: 919603984
+      Electric & Ink_6: -1647814005
+      Electric & Ink_7: 1658964618
+      Electric & Ink_8: -1520114485
+      Electric & Ink_9: 860324976
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

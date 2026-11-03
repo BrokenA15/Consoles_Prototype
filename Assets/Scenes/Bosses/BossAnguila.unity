@@ -4048,7 +4048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
-  bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
+  bossBulletPrefab: {fileID: 8465019526094802961, guid: 05f02d0e2ef11284da354201605bcf00, type: 3}
   bossInitialPoolSize: 20
 --- !u!4 &415079233
 Transform:

@@ -1,0 +1,1443 @@
+fileFormatVersion: 2
+guid: 552881e628cce8c4dbfd118f85ed0bd1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4777171126629120921
+    second: Atlas de Burbujas y Colmillos Pixelados_0
+  - first:
+      213: 5952565874682446089
+    second: Atlas de Burbujas y Colmillos Pixelados_1
+  - first:
+      213: 480561138079204079
+    second: Atlas de Burbujas y Colmillos Pixelados_2
+  - first:
+      213: 5396691187408162818
+    second: Atlas de Burbujas y Colmillos Pixelados_3
+  - first:
+      213: 9182313443613812843
+    second: Atlas de Burbujas y Colmillos Pixelados_4
+  - first:
+      213: -3342995240726507295
+    second: Atlas de Burbujas y Colmillos Pixelados_5
+  - first:
+      213: 3739766278928304639
+    second: Atlas de Burbujas y Colmillos Pixelados_6
+  - first:
+      213: -2368906371015933457
+    second: Atlas de Burbujas y Colmillos Pixelados_7
+  - first:
+      213: -6410009096599451759
+    second: Atlas de Burbujas y Colmillos Pixelados_8
+  - first:
+      213: -4752112629584193348
+    second: Atlas de Burbujas y Colmillos Pixelados_9
+  - first:
+      213: -5918227314676314797
+    second: Atlas de Burbujas y Colmillos Pixelados_10
+  - first:
+      213: -8779633276933954917
+    second: Atlas de Burbujas y Colmillos Pixelados_11
+  - first:
+      213: -5842202520756207206
+    second: Atlas de Burbujas y Colmillos Pixelados_12
+  - first:
+      213: -3434545673840700965
+    second: Atlas de Burbujas y Colmillos Pixelados_13
+  - first:
+      213: -9166841693083843530
+    second: Atlas de Burbujas y Colmillos Pixelados_14
+  - first:
+      213: 8635140096255001341
+    second: Atlas de Burbujas y Colmillos Pixelados_15
+  - first:
+      213: -8182034369838951450
+    second: Atlas de Burbujas y Colmillos Pixelados_16
+  - first:
+      213: -4381774116421157129
+    second: Atlas de Burbujas y Colmillos Pixelados_17
+  - first:
+      213: -4077343879956742620
+    second: Atlas de Burbujas y Colmillos Pixelados_18
+  - first:
+      213: 2441628607086061161
+    second: Atlas de Burbujas y Colmillos Pixelados_19
+  - first:
+      213: 3312375509283957778
+    second: Atlas de Burbujas y Colmillos Pixelados_20
+  - first:
+      213: 361134623038058339
+    second: Atlas de Burbujas y Colmillos Pixelados_21
+  - first:
+      213: -6959727168637993235
+    second: Atlas de Burbujas y Colmillos Pixelados_22
+  - first:
+      213: 7194381171471571993
+    second: Atlas de Burbujas y Colmillos Pixelados_23
+  - first:
+      213: 8733910313228757673
+    second: Atlas de Burbujas y Colmillos Pixelados_24
+  - first:
+      213: 2563982886408829435
+    second: Atlas de Burbujas y Colmillos Pixelados_25
+  - first:
+      213: 1343197610448014132
+    second: Atlas de Burbujas y Colmillos Pixelados_26
+  - first:
+      213: 7926128478919737582
+    second: Atlas de Burbujas y Colmillos Pixelados_27
+  - first:
+      213: -3347988029832572753
+    second: Atlas de Burbujas y Colmillos Pixelados_28
+  - first:
+      213: 4129993020507423974
+    second: Atlas de Burbujas y Colmillos Pixelados_29
+  - first:
+      213: -780352175401688471
+    second: Atlas de Burbujas y Colmillos Pixelados_30
+  - first:
+      213: -6013112622963042560
+    second: Atlas de Burbujas y Colmillos Pixelados_31
+  - first:
+      213: 746655353787967179
+    second: Atlas de Burbujas y Colmillos Pixelados_32
+  - first:
+      213: 698915110069786920
+    second: Atlas de Burbujas y Colmillos Pixelados_33
+  - first:
+      213: 3803790151132245489
+    second: Atlas de Burbujas y Colmillos Pixelados_34
+  - first:
+      213: 7261885192886162128
+    second: Atlas de Burbujas y Colmillos Pixelados_35
+  - first:
+      213: -1164298401456139493
+    second: Atlas de Burbujas y Colmillos Pixelados_36
+  - first:
+      213: -770791133829530411
+    second: Atlas de Burbujas y Colmillos Pixelados_37
+  - first:
+      213: -6781509322230919404
+    second: Atlas de Burbujas y Colmillos Pixelados_38
+  - first:
+      213: -3971108972440573532
+    second: Atlas de Burbujas y Colmillos Pixelados_39
+  - first:
+      213: 6459049350052798226
+    second: Atlas de Burbujas y Colmillos Pixelados_40
+  - first:
+      213: -6243747499137771353
+    second: Atlas de Burbujas y Colmillos Pixelados_41
+  - first:
+      213: 6476332025253790111
+    second: Atlas de Burbujas y Colmillos Pixelados_42
+  - first:
+      213: -3043476438977502660
+    second: Atlas de Burbujas y Colmillos Pixelados_43
+  - first:
+      213: -9040895776680839675
+    second: Atlas de Burbujas y Colmillos Pixelados_44
+  - first:
+      213: 322030453567994792
+    second: Atlas de Burbujas y Colmillos Pixelados_45
+  - first:
+      213: -23044251369265743
+    second: Atlas de Burbujas y Colmillos Pixelados_46
+  - first:
+      213: 6833634883930252812
+    second: Atlas de Burbujas y Colmillos Pixelados_47
+  - first:
+      213: 6150770115916781062
+    second: Atlas de Burbujas y Colmillos Pixelados_48
+  - first:
+      213: -3084059132482166783
+    second: Atlas de Burbujas y Colmillos Pixelados_49
+  - first:
+      213: 2867272267640695388
+    second: Atlas de Burbujas y Colmillos Pixelados_50
+  - first:
+      213: 8993164379353544593
+    second: Atlas de Burbujas y Colmillos Pixelados_51
+  - first:
+      213: -857475507192736760
+    second: Atlas de Burbujas y Colmillos Pixelados_52
+  - first:
+      213: 6004166688173554608
+    second: Atlas de Burbujas y Colmillos Pixelados_53
+  - first:
+      213: -6088845639486451833
+    second: Atlas de Burbujas y Colmillos Pixelados_54
+  - first:
+      213: -1852526928159809410
+    second: Atlas de Burbujas y Colmillos Pixelados_55
+  - first:
+      213: 1731010981967847026
+    second: Atlas de Burbujas y Colmillos Pixelados_56
+  - first:
+      213: -176599741081037822
+    second: Atlas de Burbujas y Colmillos Pixelados_57
+  - first:
+      213: 8017104796053661337
+    second: Atlas de Burbujas y Colmillos Pixelados_58
+  - first:
+      213: -1403573891618277934
+    second: Atlas de Burbujas y Colmillos Pixelados_59
+  - first:
+      213: -1847639023666304507
+    second: Atlas de Burbujas y Colmillos Pixelados_60
+  - first:
+      213: 8385017021801172648
+    second: Atlas de Burbujas y Colmillos Pixelados_61
+  - first:
+      213: 383588488125986993
+    second: Atlas de Burbujas y Colmillos Pixelados_62
+  - first:
+      213: 2159197685494713632
+    second: Atlas de Burbujas y Colmillos Pixelados_63
+  - first:
+      213: -5020622931843840096
+    second: Atlas de Burbujas y Colmillos Pixelados_64
+  - first:
+      213: 370539814887839595
+    second: Atlas de Burbujas y Colmillos Pixelados_65
+  - first:
+      213: -6326874447291114611
+    second: Atlas de Burbujas y Colmillos Pixelados_66
+  - first:
+      213: 4069811607531440301
+    second: Atlas de Burbujas y Colmillos Pixelados_67
+  - first:
+      213: -5701609441772712296
+    second: Atlas de Burbujas y Colmillos Pixelados_68
+  - first:
+      213: 7205878148488240871
+    second: Atlas de Burbujas y Colmillos Pixelados_69
+  - first:
+      213: -5914401218455186037
+    second: Atlas de Burbujas y Colmillos Pixelados_70
+  - first:
+      213: -6140568778433878813
+    second: Atlas de Burbujas y Colmillos Pixelados_71
+  - first:
+      213: -8091829125450076607
+    second: Atlas de Burbujas y Colmillos Pixelados_72
+  - first:
+      213: 4413982367408051082
+    second: Atlas de Burbujas y Colmillos Pixelados_73
+  - first:
+      213: -2760116003786788059
+    second: Atlas de Burbujas y Colmillos Pixelados_74
+  - first:
+      213: 2099779639240424426
+    second: Atlas de Burbujas y Colmillos Pixelados_75
+  - first:
+      213: -1385888268573880082
+    second: Atlas de Burbujas y Colmillos Pixelados_76
+  - first:
+      213: -1567051005624032166
+    second: Atlas de Burbujas y Colmillos Pixelados_77
+  - first:
+      213: -4141733417050793970
+    second: Atlas de Burbujas y Colmillos Pixelados_78
+  - first:
+      213: -2194528779805312009
+    second: Atlas de Burbujas y Colmillos Pixelados_79
+  - first:
+      213: 1040300492836207590
+    second: Atlas de Burbujas y Colmillos Pixelados_80
+  - first:
+      213: -3369408971636866695
+    second: Atlas de Burbujas y Colmillos Pixelados_81
+  - first:
+      213: -7104713041223312063
+    second: Atlas de Burbujas y Colmillos Pixelados_82
+  - first:
+      213: 7827849469416007322
+    second: Atlas de Burbujas y Colmillos Pixelados_83
+  - first:
+      213: 8343069035443088431
+    second: Atlas de Burbujas y Colmillos Pixelados_84
+  - first:
+      213: -7129923549367604948
+    second: Atlas de Burbujas y Colmillos Pixelados_85
+  - first:
+      213: -3058527212832893261
+    second: Atlas de Burbujas y Colmillos Pixelados_86
+  - first:
+      213: -2558877677356034987
+    second: Atlas de Burbujas y Colmillos Pixelados_87
+  - first:
+      213: 8437062466045128651
+    second: Atlas de Burbujas y Colmillos Pixelados_88
+  - first:
+      213: -309540958689511626
+    second: Atlas de Burbujas y Colmillos Pixelados_89
+  - first:
+      213: 5617314586354401584
+    second: Atlas de Burbujas y Colmillos Pixelados_90
+  - first:
+      213: -3271058712092990597
+    second: Atlas de Burbujas y Colmillos Pixelados_91
+  - first:
+      213: -8338468860038306685
+    second: Atlas de Burbujas y Colmillos Pixelados_92
+  - first:
+      213: -3353052568620646069
+    second: Atlas de Burbujas y Colmillos Pixelados_93
+  - first:
+      213: 1164224705648675177
+    second: Atlas de Burbujas y Colmillos Pixelados_94
+  - first:
+      213: -7951331446579998628
+    second: Atlas de Burbujas y Colmillos Pixelados_95
+  - first:
+      213: -7783449662439249584
+    second: Atlas de Burbujas y Colmillos Pixelados_96
+  - first:
+      213: -4251536696364566738
+    second: Atlas de Burbujas y Colmillos Pixelados_97
+  - first:
+      213: 5382873897890044554
+    second: Atlas de Burbujas y Colmillos Pixelados_98
+  - first:
+      213: -3612415482718808438
+    second: Atlas de Burbujas y Colmillos Pixelados_99
+  - first:
+      213: -263440661713821873
+    second: Atlas de Burbujas y Colmillos Pixelados_100
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bubble & Teeth_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 888
+        width: 81
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 009a6e6806595834b9f8db298700cab5
+      internalID: 154803655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_1
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 882
+        width: 100
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04cb9b0ae40046848bd2d3703340b668
+      internalID: 1970610821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_2
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 871
+        width: 125
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77fbb9f62ae50c346b166b423c477c1f
+      internalID: -991598716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_3
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 868
+        width: 136
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca887f332a226c441a75fcf1aec02a6d
+      internalID: -877093487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_4
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 866
+        width: 134
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eec8731e61fbb274994e212f5a958f90
+      internalID: 2062605024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_5
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 866
+        width: 128
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c62d36296d724e14684b112a975157b3
+      internalID: -1379163731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_6
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 878
+        width: 100
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa37fd470e97140409885755218b645b
+      internalID: -1620393511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_7
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 860
+        width: 147
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceb9d1ef164a13f429bcec9201bf28da
+      internalID: -642095233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_8
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 739
+        width: 79
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8277845c2fa1c6458002f5b3ec13503
+      internalID: -1779633129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_9
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 718
+        width: 119
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb2e10b02c663f54f932ee20fa7a2114
+      internalID: 66486650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_10
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 714
+        width: 130
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef9309b5cec63f148b0fca24c28a1c4a
+      internalID: 2085943006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_11
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 709
+        width: 122
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d07ae2984be5c242bcbd0715a2eee85
+      internalID: 330275481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_12
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 717
+        width: 117
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1fc001e66fcd1c4dbf995c851cf3d9a
+      internalID: -1690157495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_13
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 717
+        width: 118
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602ed6672d3a72c43a09a73aae685391
+      internalID: 1230995817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_14
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 708
+        width: 141
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d7ee44fc4a401749811d79be3f77f66
+      internalID: -415454066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_15
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 705
+        width: 139
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70f3f33bc897a7441b3d8141f0a0bf22
+      internalID: -877155683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_22
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 544
+        width: 155
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a082f54e04e5348b3209086969c901
+      internalID: 571746003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_23
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 539
+        width: 151
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f55af7192cccc8438011bd943550226
+      internalID: 1157304790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 392
+        width: 138
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84dd612792e25c54d85d7ca4e5c1f80f
+      internalID: -112774690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_25
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 392
+        width: 152
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a84d3dbdb5c5e2d4984358beb4a2169b
+      internalID: -716783785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_26
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 393
+        width: 168
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c426360e1423d469744f8c82385498
+      internalID: -549954653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_27
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 393
+        width: 139
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a00803739ddd8694d8374bf47c91e597
+      internalID: -508309587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_28
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 393
+        width: 159
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fa591a05ebb1e419588bfaaa536427
+      internalID: -1663408774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_29
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 392
+        width: 153
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa70b014f68ca264ba8e160f5f4250b0
+      internalID: 1891372478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_30
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 392
+        width: 146
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1137789123c505146b7cb97d113471e2
+      internalID: 1774170624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_31
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 391
+        width: 117
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b619584958b89164b9814eb472c93847
+      internalID: -367193342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_36
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 272
+        width: 143
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa8e53b88006b845a3e959b46d0e351
+      internalID: -2095495161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_37
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 269
+        width: 148
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6fa6d86475f01144897ebbde52cbd61
+      internalID: 985632440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_38
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 276
+        width: 168
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dafa7c58f68b11048846922fc5388ea4
+      internalID: -132028302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_39
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 280
+        width: 131
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1bfea6e92d779b43b819700980e5af7
+      internalID: -93045479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_16
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 542
+        width: 150
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 606974a2fd198864db6dc9fd848a5efd
+      internalID: -511273816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_17
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 548
+        width: 146
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43e2b86562b2ac641a5b459c6a09bd39
+      internalID: 1936746201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_18
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 26
+        width: 129
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c78b92474894e934fabd889f90fb75eb
+      internalID: 1732740690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_19
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 24
+        width: 128
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 070e427262f14864b93e139a3f3ba028
+      internalID: 1434695474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_20
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 23
+        width: 117
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a3e17c38a49ca246acb609543f0f094
+      internalID: -2118925124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_21
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 13
+        width: 126
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25b98fad49bb65f44adc0ad9576cb697
+      internalID: 1436369775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_32
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 25
+        width: 124
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3b72824592e64445a97fcf102387a85
+      internalID: 1855290944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_33
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 30
+        width: 119
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 480652e324e5ecb47939030afefbb041
+      internalID: 1969754810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_34
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 27
+        width: 100
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9878310d14592940a0d38ee8508dacc
+      internalID: -1301946902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_35
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 146
+        width: 129
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce6cf09f518a3db4c838f6038dfd83e2
+      internalID: 1278625885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_40
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 145
+        width: 107
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e200b58e9431af047bc99c4bb5fb7590
+      internalID: -325224177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_41
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 145
+        width: 110
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488c445ac36cb3247acb1fc4f8c3ba2e
+      internalID: -943266292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bubble & Teeth_42
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 149
+        width: 104
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a76e3139f18fc548bdf296eaac5e386
+      internalID: 49619046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0cdaa39013fb1e441b5ee5e5ab4a1dcc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":186.0,"y":160.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Bubble & Teeth_0: 154803655
+      Bubble & Teeth_1: 1970610821
+      Bubble & Teeth_10: 2085943006
+      Bubble & Teeth_11: 330275481
+      Bubble & Teeth_12: -1690157495
+      Bubble & Teeth_13: 1230995817
+      Bubble & Teeth_14: -415454066
+      Bubble & Teeth_15: -877155683
+      Bubble & Teeth_16: -511273816
+      Bubble & Teeth_17: 1936746201
+      Bubble & Teeth_18: 1732740690
+      Bubble & Teeth_19: 1434695474
+      Bubble & Teeth_2: -991598716
+      Bubble & Teeth_20: -2118925124
+      Bubble & Teeth_21: 1436369775
+      Bubble & Teeth_22: 571746003
+      Bubble & Teeth_23: 1157304790
+      Bubble & Teeth_24: -112774690
+      Bubble & Teeth_25: -716783785
+      Bubble & Teeth_26: -549954653
+      Bubble & Teeth_27: -508309587
+      Bubble & Teeth_28: -1663408774
+      Bubble & Teeth_29: 1891372478
+      Bubble & Teeth_3: -877093487
+      Bubble & Teeth_30: 1774170624
+      Bubble & Teeth_31: -367193342
+      Bubble & Teeth_32: 1855290944
+      Bubble & Teeth_33: 1969754810
+      Bubble & Teeth_34: -1301946902
+      Bubble & Teeth_35: 1278625885
+      Bubble & Teeth_36: -2095495161
+      Bubble & Teeth_37: 985632440
+      Bubble & Teeth_38: -132028302
+      Bubble & Teeth_39: -93045479
+      Bubble & Teeth_4: 2062605024
+      Bubble & Teeth_40: -325224177
+      Bubble & Teeth_41: -943266292
+      Bubble & Teeth_42: 49619046
+      Bubble & Teeth_43: 1462847392
+      Bubble & Teeth_44: 567891293
+      Bubble & Teeth_45: -1515266522
+      Bubble & Teeth_46: 942805568
+      Bubble & Teeth_47: -2001359442
+      Bubble & Teeth_48: -1186416752
+      Bubble & Teeth_5: -1379163731
+      Bubble & Teeth_6: -1620393511
+      Bubble & Teeth_7: -642095233
+      Bubble & Teeth_8: -1779633129
+      Bubble & Teeth_9: 66486650
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
