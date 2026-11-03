@@ -453,6 +453,10 @@ MonoBehaviour:
     m_Localized: "Hay\u0131r"
     m_Metadata:
       m_Items: []
+  - m_Id: 10413918503587840
+    m_Localized: "Atamak i\xE7in herhangi bir tu\u015Fa bas\u0131n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
