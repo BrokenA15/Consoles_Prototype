@@ -410,6 +410,22 @@ MonoBehaviour:
     m_Localized: ' Volume principal'
     m_Metadata:
       m_Items: []
+  - m_Id: 10202742293286912
+    m_Localized: Appuyez sur une touche pour assigner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10208214639464448
+    m_Localized: "Voulez-vous vraiment \xE9craser la sauvegarde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10209970702274560
+    m_Localized: Oui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10210300580089856
+    m_Localized: Non
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

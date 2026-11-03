@@ -396,6 +396,22 @@ MonoBehaviour:
     m_Localized: Master volume
     m_Metadata:
       m_Items: []
+  - m_Id: 10202742293286912
+    m_Localized: Press any key to assign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10208214639464448
+    m_Localized: Are you sure you want to overwrite the save file?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10209970702274560
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10210300580089856
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

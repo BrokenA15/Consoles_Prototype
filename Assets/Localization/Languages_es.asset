@@ -390,6 +390,22 @@ MonoBehaviour:
     m_Localized: Volumen maestro
     m_Metadata:
       m_Items: []
+  - m_Id: 10202742293286912
+    m_Localized: Presiona cualquier tecla para asignar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10208214639464448
+    m_Localized: "\xBFSeguro que quieres sobreescribir la partida?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10209970702274560
+    m_Localized: Si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10210300580089856
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

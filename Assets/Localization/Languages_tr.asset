@@ -413,6 +413,22 @@ MonoBehaviour:
     m_Localized: Ana ses seviyesi
     m_Metadata:
       m_Items: []
+  - m_Id: 10202742293286912
+    m_Localized: "Atamak i\xE7in herhangi bir tu\u015Fa bas\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10208214639464448
+    m_Localized: "Kayd\u0131n \xFCzerine yazmak istedi\u011Finizden emin misiniz?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10209970702274560
+    m_Localized: Evet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10210300580089856
+    m_Localized: "Hay\u0131r"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
