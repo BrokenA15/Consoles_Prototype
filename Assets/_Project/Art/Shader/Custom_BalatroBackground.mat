@@ -34,9 +34,9 @@ Material:
     - _SpinRotation: -2
     - _SpinSpeed: 7
     m_Colors:
-    - _Colour1: {r: 0.31572622, g: 0.4367004, b: 0.5188679, a: 1}
-    - _Colour2: {r: 0, g: 0.41999996, b: 0.706, a: 1}
-    - _Colour3: {r: 0.08599999, g: 0.13699996, b: 0.14499995, a: 1}
+    - _Colour1: {r: 0.34349412, g: 0.4112719, b: 0.8773585, a: 1}
+    - _Colour2: {r: 0.094918124, g: 0.3623944, b: 0.745283, a: 1}
+    - _Colour3: {r: 0.0020024923, g: 0.009155527, b: 0.084905684, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

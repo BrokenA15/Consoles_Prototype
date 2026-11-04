@@ -166,7 +166,7 @@ MonoBehaviour:
   bossHealth: {fileID: 697420845}
   sharkAttackController: {fileID: 697420848}
   wallClose: {fileID: 1807098643}
-  player: {fileID: 0}
+  player: {fileID: 81490842}
   sharkTransform: {fileID: 697420840}
   bossBestiaryID: SharkBestiary
   combatRadius: 14.2
@@ -6496,18 +6496,6 @@ PrefabInstance:
     - target: {fileID: 6053974219720155807, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: -1629.8934
-      objectReference: {fileID: 0}
-    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 814.94666
-      objectReference: {fileID: 0}
-    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -487.52905
       objectReference: {fileID: 0}
     - target: {fileID: 7391266168833820950, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
