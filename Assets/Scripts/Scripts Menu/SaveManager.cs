@@ -4,37 +4,33 @@ using TMPro;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class SaveManager : MonoBehaviour
 {
     public static int slotActual = -1;
     public static bool creandoNuevaPartida = false;
 
-    // -- NUEVO: Memoria temporal para saber qué slot quieren sobreescribir
     private int slotPendiente = -1;
+
+    [Header("Conexión con el Menú Principal")]
+    [Tooltip("Arrastra aquí el objeto que tiene el MainMenuController")]
+    public MainMenuController controladorMenu;
 
     [Header("Configuracion")]
     public string nombreEscenaJuego = "Nivel1";
     public GameObject pantallaSlots;
 
-    // -- NUEVO: El panel visual que preguntará "¿Estás seguro?"
-    [Tooltip("Arrastra aquí el panel de confirmación")]
+    public GameObject primerBotonPantallaSlots;
     public GameObject panelConfirmacion;
+    public GameObject primerBotonConfirmacion;
 
     [Header("Textos de los Botones Load")]
     public TextMeshProUGUI textoSlot1;
     public TextMeshProUGUI textoSlot2;
     public TextMeshProUGUI textoSlot3;
 
-    private static readonly string[] bossIDs =
-    {
-        "BossCrab",
-        "BossShark",
-        "BossEels",
-        "BossJellyFish",
-        "BossSeaHorse",
-        "BossOctopus"
-    };
+    private static readonly string[] bossIDs = { "BossCrab", "BossShark", "BossEels", "BossJellyFish", "BossSeaHorse", "BossOctopus" };
 
     [System.Serializable]
     private class BestiarySaveData
@@ -61,8 +57,22 @@ public class SaveManager : MonoBehaviour
     private void Start()
     {
         ActualizarTextosMenuCarga();
-        // Asegurarnos de que el panel de confirmación empiece apagado
         if (panelConfirmacion != null) panelConfirmacion.SetActive(false);
+    }
+
+    private void BloquearFondo(bool bloquear)
+    {
+        if (pantallaSlots != null)
+        {
+            Selectable[] todosLosBotones = pantallaSlots.GetComponentsInChildren<Selectable>(true);
+            foreach (Selectable boton in todosLosBotones)
+            {
+                if (panelConfirmacion != null && !boton.transform.IsChildOf(panelConfirmacion.transform))
+                {
+                    boton.interactable = !bloquear;
+                }
+            }
+        }
     }
 
     public void BotonNuevaPartidaPresionado()
@@ -73,19 +83,23 @@ public class SaveManager : MonoBehaviour
 
         if (slot1Vacio && slot2Vacio && slot3Vacio)
         {
-            EjecutarSobreescritura(1); // Entra directo si todo está vacío
+            EjecutarSobreescritura(1);
         }
         else
         {
             creandoNuevaPartida = true;
-            if (pantallaSlots != null) pantallaSlots.SetActive(true);
+            if (controladorMenu != null)
+            {
+                // Dejamos que tu MainMenuController haga su animación y apague el menú de fondo
+                controladorMenu.OpenLoadGame();
+            }
         }
     }
 
     public void BotonCargarPartidaPresionado()
     {
         creandoNuevaPartida = false;
-        if (pantallaSlots != null) pantallaSlots.SetActive(true);
+        // Aquí no llamamos a OpenLoadGame porque el botón de Cargar en el Inspector ya lo hace por su cuenta.
     }
 
     public void SeleccionarSlot(int numeroDeSlot)
@@ -94,50 +108,61 @@ public class SaveManager : MonoBehaviour
 
         if (creandoNuevaPartida)
         {
-            // --- NUEVA LÓGICA DE CONFIRMACIÓN ---
             if (PlayerPrefs.GetInt("Slot" + numeroDeSlot + "_Ocupado", 0) == 1)
             {
-                // Si el slot YA ESTÁ OCUPADO, pausamos y abrimos la advertencia
                 slotPendiente = numeroDeSlot;
-                if (panelConfirmacion != null) panelConfirmacion.SetActive(true);
+                if (panelConfirmacion != null)
+                {
+                    panelConfirmacion.SetActive(true);
+                    BloquearFondo(true);
+
+                    // Le avisamos a tu MainMenuController que el nuevo botón a vigilar es el de "No"
+                    if (controladorMenu != null && primerBotonConfirmacion != null)
+                    {
+                        controladorMenu.CambiarBotonPorDefecto(primerBotonConfirmacion.GetComponent<Selectable>());
+                    }
+                }
             }
             else
             {
-                // Si el slot está VACÍO, guardamos y entramos directo sin preguntar
                 EjecutarSobreescritura(numeroDeSlot);
             }
         }
         else
         {
-            // Lógica de Cargar Partida normal
             if (PlayerPrefs.GetInt("Slot" + numeroDeSlot + "_Ocupado", 0) == 1)
             {
                 slotActual = numeroDeSlot;
                 SceneManager.LoadScene(nombreEscenaJuego);
             }
-            else
-            {
-                Debug.LogWarning("Este slot esta Empty, no se puede cargar.");
-            }
         }
     }
 
-    // --- NUEVAS FUNCIONES PARA LOS BOTONES DE SÍ Y NO ---
     public void ConfirmarSobreescritura()
     {
         if (slotPendiente != -1)
         {
+            BloquearFondo(false);
             EjecutarSobreescritura(slotPendiente);
         }
     }
 
     public void CancelarSobreescritura()
     {
-        slotPendiente = -1; // Olvidamos el slot
-        if (panelConfirmacion != null) panelConfirmacion.SetActive(false); // Apagamos la ventana
+        slotPendiente = -1;
+        if (panelConfirmacion != null)
+        {
+            panelConfirmacion.SetActive(false);
+            BloquearFondo(false);
+
+            // Regresamos el foco de vigilancia al botón de la Partida 1
+            if (controladorMenu != null && primerBotonPantallaSlots != null)
+            {
+                controladorMenu.CambiarBotonPorDefecto(primerBotonPantallaSlots.GetComponent<Selectable>());
+            }
+        }
     }
 
-    // --- FUNCIÓN QUE HACE EL TRABAJO SUCIO (Para no repetir código) ---
     private void EjecutarSobreescritura(int slotElegido)
     {
         slotActual = slotElegido;
@@ -153,7 +178,6 @@ public class SaveManager : MonoBehaviour
         SceneManager.LoadScene(nombreEscenaJuego);
     }
 
-    // ... (EL RESTO DEL CÓDIGO SE MANTIENE EXACTAMENTE IGUAL) ...
     public void BorrarPartida(int numeroDeSlot)
     {
         if (numeroDeSlot < 1 || numeroDeSlot > 3) return;
@@ -184,33 +208,15 @@ public class SaveManager : MonoBehaviour
     private string ObtenerTextoEmpty()
     {
         string idioma = "es";
-        if (LocalizationSettings.SelectedLocale != null)
-            idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
-
-        switch (idioma)
-        {
-            case "en": return "Empty";
-            case "fr": return "Vide";
-            case "ja": return "空き";
-            case "tr": return "Boş";
-            default: return "Vacío";
-        }
+        if (LocalizationSettings.SelectedLocale != null) idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
+        switch (idioma) { case "en": return "Empty"; case "fr": return "Vide"; case "ja": return "空き"; case "tr": return "Boş"; default: return "Vacío"; }
     }
 
     private string ObtenerTextoPartida()
     {
         string idioma = "es";
-        if (LocalizationSettings.SelectedLocale != null)
-            idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
-
-        switch (idioma)
-        {
-            case "en": return "Save";
-            case "fr": return "Partie";
-            case "ja": return "データ";
-            case "tr": return "Kayıt";
-            default: return "Partida";
-        }
+        if (LocalizationSettings.SelectedLocale != null) idioma = LocalizationSettings.SelectedLocale.Identifier.Code.ToLower();
+        switch (idioma) { case "en": return "Save"; case "fr": return "Partie"; case "ja": return "データ"; case "tr": return "Kayıt"; default: return "Partida"; }
     }
 
     public void ActualizarTextosMenuCarga()
@@ -218,20 +224,14 @@ public class SaveManager : MonoBehaviour
         string textoEmpty = ObtenerTextoEmpty();
         string textoPartida = ObtenerTextoPartida();
 
-        if (textoSlot1 != null)
-            textoSlot1.text = PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 1 ? $"{textoPartida} 1" : textoEmpty;
-
-        if (textoSlot2 != null)
-            textoSlot2.text = PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 1 ? $"{textoPartida} 2" : textoEmpty;
-
-        if (textoSlot3 != null)
-            textoSlot3.text = PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 1 ? $"{textoPartida} 3" : textoEmpty;
+        if (textoSlot1 != null) textoSlot1.text = PlayerPrefs.GetInt("Slot1_Ocupado", 0) == 1 ? $"{textoPartida} 1" : textoEmpty;
+        if (textoSlot2 != null) textoSlot2.text = PlayerPrefs.GetInt("Slot2_Ocupado", 0) == 1 ? $"{textoPartida} 2" : textoEmpty;
+        if (textoSlot3 != null) textoSlot3.text = PlayerPrefs.GetInt("Slot3_Ocupado", 0) == 1 ? $"{textoPartida} 3" : textoEmpty;
     }
 
     public static void GuardarProgresoJugador(string nombreArma, string nombreHabilidad)
     {
         if (slotActual == -1) return;
-
         PlayerPrefs.SetString("Slot" + slotActual + "_Arma", nombreArma);
         PlayerPrefs.SetString("Slot" + slotActual + "_Habilidad", nombreHabilidad);
         PlayerPrefs.SetInt("Slot" + slotActual + "_Ocupado", 1);
@@ -242,7 +242,6 @@ public class SaveManager : MonoBehaviour
     {
         if (slotActual < 1 || slotActual > 3) return;
         if (string.IsNullOrEmpty(bossID)) return;
-
         string key = $"Slot{slotActual}_{bossID}_Defeated";
         PlayerPrefs.SetInt(key, 1);
         PlayerPrefs.Save();
@@ -252,25 +251,19 @@ public class SaveManager : MonoBehaviour
     {
         if (slotActual < 1 || slotActual > 3) return false;
         if (string.IsNullOrEmpty(bossID)) return false;
-
         string key = $"Slot{slotActual}_{bossID}_Defeated";
         return PlayerPrefs.GetInt(key, 0) == 1;
     }
 
-    private static string GetBestiarySaveKey(int slot)
-    {
-        return $"Slot{slot}_Bestiary";
-    }
+    private static string GetBestiarySaveKey(int slot) { return $"Slot{slot}_Bestiary"; }
 
     private static BestiarySaveData LoadBestiaryData(int slot)
     {
         string json = PlayerPrefs.GetString(GetBestiarySaveKey(slot), "");
         if (string.IsNullOrEmpty(json)) return new BestiarySaveData();
-
         BestiarySaveData data = JsonUtility.FromJson<BestiarySaveData>(json);
         if (data == null) data = new BestiarySaveData();
         if (data.discoveredIDs == null) data.discoveredIDs = new List<string>();
-
         return data;
     }
 
@@ -278,13 +271,10 @@ public class SaveManager : MonoBehaviour
     {
         if (slotActual < 1 || slotActual > 3) return false;
         if (string.IsNullOrWhiteSpace(creatureID)) return false;
-
         BestiarySaveData data = LoadBestiaryData(slotActual);
         if (data.discoveredIDs.Contains(creatureID)) return false;
-
         data.discoveredIDs.Add(creatureID);
         string json = JsonUtility.ToJson(data);
-
         PlayerPrefs.SetString(GetBestiarySaveKey(slotActual), json);
         PlayerPrefs.Save();
         return true;
@@ -294,7 +284,6 @@ public class SaveManager : MonoBehaviour
     {
         if (slotActual < 1 || slotActual > 3) return false;
         if (string.IsNullOrWhiteSpace(creatureID)) return false;
-
         BestiarySaveData data = LoadBestiaryData(slotActual);
         return data.discoveredIDs.Contains(creatureID);
     }
@@ -302,7 +291,6 @@ public class SaveManager : MonoBehaviour
     public static List<string> ObtainKnownCreatures()
     {
         if (slotActual < 1 || slotActual > 3) return new List<string>();
-
         BestiarySaveData data = LoadBestiaryData(slotActual);
         return new List<string>(data.discoveredIDs);
     }

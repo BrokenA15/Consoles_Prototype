@@ -315,6 +315,12 @@ public class MainMenuController : MonoBehaviour
         );
     }
 
+    public void CambiarBotonPorDefecto(Selectable nuevoBoton)
+    {
+        _currentActiveDefaultButton = nuevoBoton;
+        StartCoroutine(SetSelectedSelectableDelayed(nuevoBoton));
+    }
+
     public void BackToMainMenu()
     {
         TransitionManager.Instance.PlayTransition(

@@ -3,8 +3,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.EventSystems; // ¡IMPORTANTE! Necesario para detectar la selección
 
-public class BotonRebind : MonoBehaviour
+// Agregamos las interfaces al lado del MonoBehaviour
+public class BotonRebind : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public InputActionReference accionAReasignar;
     public int indiceBinding = 0;
@@ -19,11 +21,44 @@ public class BotonRebind : MonoBehaviour
     private string rutaAnterior;
     private bool teniaOverride;
 
+    // NUEVA VARIABLE: Guarda el tamaño original del botón
+    private Vector3 escalaOriginal;
+
     private void Start()
     {
+        // Guardamos su tamaño al iniciar el juego
+        escalaOriginal = transform.localScale;
+
         ActualizarUI();
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
     }
+
+    // --- ¡LA MAGIA VISUAL AQUÍ! ---
+
+    // 1. Cuando el MANDO (o teclado) selecciona este botón:
+    public void OnSelect(BaseEventData eventData)
+    {
+        transform.localScale = escalaOriginal * 1.2f; // Crece un 20%
+    }
+
+    // 2. Cuando el MANDO se quita de este botón:
+    public void OnDeselect(BaseEventData eventData)
+    {
+        transform.localScale = escalaOriginal; // Regresa a la normalidad
+    }
+
+    // 3. Cuando el RATÓN pasa por encima:
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        transform.localScale = escalaOriginal * 1.2f;
+    }
+
+    // 4. Cuando el RATÓN sale del botón:
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        transform.localScale = escalaOriginal;
+    }
+    // -------------------------------
 
     public void IniciarRebind()
     {
@@ -54,21 +89,18 @@ public class BotonRebind : MonoBehaviour
 
         bool teclaRechazada = false;
 
-        
         if (baseDeDatosIconos != null && baseDeDatosIconos.ObtenerIcono(nuevaRuta) == null)
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " no tiene ícono. Rechazada.");
             teclaRechazada = true;
         }
 
-        
         if (!teclaRechazada && RevisarSiEsDuplicada(nuevaRuta))
         {
             Debug.LogWarning("La tecla " + nuevaRuta + " ya está en uso. Rechazada.");
             teclaRechazada = true;
         }
 
-        
         if (teclaRechazada)
         {
             if (teniaOverride)
@@ -91,15 +123,19 @@ public class BotonRebind : MonoBehaviour
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
         ActualizarUI();
 
-        
         StartCoroutine(DevolverFoco());
     }
 
     private IEnumerator DevolverFoco()
     {
-        yield return null;
+        yield return new WaitForEndOfFrame();
 
-        if (UnityEngine.EventSystems.EventSystem.current != null)
+        MainMenuController menuManager = FindAnyObjectByType<MainMenuController>();
+        if (menuManager != null)
+        {
+            menuManager.CambiarBotonPorDefecto(GetComponent<Selectable>());
+        }
+        else if (UnityEngine.EventSystems.EventSystem.current != null)
         {
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(this.gameObject);
         }
