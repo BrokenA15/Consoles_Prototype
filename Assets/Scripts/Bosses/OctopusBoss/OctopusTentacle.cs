@@ -17,6 +17,7 @@ public class OctopusTentacle : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color damageFlashColor = Color.white;
     [SerializeField, Min(0.01f)] private float damageFlashDuration = 0.12f;
+    [SerializeField] private bool spriteFacesRightByDefault = true;
     
     [Header("Movement")]
     [SerializeField, Min(0f)] private float movementSpeed = 2.5f;
@@ -103,6 +104,8 @@ public class OctopusTentacle : MonoBehaviour
 
         transform.position = _movementCenter + new Vector3(
             horizontalOffset + movementOffset.x, verticalOffset, 0f);
+        
+        UpdateSpriteFacing();
     }
 
     public void TakeDamage(float damage)
@@ -117,6 +120,24 @@ public class OctopusTentacle : MonoBehaviour
             return;
         }
         StartDamageFlash();
+    }
+    
+    private void UpdateSpriteFacing()
+    {
+        if (spriteRenderer == null || playerTransform == null)
+            return;
+
+        float horizontalDifference =
+            playerTransform.position.x - transform.position.x;
+
+        if (Mathf.Abs(horizontalDifference) < 0.01f)
+            return;
+
+        bool playerIsOnRight = horizontalDifference > 0f;
+
+        spriteRenderer.flipX = spriteFacesRightByDefault
+            ? !playerIsOnRight
+            : playerIsOnRight;
     }
     
     private void StartDamageFlash()

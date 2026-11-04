@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6457465681017860517}
   - component: {fileID: 4185431250284428147}
   - component: {fileID: 5484005109428886760}
+  - component: {fileID: 6417474160364951042}
   m_Layer: 0
   m_Name: TurretTentacle
   m_TagString: OctopusTentacle
@@ -84,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.37636423, g: 0.003648994, b: 0.7735849, a: 1}
+  m_Sprite: {fileID: -3444074897444437737, guid: 4edef5ef2321453428778310bd25f7bc, type: 3}
+  m_Color: {r: 0.4433962, g: 0.3449241, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -128,8 +129,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.4
+  m_Offset: {x: -0.15999998, y: -0.4714421}
+  m_Radius: 0.528558
 --- !u!114 &5484005109428886760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,6 +162,28 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   bulletPool: {fileID: 0}
   octopusManager: {fileID: 0}
+--- !u!95 &6417474160364951042
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803407464155886278}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9a000cb1607dc1148bff159251cb7bd0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8858970955515138347
 GameObject:
   m_ObjectHideFlags: 0

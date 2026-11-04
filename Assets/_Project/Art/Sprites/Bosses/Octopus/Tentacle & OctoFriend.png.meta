@@ -1,0 +1,898 @@
+fileFormatVersion: 2
+guid: 4edef5ef2321453428778310bd25f7bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3444074897444437737
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_0"
+  - first:
+      213: 6553896385823632401
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_1"
+  - first:
+      213: 6245663109148940437
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_2"
+  - first:
+      213: 6590558440601027053
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_3"
+  - first:
+      213: 4646485020666199700
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_4"
+  - first:
+      213: 1822681645867183028
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_5"
+  - first:
+      213: 7278741803766531097
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_6"
+  - first:
+      213: -3374781817883529136
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_7"
+  - first:
+      213: -1624246718452149785
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_8"
+  - first:
+      213: -4700977363939240708
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_9"
+  - first:
+      213: 4643799141766057490
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_10"
+  - first:
+      213: -415431880215711303
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_11"
+  - first:
+      213: -3781683661618297463
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_12"
+  - first:
+      213: -8881639106116755417
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_13"
+  - first:
+      213: 5860750989446031067
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_14"
+  - first:
+      213: -7690460283677633622
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_15"
+  - first:
+      213: 8678200144528833841
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_16"
+  - first:
+      213: -3810796008928455176
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_17"
+  - first:
+      213: 5338020909596300859
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_18"
+  - first:
+      213: -2595318792676000838
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_19"
+  - first:
+      213: -2223739578526554671
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_20"
+  - first:
+      213: -1627082784387102703
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_21"
+  - first:
+      213: -5269911457964415674
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_22"
+  - first:
+      213: -7361133395700625775
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_23"
+  - first:
+      213: 1881895048672014047
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_24"
+  - first:
+      213: 194051698985072844
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_25"
+  - first:
+      213: 8471302274640868481
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_26"
+  - first:
+      213: 6378788595757306304
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_27"
+  - first:
+      213: -6472043968710207651
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_28"
+  - first:
+      213: -772623632297559764
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_29"
+  - first:
+      213: -3096239822901632231
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_30"
+  - first:
+      213: 1285475884229696866
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_31"
+  - first:
+      213: -6032100285835688006
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_32"
+  - first:
+      213: 4678176090271985294
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_33"
+  - first:
+      213: 180658762723053127
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_34"
+  - first:
+      213: 2519847401232055384
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_35"
+  - first:
+      213: -3835230529288805947
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_36"
+  - first:
+      213: 1408907942947719622
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_37"
+  - first:
+      213: -1062230445080361714
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_38"
+  - first:
+      213: -7328386075305138616
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_39"
+  - first:
+      213: 2088539006671582180
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_40"
+  - first:
+      213: 9019706990056768772
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_41"
+  - first:
+      213: 3788786015967618590
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_42"
+  - first:
+      213: 7006844731487818807
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_43"
+  - first:
+      213: -8447687337718175928
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_44"
+  - first:
+      213: 8564122458275138744
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_45"
+  - first:
+      213: -5146900507528452622
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_46"
+  - first:
+      213: -1224660754774983919
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_47"
+  - first:
+      213: -3081754729275043568
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_48"
+  - first:
+      213: -7386343073684791811
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_49"
+  - first:
+      213: -2760553188493916758
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_50"
+  - first:
+      213: 5939273098263009657
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_51"
+  - first:
+      213: -3167058642366139723
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_52"
+  - first:
+      213: 5525790602027606735
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_53"
+  - first:
+      213: 6784658546900640644
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_54"
+  - first:
+      213: -5539172232929925326
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_55"
+  - first:
+      213: -1507822720196158552
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_56"
+  - first:
+      213: -5233114196662777026
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_57"
+  - first:
+      213: 4317541044899269275
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_58"
+  - first:
+      213: -8256759413953142428
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_59"
+  - first:
+      213: 7838368270960666379
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_60"
+  - first:
+      213: 9000382770600815121
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_61"
+  - first:
+      213: -8773814777965646433
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_62"
+  - first:
+      213: -9159342881083244943
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_63"
+  - first:
+      213: -1002977281245374113
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_64"
+  - first:
+      213: -530497104970980343
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_65"
+  - first:
+      213: 8821029032082171261
+    second: "Hoja de sprites de tent\xE1culos y pulpo tierno_66"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_0"
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7110cf5d0203430d0800000000000000
+      internalID: -3444074897444437737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_1"
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cebb3f90e14fa50800000000000000
+      internalID: 6553896385823632401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_2"
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 598959fb18d0da650800000000000000
+      internalID: 6245663109148940437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_3"
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de10a73cbfd567b50800000000000000
+      internalID: 6590558440601027053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_4"
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e7bf61281ab7040800000000000000
+      internalID: 4646485020666199700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_5"
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 761
+        width: 242
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bba988cc477b4910800000000000000
+      internalID: 1822681645867183028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_6"
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 474
+        width: 242
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9144a492b19430560800000000000000
+      internalID: 7278741803766531097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_7"
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 473
+        width: 242
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050fa9621dd5a21d0800000000000000
+      internalID: -3374781817883529136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_8"
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 473
+        width: 242
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1d01717348579e0800000000000000
+      internalID: -1624246718452149785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_9"
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 474
+        width: 242
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4df3d8ef5c2ceb0800000000000000
+      internalID: -4700977363939240708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_10"
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 474
+        width: 242
+        height: 224
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21eca3d27b6127040800000000000000
+      internalID: 4643799141766057490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_11"
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 475
+        width: 242
+        height: 219
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1be5fe7e61c3af0800000000000000
+      internalID: -415431880215711303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_12"
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 255
+        width: 182
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985c758feb2c48bc0800000000000000
+      internalID: -3781683661618297463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_13"
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 255
+        width: 191
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72061b83a441eb480800000000000000
+      internalID: -8881639106116755417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_14"
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 262
+        width: 176
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd623fa29f1955150800000000000000
+      internalID: 5860750989446031067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_15"
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 257
+        width: 178
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa315282e1ff54590800000000000000
+      internalID: -7690460283677633622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_16"
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 254
+        width: 175
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d72686d092f6870800000000000000
+      internalID: 8678200144528833841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_17"
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 256
+        width: 172
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5d75868355d1bc0800000000000000
+      internalID: -3810796008928455176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_18"
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 61
+        width: 187
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3658183cb5741a40800000000000000
+      internalID: 5338020909596300859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_19"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 61
+        width: 175
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbb6a30f439bfbd0800000000000000
+      internalID: -2595318792676000838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_20"
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 62
+        width: 174
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5a2fc92a0b321e0800000000000000
+      internalID: -2223739578526554671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_21"
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 62
+        width: 172
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118047804d07b69e0800000000000000
+      internalID: -1627082784387102703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_22"
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 60
+        width: 167
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645254e33738dd6b0800000000000000
+      internalID: -5269911457964415674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Hoja de sprites de tent\xE1culos y pulpo tierno_23"
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 59
+        width: 170
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ecff47d2008d990800000000000000
+      internalID: -7361133395700625775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3084beaed631529469ed54cfe474454c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":4.0},"gridSpriteSize":{"x":242.0,"y":227.0},"gridSpriteOffset":{"x":84.0,"y":36.0},"gridSpritePadding":{"x":0.0,"y":26.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_0": -3444074897444437737
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_1": 6553896385823632401
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_10": 4643799141766057490
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_11": -415431880215711303
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_12": -3781683661618297463
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_13": -8881639106116755417
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_14": 5860750989446031067
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_15": -7690460283677633622
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_16": 8678200144528833841
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_17": -3810796008928455176
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_18": 5338020909596300859
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_19": -2595318792676000838
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_2": 6245663109148940437
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_20": -2223739578526554671
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_21": -1627082784387102703
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_22": -5269911457964415674
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_23": -7361133395700625775
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_3": 6590558440601027053
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_4": 4646485020666199700
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_5": 1822681645867183028
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_6": 7278741803766531097
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_7": -3374781817883529136
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_8": -1624246718452149785
+      "Hoja de sprites de tent\xE1culos y pulpo tierno_9": -4700977363939240708
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
