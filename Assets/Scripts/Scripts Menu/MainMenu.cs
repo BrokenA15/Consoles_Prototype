@@ -254,7 +254,25 @@ public class MainMenuController : MonoBehaviour
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
-                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                // Revisamos de qué botón viene el jugador
+                if (SaveManager.creandoNuevaPartida)
+                {
+                    // MODO NUEVA PARTIDA: Dejamos el MainMenu encendido pero bloqueamos los botones
+                    if (MainMenuPanel != null)
+                    {
+                        CanvasGroup cg = MainMenuPanel.GetComponent<CanvasGroup>();
+                        if (cg == null) cg = MainMenuPanel.AddComponent<CanvasGroup>();
+
+                        cg.interactable = false;
+                        cg.blocksRaycasts = false;
+                    }
+                }
+                else
+                {
+                    // MODO CARGAR PARTIDA: Apagamos el menú principal normalmente para tener la pantalla limpia
+                    if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                }
+
                 if (LoadGamePanel != null) LoadGamePanel.SetActive(true);
             },
             onTransitionEnd: () =>
@@ -331,7 +349,20 @@ public class MainMenuController : MonoBehaviour
                 if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
                 if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
                 if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
-                if (MainMenuPanel != null) MainMenuPanel.SetActive(true);
+
+                if (MainMenuPanel != null)
+                {
+                    // 1. Lo encendemos (por si venía del modo Cargar Partida)
+                    MainMenuPanel.SetActive(true);
+
+                    // 2. Lo desbloqueamos (por si venía del modo Nueva Partida)
+                    CanvasGroup cg = MainMenuPanel.GetComponent<CanvasGroup>();
+                    if (cg != null)
+                    {
+                        cg.interactable = true;
+                        cg.blocksRaycasts = true;
+                    }
+                }
             },
             onTransitionEnd: () =>
             {
@@ -340,6 +371,7 @@ public class MainMenuController : MonoBehaviour
             }
         );
     }
+
 
     public void BackToSettings()
     {
