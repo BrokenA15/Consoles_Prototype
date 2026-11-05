@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 0.19112396, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -89,7 +89,7 @@ SpriteRenderer:
   m_Size: {x: 0.36, y: 0.36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &3963807281198058652
 GameObject:
@@ -436,10 +436,13 @@ MonoBehaviour:
   currentWeapon: {fileID: 11400000, guid: 7bfc457085d83464ca641bf033e4b81d, type: 2}
   bulletPool: {fileID: 0}
   shootPoint: {fileID: 4103385955081947091}
-  shootAction: {fileID: 0}
   shootPointDistance: 0.5
+  shootAction: {fileID: 0}
   aimAction: {fileID: 0}
   playerVisual: {fileID: 3292474190029400629}
+  aimCanvas: {fileID: 0}
+  gamepadCrosshair: {fileID: 0}
+  crosshairOffset: {x: 0, y: 0}
 --- !u!114 &8797457216971902337
 MonoBehaviour:
   m_ObjectHideFlags: 0

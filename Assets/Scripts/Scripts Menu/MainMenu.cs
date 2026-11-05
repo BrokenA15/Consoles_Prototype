@@ -26,10 +26,15 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button FirstSelectedAchievementsButton;
     [SerializeField] private Button FirstSelectedControlRebindingButton;
 
+    [Header("Security Settings")]
+    [Tooltip("Tiempo de retraso en segundos al cargar la escena antes de aceptar inputs.")]
+    [SerializeField] private float inputDelayOnStart = 0.5f;
+
     private Selectable _currentActiveDefaultButton;
     private bool _gamepadActivityDetected = false;
     private System.IDisposable _buttonPressSubscription;
     private GameObject _lastSelectedObject;
+    private bool _isInputBlocked = true; // Empieza bloqueado
 
     private void OnEnable()
     {
@@ -74,13 +79,36 @@ public class MainMenuController : MonoBehaviour
         {
             MainMenuPanel.SetActive(true);
             _currentActiveDefaultButton = FirstSelectedMainMenuButton;
-            StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
+            // No seleccionamos el botón inmediatamente. Lo haremos después del retraso.
         }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = false; // Desactivar navegación momentáneamente
+        }
+
+        StartCoroutine(EnableInputAfterDelay());
+    }
+
+    private IEnumerator EnableInputAfterDelay()
+    {
+        yield return new WaitForSeconds(inputDelayOnStart);
+
+        _isInputBlocked = false;
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = true; // Reactivar navegación
+        }
+
+        // Ahora sí, seleccionamos el botón inicial de forma segura
+        StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
     }
 
     private void Update()
     {
-        if (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning) return;
+        // Si estamos bloqueados o en transición, no procesamos nada
+        if (_isInputBlocked || (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning)) return;
 
         CheckInputDeviceSwitch();
         EnsureEventSystemHasSelection();
@@ -95,7 +123,7 @@ public class MainMenuController : MonoBehaviour
         {
             btn.onClick.AddListener(() =>
             {
-                if (AudioManager.instance != null)
+                if (AudioManager.instance != null && !_isInputBlocked) // Prevenir clics fantasmas
                 {
                     AudioManager.instance.PlayUiClick();
                 }
@@ -144,16 +172,21 @@ public class MainMenuController : MonoBehaviour
         if (Gamepad.current != null)
         {
             bool gamepadUsed = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.1f ||
-                                Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f ||
-                                Gamepad.current.dpad.ReadValue().sqrMagnitude > 0.1f ||
-                                _gamepadActivityDetected;
+                               Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f ||
+                               Gamepad.current.dpad.ReadValue().sqrMagnitude > 0.1f ||
+                               _gamepadActivityDetected;
 
             if (gamepadUsed)
             {
                 if (Cursor.visible)
                 {
                     Cursor.visible = false;
-                    Cursor.lockState = CursorLockMode.None;
+                    Cursor.lockState = CursorLockMode.Locked;
+
+                    if (EventSystem.current != null)
+                    {
+                        EventSystem.current.SetSelectedGameObject(null);
+                    }
                 }
             }
         }
@@ -175,11 +208,23 @@ public class MainMenuController : MonoBehaviour
     {
         if (EventSystem.current == null) return;
 
-        if (EventSystem.current.currentSelectedGameObject == null)
+        if (EventSystem.current.currentSelectedGameObject == null || !EventSystem.current.currentSelectedGameObject.activeInHierarchy)
         {
-            if (_currentActiveDefaultButton != null && _currentActiveDefaultButton.gameObject.activeInHierarchy)
+            GameObject objetoARecuperar = null;
+
+            if (_lastSelectedObject != null && _lastSelectedObject.activeInHierarchy && _lastSelectedObject.GetComponent<Selectable>().interactable)
             {
-                EventSystem.current.SetSelectedGameObject(_currentActiveDefaultButton.gameObject);
+                objetoARecuperar = _lastSelectedObject;
+            }
+            else if (_currentActiveDefaultButton != null && _currentActiveDefaultButton.gameObject.activeInHierarchy && _currentActiveDefaultButton.interactable)
+            {
+                objetoARecuperar = _currentActiveDefaultButton.gameObject;
+            }
+
+            if (objetoARecuperar != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(objetoARecuperar);
             }
         }
     }
@@ -227,6 +272,8 @@ public class MainMenuController : MonoBehaviour
 
     public void LoadNewScene(string sceneName)
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(() =>
         {
             SceneManager.LoadScene("BossSelector");
@@ -235,6 +282,8 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -251,28 +300,12 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenLoadGame()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
-                // Revisamos de qué botón viene el jugador
-                if (SaveManager.creandoNuevaPartida)
-                {
-                    // MODO NUEVA PARTIDA: Dejamos el MainMenu encendido pero bloqueamos los botones
-                    if (MainMenuPanel != null)
-                    {
-                        CanvasGroup cg = MainMenuPanel.GetComponent<CanvasGroup>();
-                        if (cg == null) cg = MainMenuPanel.AddComponent<CanvasGroup>();
-
-                        cg.interactable = false;
-                        cg.blocksRaycasts = false;
-                    }
-                }
-                else
-                {
-                    // MODO CARGAR PARTIDA: Apagamos el menú principal normalmente para tener la pantalla limpia
-                    if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
-                }
-
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
                 if (LoadGamePanel != null) LoadGamePanel.SetActive(true);
             },
             onTransitionEnd: () =>
@@ -285,6 +318,8 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenColorBlindness()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -302,6 +337,8 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenControlRebinding()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -319,6 +356,8 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenAchievements()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -341,6 +380,8 @@ public class MainMenuController : MonoBehaviour
 
     public void BackToMainMenu()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -350,19 +391,7 @@ public class MainMenuController : MonoBehaviour
                 if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
                 if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
 
-                if (MainMenuPanel != null)
-                {
-                    // 1. Lo encendemos (por si venía del modo Cargar Partida)
-                    MainMenuPanel.SetActive(true);
-
-                    // 2. Lo desbloqueamos (por si venía del modo Nueva Partida)
-                    CanvasGroup cg = MainMenuPanel.GetComponent<CanvasGroup>();
-                    if (cg != null)
-                    {
-                        cg.interactable = true;
-                        cg.blocksRaycasts = true;
-                    }
-                }
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(true);
             },
             onTransitionEnd: () =>
             {
@@ -372,9 +401,10 @@ public class MainMenuController : MonoBehaviour
         );
     }
 
-
     public void BackToSettings()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(
             onMidTransition: () =>
             {
@@ -392,6 +422,8 @@ public class MainMenuController : MonoBehaviour
 
     public void QuitGame()
     {
+        if (_isInputBlocked) return;
+
         TransitionManager.Instance.PlayTransition(() =>
         {
             Application.Quit();

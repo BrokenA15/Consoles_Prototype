@@ -80,6 +80,7 @@ public class PauseManager : MonoBehaviour
         SetupCircularNavigationForObjects(mainPauseButtons);
         SetupCircularNavigation(settingsPanel);
         SetupCircularNavigation(controlsPanel);
+        SetupCircularNavigation(bestiaryPanel); // Añadido para inicializar el bestiario
     }
 
     private void Update()
@@ -106,6 +107,10 @@ public class PauseManager : MonoBehaviour
             else if (controlsPanel != null && controlsPanel.activeInHierarchy)
             {
                 CloseControls();
+            }
+            else if (bestiaryPanel != null && bestiaryPanel.activeInHierarchy) // Añadido para cerrar el bestiario con ESC/Botón
+            {
+                CloseBestiary();
             }
         }
     }
@@ -283,7 +288,7 @@ public class PauseManager : MonoBehaviour
             controlsPanel.SetActive(false);
             ToggleCanvasGroup(controlsPanel, false);
         }
-        
+
         if (bestiaryPanel != null)
         {
             bestiaryPanel.SetActive(false);
@@ -339,6 +344,12 @@ public class PauseManager : MonoBehaviour
             ToggleCanvasGroup(controlsPanel, false);
         }
 
+        if (bestiaryPanel != null) // Añadido para asegurar que el Bestiario no bloquee los clics
+        {
+            bestiaryPanel.SetActive(false);
+            ToggleCanvasGroup(bestiaryPanel, false);
+        }
+
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
@@ -379,6 +390,12 @@ public class PauseManager : MonoBehaviour
         {
             settingsPanel.SetActive(false);
             ToggleCanvasGroup(settingsPanel, false);
+        }
+
+        if (bestiaryPanel != null) // Añadido para asegurar que el Bestiario no interfiera
+        {
+            bestiaryPanel.SetActive(false);
+            ToggleCanvasGroup(bestiaryPanel, false);
         }
 
         if (controlsPanel != null)
@@ -428,7 +445,7 @@ public class PauseManager : MonoBehaviour
             controlsPanel.SetActive(false);
             ToggleCanvasGroup(controlsPanel, false);
         }
-        
+
         if (bestiaryPanel != null)
         {
             bestiaryPanel.SetActive(true);
@@ -442,6 +459,7 @@ public class PauseManager : MonoBehaviour
             }
         }
     }
+
     public void CloseBestiary()
     {
         if (bestiaryPanel != null)
@@ -459,7 +477,7 @@ public class PauseManager : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }
     }
-    
+
     private void SetMainButtonsActive(bool isActive)
     {
         if (mainPauseButtons == null) return;
