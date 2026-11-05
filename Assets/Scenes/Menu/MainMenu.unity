@@ -18367,6 +18367,7 @@ MonoBehaviour:
   FirstSelectedColorBlindnessButton: {fileID: 442904137}
   FirstSelectedAchievementsButton: {fileID: 1457066360}
   FirstSelectedControlRebindingButton: {fileID: 333173731}
+  inputDelayOnStart: 2
 --- !u!4 &2026618625
 Transform:
   m_ObjectHideFlags: 0

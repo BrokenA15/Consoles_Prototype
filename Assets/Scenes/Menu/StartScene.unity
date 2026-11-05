@@ -793,6 +793,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreenController
   menuPrincipalSceneName: MainMenu
+  inputDelay: 2
 --- !u!4 &1882676030
 Transform:
   m_ObjectHideFlags: 0
