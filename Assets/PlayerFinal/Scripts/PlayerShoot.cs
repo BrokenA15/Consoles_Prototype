@@ -1,28 +1,39 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
 {
+    [Header("Arma")]
     [SerializeField] private WeaponData currentWeapon;
-
     public WeaponData CurrentWeapon => currentWeapon;
 
     [SerializeField] private BulletPool bulletPool;
     [SerializeField] private Transform shootPoint;
-    [SerializeField] private InputActionReference shootAction;
     [SerializeField] private float shootPointDistance = 0.5f;
+
+    [Header("Input")]
+    [SerializeField] private InputActionReference shootAction;
     [SerializeField] private InputActionReference aimAction;
+
+    [Header("Visual")]
     [SerializeField] private Transform playerVisual;
-    
+
+    [Header("Cursor y Mira")]
+    [SerializeField] private Canvas aimCanvas;
+    [SerializeField] private RectTransform gamepadCrosshair;
+    [SerializeField] private Vector2 crosshairOffset = Vector2.zero;
+
     private float _nextShootTime;
     private bool _isShooting;
     private bool _isBursting;
     private bool _requiresShootRelease;
     private bool _shootButtonHeld;
     private bool _shootingLocked;
-    
+
     private Vector2 _aimDirection = Vector2.right;
+    private bool _isUsingGamepad = false;
 
     private HabilidadesJugador _habilidades;
 
@@ -44,6 +55,8 @@ public class PlayerShoot : MonoBehaviour
         {
             aimAction.action.Enable();
         }
+
+        UpdateCursorMode();
     }
 
     private void OnDisable()
@@ -58,6 +71,15 @@ public class PlayerShoot : MonoBehaviour
         if (aimAction != null && aimAction.action != null)
         {
             aimAction.action.Disable();
+        }
+
+        // Restaurar cursor al desactivar el componente
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        if (gamepadCrosshair != null)
+        {
+            gamepadCrosshair.gameObject.SetActive(false);
         }
     }
 
@@ -76,7 +98,10 @@ public class PlayerShoot : MonoBehaviour
         if (_shootingLocked || IsPaused())
             return;
 
-        if (_requiresShootRelease && shootAction != null && shootAction.action != null && !shootAction.action.IsPressed())
+        if (_requiresShootRelease &&
+            shootAction != null &&
+            shootAction.action != null &&
+            !shootAction.action.IsPressed())
         {
             _requiresShootRelease = false;
             _shootButtonHeld = false;
@@ -90,23 +115,51 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
+    // ==========================================
+    // APUNTADO Y DETECCION DE DISPOSITIVOS
+    // ==========================================
+
     private void UpdateAim()
     {
-        Vector2 direction;
-
-        if (Gamepad.current != null)
+        // Detectar mando mediante el joystick derecho
+        if (Gamepad.current != null && aimAction != null && aimAction.action != null)
         {
-            Vector2 stickInput =
-                aimAction != null ? aimAction.action.ReadValue<Vector2>() : Vector2.zero;
+            Vector2 stickInput = aimAction.action.ReadValue<Vector2>();
 
-            if (stickInput.sqrMagnitude > 0.01f)
+            if (stickInput.sqrMagnitude > 0.05f)
             {
-                direction = stickInput.normalized;
-                _aimDirection = direction;
+                _isUsingGamepad = true;
             }
-            else
+        }
+
+        // Detectar mouse
+        if (Mouse.current != null)
+        {
+            if (Mouse.current.delta.ReadValue().sqrMagnitude > 0.1f ||
+                Mouse.current.leftButton.wasPressedThisFrame ||
+                Mouse.current.rightButton.wasPressedThisFrame)
             {
-                UpdateMouseAim();
+                _isUsingGamepad = false;
+            }
+        }
+
+        // Detectar teclado
+        if (Keyboard.current != null &&
+            Keyboard.current.anyKey.wasPressedThisFrame)
+        {
+            _isUsingGamepad = false;
+        }
+
+        // Actualizar direccion de apuntado
+        if (_isUsingGamepad)
+        {
+            Vector2 stickInput = aimAction != null && aimAction.action != null
+                ? aimAction.action.ReadValue<Vector2>()
+                : Vector2.zero;
+
+            if (stickInput.sqrMagnitude > 0.05f)
+            {
+                _aimDirection = stickInput.normalized;
             }
         }
         else
@@ -114,18 +167,30 @@ public class PlayerShoot : MonoBehaviour
             UpdateMouseAim();
         }
 
+        // Actualizar posicion del punto de disparo
         if (shootPoint != null)
         {
             Vector2 playerPosition = transform.position;
-            shootPoint.position = playerPosition + _aimDirection * shootPointDistance;
 
-            float angle = Mathf.Atan2(_aimDirection.y, _aimDirection.x) * Mathf.Rad2Deg;
+            shootPoint.position =
+                playerPosition + _aimDirection * shootPointDistance;
+
+            float angle = Mathf.Atan2(
+                _aimDirection.y,
+                _aimDirection.x
+            ) * Mathf.Rad2Deg;
+
             shootPoint.rotation = Quaternion.Euler(0f, 0f, angle);
+
             if (playerVisual != null)
             {
-                playerVisual.rotation = Quaternion.Euler(0f, 0f, angle - 90);
+                playerVisual.rotation =
+                    Quaternion.Euler(0f, 0f, angle - 90);
             }
         }
+
+        // Actualizar cursor y mira
+        UpdateCursorMode();
     }
 
     private void UpdateMouseAim()
@@ -134,9 +199,12 @@ public class PlayerShoot : MonoBehaviour
             return;
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
-        Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(mousePosition);
 
-        Vector2 direction = (Vector2)worldMousePosition - (Vector2)transform.position;
+        Vector3 worldMousePosition =
+            Camera.main.ScreenToWorldPoint(mousePosition);
+
+        Vector2 direction =
+            (Vector2)worldMousePosition - (Vector2)transform.position;
 
         if (direction.sqrMagnitude > 0.01f)
         {
@@ -144,11 +212,76 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
+    // ==========================================
+    // CURSOR Y MIRA PARA GAMEPAD
+    // ==========================================
+
+
+    private void UpdateCursorMode()
+    {
+        if (_isUsingGamepad)
+        {
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.None;
+
+            if (gamepadCrosshair == null || aimCanvas == null)
+                return;
+
+            if (!gamepadCrosshair.gameObject.activeSelf)
+                gamepadCrosshair.gameObject.SetActive(true);
+
+            Camera worldCamera = Camera.main;
+
+            if (worldCamera == null)
+                return;
+
+            // Calcular la posicion exacta hacia donde apunta el pez
+            Vector2 aimWorldPosition =
+                (Vector2)transform.position +
+                _aimDirection * shootPointDistance;
+
+            Vector3 screenPosition =
+                worldCamera.WorldToScreenPoint(aimWorldPosition);
+
+            // Convertir a coordenadas del Canvas
+            RectTransform parentRect =
+                gamepadCrosshair.parent as RectTransform;
+
+            if (parentRect == null)
+                return;
+
+            Camera canvasCamera = aimCanvas.worldCamera;
+
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                parentRect,
+                screenPosition,
+                canvasCamera,
+                out Vector2 localPoint))
+            {
+                gamepadCrosshair.anchoredPosition =
+                    localPoint + crosshairOffset;
+            }
+        }
+        else
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+
+            if (gamepadCrosshair != null)
+                gamepadCrosshair.gameObject.SetActive(false);
+        }
+    }
+
+
+    // ==========================================
+    // DISPARO
+    // ==========================================
+
     private void OnShootStarted(InputAction.CallbackContext ctx)
     {
         if (_shootingLocked)
             return;
-        
+
         _shootButtonHeld = true;
 
         if (IsPaused() || _requiresShootRelease)
@@ -162,7 +295,6 @@ public class PlayerShoot : MonoBehaviour
     {
         _shootButtonHeld = false;
         _isShooting = false;
-
         _requiresShootRelease = false;
     }
 
@@ -197,7 +329,9 @@ public class PlayerShoot : MonoBehaviour
 
     private void PlayShootSound()
     {
-        if (currentWeapon != null && currentWeapon.shootSound != null && AudioManager.instance != null)
+        if (currentWeapon != null &&
+            currentWeapon.shootSound != null &&
+            AudioManager.instance != null)
         {
             AudioManager.instance.PlaySFX(currentWeapon.shootSound);
         }
@@ -210,12 +344,15 @@ public class PlayerShoot : MonoBehaviour
             case ShootPattern.PatternType.Single:
                 ShootSingle(pattern);
                 break;
+
             case ShootPattern.PatternType.Spread:
                 ShootSpread(pattern);
                 break;
+
             case ShootPattern.PatternType.Circular:
                 ShootCircular(pattern);
                 break;
+
             case ShootPattern.PatternType.Burst:
                 break;
         }
@@ -283,7 +420,9 @@ public class PlayerShoot : MonoBehaviour
 
             if (i < burstCount - 1)
             {
-                yield return PauseUtility.WaitForSecondsPausable(pattern.burstDelay);
+                yield return PauseUtility.WaitForSecondsPausable(
+                    pattern.burstDelay
+                );
             }
         }
 
@@ -330,7 +469,11 @@ public class PlayerShoot : MonoBehaviour
     private Vector2 DirectionFromAngle(float angle)
     {
         float radians = angle * Mathf.Deg2Rad;
-        return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)).normalized;
+
+        return new Vector2(
+            Mathf.Cos(radians),
+            Mathf.Sin(radians)
+        ).normalized;
     }
 
     private void ShootBullet(Vector2 direction)
@@ -339,12 +482,15 @@ public class PlayerShoot : MonoBehaviour
             return;
 
         Bullet bullet = bulletPool.GetBullet();
-        if (bullet == null) return;
+
+        if (bullet == null)
+            return;
 
         bullet.transform.position = shootPoint.position;
         bullet.transform.rotation = Quaternion.identity;
 
         float danoFinal = currentWeapon.damage;
+
         if (_habilidades != null)
         {
             danoFinal *= _habilidades.multiplicadorDanoActual;
@@ -359,6 +505,10 @@ public class PlayerShoot : MonoBehaviour
         );
     }
 
+    // ==========================================
+    // CONTROL DE ARMA Y ESTADOS
+    // ==========================================
+
     public void StopShootingPermanently()
     {
         _shootingLocked = true;
@@ -370,10 +520,11 @@ public class PlayerShoot : MonoBehaviour
 
         StopAllCoroutines();
     }
-    
+
     public void SetWeapon(WeaponData newWeapon)
     {
-        if (newWeapon == null) return;
+        if (newWeapon == null)
+            return;
 
         currentWeapon = newWeapon;
 
@@ -384,7 +535,9 @@ public class PlayerShoot : MonoBehaviour
 
         _nextShootTime = 0f;
 
-        if (shootAction != null && shootAction.action != null && shootAction.action.IsPressed())
+        if (shootAction != null &&
+            shootAction.action != null &&
+            shootAction.action.IsPressed())
         {
             _requiresShootRelease = true;
             _isShooting = false;
@@ -395,6 +548,7 @@ public class PlayerShoot : MonoBehaviour
 
     private bool IsPaused()
     {
-        return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+        return PauseManager.Instance != null &&
+               PauseManager.Instance.IsPaused;
     }
 }

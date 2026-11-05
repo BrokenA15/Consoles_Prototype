@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Custom_BalatroBackground
+  m_Name: Custom_BalatroBackground 3
   m_Shader: {fileID: 4800000, guid: e23a3852ad837e248bc7746b2c7ff911, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -28,15 +28,15 @@ Material:
     - _Contrast: 3.5
     - _IsRotate: 0
     - _Lighting: 0.4
-    - _PixelFilter: 745
+    - _PixelFilter: 1000
     - _SpinAmount: 0.25
     - _SpinEase: 1
     - _SpinRotation: -2
     - _SpinSpeed: 7
     m_Colors:
-    - _Colour1: {r: 0.34349412, g: 0.4112719, b: 0.8773585, a: 1}
-    - _Colour2: {r: 0.094918124, g: 0.3623944, b: 0.745283, a: 1}
-    - _Colour3: {r: 0.0020024923, g: 0.009155527, b: 0.084905684, a: 1}
+    - _Colour1: {r: 0.8584906, g: 0.047401335, b: 0, a: 1}
+    - _Colour2: {r: 0.8396226, g: 0.8198202, b: 0.18614274, a: 1}
+    - _Colour3: {r: 0, g: 0, b: 0, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
