@@ -434,6 +434,18 @@ MonoBehaviour:
     m_Localized: Presiona cualquier tecla para asignar
     m_Metadata:
       m_Items: []
+  - m_Id: 10861883377700864
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862231060336640
+    m_Localized: Desarrolladores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862624926453760
+    m_Localized: Artista
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

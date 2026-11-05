@@ -457,6 +457,18 @@ MonoBehaviour:
     m_Localized: "Atamak i\xE7in herhangi bir tu\u015Fa bas\u0131n"
     m_Metadata:
       m_Items: []
+  - m_Id: 10861883377700864
+    m_Localized: ' Krediler'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862231060336640
+    m_Localized: "Geli\u015Ftirici"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862624926453760
+    m_Localized: "Sanat\xE7\u0131"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

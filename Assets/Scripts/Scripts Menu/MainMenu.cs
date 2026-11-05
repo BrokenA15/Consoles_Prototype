@@ -17,6 +17,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject ColorBlindnessPanel;
     public GameObject AchievementsPanel;
     public GameObject ControlRebindingPanel;
+    public GameObject CreditsPanel; // Nuevo panel de créditos
 
     [Header("First Selected Buttons")]
     [SerializeField] private Button FirstSelectedMainMenuButton;
@@ -25,6 +26,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button FirstSelectedColorBlindnessButton;
     [SerializeField] private Button FirstSelectedAchievementsButton;
     [SerializeField] private Button FirstSelectedControlRebindingButton;
+    [SerializeField] private Button FirstSelectedCreditsButton; // Nuevo botón inicial de créditos
 
     [Header("Security Settings")]
     [Tooltip("Tiempo de retraso en segundos al cargar la escena antes de aceptar inputs.")]
@@ -68,12 +70,14 @@ public class MainMenuController : MonoBehaviour
         SetupCircularNavigation(ColorBlindnessPanel);
         SetupCircularNavigation(AchievementsPanel);
         SetupCircularNavigation(ControlRebindingPanel);
+        SetupCircularNavigation(CreditsPanel); // Configuración del nuevo panel
 
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
         if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
         if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
         if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
+        if (CreditsPanel != null) CreditsPanel.SetActive(false); // Apagar al inicio
 
         if (MainMenuPanel != null)
         {
@@ -160,7 +164,8 @@ public class MainMenuController : MonoBehaviour
             }
             else if ((SettingsPanel != null && SettingsPanel.activeInHierarchy) ||
                      (LoadGamePanel != null && LoadGamePanel.activeInHierarchy) ||
-                     (AchievementsPanel != null && AchievementsPanel.activeInHierarchy))
+                     (AchievementsPanel != null && AchievementsPanel.activeInHierarchy) ||
+                     (CreditsPanel != null && CreditsPanel.activeInHierarchy)) // Agregado para retroceder desde Créditos
             {
                 BackToMainMenu();
             }
@@ -372,6 +377,25 @@ public class MainMenuController : MonoBehaviour
         );
     }
 
+    // Nuevo método para Créditos
+    public void OpenCredits()
+    {
+        if (_isInputBlocked) return;
+
+        TransitionManager.Instance.PlayTransition(
+            onMidTransition: () =>
+            {
+                if (MainMenuPanel != null) MainMenuPanel.SetActive(false);
+                if (CreditsPanel != null) CreditsPanel.SetActive(true);
+            },
+            onTransitionEnd: () =>
+            {
+                _currentActiveDefaultButton = FirstSelectedCreditsButton;
+                StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedCreditsButton));
+            }
+        );
+    }
+
     public void CambiarBotonPorDefecto(Selectable nuevoBoton)
     {
         _currentActiveDefaultButton = nuevoBoton;
@@ -390,6 +414,7 @@ public class MainMenuController : MonoBehaviour
                 if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
                 if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
                 if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
+                if (CreditsPanel != null) CreditsPanel.SetActive(false); // Apagamos Créditos también
 
                 if (MainMenuPanel != null) MainMenuPanel.SetActive(true);
             },

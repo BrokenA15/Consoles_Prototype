@@ -437,6 +437,18 @@ MonoBehaviour:
     m_Key: Press any key to assign
     m_Metadata:
       m_Items: []
+  - m_Id: 10861883377700864
+    m_Key: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862231060336640
+    m_Key: Developers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10862624926453760
+    m_Key: Artist
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
