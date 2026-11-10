@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3218230087873901351}
-  - component: {fileID: 2003960751095243291}
   - component: {fileID: 8001912428558003640}
+  - component: {fileID: 4537213435995864687}
   m_Layer: 11
   m_Name: CargadorDaltonismo
   m_TagString: Untagged
@@ -33,23 +33,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2003960751095243291
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2051911710826637764}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessVolume
-  sharedProfile: {fileID: 11400000, guid: 10dbf469fb6267b41bd4c05de3c84c4a, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!114 &8001912428558003640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,8 +45,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2dd419d8f5a5854a84da68f2b0f282d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorDaltonismo
-  volumenPrincipal: {fileID: 2003960751095243291}
-  perfilDefault: {fileID: 11400000, guid: 10dbf469fb6267b41bd4c05de3c84c4a, type: 2}
-  perfilProtanopia: {fileID: 11400000, guid: 281e9f5d73ac68a43a97af7155bf71fa, type: 2}
-  perfilDeuteranopia: {fileID: 11400000, guid: 1629ddedd5efbc74c85350cefc876f39, type: 2}
-  perfilTritanopia: {fileID: 11400000, guid: cc601258f4fa29047ad309727fdcc7c5, type: 2}
+  volumenPrincipal: {fileID: 4537213435995864687}
+  perfilDefault: {fileID: 11400000, guid: bcb0345abad6db94b8d9937a85b56904, type: 2}
+  perfilProtanopia: {fileID: 11400000, guid: b0ffc8cc2db86e844b73621036979f83, type: 2}
+  perfilDeuteranopia: {fileID: 11400000, guid: 9997f67495a2930489b47b98abe03a32, type: 2}
+  perfilTritanopia: {fileID: 11400000, guid: c968d3ad44071d04b9886050e22a8d2c, type: 2}
+--- !u!114 &4537213435995864687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051911710826637764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: bcb0345abad6db94b8d9937a85b56904, type: 2}
