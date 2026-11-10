@@ -150,7 +150,7 @@ Transform:
   m_GameObject: {fileID: 11656285}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.1, y: 9.9, z: 0}
+  m_LocalPosition: {x: 14.74, y: 8.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174,7 +174,7 @@ MonoBehaviour:
   player: {fileID: 81490842}
   sharkTransform: {fileID: 697420840}
   bossBestiaryID: SharkBestiary
-  combatRadius: 14.2
+  combatRadius: 15.5
   entryPoint: {fileID: 994382929}
   exitPosition: {x: 16.1, y: 9.9, z: 0}
   entrySpeed: 5
@@ -6670,7 +6670,7 @@ Transform:
   m_GameObject: {fileID: 1079441858}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31.05, y: 10.13709, z: 0}
+  m_LocalPosition: {x: 29.73, y: 8.68, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7700,7 +7700,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -10
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0.10500002, y: 0.024999976, z: 0}
