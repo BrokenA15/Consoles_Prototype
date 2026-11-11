@@ -11357,6 +11357,7 @@ GameObject:
   - component: {fileID: 1634557583}
   - component: {fileID: 1634557586}
   - component: {fileID: 1634557587}
+  - component: {fileID: 1634557588}
   m_Layer: 0
   m_Name: Main Camera (1)
   m_TagString: MainCamera
@@ -11497,6 +11498,19 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1634557588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634557582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb336738b4027484a91e5258bd742cc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlCamara2D
+  zoomVertical: 18
 --- !u!114 &1636189253 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 868221139796449244, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
