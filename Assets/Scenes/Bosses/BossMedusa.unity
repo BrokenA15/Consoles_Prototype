@@ -7371,6 +7371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 809691603}
   - component: {fileID: 809691602}
+  - component: {fileID: 809691604}
   m_Layer: 0
   m_Name: Medusa (1)_0
   m_TagString: Untagged
@@ -7452,6 +7453,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1681140691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &809691604
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809691601}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 00de784dbf567cf47a5c975025354e23, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &814905511
 GameObject:
   m_ObjectHideFlags: 0
@@ -12343,7 +12366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1839729152
 MonoBehaviour:
   m_ObjectHideFlags: 0
