@@ -12,7 +12,7 @@ public class ControlResolucion : MonoBehaviour
     {
         new Vector2Int(1920, 1080),
         new Vector2Int(1280, 720),
-        new Vector2Int(800, 600)
+        
     };
 
     [SerializeField] private ControlCalidadURP controlCalidad;
@@ -35,7 +35,7 @@ public class ControlResolucion : MonoBehaviour
         {
             "1920 x 1080",
             "1280 x 720",
-            "800 x 600"
+            
         });
 
         // Recuperar la configuracion guardada
