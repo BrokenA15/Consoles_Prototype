@@ -6830,6 +6830,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1970194486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &612714358 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &617545916
 GameObject:
   m_ObjectHideFlags: 0
@@ -13079,6 +13090,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 617545917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1464360822 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8707178800859653640, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 216946201}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1484471256
 GameObject:
   m_ObjectHideFlags: 0
@@ -13536,6 +13558,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 859175337}
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraArmaUI
+      value: 
+      objectReference: {fileID: 1464360822}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 838691973}
@@ -13583,6 +13609,10 @@ PrefabInstance:
       propertyPath: armaEnBolsillo
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraCooldownUI
+      value: 
+      objectReference: {fileID: 612714358}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: habilidadEquipada
       value: 

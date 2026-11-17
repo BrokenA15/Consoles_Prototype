@@ -179,6 +179,28 @@ MonoBehaviour:
   exitPosition: {x: 16.1, y: 9.9, z: 0}
   entrySpeed: 5
   attackStartDelay: 1
+--- !u!114 &17803256 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &17803257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8707178800859653640, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 1492372788}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!225 &32208762 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 2583963560429115024, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -9768,6 +9790,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 859175337}
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraArmaUI
+      value: 
+      objectReference: {fileID: 17803257}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 717833300}
@@ -9867,6 +9893,10 @@ PrefabInstance:
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraCooldownUI
+      value: 
+      objectReference: {fileID: 17803256}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: habilidadEquipada
       value: 

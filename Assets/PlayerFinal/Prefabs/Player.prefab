@@ -443,6 +443,9 @@ MonoBehaviour:
   aimCanvas: {fileID: 0}
   gamepadCrosshair: {fileID: 0}
   crosshairOffset: {x: 0, y: 0}
+  barraArmaUI: {fileID: 0}
+  colorLista: {r: 1, g: 1, b: 1, a: 1}
+  colorRecargando: {r: 1, g: 1, b: 1, a: 0.5}
 --- !u!114 &8797457216971902337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,6 +479,9 @@ MonoBehaviour:
   scriptDisparo: {fileID: 0}
   weaponManager: {fileID: 0}
   velocidadOriginal: 0
+  barraCooldownUI: {fileID: 0}
+  colorLista: {r: 1, g: 1, b: 1, a: 1}
+  colorRecargando: {r: 1, g: 1, b: 1, a: 0.5}
 --- !u!114 &-5224529304041169742
 MonoBehaviour:
   m_ObjectHideFlags: 0
