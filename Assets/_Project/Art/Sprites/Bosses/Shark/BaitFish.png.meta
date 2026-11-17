@@ -1,0 +1,367 @@
+fileFormatVersion: 2
+guid: 0788c3d15fe56ff43881755f508117dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5336150256904265671
+    second: Hoja de sprites de pez dorado sorprendido_0
+  - first:
+      213: -5710165683841455937
+    second: Hoja de sprites de pez dorado sorprendido_1
+  - first:
+      213: -1573143347075741380
+    second: Hoja de sprites de pez dorado sorprendido_2
+  - first:
+      213: 2771158650814677783
+    second: Hoja de sprites de pez dorado sorprendido_3
+  - first:
+      213: -3986584001893378904
+    second: Hoja de sprites de pez dorado sorprendido_4
+  - first:
+      213: -6248609052704058612
+    second: Hoja de sprites de pez dorado sorprendido_5
+  - first:
+      213: -8626923369261034757
+    second: Hoja de sprites de pez dorado sorprendido_6
+  - first:
+      213: -4839626345718405941
+    second: Hoja de sprites de pez dorado sorprendido_7
+  - first:
+      213: 2269495900008703838
+    second: Hoja de sprites de pez dorado sorprendido_8
+  - first:
+      213: 4819659285142821457
+    second: Hoja de sprites de pez dorado sorprendido_9
+  - first:
+      213: -2111612876937226080
+    second: Hoja de sprites de pez dorado sorprendido_10
+  - first:
+      213: 1344100420104453178
+    second: Hoja de sprites de pez dorado sorprendido_11
+  - first:
+      213: 2918485665706934208
+    second: Hoja de sprites de pez dorado sorprendido_12
+  - first:
+      213: -4281730997694273407
+    second: Hoja de sprites de pez dorado sorprendido_13
+  - first:
+      213: -6636571055605605022
+    second: Hoja de sprites de pez dorado sorprendido_14
+  - first:
+      213: -4339115420742548617
+    second: Hoja de sprites de pez dorado sorprendido_15
+  - first:
+      213: 3283936147353367606
+    second: Hoja de sprites de pez dorado sorprendido_16
+  - first:
+      213: -7341283272273368351
+    second: Hoja de sprites de pez dorado sorprendido_17
+  - first:
+      213: 8334591181669521587
+    second: Hoja de sprites de pez dorado sorprendido_18
+  - first:
+      213: -2949079395104457070
+    second: Hoja de sprites de pez dorado sorprendido_19
+  - first:
+      213: -8494907521103875690
+    second: Hoja de sprites de pez dorado sorprendido_20
+  - first:
+      213: -3224832601473323769
+    second: Hoja de sprites de pez dorado sorprendido_21
+  - first:
+      213: -8312079820984550474
+    second: Hoja de sprites de pez dorado sorprendido_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 767
+        width: 309
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930ac1d0d9f22f5b0800000000000000
+      internalID: -5336150256904265671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_2
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 513
+        width: 303
+        height: 247
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3908c0f5721b2ae0800000000000000
+      internalID: -1573143347075741380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_3
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 775
+        width: 308
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7134f065c12257620800000000000000
+      internalID: 2771158650814677783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_4
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 771
+        width: 306
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4d3ebd8fecca8c0800000000000000
+      internalID: -3986584001893378904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_10
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 265
+        width: 310
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a81407b64b02b2e0800000000000000
+      internalID: -2111612876937226080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de pez dorado sorprendido_11
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 261
+        width: 315
+        height: 245
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c77c2f53437a210800000000000000
+      internalID: 1344100420104453178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 917083c05ed7f2b4b8e3b4feecd34bfa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hoja de sprites de pez dorado sorprendido_0: -5336150256904265671
+      Hoja de sprites de pez dorado sorprendido_1: -5710165683841455937
+      Hoja de sprites de pez dorado sorprendido_10: -2111612876937226080
+      Hoja de sprites de pez dorado sorprendido_11: 1344100420104453178
+      Hoja de sprites de pez dorado sorprendido_12: 2918485665706934208
+      Hoja de sprites de pez dorado sorprendido_13: -4281730997694273407
+      Hoja de sprites de pez dorado sorprendido_14: -6636571055605605022
+      Hoja de sprites de pez dorado sorprendido_15: -4339115420742548617
+      Hoja de sprites de pez dorado sorprendido_16: 3283936147353367606
+      Hoja de sprites de pez dorado sorprendido_17: -7341283272273368351
+      Hoja de sprites de pez dorado sorprendido_18: 8334591181669521587
+      Hoja de sprites de pez dorado sorprendido_19: -2949079395104457070
+      Hoja de sprites de pez dorado sorprendido_2: -1573143347075741380
+      Hoja de sprites de pez dorado sorprendido_20: -8494907521103875690
+      Hoja de sprites de pez dorado sorprendido_21: -3224832601473323769
+      Hoja de sprites de pez dorado sorprendido_22: -8312079820984550474
+      Hoja de sprites de pez dorado sorprendido_3: 2771158650814677783
+      Hoja de sprites de pez dorado sorprendido_4: -3986584001893378904
+      Hoja de sprites de pez dorado sorprendido_5: -6248609052704058612
+      Hoja de sprites de pez dorado sorprendido_6: -8626923369261034757
+      Hoja de sprites de pez dorado sorprendido_7: -4839626345718405941
+      Hoja de sprites de pez dorado sorprendido_8: 2269495900008703838
+      Hoja de sprites de pez dorado sorprendido_9: 4819659285142821457
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

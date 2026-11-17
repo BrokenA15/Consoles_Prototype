@@ -19,5 +19,6 @@ MonoBehaviour:
   sharkReturnSpeed: 8
   pointTolerance: 0.05
   baitPrefab: {fileID: 741571835892399603, guid: 80a77af94c186dc488b5fd516ad611ad, type: 3}
-  baitSpeed: 100
+  bloodPool: {fileID: 0}
+  baitSpeed: 120
   preparationTime: 1

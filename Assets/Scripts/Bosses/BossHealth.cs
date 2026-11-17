@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class BossHealth : MonoBehaviour
@@ -88,7 +89,6 @@ public class BossHealth : MonoBehaviour
 
         currentHealth = maxHealth;
         currentState = BossState.Idle;
-
         _accumulatedDamage = 0f;
         _damageWindowTimer = 0f;
     }

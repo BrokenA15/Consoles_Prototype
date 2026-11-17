@@ -33,14 +33,15 @@ public class EelRectangleSweepAttack : EelAttackData
     [SerializeField]
     private float hitboxDuration = 1f;
 
-    [Header("Rectangle")]
-    [Min(0.01f)]
-    [SerializeField]
-    private float rectangleBaseLength = 1f;
+    [Header("Rectangle Sizes")]
+    [SerializeField, Min(0.01f)]
+    private float warningLength = 150f;
 
-    [Min(0.01f)]
-    [SerializeField]
-    private float rectangleLength = 30f;
+    [SerializeField, Min(0.01f)]
+    private float hitboxLength = 50f;
+
+    [SerializeField, Min(0.01f)]
+    private float rectangleBaseLength = 1f;
 
     public override IEnumerator Execute(EelAttackController controller )
     {
@@ -62,7 +63,7 @@ public class EelRectangleSweepAttack : EelAttackData
         GameObject currentWarning =
             Instantiate(rectangleWarningPrefab, warningPosition, warningRotation);
 
-        SetRectangleLength(currentWarning, rectangleLength);
+        SetRectangleLength(currentWarning, warningLength);
 
         for (int i = 0; i < repetitionCount; i++)
         {
@@ -78,7 +79,7 @@ public class EelRectangleSweepAttack : EelAttackData
             GameObject rectangleHitbox =
                 Instantiate(rectangleHitboxPrefab, warningPosition, warningRotation);
 
-            SetRectangleLength(rectangleHitbox, rectangleLength);
+            SetRectangleLength(rectangleHitbox, hitboxLength);
 
             if (i < repetitionCount - 1)
             {
@@ -95,7 +96,7 @@ public class EelRectangleSweepAttack : EelAttackData
 
                 currentWarning = Instantiate(rectangleWarningPrefab, warningPosition, warningRotation);
 
-                SetRectangleLength(currentWarning, rectangleLength);
+                SetRectangleLength(currentWarning, warningLength);
             }
             
             yield return PauseUtility.WaitForSecondsPausable(hitboxDuration);

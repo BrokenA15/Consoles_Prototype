@@ -6,12 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/TurretTentacle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/TurretTentacle.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Menu/MainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Menu/MainMenu.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusTentacle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusTentacle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossHealth.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_10.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_10.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_8.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_8.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_9.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/Sprites/Bosses/JellyFish/Explosion_9/Explosion_9.png.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -168,6 +171,7 @@
       <workItem from="1793672657896" duration="4431000" />
       <workItem from="1793739921742" duration="2625000" />
       <workItem from="1793808483215" duration="502000" />
+      <workItem from="1794858938843" duration="8222000" />
     </task>
     <servers />
   </component>

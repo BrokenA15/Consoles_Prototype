@@ -302,7 +302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5735796117196800
-    m_Localized: "M\xDCZ\u0130K"
+    m_Localized: "M\xFCzik"
     m_Metadata:
       m_Items: []
   - m_Id: 5737055700242432
@@ -467,6 +467,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10862624926453760
     m_Localized: "Sanat\xE7\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13341445273538560
+    m_Localized: "Y\xDCKLEN\u0130YOR..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13365440618287104
+    m_Localized: "\xC7\xF6z\xFCn\xFCrl\xFCk"
     m_Metadata:
       m_Items: []
   references:

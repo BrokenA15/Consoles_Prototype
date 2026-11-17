@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: d301c81048383d0499969be8ba408aca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7337082936037276323
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_0
+  - first:
+      213: -6447558699813194015
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_1
+  - first:
+      213: 2654506686140899960
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_2
+  - first:
+      213: -2800210245314212984
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_3
+  - first:
+      213: 4947282764772021941
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_4
+  - first:
+      213: -8161803026178120392
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_5
+  - first:
+      213: -3635310028735564608
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_6
+  - first:
+      213: 8249318592620749252
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_7
+  - first:
+      213: 7671776492301386748
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_8
+  - first:
+      213: 4954173254868580118
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_9
+  - first:
+      213: 9180693769237925762
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_10
+  - first:
+      213: 4658959032199016647
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_11
+  - first:
+      213: 4714093819935667275
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_12
+  - first:
+      213: 823002951532017861
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_13
+  - first:
+      213: 2345198853605153973
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_14
+  - first:
+      213: 2900284037962212633
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_15
+  - first:
+      213: -4903231990204639265
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_16
+  - first:
+      213: 5819681678962965810
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_17
+  - first:
+      213: -1640829858887974737
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_18
+  - first:
+      213: 2945715925872148113
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_19
+  - first:
+      213: -8599775115332557407
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_20
+  - first:
+      213: -6509727905925813069
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_21
+  - first:
+      213: 4987679847907520014
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_22
+  - first:
+      213: 30869169973072567
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_23
+  - first:
+      213: -2538667737132502168
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_24
+  - first:
+      213: 2557033348595061737
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_25
+  - first:
+      213: 634371695231798171
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_26
+  - first:
+      213: -7548497962067545014
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_27
+  - first:
+      213: 3562317460940794737
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_28
+  - first:
+      213: -8931536700865564548
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_29
+  - first:
+      213: 1168545011596157213
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_30
+  - first:
+      213: 2668925716112245822
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_31
+  - first:
+      213: 5874515476755710507
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_32
+  - first:
+      213: 2933924973194563941
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_33
+  - first:
+      213: 2492822511500550183
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_34
+  - first:
+      213: -8181432656671308133
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_35
+  - first:
+      213: 7204288422950527531
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_36
+  - first:
+      213: -8130960631399253941
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_37
+  - first:
+      213: 8505051695861513881
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_38
+  - first:
+      213: -7897588328137820702
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_39
+  - first:
+      213: 8734408423452361278
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_40
+  - first:
+      213: -5374754881117958222
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_41
+  - first:
+      213: 8810630032443671205
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_42
+  - first:
+      213: 2889152750817672401
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_43
+  - first:
+      213: 3320911361727089173
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_44
+  - first:
+      213: 4538385855346378126
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_45
+  - first:
+      213: 8548419061202816702
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_46
+  - first:
+      213: 8515809056275797914
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_47
+  - first:
+      213: 8060650440982162043
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_48
+  - first:
+      213: 4329463877253314132
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_49
+  - first:
+      213: 463215273554535852
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_50
+  - first:
+      213: 2652091187972687909
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_51
+  - first:
+      213: 6713121086944519645
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_52
+  - first:
+      213: 7094539724298356894
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_53
+  - first:
+      213: 7384261325890039598
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_54
+  - first:
+      213: -6634356396714636656
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_55
+  - first:
+      213: 3856148998260047361
+    second: Sprite Sheet de Cangrejos y Caballitos de Mar_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crabies & Horsies_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 601
+        width: 194
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1663ea402f9c0fc43886f303825215b3
+      internalID: -2042702088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_9
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 601
+        width: 184
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80df13d659c1bca4b9db6a9cef2beeb2
+      internalID: 1990184484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_10
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 601
+        width: 181
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc2e173d76edf0f4ea872df0003b8458
+      internalID: 2120110109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_11
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 601
+        width: 180
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d02f0ca8a5e12c44ad7b85f00502609
+      internalID: 698781732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_12
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 601
+        width: 177
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d3287f32442934f9c687411bb45230
+      internalID: 574202553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_13
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 601
+        width: 179
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2210550561e7a0a46b9fd9988e909baa
+      internalID: 2047150698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_16
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 244
+        width: 172
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed635afc5b4cae0438a9251f75ceb723
+      internalID: -1573833197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_17
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 244
+        width: 163
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c58f5643591fa6458716a4537224556
+      internalID: 333865601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_18
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 244
+        width: 160
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f9eae712cc3804980a2eafc282a035
+      internalID: -560134535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_19
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 244
+        width: 160
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e94d63673d52264e92926092abe75d2
+      internalID: 1803344427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crabies & Horsies_20
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 244
+        width: 163
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18213dfa9da61d45b694750d4aa4996
+      internalID: 1446193805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 823503276044734468a13fee682b058f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":189.0,"y":266.0},"gridSpriteOffset":{"x":16.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Crabies & Horsies_0: -785683631
+      Crabies & Horsies_1: 128032816
+      Crabies & Horsies_10: 2120110109
+      Crabies & Horsies_11: 698781732
+      Crabies & Horsies_12: 574202553
+      Crabies & Horsies_13: 2047150698
+      Crabies & Horsies_14: 1627970830
+      Crabies & Horsies_15: 1977681229
+      Crabies & Horsies_16: -1573833197
+      Crabies & Horsies_17: 333865601
+      Crabies & Horsies_18: -560134535
+      Crabies & Horsies_19: 1803344427
+      Crabies & Horsies_2: 72158076
+      Crabies & Horsies_20: 1446193805
+      Crabies & Horsies_21: 1250396956
+      Crabies & Horsies_22: -1747295647
+      Crabies & Horsies_23: -2019554681
+      Crabies & Horsies_3: 2033329388
+      Crabies & Horsies_4: 723551070
+      Crabies & Horsies_5: 68795559
+      Crabies & Horsies_6: 339706605
+      Crabies & Horsies_7: -656643946
+      Crabies & Horsies_8: -2042702088
+      Crabies & Horsies_9: 1990184484
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

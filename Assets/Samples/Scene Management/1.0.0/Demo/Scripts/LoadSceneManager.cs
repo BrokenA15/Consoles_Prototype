@@ -20,6 +20,7 @@ namespace CVG42.SceneManagement.SceneReference.Samples
 
         private Tween _loadingIconTween;
         private bool _isLoading;
+        public bool IsLoading => _isLoading;
 
         public void LoadScene(string scene)
         {
@@ -113,5 +114,6 @@ namespace CVG42.SceneManagement.SceneReference.Samples
     public interface ILoadSource
     {
         void LoadScene(string scene);
+        bool IsLoading { get; }
     }
 }

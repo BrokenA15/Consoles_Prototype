@@ -4,16 +4,18 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
+using CVG42.SceneManagement.SceneReference.Samples;
 
 public class BossSelectorManager : MonoBehaviour
 {
     [SerializeField] private Button firstSelectedBossButton;
-    [SerializeField] private string mainMenuSceneName = "MainMenu"; // Escena a la que regresará con ESC
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     private Selectable _currentActiveDefaultButton;
     private bool _gamepadActivityDetected = false;
     private System.IDisposable _buttonPressSubscription;
     private GameObject _lastSelectedObject;
+    private bool _isReturningToMenu = false; 
 
     private void OnEnable()
     {
@@ -62,22 +64,34 @@ public class BossSelectorManager : MonoBehaviour
 
     private void ProcessBackNavigation()
     {
+        if (_isReturningToMenu || (LoadSceneManager.Source != null && LoadSceneManager.Source.IsLoading))
+        {
+            return;
+        }
+
         bool backPressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
                            (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
 
         if (backPressed)
         {
-            // Regresar a la escena anterior (MainMenu)
-            if (TransitionManager.Instance != null)
+            _isReturningToMenu = true;
+            if (LoadSceneManager.Source != null)
             {
-                TransitionManager.Instance.PlayTransition(() =>
-                {
-                    SceneManager.LoadScene(mainMenuSceneName);
-                });
+                LoadSceneManager.Source.LoadScene(mainMenuSceneName);
             }
             else
             {
-                SceneManager.LoadScene(mainMenuSceneName);
+                if (TransitionManager.Instance != null)
+                {
+                    TransitionManager.Instance.PlayTransition(() =>
+                    {
+                        SceneManager.LoadScene(mainMenuSceneName);
+                    });
+                }
+                else
+                {
+                    SceneManager.LoadScene(mainMenuSceneName);
+                }
             }
         }
     }
@@ -163,16 +177,23 @@ public class BossSelectorManager : MonoBehaviour
     {
         if (!string.IsNullOrEmpty(sceneName))
         {
-            if (TransitionManager.Instance != null)
+            if (LoadSceneManager.Source != null)
             {
-                TransitionManager.Instance.PlayTransition(() =>
-                {
-                    SceneManager.LoadScene(sceneName);
-                });
+                LoadSceneManager.Source.LoadScene(sceneName);
             }
             else
             {
-                SceneManager.LoadScene(sceneName);
+                if (TransitionManager.Instance != null)
+                {
+                    TransitionManager.Instance.PlayTransition(() =>
+                    {
+                        SceneManager.LoadScene(sceneName);
+                    });
+                }
+                else
+                {
+                    SceneManager.LoadScene(sceneName);
+                }
             }
         }
     }
