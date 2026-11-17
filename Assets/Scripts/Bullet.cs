@@ -15,10 +15,6 @@ public class Bullet : MonoBehaviour
     [SerializeField] private BulletTeam team;
     [SerializeField] private float lifetime;
     [SerializeField] private float damage;
-
-    [Header("Boss Bullet")]
-    [SerializeField] private bool destroyOnBulletCollision = true;
-    [SerializeField] private int hitsRequired = 2;
     
     [Header("Slow Down")]
     [SerializeField] private float slowDownDuration = 1f;
@@ -32,7 +28,6 @@ public class Bullet : MonoBehaviour
     private BulletPool _pool;
     private float _deathTime;
     private float _slowDownStartTime;
-    private int _currentHits;
     private bool _canDestroyBossBullets;
     private int _bossBulletHitsRequired;
 
@@ -44,15 +39,13 @@ public class Bullet : MonoBehaviour
     private Vector2 _wavePerpendicular;
     private EelBossHealth _eelBossHealth;
 
-    private List<BulletBehavior> _activeBehaviors =
-        new List<BulletBehavior>();
-
+  
     public void SetPool(BulletPool pool)
     {
         this._pool = pool;
     }
 
-    public void Initialize(Vector2 direction, float speed, float lifetime, float damage, List<BulletBehaviorData> behaviors)
+    public void Initialize(Vector2 direction, float speed, float lifetime, float damage)
     {
         this._direction = direction.normalized;
 
@@ -61,22 +54,8 @@ public class Bullet : MonoBehaviour
 
         this.lifetime = lifetime;
         this.damage = damage;
-
         _remainingLifetime = lifetime;
-
-        _currentHits = 0;
-
-        ResetBehaviors();
         ResetWave();
-
-        if (behaviors != null)
-        {
-            foreach (BulletBehaviorData behavior in behaviors)
-            {
-                ApplyBehavior(behavior);
-            }
-        }
-
         gameObject.SetActive(true);
     }
 
@@ -91,38 +70,11 @@ public class Bullet : MonoBehaviour
         this._speed = speed;
         this._originalSpeed = speed;
         this.damage = damage;
-        
-
         _remainingLifetime = lifetime;
-
-        _currentHits = 0;
-
-        ResetBehaviors();
         ResetWave();
-
         gameObject.SetActive(true);
     }
     
-    private void ResetBehaviors()
-    {
-        _activeBehaviors.Clear();
-    }
-
-    public void Rotate(float rotationSpeed)
-    {
-        transform.Rotate(
-            0f,
-            0f,
-            rotationSpeed * Time.deltaTime
-        );
-    }
-
-    public void SetDestroyBossBullets(int hitsRequired)
-    {
-        _canDestroyBossBullets = true;
-        _bossBulletHitsRequired = Mathf.Max(1, hitsRequired);
-    }
-
     public void SetWave(float amplitude, float frequency)
     {
         _hasWave = true;
@@ -131,9 +83,7 @@ public class Bullet : MonoBehaviour
         _waveTime = 0f;
 
         _wavePerpendicular = new Vector2(
-            -_direction.y,
-            _direction.x
-        ).normalized;
+            -_direction.y, _direction.x).normalized;
     }
 
     private void ResetWave()
@@ -159,10 +109,6 @@ public class Bullet : MonoBehaviour
         _remainingLifetime -= Time.deltaTime;
         
         UpdateSpeed();
-        foreach (BulletBehavior behavior in _activeBehaviors)
-        {
-            behavior.UpdateBehavior(this);
-        }
         
         transform.position += (Vector3)(_direction * _speed * Time.deltaTime);
 
@@ -181,24 +127,12 @@ public class Bullet : MonoBehaviour
 
         _waveTime += Time.deltaTime;
 
-        float waveOffset =
-            Mathf.Sin(
-                _waveTime *
-                _waveFrequency *
-                Mathf.PI *
-                2f
-            ) *
-            _waveAmplitude;
+        float waveOffset = Mathf.Sin(
+            _waveTime * _waveFrequency * Mathf.PI * 2f) * _waveAmplitude;
 
-        float waveDelta =
-            waveOffset -
-            _previousWaveOffset;
+        float waveDelta = waveOffset - _previousWaveOffset;
 
-        transform.position +=
-            (Vector3)(
-                _wavePerpendicular *
-                waveDelta
-            );
+        transform.position += (Vector3)(_wavePerpendicular * waveDelta);
 
         _previousWaveOffset = waveOffset;
     }
@@ -222,40 +156,6 @@ public class Bullet : MonoBehaviour
         float targetSpeed = _originalSpeed * finalSpeedMultiplier;
 
         _speed = Mathf.Lerp(_originalSpeed, targetSpeed, progress);
-    }
-    
-    public void ApplyBehavior(BulletBehaviorData data)
-    {
-        if (data == null)
-            return;
-
-        BulletBehavior behavior = null;
-
-        switch (data.behaviorType)
-        {
-            case BulletBehaviorData.BehaviorType.Rotate:
-
-                behavior =
-                    new RotateBulletBehavior(data.rotationSpeed);
-
-                break;
-
-            case BulletBehaviorData.BehaviorType.DestroyBossBullets:
-
-                behavior =
-                    new DestroyBossBulletsBehavior(data.hitsRequired);
-
-                break;
-
-            case BulletBehaviorData.BehaviorType.None:
-                return;
-        }
-
-        if (behavior != null)
-        {
-            behavior.Initialize(this);
-            _activeBehaviors.Add(behavior);
-        }
     }
     
     private void ReturnToPool()
@@ -340,14 +240,6 @@ public class Bullet : MonoBehaviour
 
                 ReturnToPool();
             }
-
-            if (collision.CompareTag("BossBullet"))
-            {
-                if (destroyOnBulletCollision)
-                {
-                    ReturnToPool();
-                }
-            }
         }
 
 
@@ -368,23 +260,6 @@ public class Bullet : MonoBehaviour
             {
                 ReturnToPool();
             }
-            
-            if (collision.CompareTag("PlayerBullet"))
-            {
-                if (destroyOnBulletCollision)
-                {
-                    TakeHit();
-                }
-            }
-        }
-    }
-    private void TakeHit()
-    {
-        _currentHits++;
-
-        if (_currentHits >= hitsRequired)
-        {
-            ReturnToPool();
         }
     }
 }

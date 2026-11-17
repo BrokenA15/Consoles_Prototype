@@ -131,16 +131,16 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
-    // NUEVO: Lógica para la barra de UI
+    // NUEVO: Lï¿½gica para la barra de UI
     private void UpdateWeaponCooldownUI()
     {
         if (barraArmaUI == null || currentWeapon == null)
             return;
 
-        // Si el arma está en cooldown (no puede disparar aún)
+        // Si el arma estï¿½ en cooldown (no puede disparar aï¿½n)
         if (Time.time < _nextShootTime)
         {
-            // Calculamos cuánto tiempo falta
+            // Calculamos cuï¿½nto tiempo falta
             float tiempoRestante = _nextShootTime - Time.time;
 
             // Calculamos el porcentaje de llenado
@@ -151,7 +151,7 @@ public class PlayerShoot : MonoBehaviour
 
             barraArmaUI.color = colorRecargando;
         }
-        else // El arma está lista
+        else // El arma estï¿½ lista
         {
             barraArmaUI.fillAmount = 1f;
             barraArmaUI.color = colorLista;
@@ -548,13 +548,8 @@ public class PlayerShoot : MonoBehaviour
             danoFinal *= _habilidades.multiplicadorDanoActual;
         }
 
-        bullet.Initialize(
-            direction,
-            currentWeapon.bulletSpeed,
-            currentWeapon.bulletLifetime,
-            danoFinal,
-            currentWeapon.bulletBehaviors
-        );
+        bullet.Initialize(direction, currentWeapon.bulletSpeed,
+            currentWeapon.bulletLifetime, danoFinal);
     }
 
     // ==========================================

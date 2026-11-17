@@ -22,7 +22,4 @@ public class WeaponData : ScriptableObject
 
     [Header("Shoot Pattern")]
     public ShootPattern shootPattern;
-
-    [Header("Bullet Behaviors")]
-    public List<BulletBehaviorData> bulletBehaviors = new List<BulletBehaviorData>();
 }

@@ -49,25 +49,15 @@ public class SharkTrailBloodPool : MonoBehaviour
     {
         if (bloodPrefab == null)
         {
-            Debug.LogWarning(
-                "SharkTrailBloodPool: Blood Prefab is missing."
-            );
-
             return null;
         }
 
         SharkTrailBloodDrop bloodDrop =
-            Instantiate(
-                bloodPrefab,
-                transform
-            );
+            Instantiate(bloodPrefab, transform);
 
         bloodDrop.SetPool(this);
-
         bloodDrop.gameObject.SetActive(false);
-
         bloodDrops.Add(bloodDrop);
-
         return bloodDrop;
     }
 }

@@ -17,11 +17,11 @@ public class BulletPool : MonoBehaviour
     [Header("Boss")]
     [SerializeField] private GameObject bossBulletPrefab;
     [SerializeField] private int bossInitialPoolSize = 20;
-    private EelBossHealth eelBossHealth;
-    private List<Bullet> bossBullets = new List<Bullet>();
+    private EelBossHealth _eelBossHealth;
+    private List<Bullet> _bossBullets = new List<Bullet>();
 
-    private List<WeaponBulletPool> weaponPools = new List<WeaponBulletPool>();
-    private WeaponData currentWeapon;
+    private List<WeaponBulletPool> _weaponPools = new List<WeaponBulletPool>();
+    private WeaponData _currentWeapon;
 
 
     private void Awake()
@@ -31,12 +31,12 @@ public class BulletPool : MonoBehaviour
 
     public void SetEelBossHealth(EelBossHealth health)
     {
-        eelBossHealth = health;
+        _eelBossHealth = health;
     }
 
     public EelBossHealth GetEelBossHealth()
     {
-        return eelBossHealth;
+        return _eelBossHealth;
     }
 
     private void CreateInitialBossPool()
@@ -49,41 +49,20 @@ public class BulletPool : MonoBehaviour
 
     private Bullet CreateBossBullet()
     {
-        if (bossBulletPrefab == null)
-        {
-            Debug.LogError("No hay un Boss Bullet Prefab asignado en BulletPool.");
-            return null;
-        }
-
         GameObject bulletObject = Instantiate(
-            bossBulletPrefab,
-            transform
-        );
+            bossBulletPrefab, transform);
 
         Bullet bullet = bulletObject.GetComponent<Bullet>();
-
-        if (bullet == null)
-        {
-            Debug.LogError(
-                "El Boss Bullet Prefab no tiene el componente Bullet."
-            );
-
-            Destroy(bulletObject);
-            return null;
-        }
-
         bullet.SetPool(this);
-
         bulletObject.SetActive(false);
-
-        bossBullets.Add(bullet);
+        _bossBullets.Add(bullet);
 
         return bullet;
     }
 
     public Bullet GetBossBullet()
     {
-        foreach (Bullet bullet in bossBullets)
+        foreach (Bullet bullet in _bossBullets)
         {
             if (!bullet.gameObject.activeInHierarchy)
             {
@@ -96,28 +75,14 @@ public class BulletPool : MonoBehaviour
 
     public void SetWeapon(WeaponData weapon)
     {
-        if (weapon == null)
-        {
-            Debug.LogWarning("Se intentó asignar un WeaponData vacío.");
-            return;
-        }
-
-        currentWeapon = weapon;
-
+        _currentWeapon = weapon;
         GetOrCreateWeaponPool(weapon);
     }
     
     public Bullet GetBullet()
     {
-        if (currentWeapon == null)
-        {
-            Debug.LogWarning("BulletPool no tiene un arma asignada.");
-            return null;
-        }
-
-        WeaponBulletPool pool = GetOrCreateWeaponPool(currentWeapon);
-
-      
+        WeaponBulletPool pool = GetOrCreateWeaponPool(_currentWeapon);
+        
         foreach (Bullet bullet in pool.bullets)
         {
             if (!bullet.gameObject.activeInHierarchy)
@@ -130,7 +95,7 @@ public class BulletPool : MonoBehaviour
 
     private WeaponBulletPool GetOrCreateWeaponPool(WeaponData weapon)
     {
-        foreach (WeaponBulletPool pool in weaponPools)
+        foreach (WeaponBulletPool pool in _weaponPools)
         {
             if (pool.weapon == weapon)
             {
@@ -140,9 +105,7 @@ public class BulletPool : MonoBehaviour
 
         WeaponBulletPool newPool = new WeaponBulletPool();
         newPool.weapon = weapon;
-
-        weaponPools.Add(newPool);
-        
+        _weaponPools.Add(newPool);
         CreateInitialPool(newPool);
 
         return newPool;
@@ -158,35 +121,10 @@ public class BulletPool : MonoBehaviour
     
     private Bullet CreateBullet(WeaponBulletPool pool)
     {
-        if (pool.weapon.bulletPrefab == null)
-        {
-            Debug.LogError(
-                "El WeaponData '" +
-                pool.weapon.weaponName +
-                "' no tiene un Bullet Prefab asignado."
-            );
-
-            return null;
-        }
-
         GameObject bulletObject = Instantiate(
-            pool.weapon.bulletPrefab,
-            transform
-        );
+            pool.weapon.bulletPrefab, transform);
 
         Bullet bullet = bulletObject.GetComponent<Bullet>();
-
-        if (bullet == null)
-        {
-            Debug.LogError(
-                "El prefab de bala del arma '" +
-                pool.weapon.weaponName +
-                "' no tiene el componente Bullet."
-            );
-
-            Destroy(bulletObject);
-            return null;
-        }
 
         bullet.SetPool(this);
         bulletObject.SetActive(false);
