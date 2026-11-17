@@ -14,7 +14,9 @@ public class BossDefeatSequenceManager : MonoBehaviour
     
     [Header("Boss Shake")]
     [SerializeField] private Transform bossVisualTransform;
+    [SerializeField] private Animator deathAnim1;
     [SerializeField] private Transform secondBossVisualTransform;
+    [SerializeField] private Animator deathAnim2;
     [SerializeField, Min(0f)] private float shakeDuration = 5f;
     [SerializeField, Min(0f)] private float shakeMagnitude = 0.15f;
 
@@ -41,6 +43,13 @@ public class BossDefeatSequenceManager : MonoBehaviour
 
         Instance = this;
 
+        deathAnim1.SetBool("IsDead", false);
+
+        if (deathAnim2 != null)
+        {
+            deathAnim2.SetBool("IsDead", false);
+        }
+        
         if (playerMovement == null)
             playerMovement = FindFirstObjectByType<MovimientoJugador>();
 
@@ -174,22 +183,22 @@ public class BossDefeatSequenceManager : MonoBehaviour
             elapsed += Time.deltaTime;
             float remaining = Mathf.Clamp01(1f - elapsed / shakeDuration);
 
-            Vector2 firstOffset =
-                Random.insideUnitCircle * shakeMagnitude * remaining;
-
-            Vector2 secondOffset =
-                Random.insideUnitCircle * shakeMagnitude * remaining;
-
+            Vector2 firstOffset = Random.insideUnitCircle * shakeMagnitude * remaining;
+            Vector2 secondOffset = Random.insideUnitCircle * shakeMagnitude * remaining;
+          
+            
             if (bossVisualTransform != null)
             {
                 bossVisualTransform.localPosition =
                     firstOriginalPosition + new Vector3(firstOffset.x, firstOffset.y, 0f);
+                deathAnim1.SetBool("IsDead", true);
             }
 
             if (secondBossVisualTransform != null)
             {
                 secondBossVisualTransform.localPosition =
                     secondOriginalPosition + new Vector3(secondOffset.x, secondOffset.y, 0f);
+                deathAnim2.SetBool("IsDead", true);
             }
             yield return null;
         }
@@ -198,6 +207,7 @@ public class BossDefeatSequenceManager : MonoBehaviour
 
         if (secondBossVisualTransform != null)
             secondBossVisualTransform.localPosition = secondOriginalPosition;
+
     }
     
     private IEnumerator FadeToBlack()
