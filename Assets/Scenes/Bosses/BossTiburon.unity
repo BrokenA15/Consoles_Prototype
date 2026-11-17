@@ -2260,7 +2260,7 @@ GameObject:
   - component: {fileID: 650468618}
   - component: {fileID: 650468617}
   m_Layer: 0
-  m_Name: t
+  m_Name: SharkWater
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2292,7 +2292,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 070b612edc9a8ba45852f001d556f9bc, type: 2}
+  - {fileID: 2100000, guid: 9dac88319aa4cc9409cbc18c319f5608, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9682,6 +9682,10 @@ PrefabInstance:
       propertyPath: accionHabilidad
       value: 
       objectReference: {fileID: 1036465809}
+    - target: {fileID: 4004839151207860060, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4323970691572831390, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: accionMover
       value: 

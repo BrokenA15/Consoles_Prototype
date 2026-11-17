@@ -936,7 +936,7 @@ GameObject:
   - component: {fileID: 303551726}
   - component: {fileID: 303551725}
   m_Layer: 0
-  m_Name: t
+  m_Name: JellyfishWater
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -968,7 +968,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 070b612edc9a8ba45852f001d556f9bc, type: 2}
+  - {fileID: 2100000, guid: b2db86bbc311a8545b6b9c909348932e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9276,6 +9276,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -6.76
       objectReference: {fileID: 0}
+    - target: {fileID: 5295847595449340522, guid: 4df828491768133499f1c562ce9cbc90, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.09
+      objectReference: {fileID: 0}
     - target: {fileID: 6502975703851901853, guid: 4df828491768133499f1c562ce9cbc90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.07
@@ -10000,7 +10004,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4888437721704122745, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_SortingOrder
-      value: 105
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4888437721704122745, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_PlaneDistance
@@ -12666,7 +12670,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 102
+  m_SortingOrder: 7
   m_TargetDisplay: 0
 --- !u!224 &1839729155
 RectTransform:
@@ -13974,6 +13978,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1634557584}
+    - target: {fileID: 4434375113415393084, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4464259860053274141, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

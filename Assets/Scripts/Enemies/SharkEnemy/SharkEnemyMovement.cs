@@ -8,7 +8,8 @@ public class SharkEnemyMovement : MonoBehaviour
     [Header("Movement")]
     [Min(0f)]
     [SerializeField] private float movementSpeed = 3f;
-
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private bool spriteFacesRightByDefault = true;
     [Min(0f)]
     [SerializeField] private float waveAmplitude = 1f;
 
@@ -37,29 +38,30 @@ public class SharkEnemyMovement : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float bulletDamage = 10f;
 
-    private Rigidbody2D rb;
-    private float waveTime;
-    private float shootTimer;
-    private float stopTimer;
+    private Rigidbody2D _rb;
+    private float _waveTime;
+    private float _shootTimer;
+    private float _stopTimer;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     private void Start()
     {
         if (player == null)
         {
-            GameObject playerObject =
-                GameObject.FindGameObjectWithTag("Player");
+            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
             if (playerObject != null)
                 player = playerObject.transform;
         }
 
-        waveTime = Random.Range(0f, Mathf.PI * 2f);
-        shootTimer = shootInterval;
+        _waveTime = Random.Range(0f, Mathf.PI * 2f);
+        _shootTimer = shootInterval;
     }
 
     private void FixedUpdate()
@@ -67,68 +69,59 @@ public class SharkEnemyMovement : MonoBehaviour
         if (PauseManager.Instance != null &&
             PauseManager.Instance.IsPaused)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
+            _rb.linearVelocity = Vector2.zero;
+            _rb.angularVelocity = 0f;
             return;
         }
 
         if (player == null)
             return;
-
-        // Stay still after shooting.
-        if (stopTimer > 0f)
+        
+        UpdateSpriteFacing();
+        
+        if (_stopTimer > 0f)
         {
-            stopTimer -= Time.fixedDeltaTime;
-            rb.linearVelocity = Vector2.zero;
+            _stopTimer -= Time.fixedDeltaTime;
+            _rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        // Shooting cooldown.
-        shootTimer -= Time.fixedDeltaTime;
+        _shootTimer -= Time.fixedDeltaTime;
 
-        if (shootTimer <= 0f)
+        if (_shootTimer <= 0f)
         {
             ShootCone();
 
-            stopTimer = stopDuration;
-            shootTimer = shootInterval;
+            _stopTimer = stopDuration;
+            _shootTimer = shootInterval;
 
-            rb.linearVelocity = Vector2.zero;
+            _rb.linearVelocity = Vector2.zero;
             return;
         }
-
         MoveTowardsPlayer();
     }
 
     private void MoveTowardsPlayer()
     {
-        Vector2 currentPosition = rb.position;
-        Vector2 toPlayer =
-            (Vector2)player.position - currentPosition;
+        Vector2 currentPosition = _rb.position;
+        Vector2 toPlayer = (Vector2)player.position - currentPosition;
 
         if (toPlayer.sqrMagnitude <= 0.01f)
             return;
 
         Vector2 forward = toPlayer.normalized;
-        Vector2 perpendicular =
-            new Vector2(-forward.y, forward.x);
+        Vector2 perpendicular = new Vector2(-forward.y, forward.x);
 
-        waveTime +=
-            Time.fixedDeltaTime * waveFrequency;
+        _waveTime += Time.fixedDeltaTime * waveFrequency;
 
-        float waveOffset =
-            Mathf.Sin(waveTime) * waveAmplitude;
+        float waveOffset = Mathf.Sin(_waveTime) * waveAmplitude;
 
-        Vector2 movementDirection =
-            (forward + perpendicular * waveOffset).normalized;
+        Vector2 movementDirection = (forward + perpendicular * waveOffset).normalized;
 
-        Vector2 newPosition =
-            currentPosition +
-            movementDirection *
-            movementSpeed *
-            Time.fixedDeltaTime;
+        Vector2 newPosition = currentPosition + movementDirection *
+                              movementSpeed * Time.fixedDeltaTime;
 
-        rb.MovePosition(newPosition);
+        _rb.MovePosition(newPosition);
     }
 
     private void ShootCone()
@@ -138,47 +131,45 @@ public class SharkEnemyMovement : MonoBehaviour
 
         Vector2 origin = shootPoint != null
             ? (Vector2)shootPoint.position
-            : rb.position;
+            : _rb.position;
 
         Vector2 direction =
             ((Vector2)player.position - origin).normalized;
 
-        // Three shots: left, center and right.
         SpawnBullet(origin, Rotate(direction, -coneAngle));
         SpawnBullet(origin, direction);
         SpawnBullet(origin, Rotate(direction, coneAngle));
     }
 
-    private void SpawnBullet(
-        Vector2 origin,
-        Vector2 direction)
+    private void SpawnBullet(Vector2 origin, Vector2 direction)
     {
         GameObject bulletObject = Instantiate(
-            bulletPrefab,
-            origin,
-            Quaternion.identity
-        );
+            bulletPrefab, origin, Quaternion.identity);
 
         SharkEnemyBullet bullet =
             bulletObject.GetComponent<SharkEnemyBullet>();
 
         if (bullet != null)
         {
-            bullet.Initialize(
-                direction,
-                bulletSpeed,
-                bulletDamage
-            );
-        }
-        else
-        {
-            Debug.LogWarning(
-                "The bullet prefab needs a SharkEnemyBullet component.",
-                bulletObject
-            );
+            bullet.Initialize(direction, bulletSpeed, bulletDamage);
         }
     }
+    private void UpdateSpriteFacing()
+    {
+        if (spriteRenderer == null || player == null)
+            return;
 
+        Vector2 directionToPlayer = (Vector2)player.position - _rb.position;
+
+        if (Mathf.Abs(directionToPlayer.x) > 0.01f)
+        {
+            bool playerIsOnRight = directionToPlayer.x > 0f;
+
+            spriteRenderer.flipX = spriteFacesRightByDefault
+                ? !playerIsOnRight : playerIsOnRight;
+        }
+    }
+    
     private Vector2 Rotate(Vector2 direction, float angle)
     {
         float radians = angle * Mathf.Deg2Rad;

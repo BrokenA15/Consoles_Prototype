@@ -4470,7 +4470,7 @@ GameObject:
   - component: {fileID: 1212998297}
   - component: {fileID: 1212998296}
   m_Layer: 0
-  m_Name: t
+  m_Name: OctopusWater
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4502,7 +4502,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 070b612edc9a8ba45852f001d556f9bc, type: 2}
+  - {fileID: 2100000, guid: 6903293598fa61040bb515f1eb5a5887, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9356,7 +9356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7530b40aee13a124d9f0b5b518c2c8ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusEnemySpawner
-  enemyPrefab: {fileID: 5598654606684241720, guid: ad0e51d5ae102b84ea243441aa8e54aa, type: 3}
+  enemyPrefab: {fileID: 5598654606684241720, guid: 0bc3e253c94c5bd4083a4713082e9725, type: 3}
   spawnRadius: 0.75
 --- !u!4 &1916946230
 Transform:
