@@ -22,9 +22,15 @@ public class Dialogues : MonoBehaviour
 
     [Header("2. Iconos de Tutorial en Diálogo (Opcional)")]
     public GameObject iconoTutorialTeclado;
+    public GameObject iconoTutorialTeclado2;
     public GameObject iconoTutorialControl;
-
     public int lineaMostrarTutorial = 3;
+
+    // --- NUEVO: HUD PARA OCULTAR ---
+    [Header("3. HUD para Ocultar (Vida, Armas)")]
+    [Tooltip("Arrastra aquí los recuadros de armas, habilidades y la barra de vida")]
+    public GameObject[] elementosHUD;
+    // -------------------------------
 
     private static bool usandoControl = false;
 
@@ -33,12 +39,9 @@ public class Dialogues : MonoBehaviour
 
     private int index;
     private MovimientoJugador jugadorBloqueado;
-
-    // NUEVA VARIABLE: Guarda el texto ya traducido para compararlo correctamente
     private string textoTraducidoActual = "";
-    private bool IsPaused =>
-     PauseManager.Instance != null &&
-     PauseManager.Instance.IsPaused;
+
+    private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
 
     private void OnEnable()
     {
@@ -86,7 +89,7 @@ public class Dialogues : MonoBehaviour
             StartCoroutine(TypeLine());
         }
     }
-    
+
     private void Update()
     {
         DetectarDispositivo();
@@ -137,10 +140,7 @@ public class Dialogues : MonoBehaviour
 
         // 2. ICONOS DE TUTORIAL
         bool yaPasoLinea = index > lineaMostrarTutorial;
-
-        // CORRECCIÓN: Ahora comparamos la pantalla contra la variable ya traducida
         bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == textoTraducidoActual;
-
         bool debeMostrarTutorial = yaPasoLinea || terminoDeEscribirLineaActual;
 
         if (debeMostrarTutorial)
@@ -148,17 +148,25 @@ public class Dialogues : MonoBehaviour
             if (usandoControl)
             {
                 if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
+                // NUEVO: Apagar el segundo ícono de teclado si se usa control
+                if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
+
                 if (iconoTutorialControl != null && !iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(true);
             }
             else
             {
                 if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
                 if (iconoTutorialTeclado != null && !iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(true);
+                // NUEVO: Encender el segundo ícono de teclado si no se usa control
+                if (iconoTutorialTeclado2 != null && !iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(true);
             }
         }
         else
         {
             if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
+            // NUEVO: Apagar el segundo ícono de teclado si no se debe mostrar el tutorial
+            if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
+
             if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
         }
     }
@@ -168,7 +176,6 @@ public class Dialogues : MonoBehaviour
         if (IsPaused)
             return;
 
-        // CORRECCIÓN: Autocompletar usa el texto ya traducido
         if (textComponent.text == textoTraducidoActual)
         {
             NextLine();
@@ -194,18 +201,25 @@ public class Dialogues : MonoBehaviour
             if (disparo != null) disparo.enabled = false;
         }
 
+        // --- NUEVO: Apaga los iconos visuales del jugador sin tocar el Canvas general ---
+        if (elementosHUD != null)
+        {
+            foreach (GameObject obj in elementosHUD)
+            {
+                if (obj != null) obj.SetActive(false);
+            }
+        }
+
         textComponent.text = string.Empty;
         index = 0;
-        ObtenerTextoTraducido(); // Traduce la línea 0 antes de empezar
+        ObtenerTextoTraducido();
         StartCoroutine(TypeLine());
     }
 
     IEnumerator TypeLine()
     {
-        // CORRECCIÓN: Ya no pedimos la traducción aquí letra por letra, usamos la que ya guardamos
         foreach (char c in textoTraducidoActual.ToCharArray())
         {
-          
             yield return PauseUtility.WaitForSecondsPausable(textSpeed);
             textComponent.text += c;
         }
@@ -220,7 +234,7 @@ public class Dialogues : MonoBehaviour
         {
             index++;
             textComponent.text = string.Empty;
-            ObtenerTextoTraducido(); 
+            ObtenerTextoTraducido();
             StartCoroutine(TypeLine());
         }
         else
@@ -232,6 +246,15 @@ public class Dialogues : MonoBehaviour
                 if (disparo != null) disparo.enabled = true;
             }
 
+            // --- NUEVO: Vuelve a encender los iconos al terminar de hablar ---
+            if (elementosHUD != null)
+            {
+                foreach (GameObject obj in elementosHUD)
+                {
+                    if (obj != null) obj.SetActive(true);
+                }
+            }
+
             gameObject.SetActive(false);
             eventoAlTerminar?.Invoke();
         }
@@ -241,10 +264,10 @@ public class Dialogues : MonoBehaviour
     {
         if (lines == null || index < 0 || index >= lines.Length || string.IsNullOrEmpty(lines[index]))
         {
-            textoTraducidoActual = string.Empty; return; 
+            textoTraducidoActual = string.Empty; return;
         }
-       
+
         textoTraducidoActual = LocalizationSettings.StringDatabase.GetLocalizedString(
-                   "Languages", lines[index] );
+                   "Languages", lines[index]);
     }
 }

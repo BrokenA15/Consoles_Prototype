@@ -1960,6 +1960,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &429858768 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8707178800859653640, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &434270996 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3468344594909002911, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -2372,7 +2383,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 468060201}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2043688708}
+        m_TargetAssemblyTypeName: NPC, Assembly-CSharp
+        m_MethodName: DescartarCofreYContinuar
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &468060201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2831,6 +2854,11 @@ SpriteRenderer:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5956289397245688802, guid: 0a92c183de5b90945929482b40aaa7fa, type: 3}
   m_PrefabInstance: {fileID: 1309144771}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &587706465 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1420855986406326868, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &591871074
 GameObject:
@@ -7288,6 +7316,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &766985767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4474931402911382344, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &775956487 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
@@ -7678,7 +7711,7 @@ Transform:
   m_GameObject: {fileID: 825302852}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.7, y: -14.08, z: 0}
+  m_LocalPosition: {x: 2.38, y: -14.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8959,6 +8992,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1108294853 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7324847142048293805, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1114453465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9704,6 +9742,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 1082530710}
+    - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 640852392644531861, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -9736,6 +9790,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 1082530710}
+    - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 0
@@ -9781,6 +9851,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
@@ -9804,6 +9890,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -9853,6 +9955,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2023877501}
     - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -9889,6 +10007,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1082530710}
     - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
+    - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
@@ -9908,6 +10042,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 560218963}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -9953,6 +10103,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2023877501}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
+    - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2043688708}
@@ -9976,6 +10142,22 @@ PrefabInstance:
       propertyPath: lineaMostrarTutorial
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -10016,6 +10198,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 560218963}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -10204,6 +10402,22 @@ PrefabInstance:
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 560218963}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: elementosHUD.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[0]'
+      value: 
+      objectReference: {fileID: 587706465}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1108294853}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: 'elementosHUD.Array.data[2]'
+      value: 
+      objectReference: {fileID: 766985767}
     - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -13789,9 +14003,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1374464055}
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraArmaUI
+      value: 
+      objectReference: {fileID: 429858768}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: shootAction
       value: 
       objectReference: {fileID: 1201921699}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2583499126232940758, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: currentWeapon
       value: 
@@ -13829,9 +14059,33 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: colorLista.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: barraCooldownUI
+      value: 
+      objectReference: {fileID: 6005239536082374328}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: capaObstaculos.m_Bits
       value: 417
       objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: armasPosibles.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: 'armasPosibles.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14015,6 +14269,18 @@ PrefabInstance:
       propertyPath: catalogoHabilidades.Array.data[8].icono
       value: 
       objectReference: {fileID: 2098908300, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
+    - target: {fileID: 242977211101729002, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_Type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 242977211101729002, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 242977211101729002, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_FillMethod
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 460050929427406131, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -14125,6 +14391,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4591781614171524040, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_Type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_FillAmount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_FillMethod
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5470032106612244566, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -14305,6 +14587,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3132652323893241891, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
   m_PrefabInstance: {fileID: 6005239536082374323}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6005239536082374328 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+  m_PrefabInstance: {fileID: 6005239536082374323}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

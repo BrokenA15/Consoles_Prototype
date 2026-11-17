@@ -254,8 +254,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 1834647438261272974}
   iconoSaltarControl: {fileID: 7329592271335801128}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -501,7 +503,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
+  m_fontSize: 72
   m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -656,6 +658,7 @@ RectTransform:
   - {fileID: 8342834515395523985}
   - {fileID: 606643268155710023}
   - {fileID: 4223982808539192083}
+  - {fileID: 4753886087998849541}
   - {fileID: 1249469725428621556}
   - {fileID: 2627703115388014987}
   - {fileID: 7614813692336787134}
@@ -725,8 +728,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 9021717083166805815}
   iconoSaltarControl: {fileID: 9084795959746735130}
   iconoTutorialTeclado: {fileID: 5453854166702717398}
+  iconoTutorialTeclado2: {fileID: 1339478952330115993}
   iconoTutorialControl: {fileID: 8874419121432690669}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -1198,7 +1203,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
+  m_fontSize: 72
   m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1243,6 +1248,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1339478952330115993
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4753886087998849541}
+  - component: {fileID: 2102568480985502123}
+  - component: {fileID: 5328386344839421943}
+  m_Layer: 5
+  m_Name: Arma WASD (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4753886087998849541
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339478952330115993}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6202393823518554061}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 354, y: 41}
+  m_SizeDelta: {x: 100, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2102568480985502123
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339478952330115993}
+  m_CullTransparentMesh: 1
+--- !u!114 &5328386344839421943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339478952330115993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -359308240746277106, guid: 9e2d9a7664987914bb5f0b0fb2ba3bf2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1345124105439088467
 GameObject:
   m_ObjectHideFlags: 0
@@ -1503,7 +1583,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3032883665010456447
@@ -1902,8 +1982,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 426689359332987083}
   iconoSaltarControl: {fileID: 6382435437136274222}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -1942,7 +2024,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3349432975499840666
@@ -2197,7 +2279,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8683846572979021296
@@ -2452,7 +2534,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &980165036871600500
@@ -3051,7 +3133,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
+  m_fontSize: 72
   m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3475,7 +3557,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
+  m_fontSize: 72
   m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4005,7 +4087,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1310939396109064232
@@ -4185,7 +4267,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &571503856703814981
@@ -4515,7 +4597,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8341622410494282113
@@ -5657,7 +5739,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1455421881224751342
@@ -6185,7 +6267,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 226, y: 41}
+  m_AnchoredPosition: {x: 153, y: 41}
   m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3176611528741653703
@@ -6328,8 +6410,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 1503070414268485617}
   iconoSaltarControl: {fileID: 5430064008059013278}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 2
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls:
@@ -6526,8 +6610,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 4057462709860135570}
   iconoSaltarControl: {fileID: 2423319073425610853}
   iconoTutorialTeclado: {fileID: 768042428452652086}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 4806222296259457526}
   lineaMostrarTutorial: 3
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls:
@@ -6647,8 +6733,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 7830688974485792265}
   iconoSaltarControl: {fileID: 4387668196705929075}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -6744,7 +6832,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
+  m_fontSize: 72
   m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6893,8 +6981,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 6154339276215527276}
   iconoSaltarControl: {fileID: 3366366868845609959}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -7070,7 +7160,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1340211568323579444
@@ -7848,7 +7938,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8385537392403834113
@@ -8322,8 +8412,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 4839454356553502660}
   iconoSaltarControl: {fileID: 4270374273118793937}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -8506,8 +8598,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 4239894243647184346}
   iconoSaltarControl: {fileID: 6012716572902722037}
   iconoTutorialTeclado: {fileID: 3132603752871335578}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 4998688619422949632}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -8613,8 +8707,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 364384488452598781}
   iconoSaltarControl: {fileID: 8318332229855638884}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 2
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls:
@@ -8734,8 +8830,10 @@ MonoBehaviour:
   iconoSaltarTeclado: {fileID: 9113550341820370931}
   iconoSaltarControl: {fileID: 7629194902691200012}
   iconoTutorialTeclado: {fileID: 0}
+  iconoTutorialTeclado2: {fileID: 0}
   iconoTutorialControl: {fileID: 0}
   lineaMostrarTutorial: 0
+  elementosHUD: []
   eventoAlTerminar:
     m_PersistentCalls:
       m_Calls: []
@@ -9449,7 +9547,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 950, y: -203}
+  m_AnchoredPosition: {x: 1065, y: -225}
   m_SizeDelta: {x: 1500, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9052827665972355185

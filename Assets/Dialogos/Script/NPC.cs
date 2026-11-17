@@ -32,12 +32,9 @@ public class NPC : MonoBehaviour
     public Dialogues dialogoExplicacionHabilidad;
 
     [Header("3. Nuevos Sistemas (Límites y Bloqueos)")]
-    [Tooltip("Límite en X (positivo) que el jugador no puede cruzar en la primera fase. Ej: -48")]
     public float limiteXPrimeraFase = -48f;
-    [Tooltip("Límite en Y (positivo) que el jugador no puede cruzar en la primera fase. Ej: 5")]
     public float limiteYPrimeraFase = 5f;
 
-    [Tooltip("Pon un objeto vacío frente a la puerta del jefe para marcar la línea de bloqueo")]
     public Transform lineaDePuertaJefe;
     public Dialogues dialogoTeAlejaste;
     public Dialogues dialogoSecuenciaAdelantada;
@@ -85,13 +82,8 @@ public class NPC : MonoBehaviour
 
     void Update()
     {
-        // ====================================================================
-        // SISTEMA 1: LÍMITE DE COORDENADAS (Solo en la Primera Fase)
-        // ====================================================================
-        // Solo se ejecuta cuando el NPC está en su primera parada esperando al jugador
         if (estadoActual == Estado.EsperandoAlJugador)
         {
-            // Verificamos si el jugador cruzó hacia la derecha de X, o hacia arriba de Y
             if (jugadorTransform.position.x > limiteXPrimeraFase || jugadorTransform.position.y > limiteYPrimeraFase)
             {
                 estadoAntesDeInterrupcion = estadoActual;
@@ -102,9 +94,6 @@ public class NPC : MonoBehaviour
             }
         }
 
-        // ====================================================================
-        // SISTEMA 2: "RAYCAST" DE PUERTA DEL JEFE (Bloqueo de progreso)
-        // ====================================================================
         if (lineaDePuertaJefe != null && (estadoActual == Estado.EsperandoPuertaJefe || estadoActual == Estado.Terminado))
         {
             if (Vector2.Distance(jugadorTransform.position, lineaDePuertaJefe.position) < 2f)
@@ -120,7 +109,6 @@ public class NPC : MonoBehaviour
             }
         }
 
-        // --- MÁQUINA DE ESTADOS ORIGINAL ---
         switch (estadoActual)
         {
             case Estado.Acercandose:
@@ -216,7 +204,6 @@ public class NPC : MonoBehaviour
         {
             scriptJugador.puedeMoverse = false;
             scriptJugador.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-            // Lo empuja un poco hacia el NPC para sacarlo de la zona prohibida
             jugadorTransform.position = Vector3.MoveTowards(jugadorTransform.position, puntoAtraccion, 1.5f);
         }
     }
@@ -230,6 +217,26 @@ public class NPC : MonoBehaviour
     public void IrACofreArma() { estadoActual = Estado.YendoseCofreArma; MostrarIcono(); }
     public void IrAlPuntoIntermedio() { estadoActual = Estado.YendoseIntermedio; MostrarIcono(); }
     public void IrAPuertaDelJefe() { estadoActual = Estado.YendosePuertaJefe; MostrarIcono(); }
+
+    // --- NUEVO: FUNCIÓN UNIFICADA PARA DESCARTAR (CON EXPLICACIÓN) ---
+    public void DescartarCofreYContinuar()
+    {
+        // Calculamos a qué cofre está más cerca el NPC
+        float distanciaAHabilidad = DistanciaA(puntoCofreHabilidad);
+        float distanciaAArma = DistanciaA(puntoCofreArma);
+
+        if (distanciaAHabilidad < distanciaAArma)
+        {
+            // Lanzamos el diálogo de la habilidad en lugar de irnos inmediatamente.
+            // La función ExplicarHabilidad ya se encarga de guardar en memoria que viste el tutorial.
+            ExplicarHabilidad(scriptJugador);
+        }
+        else
+        {
+            // Lanzamos el diálogo del arma.
+            ExplicarArma(scriptJugador);
+        }
+    }
 
     public void ReanudarEstadoAnterior()
     {
@@ -257,16 +264,12 @@ public class NPC : MonoBehaviour
         if (iconoMovimientoTutorial != null) iconoMovimientoTutorial.SetActive(false);
     }
 
-
     // =========================================================================
     // FUNCIONES TUTORIALES E INVENTARIO
     // =========================================================================
 
     private bool TieneArmaYHabilidadEquipada()
     {
-        // ⚠️ NOTA: Como no conozco el script de tu jugador, estoy usando "MemoriaTutoriales" 
-        // para deducir si ya abrió los cofres. Si en tu juego tienes una variable real como 
-        // "scriptJugador.tieneArma", deberías ponerla aquí dentro.
         if (MemoriaTutoriales.Instancia != null)
         {
             return MemoriaTutoriales.Instancia.yaMostroArma && MemoriaTutoriales.Instancia.yaMostroHabilidad;
@@ -276,37 +279,31 @@ public class NPC : MonoBehaviour
 
     public void ExplicarArma(MovimientoJugador jugador)
     {
-        // 1. PRIMERO guardamos en la memoria interna que ya tienes el arma (sí o sí)
         if (MemoriaTutoriales.Instancia != null)
         {
             MemoriaTutoriales.Instancia.yaMostroArma = true;
         }
 
-        // 2. LUEGO verificamos si debemos cancelar el texto de pantalla para no interrumpirte
         if (estadoActual == Estado.YendosePuertaJefe || estadoActual == Estado.EsperandoPuertaJefe || estadoActual == Estado.Terminado)
         {
             return;
         }
 
-        // 3. Si no estás en la puerta final, mostramos el diálogo normal
         if (dialogoExplicacionArma != null) dialogoExplicacionArma.ActivarDialogo(jugador);
     }
 
     public void ExplicarHabilidad(MovimientoJugador jugador)
     {
-        // 1. PRIMERO guardamos en la memoria interna que ya tienes la habilidad
         if (MemoriaTutoriales.Instancia != null)
         {
             MemoriaTutoriales.Instancia.yaMostroHabilidad = true;
         }
 
-        // 2. LUEGO verificamos si debemos cancelar el texto de pantalla
         if (estadoActual == Estado.YendosePuertaJefe || estadoActual == Estado.EsperandoPuertaJefe || estadoActual == Estado.Terminado)
         {
             return;
         }
 
-        // 3. Si no estás en la puerta final, mostramos el diálogo normal
         if (dialogoExplicacionHabilidad != null) dialogoExplicacionHabilidad.ActivarDialogo(jugador);
     }
 }

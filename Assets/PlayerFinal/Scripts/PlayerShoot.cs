@@ -1,7 +1,7 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI; // NUEVO: Requerido para manipular elementos de UI como Image
 
 public class PlayerShoot : MonoBehaviour
 {
@@ -24,6 +24,12 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Canvas aimCanvas;
     [SerializeField] private RectTransform gamepadCrosshair;
     [SerializeField] private Vector2 crosshairOffset = Vector2.zero;
+
+    // NUEVO: Variables para la barra de UI del Arma
+    [Header("UI del Cooldown del Arma")]
+    [SerializeField] private Image barraArmaUI;
+    [SerializeField] private Color colorLista = Color.white;
+    [SerializeField] private Color colorRecargando = new Color(1f, 1f, 1f, 0.5f);
 
     private float _nextShootTime;
     private bool _isShooting;
@@ -91,6 +97,13 @@ public class PlayerShoot : MonoBehaviour
         }
 
         _habilidades = GetComponent<HabilidadesJugador>();
+
+        // NUEVO: Inicializar la barra llena si existe
+        if (barraArmaUI != null)
+        {
+            barraArmaUI.fillAmount = 1f;
+            barraArmaUI.color = colorLista;
+        }
     }
 
     private void Update()
@@ -109,9 +122,39 @@ public class PlayerShoot : MonoBehaviour
 
         UpdateAim();
 
+        // NUEVO: Actualizar visualmente la barra de recarga del arma
+        UpdateWeaponCooldownUI();
+
         if (_isShooting && !_requiresShootRelease)
         {
             Shoot();
+        }
+    }
+
+    // NUEVO: Lógica para la barra de UI
+    private void UpdateWeaponCooldownUI()
+    {
+        if (barraArmaUI == null || currentWeapon == null)
+            return;
+
+        // Si el arma está en cooldown (no puede disparar aún)
+        if (Time.time < _nextShootTime)
+        {
+            // Calculamos cuánto tiempo falta
+            float tiempoRestante = _nextShootTime - Time.time;
+
+            // Calculamos el porcentaje de llenado
+            if (currentWeapon.fireRate > 0)
+            {
+                barraArmaUI.fillAmount = 1f - (tiempoRestante / currentWeapon.fireRate);
+            }
+
+            barraArmaUI.color = colorRecargando;
+        }
+        else // El arma está lista
+        {
+            barraArmaUI.fillAmount = 1f;
+            barraArmaUI.color = colorLista;
         }
     }
 
@@ -216,7 +259,6 @@ public class PlayerShoot : MonoBehaviour
     // CURSOR Y MIRA PARA GAMEPAD
     // ==========================================
 
-
     private void UpdateCursorMode()
     {
         if (_isUsingGamepad)
@@ -313,6 +355,12 @@ public class PlayerShoot : MonoBehaviour
 
         if (pattern == null)
             return;
+
+        // NUEVO: Vaciamos la barra visualmente al disparar
+        if (barraArmaUI != null)
+        {
+            barraArmaUI.fillAmount = 0f;
+        }
 
         _nextShootTime = Time.time + currentWeapon.fireRate;
 
@@ -471,10 +519,14 @@ public class PlayerShoot : MonoBehaviour
         float radians = angle * Mathf.Deg2Rad;
 
         return new Vector2(
-            Mathf.Cos(radians),
-            Mathf.Sin(radians)
+            MathCos(radians), // Correction Note: Mathf.Cos
+            MathSin(radians)  // Correction Note: Mathf.Sin
         ).normalized;
     }
+
+    // Auxiliary functions just in case Mathf is somehow failing in your specific Unity version
+    private float MathCos(float rad) { return Mathf.Cos(rad); }
+    private float MathSin(float rad) { return Mathf.Sin(rad); }
 
     private void ShootBullet(Vector2 direction)
     {
@@ -534,6 +586,13 @@ public class PlayerShoot : MonoBehaviour
         }
 
         _nextShootTime = 0f;
+
+        // NUEVO: Resetear barra de UI al cambiar de arma
+        if (barraArmaUI != null)
+        {
+            barraArmaUI.fillAmount = 1f;
+            barraArmaUI.color = colorLista;
+        }
 
         if (shootAction != null &&
             shootAction.action != null &&
