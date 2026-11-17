@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HabilidadesJugador : MonoBehaviour
 {
@@ -22,6 +23,12 @@ public class HabilidadesJugador : MonoBehaviour
     [HideInInspector] public PlayerWeaponManager weaponManager;
     [HideInInspector] public float velocidadOriginal;
 
+    [Header("UI del Cooldown")]
+    public Image barraCooldownUI;
+    public Color colorLista = Color.white;
+    public Color colorRecargando = new Color(1f, 1f, 1f, 0.5f);
+    private float timerCooldown = 0f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -42,8 +49,40 @@ public class HabilidadesJugador : MonoBehaviour
         }
 
         if (listaDeHabilidades.Length > 0) EquiparHabilidadPorIndice(0);
+
+        if (barraCooldownUI != null)
+        {
+            barraCooldownUI.fillAmount = 1f;
+            barraCooldownUI.color = colorLista;
+        }
     }
 
+
+    // NUEVO: Bloque Update para actualizar la barra en tiempo real
+    void Update()
+    {
+        if (enRecarga && habilidadEquipada != null && barraCooldownUI != null)
+        {
+            // Reducimos el tiempo
+            timerCooldown -= Time.deltaTime;
+
+            // Evitamos divisiones por cero en habilidades instantáneas
+            if (habilidadEquipada.tiempoRecarga > 0f)
+            {
+                // Calcula el progreso visual (1f = lleno, 0f = vacío)
+                barraCooldownUI.fillAmount = 1f - (timerCooldown / habilidadEquipada.tiempoRecarga);
+            }
+
+            barraCooldownUI.color = colorRecargando;
+
+            // Cuando termina la recarga, restablecemos los valores visuales
+            if (timerCooldown <= 0f)
+            {
+                barraCooldownUI.fillAmount = 1f;
+                barraCooldownUI.color = colorLista;
+            }
+        }
+    }
     public void UsarHabilidad()
     {
         if (habilidadEquipada == null || enRecarga) return;
@@ -54,6 +93,12 @@ public class HabilidadesJugador : MonoBehaviour
     private IEnumerator RutinaHabilidad(HabilidadSO habilidadUsada)
     {
         enRecarga = true;
+
+        timerCooldown = habilidadUsada.tiempoRecarga;
+        if (barraCooldownUI != null)
+        {
+            barraCooldownUI.fillAmount = 0f;
+        }
 
         if (habilidadUsada != null)
         {
@@ -96,6 +141,19 @@ public class HabilidadesJugador : MonoBehaviour
             {
                 cantidadPociones = 3;
             }
+        }
+    }
+
+
+    // NUEVO: Función auxiliar para reiniciar el estado cuando se cambia de arma/habilidad
+    private void ResetearCooldownVisual()
+    {
+        enRecarga = false;
+        timerCooldown = 0f;
+        if (barraCooldownUI != null)
+        {
+            barraCooldownUI.fillAmount = 1f;
+            barraCooldownUI.color = colorLista;
         }
     }
 
