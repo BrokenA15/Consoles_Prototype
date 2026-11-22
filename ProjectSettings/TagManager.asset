@@ -31,7 +31,7 @@ TagManager:
   - Filtros
   - JugadorDash
   - OctoBullet
-  - 
+  - UIEffects
   - 
   - 
   - 
@@ -61,6 +61,9 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 3542034531
+    locked: 0
+  - name: UIEffects
+    uniqueID: 2715917461
     locked: 0
   m_RenderingLayers:
   - Default
