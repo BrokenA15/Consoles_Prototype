@@ -1,0 +1,388 @@
+fileFormatVersion: 2
+guid: d86cf18f8affb014982165e1db28aa57
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2905403700800680624
+    second: Sprite de medusas luminosas_0
+  - first:
+      213: 179368290403754261
+    second: Sprite de medusas luminosas_1
+  - first:
+      213: -4149119095855353277
+    second: Sprite de medusas luminosas_2
+  - first:
+      213: -7680612865916663732
+    second: Sprite de medusas luminosas_3
+  - first:
+      213: -594782907214058676
+    second: Sprite de medusas luminosas_4
+  - first:
+      213: 6131739513911033360
+    second: Sprite de medusas luminosas_5
+  - first:
+      213: -3695185086280105546
+    second: Sprite de medusas luminosas_6
+  - first:
+      213: -2004072042343978183
+    second: Sprite de medusas luminosas_7
+  - first:
+      213: 507678502649122275
+    second: Sprite de medusas luminosas_8
+  - first:
+      213: -4858696797975309009
+    second: Sprite de medusas luminosas_9
+  - first:
+      213: 2965233299050953418
+    second: Sprite de medusas luminosas_10
+  - first:
+      213: -5932083142757850244
+    second: Sprite de medusas luminosas_11
+  - first:
+      213: 3648398137498622656
+    second: Sprite de medusas luminosas_12
+  - first:
+      213: 3526455989039604476
+    second: Sprite de medusas luminosas_13
+  - first:
+      213: 6521407122673083302
+    second: Sprite de medusas luminosas_14
+  - first:
+      213: 2350528307201821662
+    second: Sprite de medusas luminosas_15
+  - first:
+      213: -4555631439116736003
+    second: Sprite de medusas luminosas_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: JellyfishLight_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e4d7636e75c0e468b65205831cf22c
+      internalID: -1640401847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_9
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bad70c5e1eea7da4991e45a864d94096
+      internalID: -487212571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_10
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a99676a3ed766834fb7b9ac021c7acb1
+      internalID: 1868377941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_11
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f3cac1e0e3e5d54b9af9869b67467b5
+      internalID: -1228937477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_12
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a4dada45e949346b1eee6f7cb3d4fa
+      internalID: 475939416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_13
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17983430a6adba42a76e91db3761215
+      internalID: -1978675725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_14
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 641a44f3c1ab8f2438106ce6c6d777d3
+      internalID: -2042000327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JellyfishLight_15
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 318
+        width: 191
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 872e40b2efb6fdd4cbd1db7ffe10f992
+      internalID: -1318077435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2739addb985169747afa2412cf600013
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":191.0,"y":353.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      JellyfishLight_0: -1253441493
+      JellyfishLight_1: 1252454268
+      JellyfishLight_10: 1868377941
+      JellyfishLight_11: -1228937477
+      JellyfishLight_12: 475939416
+      JellyfishLight_13: -1978675725
+      JellyfishLight_14: -2042000327
+      JellyfishLight_15: -1318077435
+      JellyfishLight_2: -1878658650
+      JellyfishLight_3: 1329124685
+      JellyfishLight_4: -208984194
+      JellyfishLight_5: 1495282206
+      JellyfishLight_6: 1839356129
+      JellyfishLight_7: -734139645
+      JellyfishLight_8: -1640401847
+      JellyfishLight_9: -487212571
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

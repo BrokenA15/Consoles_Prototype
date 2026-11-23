@@ -79,6 +79,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5406470364151186096, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 6944627282392812586, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
       propertyPath: m_Name
       value: EnemyCrabies
