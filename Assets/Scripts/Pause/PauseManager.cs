@@ -25,10 +25,13 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private Button firstSelectedSettingsButton;
     [SerializeField] private Button firstSelectedControlsButton;
     [SerializeField] private Button firstSelectedBestiaryButton;
+    [SerializeField] private Animator[] animatorsToIgnore;
 
-    private Selectable currentActiveDefaultButton;
-    private bool gamepadActivityDetected = false;
-    private System.IDisposable buttonPressSubscription;
+    private readonly Dictionary<Animator, float> _pausedAnimatorSpeeds =
+        new Dictionary<Animator, float>();
+    private Selectable _currentActiveDefaultButton;
+    private bool _gamepadActivityDetected = false;
+    private System.IDisposable _buttonPressSubscription;
 
     private void Awake()
     {
@@ -53,7 +56,7 @@ public class PauseManager : MonoBehaviour
             pauseAction.action.started += OnPausePressed;
         }
 
-        buttonPressSubscription = InputSystem.onAnyButtonPress.Call(ctrl => OnAnyControllerInput(ctrl));
+        _buttonPressSubscription = InputSystem.onAnyButtonPress.Call(ctrl => OnAnyControllerInput(ctrl));
     }
 
     private void OnDisable()
@@ -64,14 +67,14 @@ public class PauseManager : MonoBehaviour
             pauseAction.action.Disable();
         }
 
-        buttonPressSubscription?.Dispose();
+        _buttonPressSubscription?.Dispose();
     }
 
     private void OnAnyControllerInput(InputControl control)
     {
         if (control.device is Gamepad)
         {
-            gamepadActivityDetected = true;
+            _gamepadActivityDetected = true;
         }
     }
 
@@ -80,7 +83,7 @@ public class PauseManager : MonoBehaviour
         SetupCircularNavigationForObjects(mainPauseButtons);
         SetupCircularNavigation(settingsPanel);
         SetupCircularNavigation(controlsPanel);
-        SetupCircularNavigation(bestiaryPanel); // Añadido para inicializar el bestiario
+        SetupCircularNavigation(bestiaryPanel); // Aï¿½adido para inicializar el bestiario
     }
 
     private void Update()
@@ -108,7 +111,7 @@ public class PauseManager : MonoBehaviour
             {
                 CloseControls();
             }
-            else if (bestiaryPanel != null && bestiaryPanel.activeInHierarchy) // Añadido para cerrar el bestiario con ESC/Botón
+            else if (bestiaryPanel != null && bestiaryPanel.activeInHierarchy) // Aï¿½adido para cerrar el bestiario con ESC/Botï¿½n
             {
                 CloseBestiary();
             }
@@ -122,7 +125,7 @@ public class PauseManager : MonoBehaviour
             bool gamepadUsed = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.1f ||
                                Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f ||
                                Gamepad.current.dpad.ReadValue().sqrMagnitude > 0.1f ||
-                               gamepadActivityDetected;
+                               _gamepadActivityDetected;
 
             if (gamepadUsed)
             {
@@ -134,7 +137,7 @@ public class PauseManager : MonoBehaviour
             }
         }
 
-        gamepadActivityDetected = false;
+        _gamepadActivityDetected = false;
 
         if ((Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0.05f) ||
             (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame))
@@ -153,9 +156,9 @@ public class PauseManager : MonoBehaviour
 
         if (EventSystem.current.currentSelectedGameObject == null)
         {
-            if (currentActiveDefaultButton != null && currentActiveDefaultButton.gameObject.activeInHierarchy)
+            if (_currentActiveDefaultButton != null && _currentActiveDefaultButton.gameObject.activeInHierarchy)
             {
-                EventSystem.current.SetSelectedGameObject(currentActiveDefaultButton.gameObject);
+                EventSystem.current.SetSelectedGameObject(_currentActiveDefaultButton.gameObject);
             }
         }
     }
@@ -264,16 +267,13 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = true;
+        PauseAllAnimators();
+        
+        if (AudioManager.instance != null) AudioManager.instance.PauseSFX();
+        
 
-        if (AudioManager.instance != null)
-        {
-            AudioManager.instance.PauseSFX();
-        }
-
-        if (pauseCanvas != null)
-        {
-            pauseCanvas.SetActive(true);
-        }
+        if (pauseCanvas != null) pauseCanvas.SetActive(true);
+        
 
         SetMainButtonsActive(true);
 
@@ -297,18 +297,70 @@ public class PauseManager : MonoBehaviour
 
         if (firstSelectedPauseButton != null)
         {
-            currentActiveDefaultButton = firstSelectedPauseButton;
+            _currentActiveDefaultButton = firstSelectedPauseButton;
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }
     }
 
+    private void PauseAllAnimators()
+    {
+        Animator[] animators = FindObjectsByType<Animator>(
+            FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+        foreach (Animator animator in animators)
+        {
+            if (animator == null || ShouldIgnoreAnimator(animator))
+                continue;
+
+            if (!_pausedAnimatorSpeeds.ContainsKey(animator))
+            {
+                _pausedAnimatorSpeeds.Add(animator, animator.speed);
+            }
+            animator.speed = 0f;
+        }
+    }
+    
+    private void ResumeAllAnimators()
+    {
+        foreach (KeyValuePair<Animator, float> entry in _pausedAnimatorSpeeds)
+        {
+            if (entry.Key != null) entry.Key.speed = entry.Value;
+        }
+        _pausedAnimatorSpeeds.Clear();
+    }
+
+    private bool ShouldIgnoreAnimator(Animator animator)
+    {
+        if (animator == null)
+            return true;
+
+        if (pauseCanvas != null &&
+            (animator.transform == pauseCanvas.transform ||
+             animator.transform.IsChildOf(pauseCanvas.transform)))
+        {
+            return true;
+        }
+
+        if (animatorsToIgnore != null)
+        {
+            foreach (Animator ignored in animatorsToIgnore)
+            {
+                if (ignored == animator)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+    
     public void PauseGameWithoutMenu()
     {
         if (IsPaused)
             return;
 
         IsPaused = true;
+        PauseAllAnimators();
 
         if (AudioManager.instance != null)
         {
@@ -322,16 +374,11 @@ public class PauseManager : MonoBehaviour
             return;
 
         IsPaused = false;
-
-        if (AudioManager.instance != null)
-        {
-            AudioManager.instance.ResumeSFX();
-        }
-
-        if (pauseCanvas != null)
-        {
-            pauseCanvas.SetActive(false);
-        }
+        ResumeAllAnimators();
+        
+        if (AudioManager.instance != null) AudioManager.instance.ResumeSFX();
+        
+        if (pauseCanvas != null) pauseCanvas.SetActive(false);
     }
 
     public void OpenSettings()
@@ -344,7 +391,7 @@ public class PauseManager : MonoBehaviour
             ToggleCanvasGroup(controlsPanel, false);
         }
 
-        if (bestiaryPanel != null) // Añadido para asegurar que el Bestiario no bloquee los clics
+        if (bestiaryPanel != null) 
         {
             bestiaryPanel.SetActive(false);
             ToggleCanvasGroup(bestiaryPanel, false);
@@ -357,7 +404,7 @@ public class PauseManager : MonoBehaviour
 
             if (firstSelectedSettingsButton != null)
             {
-                currentActiveDefaultButton = firstSelectedSettingsButton;
+                _currentActiveDefaultButton = firstSelectedSettingsButton;
                 EventSystem.current.SetSelectedGameObject(null);
                 EventSystem.current.SetSelectedGameObject(firstSelectedSettingsButton.gameObject);
             }
@@ -376,7 +423,7 @@ public class PauseManager : MonoBehaviour
 
         if (firstSelectedPauseButton != null)
         {
-            currentActiveDefaultButton = firstSelectedPauseButton;
+            _currentActiveDefaultButton = firstSelectedPauseButton;
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }
@@ -392,7 +439,7 @@ public class PauseManager : MonoBehaviour
             ToggleCanvasGroup(settingsPanel, false);
         }
 
-        if (bestiaryPanel != null) // Añadido para asegurar que el Bestiario no interfiera
+        if (bestiaryPanel != null) // Aï¿½adido para asegurar que el Bestiario no interfiera
         {
             bestiaryPanel.SetActive(false);
             ToggleCanvasGroup(bestiaryPanel, false);
@@ -405,7 +452,7 @@ public class PauseManager : MonoBehaviour
 
             if (firstSelectedControlsButton != null)
             {
-                currentActiveDefaultButton = firstSelectedControlsButton;
+                _currentActiveDefaultButton = firstSelectedControlsButton;
                 EventSystem.current.SetSelectedGameObject(null);
                 EventSystem.current.SetSelectedGameObject(firstSelectedControlsButton.gameObject);
             }
@@ -424,7 +471,7 @@ public class PauseManager : MonoBehaviour
 
         if (firstSelectedPauseButton != null)
         {
-            currentActiveDefaultButton = firstSelectedPauseButton;
+            _currentActiveDefaultButton = firstSelectedPauseButton;
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }
@@ -453,7 +500,7 @@ public class PauseManager : MonoBehaviour
 
             if (firstSelectedBestiaryButton != null)
             {
-                currentActiveDefaultButton = firstSelectedBestiaryButton;
+                _currentActiveDefaultButton = firstSelectedBestiaryButton;
                 EventSystem.current.SetSelectedGameObject(null);
                 EventSystem.current.SetSelectedGameObject(firstSelectedBestiaryButton.gameObject);
             }
@@ -472,7 +519,7 @@ public class PauseManager : MonoBehaviour
 
         if (firstSelectedPauseButton != null)
         {
-            currentActiveDefaultButton = firstSelectedPauseButton;
+            _currentActiveDefaultButton = firstSelectedPauseButton;
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstSelectedPauseButton.gameObject);
         }

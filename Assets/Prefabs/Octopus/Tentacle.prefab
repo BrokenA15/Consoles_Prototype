@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0df07cd33a6010043b2256e451aa57de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusTentacle
-  maxHealth: 150
+  maxHealth: 100
   spriteRenderer: {fileID: 0}
   damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
   damageFlashDuration: 0.12

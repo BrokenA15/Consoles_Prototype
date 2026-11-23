@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0df07cd33a6010043b2256e451aa57de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusTentacle
-  maxHealth: 200
+  maxHealth: 150
   spriteRenderer: {fileID: 0}
   damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
   damageFlashDuration: 0.12
@@ -154,13 +154,13 @@ MonoBehaviour:
   waveFrequency: 0
   movementOffset: {x: 0, y: 0}
   attackType: 1
-  attackInterval: 6
-  bulletCount: 30
-  bulletSpeed: 25
+  attackInterval: 8
+  bulletCount: 35
+  bulletSpeed: 20
   bulletDamage: 10
   initialAttackDelay: 1
   burstCount: 4
-  burstInterval: 0.5
+  burstInterval: 0.7
   playerTransform: {fileID: 0}
   bulletPool: {fileID: 0}
   octopusManager: {fileID: 0}

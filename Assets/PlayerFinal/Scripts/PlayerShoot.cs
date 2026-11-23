@@ -31,7 +31,8 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Color colorLista = Color.white;
     [SerializeField] private Color colorRecargando = new Color(1f, 1f, 1f, 0.5f);
 
-    private float _nextShootTime;
+    private float _shootCooldownRemaining;
+    private float _shootCooldownDuration;
     private bool _isShooting;
     private bool _isBursting;
     private bool _requiresShootRelease;
@@ -108,13 +109,16 @@ public class PlayerShoot : MonoBehaviour
 
     private void Update()
     {
+        if (!IsPaused())
+            UpdateWeaponCooldown();
+        
+        UpdateWeaponCooldownUI();
+        
         if (_shootingLocked || IsPaused())
             return;
 
-        if (_requiresShootRelease &&
-            shootAction != null &&
-            shootAction.action != null &&
-            !shootAction.action.IsPressed())
+        if (_requiresShootRelease && shootAction != null &&
+            shootAction.action != null && !shootAction.action.IsPressed())
         {
             _requiresShootRelease = false;
             _shootButtonHeld = false;
@@ -122,36 +126,36 @@ public class PlayerShoot : MonoBehaviour
 
         UpdateAim();
 
-        // NUEVO: Actualizar visualmente la barra de recarga del arma
-        UpdateWeaponCooldownUI();
-
         if (_isShooting && !_requiresShootRelease)
         {
             Shoot();
         }
     }
 
-    // NUEVO: L�gica para la barra de UI
+    private void UpdateWeaponCooldown()
+    {
+        if (IsPaused() || _shootCooldownRemaining <= 0f)
+            return;
+
+        _shootCooldownRemaining = Mathf.Max(0f,
+            _shootCooldownRemaining - Time.deltaTime);
+    }
+    
     private void UpdateWeaponCooldownUI()
     {
+        if (IsPaused()) return;
+        
         if (barraArmaUI == null || currentWeapon == null)
             return;
 
-        // Si el arma est� en cooldown (no puede disparar a�n)
-        if (Time.time < _nextShootTime)
+        if (_shootCooldownDuration > 0f && _shootCooldownRemaining > 0f)
         {
-            // Calculamos cu�nto tiempo falta
-            float tiempoRestante = _nextShootTime - Time.time;
-
-            // Calculamos el porcentaje de llenado
-            if (currentWeapon.fireRate > 0)
-            {
-                barraArmaUI.fillAmount = 1f - (tiempoRestante / currentWeapon.fireRate);
-            }
+            barraArmaUI.fillAmount = Mathf.Clamp01(
+                1f - (_shootCooldownRemaining / _shootCooldownDuration));
 
             barraArmaUI.color = colorRecargando;
         }
-        else // El arma est� lista
+        else
         {
             barraArmaUI.fillAmount = 1f;
             barraArmaUI.color = colorLista;
@@ -348,7 +352,7 @@ public class PlayerShoot : MonoBehaviour
         if (currentWeapon == null || bulletPool == null)
             return;
 
-        if (Time.time < _nextShootTime)
+        if (_shootCooldownRemaining > 0f)
             return;
 
         ShootPattern pattern = currentWeapon.shootPattern;
@@ -356,14 +360,19 @@ public class PlayerShoot : MonoBehaviour
         if (pattern == null)
             return;
 
-        // NUEVO: Vaciamos la barra visualmente al disparar
+      
+
+        _shootCooldownDuration = Mathf.Max(0f, currentWeapon.fireRate);
+        _shootCooldownRemaining = _shootCooldownDuration;
+
         if (barraArmaUI != null)
         {
-            barraArmaUI.fillAmount = 0f;
+            barraArmaUI.fillAmount = _shootCooldownDuration > 0f ? 0f : 1f;
+            barraArmaUI.color = _shootCooldownDuration > 0f
+                ? colorRecargando
+                : colorLista;
         }
-
-        _nextShootTime = Time.time + currentWeapon.fireRate;
-
+        
         if (pattern.patternType == ShootPattern.PatternType.Burst)
         {
             StartCoroutine(ShootBurst(pattern));
@@ -580,7 +589,8 @@ public class PlayerShoot : MonoBehaviour
             bulletPool.SetWeapon(currentWeapon);
         }
 
-        _nextShootTime = 0f;
+        _shootCooldownRemaining = 0f;
+        _shootCooldownDuration = 0f;
 
         // NUEVO: Resetear barra de UI al cambiar de arma
         if (barraArmaUI != null)

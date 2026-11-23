@@ -6,41 +6,24 @@
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Black SDF.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Prefabs/Player.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/HabilidadesJugador.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Scripts/PlayerShoot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/BossBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/BossBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/CrabBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/CrabBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EelBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EelBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EnemyBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EnemyBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet1.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet2.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet2.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelExpandingCircle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelExpandingCircle.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelRectangleHitbox.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelRectangleHitbox.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelRectangleWarning.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/EelRectangleWarning.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/WarningArea.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/EelBoss/WarningArea.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctoBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctoBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctopusBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctopusBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/Tentacle.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/TurretTentacle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/TurretTentacle.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/BaitFish.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/BaitFish.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyCrabies.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyCrabies.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyHorsies.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyHorsies.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyOctopies.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemyOctopies.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemySharkies.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/EnemySharkies.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/SharkBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/SharkBullet.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossAnguila.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossAnguila.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCangrejo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossPulpo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossPulpo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelElectricWarning.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelElectricWarning.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/Cofre.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/Cofre.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/CofreRoulette Variant.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scripts Cofres/CofreRoulette Variant.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Shaders/WaterEel.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Shaders/WaterEel.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Shaders/WaterJellyfish.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Shaders/WaterJellyfish.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Pause/PauseManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Pause/PauseManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -200,6 +183,7 @@
       <workItem from="1794858938843" duration="8222000" />
       <workItem from="1794945400733" duration="1700000" />
       <workItem from="1795414245275" duration="1686000" />
+      <workItem from="1795452358602" duration="3788000" />
     </task>
     <servers />
   </component>

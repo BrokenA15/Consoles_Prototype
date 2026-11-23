@@ -7,7 +7,7 @@ public class HabilidadesJugador : MonoBehaviour
 {
     public HabilidadSO[] listaDeHabilidades;
     public HabilidadSO habilidadEquipada;
-    private bool enRecarga = false;
+    private bool _enRecarga = false;
 
     public int cantidadPociones = 3;
     [HideInInspector] public float multiplicadorDanoActual = 1f;
@@ -27,8 +27,9 @@ public class HabilidadesJugador : MonoBehaviour
     public Image barraCooldownUI;
     public Color colorLista = Color.white;
     public Color colorRecargando = new Color(1f, 1f, 1f, 0.5f);
-    private float timerCooldown = 0f;
-
+    private float _timerCooldown = 0f;
+    private bool cooldownTimerActive;
+    
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -61,57 +62,75 @@ public class HabilidadesJugador : MonoBehaviour
     // NUEVO: Bloque Update para actualizar la barra en tiempo real
     void Update()
     {
-        if (enRecarga && habilidadEquipada != null && barraCooldownUI != null)
+        if (!_enRecarga || habilidadEquipada == null)
+            return;
+        
+        if (cooldownTimerActive && !IsPaused())
         {
-            // Reducimos el tiempo
-            timerCooldown -= Time.deltaTime;
-
-            // Evitamos divisiones por cero en habilidades instantáneas
-            if (habilidadEquipada.tiempoRecarga > 0f)
-            {
-                // Calcula el progreso visual (1f = lleno, 0f = vacío)
-                barraCooldownUI.fillAmount = 1f - (timerCooldown / habilidadEquipada.tiempoRecarga);
-            }
-
-            barraCooldownUI.color = colorRecargando;
-
-            // Cuando termina la recarga, restablecemos los valores visuales
-            if (timerCooldown <= 0f)
-            {
-                barraCooldownUI.fillAmount = 1f;
-                barraCooldownUI.color = colorLista;
-            }
+            _timerCooldown = Mathf.Max(0f, _timerCooldown - Time.deltaTime);
         }
+        
+        if (barraCooldownUI == null)
+            return;
+        
+        float totalCooldown = habilidadEquipada.tiempoRecarga;
+        
+        if (cooldownTimerActive && totalCooldown > 0f)
+        {
+            barraCooldownUI.fillAmount = Mathf.Clamp01(1f - _timerCooldown / totalCooldown);
+        }
+        else
+        {
+            barraCooldownUI.fillAmount = 0f;
+        }
+
+        barraCooldownUI.color = colorRecargando;
     }
     public void UsarHabilidad()
     {
-        if (habilidadEquipada == null || enRecarga) return;
+        if (habilidadEquipada == null || _enRecarga) return;
 
         StartCoroutine(RutinaHabilidad(habilidadEquipada));
     }
 
     private IEnumerator RutinaHabilidad(HabilidadSO habilidadUsada)
     {
-        enRecarga = true;
-
-        timerCooldown = habilidadUsada.tiempoRecarga;
+        if (habilidadUsada == null)
+            yield break;
+        
+        _enRecarga = true;
+        cooldownTimerActive = false;
+        _timerCooldown = 0f;
+        
         if (barraCooldownUI != null)
         {
             barraCooldownUI.fillAmount = 0f;
+            barraCooldownUI.color = colorRecargando;
         }
-
-        if (habilidadUsada != null)
+        
+        if (habilidadUsada.abilitySound != null && AudioManager.instance != null)
         {
-            if (habilidadUsada.abilitySound != null && AudioManager.instance != null)
-            {
-                AudioManager.instance.PlaySFX(habilidadUsada.abilitySound);
-            }
-
-            yield return StartCoroutine(habilidadUsada.Ejecutar(this));
-            yield return new WaitForSeconds(habilidadUsada.tiempoRecarga);
+            AudioManager.instance.PlaySFX(habilidadUsada.abilitySound);
         }
 
-        enRecarga = false;
+        yield return StartCoroutine(habilidadUsada.Ejecutar(this));
+        
+        _timerCooldown = Mathf.Max(0f, habilidadUsada.tiempoRecarga);
+        cooldownTimerActive = _timerCooldown > 0f;
+        yield return new WaitForSeconds(habilidadUsada.tiempoRecarga);
+        
+        if (_timerCooldown > 0f)
+        {
+            yield return PauseUtility.WaitForSecondsPausable(
+                _timerCooldown
+            );
+        }
+
+        _enRecarga = false;
+        cooldownTimerActive = false;
+        _timerCooldown = 0f;
+
+        ResetearCooldownVisual();
     }
 
     public void EquiparHabilidadPorIndice(int indice)
@@ -120,7 +139,7 @@ public class HabilidadesJugador : MonoBehaviour
         {
             habilidadEquipada = listaDeHabilidades[indice];
             BestiaryManager.Instance?.DiscoverAbility(habilidadEquipada);
-            enRecarga = false;
+            _enRecarga = false;
 
             if (habilidadEquipada is PocionConsumibleSO)
             {
@@ -135,7 +154,7 @@ public class HabilidadesJugador : MonoBehaviour
         {
             habilidadEquipada = nuevaHabilidad;
             BestiaryManager.Instance?.DiscoverAbility(nuevaHabilidad);
-            enRecarga = false;
+            _enRecarga = false;
 
             if (habilidadEquipada is PocionConsumibleSO)
             {
@@ -145,11 +164,12 @@ public class HabilidadesJugador : MonoBehaviour
     }
 
 
-    // NUEVO: Función auxiliar para reiniciar el estado cuando se cambia de arma/habilidad
     private void ResetearCooldownVisual()
     {
-        enRecarga = false;
-        timerCooldown = 0f;
+        _enRecarga = false;
+        cooldownTimerActive = false;
+        _timerCooldown = 0f;
+        
         if (barraCooldownUI != null)
         {
             barraCooldownUI.fillAmount = 1f;
@@ -182,5 +202,11 @@ public class HabilidadesJugador : MonoBehaviour
             if (w != null && w != armaAEvitar) candidatas.Add(w);
         }
         return candidatas.Count > 0 ? candidatas[Random.Range(0, candidatas.Count)] : armasPosibles[0];
+    }
+    
+    private bool IsPaused()
+    {
+        return PauseManager.Instance != null &&
+               PauseManager.Instance.IsPaused;
     }
 }
