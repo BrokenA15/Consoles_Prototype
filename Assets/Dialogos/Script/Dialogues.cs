@@ -26,11 +26,11 @@ public class Dialogues : MonoBehaviour
     public GameObject iconoTutorialControl;
     public int lineaMostrarTutorial = 3;
 
-    // --- NUEVO: HUD PARA OCULTAR ---
+    
     [Header("3. HUD para Ocultar (Vida, Armas)")]
     [Tooltip("Arrastra aquí los recuadros de armas, habilidades y la barra de vida")]
     public GameObject[] elementosHUD;
-    // -------------------------------
+    
 
     private static bool usandoControl = false;
 
@@ -126,7 +126,7 @@ public class Dialogues : MonoBehaviour
 
     private void ActualizarIconos()
     {
-        // 1. ICONOS DE SALTAR
+        
         if (usandoControl)
         {
             if (iconoSaltarTeclado != null && iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(false);
@@ -138,7 +138,7 @@ public class Dialogues : MonoBehaviour
             if (iconoSaltarTeclado != null && !iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(true);
         }
 
-        // 2. ICONOS DE TUTORIAL
+       
         bool yaPasoLinea = index > lineaMostrarTutorial;
         bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == textoTraducidoActual;
         bool debeMostrarTutorial = yaPasoLinea || terminoDeEscribirLineaActual;
@@ -148,7 +148,7 @@ public class Dialogues : MonoBehaviour
             if (usandoControl)
             {
                 if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
-                // NUEVO: Apagar el segundo ícono de teclado si se usa control
+               
                 if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
 
                 if (iconoTutorialControl != null && !iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(true);
@@ -157,14 +157,14 @@ public class Dialogues : MonoBehaviour
             {
                 if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
                 if (iconoTutorialTeclado != null && !iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(true);
-                // NUEVO: Encender el segundo ícono de teclado si no se usa control
+                
                 if (iconoTutorialTeclado2 != null && !iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(true);
             }
         }
         else
         {
             if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
-            // NUEVO: Apagar el segundo ícono de teclado si no se debe mostrar el tutorial
+            
             if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
 
             if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
@@ -201,7 +201,7 @@ public class Dialogues : MonoBehaviour
             if (disparo != null) disparo.enabled = false;
         }
 
-        // --- NUEVO: Apaga los iconos visuales del jugador sin tocar el Canvas general ---
+        
         if (elementosHUD != null)
         {
             foreach (GameObject obj in elementosHUD)
@@ -246,7 +246,7 @@ public class Dialogues : MonoBehaviour
                 if (disparo != null) disparo.enabled = true;
             }
 
-            // --- NUEVO: Vuelve a encender los iconos al terminar de hablar ---
+            
             if (elementosHUD != null)
             {
                 foreach (GameObject obj in elementosHUD)

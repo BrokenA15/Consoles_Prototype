@@ -59,7 +59,7 @@ public class HabilidadesJugador : MonoBehaviour
     }
 
 
-    // NUEVO: Bloque Update para actualizar la barra en tiempo real
+    
     void Update()
     {
         if (!_enRecarga || habilidadEquipada == null)

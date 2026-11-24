@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI; // NUEVO: Requerido para manipular elementos de UI como Image
+using UnityEngine.UI; 
 
 public class PlayerShoot : MonoBehaviour
 {
@@ -25,7 +25,7 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private RectTransform gamepadCrosshair;
     [SerializeField] private Vector2 crosshairOffset = Vector2.zero;
 
-    // NUEVO: Variables para la barra de UI del Arma
+    
     [Header("UI del Cooldown del Arma")]
     [SerializeField] private Image barraArmaUI;
     [SerializeField] private Color colorLista = Color.white;
@@ -80,7 +80,7 @@ public class PlayerShoot : MonoBehaviour
             aimAction.action.Disable();
         }
 
-        // Restaurar cursor al desactivar el componente
+        
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
@@ -99,7 +99,7 @@ public class PlayerShoot : MonoBehaviour
 
         _habilidades = GetComponent<HabilidadesJugador>();
 
-        // NUEVO: Inicializar la barra llena si existe
+        
         if (barraArmaUI != null)
         {
             barraArmaUI.fillAmount = 1f;
@@ -162,13 +162,9 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // APUNTADO Y DETECCION DE DISPOSITIVOS
-    // ==========================================
-
     private void UpdateAim()
     {
-        // Detectar mando mediante el joystick derecho
+        
         if (Gamepad.current != null && aimAction != null && aimAction.action != null)
         {
             Vector2 stickInput = aimAction.action.ReadValue<Vector2>();
@@ -179,7 +175,7 @@ public class PlayerShoot : MonoBehaviour
             }
         }
 
-        // Detectar mouse
+      
         if (Mouse.current != null)
         {
             if (Mouse.current.delta.ReadValue().sqrMagnitude > 0.1f ||
@@ -190,14 +186,14 @@ public class PlayerShoot : MonoBehaviour
             }
         }
 
-        // Detectar teclado
+       
         if (Keyboard.current != null &&
             Keyboard.current.anyKey.wasPressedThisFrame)
         {
             _isUsingGamepad = false;
         }
 
-        // Actualizar direccion de apuntado
+       
         if (_isUsingGamepad)
         {
             Vector2 stickInput = aimAction != null && aimAction.action != null
@@ -214,7 +210,7 @@ public class PlayerShoot : MonoBehaviour
             UpdateMouseAim();
         }
 
-        // Actualizar posicion del punto de disparo
+        
         if (shootPoint != null)
         {
             Vector2 playerPosition = transform.position;
@@ -236,7 +232,7 @@ public class PlayerShoot : MonoBehaviour
             }
         }
 
-        // Actualizar cursor y mira
+        
         UpdateCursorMode();
     }
 
@@ -259,10 +255,7 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // CURSOR Y MIRA PARA GAMEPAD
-    // ==========================================
-
+   
     private void UpdateCursorMode()
     {
         if (_isUsingGamepad)
@@ -281,7 +274,7 @@ public class PlayerShoot : MonoBehaviour
             if (worldCamera == null)
                 return;
 
-            // Calcular la posicion exacta hacia donde apunta el pez
+            
             Vector2 aimWorldPosition =
                 (Vector2)transform.position +
                 _aimDirection * shootPointDistance;
@@ -289,7 +282,7 @@ public class PlayerShoot : MonoBehaviour
             Vector3 screenPosition =
                 worldCamera.WorldToScreenPoint(aimWorldPosition);
 
-            // Convertir a coordenadas del Canvas
+            
             RectTransform parentRect =
                 gamepadCrosshair.parent as RectTransform;
 
@@ -317,11 +310,6 @@ public class PlayerShoot : MonoBehaviour
                 gamepadCrosshair.gameObject.SetActive(false);
         }
     }
-
-
-    // ==========================================
-    // DISPARO
-    // ==========================================
 
     private void OnShootStarted(InputAction.CallbackContext ctx)
     {
@@ -528,12 +516,12 @@ public class PlayerShoot : MonoBehaviour
         float radians = angle * Mathf.Deg2Rad;
 
         return new Vector2(
-            MathCos(radians), // Correction Note: Mathf.Cos
-            MathSin(radians)  // Correction Note: Mathf.Sin
+            MathCos(radians), 
+            MathSin(radians)  
         ).normalized;
     }
 
-    // Auxiliary functions just in case Mathf is somehow failing in your specific Unity version
+    
     private float MathCos(float rad) { return Mathf.Cos(rad); }
     private float MathSin(float rad) { return Mathf.Sin(rad); }
 
@@ -561,10 +549,7 @@ public class PlayerShoot : MonoBehaviour
             currentWeapon.bulletLifetime, danoFinal);
     }
 
-    // ==========================================
-    // CONTROL DE ARMA Y ESTADOS
-    // ==========================================
-
+  
     public void StopShootingPermanently()
     {
         _shootingLocked = true;
@@ -592,7 +577,7 @@ public class PlayerShoot : MonoBehaviour
         _shootCooldownRemaining = 0f;
         _shootCooldownDuration = 0f;
 
-        // NUEVO: Resetear barra de UI al cambiar de arma
+        
         if (barraArmaUI != null)
         {
             barraArmaUI.fillAmount = 1f;

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class NPC : MonoBehaviour
 {
@@ -53,8 +54,10 @@ public class NPC : MonoBehaviour
         YendosePuertaJefe, EsperandoPuertaJefe,
         Terminado
     }
+
     private Estado estadoActual = Estado.Quieto;
     private Estado estadoAntesDeInterrupcion;
+    private Coroutine rutinaActual;
 
     private void Awake()
     {
@@ -63,123 +66,196 @@ public class NPC : MonoBehaviour
 
     private void Start()
     {
-        if (scriptJugador != null)
-        {
-            scriptJugador.puedeMoverse = false;
-            scriptJugador.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        }
+        BloquearJugador();
     }
 
     public void IniciarAcercamiento()
     {
-        estadoActual = Estado.Acercandose;
-        if (scriptJugador != null)
-        {
-            scriptJugador.puedeMoverse = false;
-            scriptJugador.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        }
+        BloquearJugador();
+        CambiarEstado(Estado.Acercandose);
     }
 
-    void Update()
+    private void CambiarEstado(Estado nuevoEstado)
     {
-        if (estadoActual == Estado.EsperandoAlJugador)
+        if (rutinaActual != null)
         {
-            if (jugadorTransform.position.x > limiteXPrimeraFase || jugadorTransform.position.y > limiteYPrimeraFase)
-            {
-                estadoAntesDeInterrupcion = estadoActual;
-                EmpujarJugadorAtras(transform.position);
-                estadoActual = Estado.Hablando;
-                if (dialogoTeAlejaste != null) dialogoTeAlejaste.ActivarDialogo(scriptJugador);
-                return;
-            }
+            StopCoroutine(rutinaActual);
+            rutinaActual = null;
         }
 
-        if (lineaDePuertaJefe != null && (estadoActual == Estado.EsperandoPuertaJefe || estadoActual == Estado.Terminado))
-        {
-            if (Vector2.Distance(jugadorTransform.position, lineaDePuertaJefe.position) < 2f)
-            {
-                if (!TieneArmaYHabilidadEquipada())
-                {
-                    estadoAntesDeInterrupcion = estadoActual;
-                    EmpujarJugadorAtras(transform.position);
-                    estadoActual = Estado.Hablando;
-                    if (dialogoFaltaArmaYHabilidad != null) dialogoFaltaArmaYHabilidad.ActivarDialogo(scriptJugador);
-                    return;
-                }
-            }
-        }
+        estadoActual = nuevoEstado;
 
         switch (estadoActual)
         {
             case Estado.Acercandose:
-                MoverHacia(jugadorTransform);
-                if (DistanciaA(jugadorTransform) <= distanciaPrimerAcercamiento)
-                {
-                    estadoActual = Estado.Hablando;
-                    if (cajaDialogoNPC != null) cajaDialogoNPC.ActivarDialogo(scriptJugador);
-                }
+                rutinaActual = StartCoroutine(RutinaAcercarse());
                 break;
 
             case Estado.Yendose:
-                MoverHacia(puntoDeHuida);
-                if (DistanciaA(puntoDeHuida) <= 0.1f) estadoActual = Estado.EsperandoAlJugador;
+                rutinaActual = StartCoroutine(RutinaMoverYTransicionar(puntoDeHuida, Estado.EsperandoAlJugador));
                 break;
 
             case Estado.EsperandoAlJugador:
-                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
-                {
-                    estadoActual = Estado.Hablando;
-                    if (cajaDialogoFinal != null) cajaDialogoFinal.ActivarDialogo(scriptJugador);
-                }
+                rutinaActual = StartCoroutine(RutinaEsperarPrimeraFase());
                 break;
 
             case Estado.YendoseCofreHabilidad:
-                MoverHacia(puntoCofreHabilidad);
-                if (DistanciaA(puntoCofreHabilidad) <= 0.1f) estadoActual = Estado.EsperandoCofreHabilidad;
+                rutinaActual = StartCoroutine(RutinaMoverYTransicionar(puntoCofreHabilidad, Estado.EsperandoCofreHabilidad));
                 break;
 
             case Estado.EsperandoCofreHabilidad:
-                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
-                {
-                    estadoActual = Estado.Hablando;
-                    if (cajaPresentacionCofreHabilidad != null) cajaPresentacionCofreHabilidad.ActivarDialogo(scriptJugador);
-                }
+                rutinaActual = StartCoroutine(RutinaEsperarJugador(cajaPresentacionCofreHabilidad));
                 break;
 
             case Estado.YendoseCofreArma:
-                MoverHacia(puntoCofreArma);
-                if (DistanciaA(puntoCofreArma) <= 0.1f) estadoActual = Estado.EsperandoCofreArma;
+                rutinaActual = StartCoroutine(RutinaMoverYTransicionar(puntoCofreArma, Estado.EsperandoCofreArma));
                 break;
 
             case Estado.EsperandoCofreArma:
-                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
-                {
-                    estadoActual = Estado.Hablando;
-                    if (cajaPresentacionCofreArma != null) cajaPresentacionCofreArma.ActivarDialogo(scriptJugador);
-                }
+                rutinaActual = StartCoroutine(RutinaEsperarJugador(cajaPresentacionCofreArma));
                 break;
 
             case Estado.YendoseIntermedio:
-                MoverHacia(puntoIntermedio);
-                if (DistanciaA(puntoIntermedio) <= 0.1f)
-                {
-                    estadoActual = Estado.YendosePuertaJefe;
-                }
+                rutinaActual = StartCoroutine(RutinaMoverYTransicionar(puntoIntermedio, Estado.YendosePuertaJefe));
                 break;
 
             case Estado.YendosePuertaJefe:
-                MoverHacia(puntoPuertaJefe);
-                if (DistanciaA(puntoPuertaJefe) <= 0.1f) estadoActual = Estado.EsperandoPuertaJefe;
+                rutinaActual = StartCoroutine(RutinaMoverYTransicionar(puntoPuertaJefe, Estado.EsperandoPuertaJefe));
                 break;
 
             case Estado.EsperandoPuertaJefe:
-                if (DistanciaA(jugadorTransform) <= distanciaDeParada)
-                {
-                    estadoActual = Estado.Terminado;
-                    if (cajaDialogoPuertaJefe != null) cajaDialogoPuertaJefe.ActivarDialogo(scriptJugador);
-                }
+                rutinaActual = StartCoroutine(RutinaEsperarPuertaJefe());
+                break;
+
+            case Estado.Terminado:
+                rutinaActual = StartCoroutine(RutinaVigilarPuertaTerminado());
                 break;
         }
+    }
+
+    private IEnumerator RutinaAcercarse()
+    {
+        while (DistanciaA(jugadorTransform) > distanciaPrimerAcercamiento)
+        {
+            MoverHacia(jugadorTransform);
+            yield return null;
+        }
+
+        rutinaActual = null;
+        estadoActual = Estado.Hablando;
+        if (cajaDialogoNPC != null) cajaDialogoNPC.ActivarDialogo(scriptJugador);
+    }
+
+    private IEnumerator RutinaMoverYTransicionar(Transform destino, Estado siguienteEstado)
+    {
+        while (destino != null && DistanciaA(destino) > 0.1f)
+        {
+            MoverHacia(destino);
+            yield return null;
+        }
+
+        rutinaActual = null;
+        CambiarEstado(siguienteEstado);
+    }
+
+    private IEnumerator RutinaEsperarPrimeraFase()
+    {
+        while (true)
+        {
+            if (jugadorTransform != null &&
+                (jugadorTransform.position.x > limiteXPrimeraFase || jugadorTransform.position.y > limiteYPrimeraFase))
+            {
+                InterrumpirConDialogo(Estado.EsperandoAlJugador, dialogoTeAlejaste);
+                yield break;
+            }
+
+            if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+            {
+                rutinaActual = null;
+                estadoActual = Estado.Hablando;
+                if (cajaDialogoFinal != null) cajaDialogoFinal.ActivarDialogo(scriptJugador);
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator RutinaEsperarJugador(Dialogues dialogoAlLlegar)
+    {
+        while (DistanciaA(jugadorTransform) > distanciaDeParada)
+        {
+            yield return null;
+        }
+
+        rutinaActual = null;
+        estadoActual = Estado.Hablando;
+        if (dialogoAlLlegar != null) dialogoAlLlegar.ActivarDialogo(scriptJugador);
+    }
+
+    private IEnumerator RutinaEsperarPuertaJefe()
+    {
+        while (true)
+        {
+            if (VerificarBloqueoPuertaJefe(Estado.EsperandoPuertaJefe))
+            {
+                yield break;
+            }
+
+            if (DistanciaA(jugadorTransform) <= distanciaDeParada)
+            {
+                rutinaActual = null;
+                CambiarEstado(Estado.Terminado);
+                if (cajaDialogoPuertaJefe != null) cajaDialogoPuertaJefe.ActivarDialogo(scriptJugador);
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator RutinaVigilarPuertaTerminado()
+    {
+        if (lineaDePuertaJefe == null)
+        {
+            rutinaActual = null;
+            yield break;
+        }
+
+        
+        while (!TieneArmaYHabilidadEquipada())
+        {
+            if (VerificarBloqueoPuertaJefe(Estado.Terminado))
+            {
+                yield break;
+            }
+
+            yield return null;
+        }
+
+        rutinaActual = null;
+    }
+
+    private bool VerificarBloqueoPuertaJefe(Estado estadoRetorno)
+    {
+        if (lineaDePuertaJefe == null || jugadorTransform == null) return false;
+
+        if (Vector2.Distance(jugadorTransform.position, lineaDePuertaJefe.position) < 2f && !TieneArmaYHabilidadEquipada())
+        {
+            InterrumpirConDialogo(estadoRetorno, dialogoFaltaArmaYHabilidad);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void InterrumpirConDialogo(Estado estadoRetorno, Dialogues dialogo)
+    {
+        estadoAntesDeInterrupcion = estadoRetorno;
+        EmpujarJugadorAtras(transform.position);
+        rutinaActual = null;
+        estadoActual = Estado.Hablando;
+        if (dialogo != null) dialogo.ActivarDialogo(scriptJugador);
     }
 
     private void MoverHacia(Transform objetivo)
@@ -198,54 +274,62 @@ public class NPC : MonoBehaviour
         return Vector2.Distance(posActual, posObjetivo);
     }
 
-    private void EmpujarJugadorAtras(Vector3 puntoAtraccion)
+    private void BloquearJugador()
     {
         if (scriptJugador != null)
         {
             scriptJugador.puedeMoverse = false;
-            scriptJugador.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            Rigidbody2D rbJugador = scriptJugador.GetComponent<Rigidbody2D>();
+            if (rbJugador != null) rbJugador.linearVelocity = Vector2.zero;
+        }
+    }
+
+    private void EmpujarJugadorAtras(Vector3 puntoAtraccion)
+    {
+        BloquearJugador();
+        if (jugadorTransform != null)
+        {
             jugadorTransform.position = Vector3.MoveTowards(jugadorTransform.position, puntoAtraccion, 1.5f);
         }
     }
 
-    // =========================================================================
-    // EVENTOS PARA EL INSPECTOR
-    // =========================================================================
+    public void IniciarHuida() { CambiarEstado(Estado.Yendose); MostrarIcono(); }
+    public void IrACofreHabilidad() { CambiarEstado(Estado.YendoseCofreHabilidad); MostrarIcono(); }
+    public void IrACofreArma() { CambiarEstado(Estado.YendoseCofreArma); MostrarIcono(); }
+    public void IrAlPuntoIntermedio() { CambiarEstado(Estado.YendoseIntermedio); MostrarIcono(); }
+    public void IrAPuertaDelJefe() { CambiarEstado(Estado.YendosePuertaJefe); MostrarIcono(); }
 
-    public void IniciarHuida() { estadoActual = Estado.Yendose; MostrarIcono(); }
-    public void IrACofreHabilidad() { estadoActual = Estado.YendoseCofreHabilidad; MostrarIcono(); }
-    public void IrACofreArma() { estadoActual = Estado.YendoseCofreArma; MostrarIcono(); }
-    public void IrAlPuntoIntermedio() { estadoActual = Estado.YendoseIntermedio; MostrarIcono(); }
-    public void IrAPuertaDelJefe() { estadoActual = Estado.YendosePuertaJefe; MostrarIcono(); }
-
-    // --- NUEVO: FUNCIÓN UNIFICADA PARA DESCARTAR (CON EXPLICACIÓN) ---
     public void DescartarCofreYContinuar()
     {
-        // Calculamos a qué cofre está más cerca el NPC
+        StartCoroutine(RutinaDescartarYExplicar());
+    }
+
+    private IEnumerator RutinaDescartarYExplicar()
+    {
+        
+        yield return null;
+
         float distanciaAHabilidad = DistanciaA(puntoCofreHabilidad);
         float distanciaAArma = DistanciaA(puntoCofreArma);
 
         if (distanciaAHabilidad < distanciaAArma)
         {
-            // Lanzamos el diálogo de la habilidad en lugar de irnos inmediatamente.
-            // La función ExplicarHabilidad ya se encarga de guardar en memoria que viste el tutorial.
             ExplicarHabilidad(scriptJugador);
         }
         else
         {
-            // Lanzamos el diálogo del arma.
             ExplicarArma(scriptJugador);
         }
     }
 
     public void ReanudarEstadoAnterior()
     {
-        estadoActual = estadoAntesDeInterrupcion;
+        CambiarEstado(estadoAntesDeInterrupcion);
     }
 
     public void JugadorSeAdelantoAlArma()
     {
-        estadoActual = Estado.Hablando;
+        CambiarEstado(Estado.Hablando);
         if (dialogoSecuenciaAdelantada != null) dialogoSecuenciaAdelantada.ActivarDialogo(scriptJugador);
     }
 
@@ -263,10 +347,6 @@ public class NPC : MonoBehaviour
     {
         if (iconoMovimientoTutorial != null) iconoMovimientoTutorial.SetActive(false);
     }
-
-    // =========================================================================
-    // FUNCIONES TUTORIALES E INVENTARIO
-    // =========================================================================
 
     private bool TieneArmaYHabilidadEquipada()
     {
@@ -289,6 +369,7 @@ public class NPC : MonoBehaviour
             return;
         }
 
+        CambiarEstado(Estado.Hablando);
         if (dialogoExplicacionArma != null) dialogoExplicacionArma.ActivarDialogo(jugador);
     }
 
@@ -304,6 +385,7 @@ public class NPC : MonoBehaviour
             return;
         }
 
+        CambiarEstado(Estado.Hablando);
         if (dialogoExplicacionHabilidad != null) dialogoExplicacionHabilidad.ActivarDialogo(jugador);
     }
 }

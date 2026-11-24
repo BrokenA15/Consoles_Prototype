@@ -25,7 +25,7 @@ public class AutoAssignCanvasCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Respaldo por si la cámara anterior se destruye o la nueva se instancia después
+       
         if (_canvas.worldCamera == null)
         {
             AsignarCamara();
