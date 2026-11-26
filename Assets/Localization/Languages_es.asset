@@ -454,6 +454,10 @@ MonoBehaviour:
     m_Localized: "Resoluci\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 18669851359297536
+    m_Localized: Pulsa ESPACIO para omitir
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

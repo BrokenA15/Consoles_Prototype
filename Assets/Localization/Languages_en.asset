@@ -460,6 +460,10 @@ MonoBehaviour:
     m_Localized: Resolution
     m_Metadata:
       m_Items: []
+  - m_Id: 18669851359297536
+    m_Localized: Press SPACE to skip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

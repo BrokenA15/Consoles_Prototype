@@ -474,6 +474,10 @@ MonoBehaviour:
     m_Localized: "R\xE9solution"
     m_Metadata:
       m_Items: []
+  - m_Id: 18669851359297536
+    m_Localized: Appuyez sur ESPACE pour passer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

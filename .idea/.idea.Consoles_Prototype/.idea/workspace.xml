@@ -8,20 +8,17 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Backgrounds/JellyLight.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Backgrounds/JellyLight.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/BossBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/BossBullet.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/CrabBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/CrabBullet.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EelBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/EelBullet.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet1.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet2.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/PlayerBullet2.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctopusBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Octopus/OctopusBullet.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/SharkBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SharkBoss/SharkBullet.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages Shared Data.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_en.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_es.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_fr.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_ja.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Localization/Languages_tr.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCaballitoPrueba.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCaballitoPrueba.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossTiburon.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/CrabBoss/CrabAttackAnimationEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/CrabBoss/CrabAttackAnimationEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkBulletSpawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkBulletSpawner.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkChargeAttack/SharkChargeAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SharkBoss/SharkChargeAttack/SharkChargeAttack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bullet.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bullet.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossMedusa.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossDefeatSequenceManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/JellyfishBoss/BossMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Animations/Player/PlayerVisual.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Animations/Player/PlayerVisual.controller" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,6 +40,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusInkStreamAttack/OctopusInkStreamAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusScreamAttack/OctopusScreamBurstAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusSlamAttack/OctopusTentacleSlamAttack.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseAttackController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.ugui@1890c14c96ff/Editor/TMP/TMP_BaseEditorPanel.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -182,7 +180,8 @@
       <workItem from="1794945400733" duration="1700000" />
       <workItem from="1795414245275" duration="1686000" />
       <workItem from="1795452358602" duration="3788000" />
-      <workItem from="1795667089858" duration="5500000" />
+      <workItem from="1795667089858" duration="6710000" />
+      <workItem from="1795699407638" duration="25577000" />
     </task>
     <servers />
   </component>
