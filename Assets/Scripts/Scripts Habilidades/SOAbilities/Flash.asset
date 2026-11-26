@@ -17,6 +17,7 @@ MonoBehaviour:
   tiempoRecarga: 0.15
   abilityIcon: {fileID: 1029882629, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   abilitySound: {fileID: 8300000, guid: dfd06dd8c453ad84997affde1f3cd0f2, type: 3}
+  prefabParticulas: {fileID: 1522069258754497089, guid: 1663e7e909320a14f89f45d4230305b9, type: 3}
   distanciaTeleport: 4
   duracionAnimacion: 0.15
   nombreCapaDash: JugadorDash
