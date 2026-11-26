@@ -102,16 +102,12 @@ public class CrabAttackAnimationEvent : MonoBehaviour
         Vector2 forward = GetForwardDirection();
 
         float forwardAngle = Mathf.Atan2(
-            forward.y,
-            forward.x
-        ) * Mathf.Rad2Deg;
+            forward.y, forward.x) * Mathf.Rad2Deg;
 
-        float startAngle =
-            forwardAngle - 90f + halfMoonAngleOffset;
+        float startAngle = forwardAngle - 90f + halfMoonAngleOffset;
 
         float angleStep = halfMoonBulletsPerWave > 1
-            ? 180f / (halfMoonBulletsPerWave - 1)
-            : 0f;
+            ? 180f / (halfMoonBulletsPerWave - 1) : 0f;
 
         for (int i = 0; i < halfMoonBulletsPerWave; i++)
         {
@@ -119,8 +115,7 @@ public class CrabAttackAnimationEvent : MonoBehaviour
 
             Vector2 direction = new Vector2(
                 Mathf.Cos(angle * Mathf.Deg2Rad),
-                Mathf.Sin(angle * Mathf.Deg2Rad)
-            );
+                Mathf.Sin(angle * Mathf.Deg2Rad));
 
             Bullet bullet = bulletPool.GetBossBullet();
 
@@ -129,16 +124,10 @@ public class CrabAttackAnimationEvent : MonoBehaviour
 
             bullet.transform.position = origin;
 
-            bullet.InitializeBoss(
-                direction.normalized,
-                halfMoonBulletSpeed,
-                halfMoonDamage
-            );
+            bullet.InitializeBoss(direction.normalized,
+                halfMoonBulletSpeed, halfMoonDamage);
 
-            bullet.SetWave(
-                halfMoonWaveAmplitude,
-                halfMoonWaveFrequency
-            );
+            bullet.SetWave(halfMoonWaveAmplitude, halfMoonWaveFrequency);
         }
     }
 

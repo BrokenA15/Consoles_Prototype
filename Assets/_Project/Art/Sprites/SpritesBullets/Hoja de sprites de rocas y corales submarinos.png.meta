@@ -1,0 +1,917 @@
+fileFormatVersion: 2
+guid: da1279003322a8042a168f24ff3527bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6019556856884099538
+    second: Hoja de sprites de rocas y corales submarinos_0
+  - first:
+      213: -1539530331319449174
+    second: Hoja de sprites de rocas y corales submarinos_1
+  - first:
+      213: 2356837357527954090
+    second: Hoja de sprites de rocas y corales submarinos_2
+  - first:
+      213: -1249039106692704684
+    second: Hoja de sprites de rocas y corales submarinos_3
+  - first:
+      213: -3513672659111139679
+    second: Hoja de sprites de rocas y corales submarinos_4
+  - first:
+      213: -4429404993226116945
+    second: Hoja de sprites de rocas y corales submarinos_5
+  - first:
+      213: -6276613327184553898
+    second: Hoja de sprites de rocas y corales submarinos_6
+  - first:
+      213: -1230648530205244415
+    second: Hoja de sprites de rocas y corales submarinos_7
+  - first:
+      213: -2658356670574791528
+    second: Hoja de sprites de rocas y corales submarinos_8
+  - first:
+      213: -7332909915031788040
+    second: Hoja de sprites de rocas y corales submarinos_9
+  - first:
+      213: 1890222678126509000
+    second: Hoja de sprites de rocas y corales submarinos_10
+  - first:
+      213: 762246514467740573
+    second: Hoja de sprites de rocas y corales submarinos_11
+  - first:
+      213: -8339427028004293981
+    second: Hoja de sprites de rocas y corales submarinos_12
+  - first:
+      213: 6958739233929527155
+    second: Hoja de sprites de rocas y corales submarinos_13
+  - first:
+      213: 2402523088539142456
+    second: Hoja de sprites de rocas y corales submarinos_14
+  - first:
+      213: -1708593900126173304
+    second: Hoja de sprites de rocas y corales submarinos_15
+  - first:
+      213: 2571180966117127435
+    second: Hoja de sprites de rocas y corales submarinos_16
+  - first:
+      213: -5287292938785053436
+    second: Hoja de sprites de rocas y corales submarinos_17
+  - first:
+      213: -5074263648759050074
+    second: Hoja de sprites de rocas y corales submarinos_18
+  - first:
+      213: -4991919184284551817
+    second: Hoja de sprites de rocas y corales submarinos_19
+  - first:
+      213: -418897589326427903
+    second: Hoja de sprites de rocas y corales submarinos_20
+  - first:
+      213: -8655383482040902739
+    second: Hoja de sprites de rocas y corales submarinos_21
+  - first:
+      213: 7758170438209282335
+    second: Hoja de sprites de rocas y corales submarinos_22
+  - first:
+      213: -837156652225773195
+    second: Hoja de sprites de rocas y corales submarinos_23
+  - first:
+      213: -3910111404445649221
+    second: Hoja de sprites de rocas y corales submarinos_24
+  - first:
+      213: -3860242181218708855
+    second: Hoja de sprites de rocas y corales submarinos_25
+  - first:
+      213: 7250164542790899493
+    second: Hoja de sprites de rocas y corales submarinos_26
+  - first:
+      213: -8168312641946959854
+    second: Hoja de sprites de rocas y corales submarinos_27
+  - first:
+      213: 3568160166234461954
+    second: Hoja de sprites de rocas y corales submarinos_28
+  - first:
+      213: -8109250825952619213
+    second: Hoja de sprites de rocas y corales submarinos_29
+  - first:
+      213: -8047412108324140754
+    second: Hoja de sprites de rocas y corales submarinos_30
+  - first:
+      213: 7823867884227854804
+    second: Hoja de sprites de rocas y corales submarinos_31
+  - first:
+      213: -6798456070667492560
+    second: Hoja de sprites de rocas y corales submarinos_32
+  - first:
+      213: -1444739026685047502
+    second: Hoja de sprites de rocas y corales submarinos_33
+  - first:
+      213: 2469672446353293913
+    second: Hoja de sprites de rocas y corales submarinos_34
+  - first:
+      213: -1713269443812156747
+    second: Hoja de sprites de rocas y corales submarinos_35
+  - first:
+      213: -2837383678290434617
+    second: Hoja de sprites de rocas y corales submarinos_36
+  - first:
+      213: 7833980821252031774
+    second: Hoja de sprites de rocas y corales submarinos_37
+  - first:
+      213: -8196598631179837798
+    second: Hoja de sprites de rocas y corales submarinos_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 837
+        width: 145
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9f7df7113c98350800000000000000
+      internalID: 6019556856884099538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_1
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 837
+        width: 144
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9c3c8025d72aae0800000000000000
+      internalID: -1539530331319449174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_2
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 832
+        width: 134
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2f2d0f61b25b020800000000000000
+      internalID: 2356837357527954090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_3
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 826
+        width: 143
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4569207dc858aaee0800000000000000
+      internalID: -1249039106692704684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_4
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 823
+        width: 136
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6ada0355dec3fc0800000000000000
+      internalID: -3513672659111139679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_5
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 821
+        width: 157
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa07a6c60a79782c0800000000000000
+      internalID: -4429404993226116945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_6
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 814
+        width: 119
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6589ea01f6df4e8a0800000000000000
+      internalID: -6276613327184553898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_8
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 816
+        width: 121
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894791451be9b1bd0800000000000000
+      internalID: -2658356670574791528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_9
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 637
+        width: 139
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f52790a8454c3a90800000000000000
+      internalID: -7332909915031788040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_10
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 625
+        width: 125
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cb3e1cc28b6b3a10800000000000000
+      internalID: 1890222678126509000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_11
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 630
+        width: 118
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b11269a2b049a00800000000000000
+      internalID: 762246514467740573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_12
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 614
+        width: 125
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2338d5d47644c80800000000000000
+      internalID: -8339427028004293981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 618
+        width: 125
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f71fad678629060800000000000000
+      internalID: 6958739233929527155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_15
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 622
+        width: 131
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887849d76ead948e0800000000000000
+      internalID: -1708593900126173304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_16
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 603
+        width: 121
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0538aa477baea320800000000000000
+      internalID: 2571180966117127435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_17
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 611
+        width: 115
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4052940e513cf96b0800000000000000
+      internalID: -5287292938785053436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_22
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 333
+        width: 214
+        height: 223
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11a664b8ee8aab60800000000000000
+      internalID: 7758170438209282335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_23
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 331
+        width: 213
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5714ab2d572d164f0800000000000000
+      internalID: -837156652225773195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_25
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 326
+        width: 195
+        height: 229
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982da79403aad6ac0800000000000000
+      internalID: -3860242181218708855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_28
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 341
+        width: 195
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2079a1a24c6a48130800000000000000
+      internalID: 3568160166234461954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_30
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 341
+        width: 237
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2989221359d15090800000000000000
+      internalID: -8047412108324140754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_31
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 63
+        width: 192
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d10df85366f39c60800000000000000
+      internalID: 7823867884227854804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_32
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 63
+        width: 206
+        height: 229
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03324c6393807a1a0800000000000000
+      internalID: -6798456070667492560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_33
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 341
+        width: 188
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d4b41828143fbe0800000000000000
+      internalID: -1444739026685047502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_35
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 67
+        width: 207
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba9b05a48e3938e0800000000000000
+      internalID: -1713269443812156747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_36
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 66
+        width: 209
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5e104e3969f98d0800000000000000
+      internalID: -2837383678290434617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_37
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 64
+        width: 207
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1543fbfc04e7bc60800000000000000
+      internalID: 7833980821252031774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hoja de sprites de rocas y corales submarinos_38
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 65
+        width: 201
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e921ee8f4df3e80800000000000000
+      internalID: -8196598631179837798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 21859a06a0ca00c4ea63dbdf6d5e0bc9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Hoja de sprites de rocas y corales submarinos_0: 6019556856884099538
+      Hoja de sprites de rocas y corales submarinos_1: -1539530331319449174
+      Hoja de sprites de rocas y corales submarinos_10: 1890222678126509000
+      Hoja de sprites de rocas y corales submarinos_11: 762246514467740573
+      Hoja de sprites de rocas y corales submarinos_12: -8339427028004293981
+      Hoja de sprites de rocas y corales submarinos_13: 6958739233929527155
+      Hoja de sprites de rocas y corales submarinos_14: 2402523088539142456
+      Hoja de sprites de rocas y corales submarinos_15: -1708593900126173304
+      Hoja de sprites de rocas y corales submarinos_16: 2571180966117127435
+      Hoja de sprites de rocas y corales submarinos_17: -5287292938785053436
+      Hoja de sprites de rocas y corales submarinos_18: -5074263648759050074
+      Hoja de sprites de rocas y corales submarinos_19: -4991919184284551817
+      Hoja de sprites de rocas y corales submarinos_2: 2356837357527954090
+      Hoja de sprites de rocas y corales submarinos_20: -418897589326427903
+      Hoja de sprites de rocas y corales submarinos_21: -8655383482040902739
+      Hoja de sprites de rocas y corales submarinos_22: 7758170438209282335
+      Hoja de sprites de rocas y corales submarinos_23: -837156652225773195
+      Hoja de sprites de rocas y corales submarinos_24: -3910111404445649221
+      Hoja de sprites de rocas y corales submarinos_25: -3860242181218708855
+      Hoja de sprites de rocas y corales submarinos_26: 7250164542790899493
+      Hoja de sprites de rocas y corales submarinos_27: -8168312641946959854
+      Hoja de sprites de rocas y corales submarinos_28: 3568160166234461954
+      Hoja de sprites de rocas y corales submarinos_29: -8109250825952619213
+      Hoja de sprites de rocas y corales submarinos_3: -1249039106692704684
+      Hoja de sprites de rocas y corales submarinos_30: -8047412108324140754
+      Hoja de sprites de rocas y corales submarinos_31: 7823867884227854804
+      Hoja de sprites de rocas y corales submarinos_32: -6798456070667492560
+      Hoja de sprites de rocas y corales submarinos_33: -1444739026685047502
+      Hoja de sprites de rocas y corales submarinos_34: 2469672446353293913
+      Hoja de sprites de rocas y corales submarinos_35: -1713269443812156747
+      Hoja de sprites de rocas y corales submarinos_36: -2837383678290434617
+      Hoja de sprites de rocas y corales submarinos_37: 7833980821252031774
+      Hoja de sprites de rocas y corales submarinos_38: -8196598631179837798
+      Hoja de sprites de rocas y corales submarinos_4: -3513672659111139679
+      Hoja de sprites de rocas y corales submarinos_5: -4429404993226116945
+      Hoja de sprites de rocas y corales submarinos_6: -6276613327184553898
+      Hoja de sprites de rocas y corales submarinos_7: -1230648530205244415
+      Hoja de sprites de rocas y corales submarinos_8: -2658356670574791528
+      Hoja de sprites de rocas y corales submarinos_9: -7332909915031788040
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
