@@ -11,18 +11,11 @@ public class SeahorseManager : MonoBehaviour
 
     [SerializeField] private string bossBestiaryID = "";
     
-    [SerializeField, Min(0.1f)]
-    private float combatRadius = 15f;
+    [SerializeField] private float combatRadius = 15f;
 
-    [SerializeField]
-    private string openArenaParameter = "OpenArena";
+    [SerializeField] private string openArenaParameter = "OpenArena";
     [SerializeField] private Transform entryPoint;
-
-    [SerializeField, Min(0.01f)]
-    private float entrySpeed = 4f;
-
-    [SerializeField, Min(0f)]
-    private float entryWaitDuration = 1f;
+    [SerializeField] private float entryWaitDuration = 1f;
 
     private bool _combatStarted;
     private bool _combatFinished;
