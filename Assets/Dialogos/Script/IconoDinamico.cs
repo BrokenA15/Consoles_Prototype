@@ -10,7 +10,7 @@ public class IconoDinamico : MonoBehaviour
     [Tooltip("El GameObject que contiene la imagen del Joystick")]
     public GameObject grupoControl;
 
-    // Empezamos asumiendo que usa teclado (puedes cambiarlo a true si prefieres)
+    
     private bool usandoControl = false;
 
     void Update()
@@ -21,7 +21,7 @@ public class IconoDinamico : MonoBehaviour
 
     private void DetectarDispositivo()
     {
-        // 1. Si toca CUALQUIER tecla o mueve el ratón -> Cambia a Teclado
+        
         if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
         {
             usandoControl = false;
@@ -31,14 +31,14 @@ public class IconoDinamico : MonoBehaviour
             usandoControl = false;
         }
 
-        // 2. Si mueve los Joysticks o presiona un botón principal -> Cambia a Control
+       
         if (Gamepad.current != null)
         {
-            // Revisa movimiento de las palancas (con un pequeño filtro para el drift)
+           
             bool movioJoystick = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.1f ||
                                  Gamepad.current.rightStick.ReadValue().sqrMagnitude > 0.1f;
 
-            // Revisa botones (puedes agregar más si lo necesitas)
+           
             bool presionoBoton = Gamepad.current.buttonSouth.wasPressedThisFrame ||
                                  Gamepad.current.buttonNorth.wasPressedThisFrame ||
                                  Gamepad.current.buttonEast.wasPressedThisFrame ||

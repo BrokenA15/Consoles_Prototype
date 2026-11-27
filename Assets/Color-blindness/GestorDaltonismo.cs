@@ -1,11 +1,11 @@
 using UnityEngine;
-using UnityEngine.Rendering; // <--- Librería de Volúmenes URP
+using UnityEngine.Rendering; 
 using UnityEngine.Rendering.Universal;
 
 public class GestorDaltonismo : MonoBehaviour
 {
     [Header("El volumen global de tu escena")]
-    public Volume volumenPrincipal; // <--- Ahora usa el Volume de URP
+    public Volume volumenPrincipal; 
 
     [Header("Perfiles de Filtros URP")]
     public VolumeProfile perfilDefault;

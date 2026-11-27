@@ -12,7 +12,11 @@ public class BuffVelocidadSO : HabilidadSO
         if (j.movJugador == null) yield break;
 
         j.movJugador.velocidadBase = j.velocidadOriginal * multiplicador;
+        ParticleSystem estela = LanzarParticulas(j.transform, seguirJugador: true);
+
         yield return new WaitForSeconds(duracion);
+
         j.movJugador.velocidadBase = j.velocidadOriginal;
+        DetenerParticulas(estela);
     }
 }

@@ -4,8 +4,7 @@ public class MemoriaTutoriales : MonoBehaviour
 {
     private static MemoriaTutoriales _instancia;
 
-    // Magia pura: Si el objeto no existe, se crea solo. 
-    // Así es imposible que falle o que se repitan los tutoriales.
+    
     public static MemoriaTutoriales Instancia
     {
         get
@@ -14,7 +13,7 @@ public class MemoriaTutoriales : MonoBehaviour
             {
                 GameObject obj = new GameObject("CerebroTutoriales_Automatico");
                 _instancia = obj.AddComponent<MemoriaTutoriales>();
-                DontDestroyOnLoad(obj); // Sobrevive a los cambios de escena
+                DontDestroyOnLoad(obj); 
             }
             return _instancia;
         }

@@ -10,15 +10,14 @@ public class PocionCooldownSO : HabilidadSO
     {
         if (j.saludJugador != null)
         {
-            // VERIFICAMOS: Si la vida ya está al máximo, cancelamos la curación.
             if (j.saludJugador.CurrentHealth >= j.saludJugador.MaxHealth)
             {
                 Debug.Log("Vida al máximo. Habilidad cancelada.");
                 yield break;
             }
 
-            // Si le falta vida, curamos.
             j.saludJugador.Curar(cura);
+            LanzarParticulas(j.transform, seguirJugador: true);
         }
         yield break;
     }

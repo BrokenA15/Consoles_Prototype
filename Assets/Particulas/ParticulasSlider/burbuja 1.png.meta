@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: 457435f55f1fdb04dbb70db55b36d170
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1717298279705212019
+    second: burbuja_0
+  - first:
+      213: -4759074814242275392
+    second: burbuja_1
+  - first:
+      213: -7353533491336223152
+    second: burbuja_2
+  - first:
+      213: -911788068471360119
+    second: burbuja_3
+  - first:
+      213: -9012403381401369505
+    second: burbuja_4
+  - first:
+      213: -7735010001004768593
+    second: burbuja_5
+  - first:
+      213: -3793513248482556031
+    second: burbuja_6
+  - first:
+      213: -8954148561802927652
+    second: burbuja_7
+  - first:
+      213: -7789030598122288272
+    second: burbuja_8
+  - first:
+      213: -5002871985704339754
+    second: burbuja_9
+  - first:
+      213: -5003507651286035916
+    second: burbuja_10
+  - first:
+      213: -1101468552730108535
+    second: burbuja_11
+  - first:
+      213: 6631178111381440237
+    second: burbuja_12
+  - first:
+      213: 4136954360888843592
+    second: burbuja_13
+  - first:
+      213: 233576887159067611
+    second: burbuja_14
+  - first:
+      213: -991027736661525106
+    second: burbuja_15
+  - first:
+      213: -3036188504938775050
+    second: burbuja_16
+  - first:
+      213: -7647748440832409904
+    second: burbuja_17
+  - first:
+      213: 2732662536026438732
+    second: burbuja_18
+  - first:
+      213: 4244901651938281188
+    second: burbuja_19
+  - first:
+      213: -4185879780346623491
+    second: burbuja_20
+  - first:
+      213: -3787469878153991166
+    second: burbuja_21
+  - first:
+      213: -6669954519934851610
+    second: burbuja_22
+  - first:
+      213: -630146561503118570
+    second: burbuja_23
+  - first:
+      213: 1408503230980637570
+    second: burbuja_24
+  - first:
+      213: 7074212411683284408
+    second: burbuja_25
+  - first:
+      213: -3460749135538325843
+    second: burbuja_26
+  - first:
+      213: 7442502181589104998
+    second: burbuja_27
+  - first:
+      213: -7582963832933811839
+    second: burbuja_28
+  - first:
+      213: 8135525417900623880
+    second: burbuja_29
+  - first:
+      213: -144501135284142891
+    second: burbuja_30
+  - first:
+      213: 8096512295889158663
+    second: burbuja_31
+  - first:
+      213: 1487389980070699392
+    second: burbuja_32
+  - first:
+      213: -7353003847257123622
+    second: burbuja_33
+  - first:
+      213: -2423965357771642240
+    second: burbuja_34
+  - first:
+      213: 6017993674620629782
+    second: burbuja_35
+  - first:
+      213: 8699248516713649753
+    second: burbuja_36
+  - first:
+      213: -6923480173314828793
+    second: burbuja_37
+  - first:
+      213: 5511221374811655430
+    second: burbuja_38
+  - first:
+      213: -6993892759164423850
+    second: burbuja_39
+  - first:
+      213: -338800652573305942
+    second: burbuja_40
+  - first:
+      213: -5624980170876449566
+    second: burbuja_41
+  - first:
+      213: -3770680943102346726
+    second: burbuja_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: burbuja_0
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 1072
+        width: 29
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374f73fcfa115d710800000000000000
+      internalID: 1717298279705212019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_1
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1194
+        width: 63
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cfb49dcbae54fdb0800000000000000
+      internalID: -4759074814242275392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1257
+        height: 1179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05667f4104003f990800000000000000
+      internalID: -7353533491336223152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_3
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1072
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9853354259da853f0800000000000000
+      internalID: -911788068471360119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_4
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1079
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54ca07dfd28de280800000000000000
+      internalID: -9012403381401369505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_5
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 1068
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2540cc269b7a490800000000000000
+      internalID: -7735010001004768593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_6
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1081
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1878575accbba5bc0800000000000000
+      internalID: -3793513248482556031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_7
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1058
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd169abf2597cb380800000000000000
+      internalID: -8954148561802927652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_8
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1054
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bc54660fdc7e390800000000000000
+      internalID: -7789030598122288272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_9
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1071
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6f6537f6a329ab0800000000000000
+      internalID: -5002871985704339754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_10
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1061
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43295260d48ff8ab0800000000000000
+      internalID: -5003507651286035916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_11
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 1062
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d1247ef2cc6b0f0800000000000000
+      internalID: -1101468552730108535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_12
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1057
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de68c3bdb5da60c50800000000000000
+      internalID: 6631178111381440237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_13
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1053
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d58cc921a696930800000000000000
+      internalID: 4136954360888843592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_14
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 1057
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd39bdaf0f4dd3300800000000000000
+      internalID: 233576887159067611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_15
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1043
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8dfab136892f32f0800000000000000
+      internalID: -991027736661525106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_16
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1040
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdfff324aa4dd5d0800000000000000
+      internalID: -3036188504938775050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_17
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1024
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0def2a4005dbdd590800000000000000
+      internalID: -7647748440832409904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_18
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 1018
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cbfd6291e5ce520800000000000000
+      internalID: 2732662536026438732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_19
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 977
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6004edf8be8ea30800000000000000
+      internalID: 4244901651938281188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_20
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 855
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df903fb7484c8e5c0800000000000000
+      internalID: -4185879780346623491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_21
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 876
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ca3237634307bc0800000000000000
+      internalID: -3787469878153991166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_22
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 886
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5a54bf3bf8f63a0800000000000000
+      internalID: -6669954519934851610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_23
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 834
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b3c2d7a054147f0800000000000000
+      internalID: -630146561503118570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_24
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 846
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283479bd9320c8310800000000000000
+      internalID: 1408503230980637570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_25
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 787
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5aa0825b6ac2260800000000000000
+      internalID: 7074212411683284408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_26
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 816
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da67f7f3ff2f8ffc0800000000000000
+      internalID: -3460749135538325843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_27
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 822
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66930b55d44194760800000000000000
+      internalID: 7442502181589104998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_28
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 824
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1897859f196e3c690800000000000000
+      internalID: -7582963832933811839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_29
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 775
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808c023834137e070800000000000000
+      internalID: 8135525417900623880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_30
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 759
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc7fb9abf0aefdf0800000000000000
+      internalID: -144501135284142891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_31
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 729
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7024e0439079c5070800000000000000
+      internalID: 8096512295889158663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_32
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 714
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081e69c6e4544a410800000000000000
+      internalID: 1487389980070699392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_33
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 257
+        width: 35
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4982475f1e4f990800000000000000
+      internalID: -7353003847257123622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_34
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 330
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a2b2e89585c5ed0800000000000000
+      internalID: -2423965357771642240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_35
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 326
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6137f44cc55348350800000000000000
+      internalID: 6017993674620629782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_36
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 169
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9569f837f60f9b870800000000000000
+      internalID: 8699248516713649753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_37
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 108
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7061c1ce67bdaef90800000000000000
+      internalID: -6923480173314828793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_38
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 136
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d403404aacb7c40800000000000000
+      internalID: 5511221374811655430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_39
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 120
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651f3dc3793b0fe90800000000000000
+      internalID: -6993892759164423850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_40
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 116
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa392bdf9965c4bf0800000000000000
+      internalID: -338800652573305942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_41
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 104
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec0b46465e00f1b0800000000000000
+      internalID: -5624980170876449566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burbuja_42
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 31
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1abc0109a9dbabc0800000000000000
+      internalID: -3770680943102346726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      burbuja_0: 1717298279705212019
+      burbuja_1: -4759074814242275392
+      burbuja_10: -5003507651286035916
+      burbuja_11: -1101468552730108535
+      burbuja_12: 6631178111381440237
+      burbuja_13: 4136954360888843592
+      burbuja_14: 233576887159067611
+      burbuja_15: -991027736661525106
+      burbuja_16: -3036188504938775050
+      burbuja_17: -7647748440832409904
+      burbuja_18: 2732662536026438732
+      burbuja_19: 4244901651938281188
+      burbuja_2: -7353533491336223152
+      burbuja_20: -4185879780346623491
+      burbuja_21: -3787469878153991166
+      burbuja_22: -6669954519934851610
+      burbuja_23: -630146561503118570
+      burbuja_24: 1408503230980637570
+      burbuja_25: 7074212411683284408
+      burbuja_26: -3460749135538325843
+      burbuja_27: 7442502181589104998
+      burbuja_28: -7582963832933811839
+      burbuja_29: 8135525417900623880
+      burbuja_3: -911788068471360119
+      burbuja_30: -144501135284142891
+      burbuja_31: 8096512295889158663
+      burbuja_32: 1487389980070699392
+      burbuja_33: -7353003847257123622
+      burbuja_34: -2423965357771642240
+      burbuja_35: 6017993674620629782
+      burbuja_36: 8699248516713649753
+      burbuja_37: -6923480173314828793
+      burbuja_38: 5511221374811655430
+      burbuja_39: -6993892759164423850
+      burbuja_4: -9012403381401369505
+      burbuja_40: -338800652573305942
+      burbuja_41: -5624980170876449566
+      burbuja_42: -3770680943102346726
+      burbuja_5: -7735010001004768593
+      burbuja_6: -3793513248482556031
+      burbuja_7: -8954148561802927652
+      burbuja_8: -7789030598122288272
+      burbuja_9: -5002871985704339754
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

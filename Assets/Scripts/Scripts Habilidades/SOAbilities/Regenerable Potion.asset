@@ -17,4 +17,5 @@ MonoBehaviour:
   tiempoRecarga: 8
   abilityIcon: {fileID: -377216518, guid: 746115d892c12844cbe75aa1138d218d, type: 3}
   abilitySound: {fileID: 8300000, guid: 1071142335d2b8444b7c2c93bb86d80d, type: 3}
+  prefabParticulas: {fileID: 6419348388481806659, guid: c766e3244dcc12b418594ba242dca779, type: 3}
   cura: 20
