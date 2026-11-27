@@ -6,13 +6,12 @@ public class BossDefeatSequenceManager : MonoBehaviour
 {
     public static BossDefeatSequenceManager Instance { get; private set; }
 
-    [Header("Player")]
     [SerializeField] private MovimientoJugador playerMovement;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private Rigidbody2D playerRigidbody;
     [SerializeField] private PlayerShoot playerShoot;
+    [SerializeField] private Animator playerAnim;
     
-    [Header("Boss Shake")]
     [SerializeField] private Transform bossVisualTransform;
     [SerializeField] private Animator deathAnim1;
     [SerializeField] private Transform secondBossVisualTransform;
@@ -20,15 +19,12 @@ public class BossDefeatSequenceManager : MonoBehaviour
     [SerializeField, Min(0f)] private float shakeDuration = 5f;
     [SerializeField, Min(0f)] private float shakeMagnitude = 0.15f;
 
-    [Header("Screen Fade")]
     [SerializeField] private CanvasGroup fadeGroup;
     [SerializeField, Min(0f)] private float fadeDuration = 1f;
     [SerializeField] private string targetSceneName = "BossSelector";
 
-    [Header("Boss Components To Stop")]
     [SerializeField] private Behaviour[] bossBehavioursToStop;
 
-    [Header("Eel Components")]
     [SerializeField] private EelMovement[] eelMovementsToStop;
     [SerializeField] private EelAttackController[] eelAttackControllersToStop;
     private bool _sequenceStarted;
@@ -44,7 +40,7 @@ public class BossDefeatSequenceManager : MonoBehaviour
         Instance = this;
 
         deathAnim1.SetBool("IsDead", false);
-
+        playerAnim.SetBool("PlayerWin", false);
         if (deathAnim2 != null)
         {
             deathAnim2.SetBool("IsDead", false);
@@ -61,6 +57,8 @@ public class BossDefeatSequenceManager : MonoBehaviour
 
         if (playerShoot == null)
             playerShoot = FindFirstObjectByType<PlayerShoot>();
+        
+      
         
         if (fadeGroup != null)
         {
@@ -86,32 +84,13 @@ public class BossDefeatSequenceManager : MonoBehaviour
 
     private void LockPlayer()
     {
-        if (playerMovement == null)
-            playerMovement = FindFirstObjectByType<MovimientoJugador>();
-
-        if (playerHealth == null)
-            playerHealth = FindFirstObjectByType<PlayerHealth>();
-
-        if (playerRigidbody == null && playerMovement != null)
-            playerRigidbody = playerMovement.GetComponent<Rigidbody2D>();
-
-        if (playerMovement != null)
-            playerMovement.enabled = false;
-
-        if (playerShoot == null)
-            playerShoot = FindFirstObjectByType<PlayerShoot>();
-
-        if (playerShoot != null)
-            playerShoot.StopShootingPermanently();
+        playerMovement.enabled = false;
+        playerShoot.StopShootingPermanently();
+        playerAnim.SetBool("PlayerWin", true);
         
-        if (playerRigidbody != null)
-        {
-            playerRigidbody.linearVelocity = Vector2.zero;
-            playerRigidbody.angularVelocity = 0f;
-        }
-
-        if (playerHealth != null)
-            playerHealth.SetInvulnerable(true);
+        playerRigidbody.linearVelocity = Vector2.zero;
+        playerRigidbody.angularVelocity = 0f;
+        playerHealth.SetInvulnerable(true);
     }
 
     private void StopBossBehaviours()

@@ -477,6 +477,10 @@ MonoBehaviour:
     m_Localized: "\xC7\xF6z\xFCn\xFCrl\xFCk"
     m_Metadata:
       m_Items: []
+  - m_Id: 18669851359297536
+    m_Localized: "Atlamak i\xE7in BO\u015ELUK tu\u015Funa bas\u0131n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

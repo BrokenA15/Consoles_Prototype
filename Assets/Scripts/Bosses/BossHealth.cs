@@ -8,11 +8,11 @@ using UnityEngine.UI;
 
 public class BossHealth : MonoBehaviour
 {
-    public enum BossState
+    public enum BossState 
     {
         Idle,
-        Attacking,
         Moving,
+        Attacking,
         Dead
     }
 
@@ -275,16 +275,6 @@ public class BossHealth : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
             rb.simulated = false;
-        }
-
-        MonoBehaviour[] scriptsComportamiento = GetComponents<MonoBehaviour>();
-        foreach (var script in scriptsComportamiento)
-        {
-            if (script != this && !(script is Canvas)
-                && !(script is UnityEngine.EventSystems.EventSystem))
-            {
-                script.enabled = false;
-            }
         }
     }
     

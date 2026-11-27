@@ -7685,7 +7685,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2268581681835548025, guid: f6909529341fd32439b1d64c961ea735, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8974,6 +8974,7 @@ GameObject:
   - component: {fileID: 1065819527}
   - component: {fileID: 1065819529}
   - component: {fileID: 1065819528}
+  - component: {fileID: 1065819530}
   m_Layer: 5
   m_Name: SKIP
   m_TagString: Untagged
@@ -8997,8 +8998,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -428, y: -244}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -409, y: -196}
+  m_SizeDelta: {x: 179.01, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1065819528
 MonoBehaviour:
@@ -9022,8 +9023,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Press SPACE to skip
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
+  m_sharedMaterial: {fileID: 1732076152931986513, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9047,13 +9048,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
+  m_fontSize: 18.9
   m_fontSizeBase: 15
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 15
+  m_fontSizeMax: 24
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -9066,7 +9067,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 3
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -9100,6 +9101,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1065819526}
   m_CullTransparentMesh: 1
+--- !u!114 &1065819530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065819526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:af14a1656f765764bb323bc4c7fa700c
+    m_TableEntryReference:
+      m_KeyId: 18669851359297536
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1065819528}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &1079835905 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4464259860053274141, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -9754,7 +9795,8 @@ MonoBehaviour:
   playerMovement: {fileID: 2113475242}
   playerHealth: {fileID: 2113475246}
   playerRigidbody: {fileID: 2205456401673816262}
-  playerShoot: {fileID: 0}
+  playerShoot: {fileID: 2113475239}
+  playerAnim: {fileID: 0}
   bossVisualTransform: {fileID: 1681140691}
   deathAnim1: {fileID: 1471614295}
   secondBossVisualTransform: {fileID: 0}
@@ -13406,9 +13448,6 @@ MonoBehaviour:
   - {fileID: 439203650}
   pointReachDistance: 0.3
   attackMovementSpeedMultiplier: 0.5
-  arenaMinBounds: {x: -29.7, y: -6.48}
-  arenaMaxBounds: {x: 28.9, y: 24.8}
-  borderMargin: 0.5
 --- !u!114 &1681140686
 MonoBehaviour:
   m_ObjectHideFlags: 0
