@@ -2,39 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class OctopusManager : MonoBehaviour
+public class OctopusManager : BossManager
 {
-    [Header("References")]
-    [SerializeField] private BossHealth bossHealth;
-    [SerializeField] private OctopusAttackController attackController;
     [SerializeField] private Transform octopusTransform;
-    [SerializeField] private Transform playerTransform;
-    [SerializeField] private Animator wallAnimator;
     [SerializeField] private OctopusTurretSpawner turretSpawner;
-    [SerializeField] private string bossBestiaryID = "";
-
-    [Header("Arena")]
     [SerializeField] private Transform arenaCenter;
-    [SerializeField, Min(0.1f)] private float combatRadius = 15f;
-    [SerializeField] private string openArenaParameter = "OpenArena";
-
-    [Header("Octopus Entrance")]
-    [SerializeField] private Transform entryPoint;
-    [SerializeField, Min(0.1f)] private float entrySpeed = 5f;
-    [SerializeField, Min(0f)] private float attackStartDelay = 1f;
-
-    [Header("Tentacles")]
     [SerializeField] private GameObject tentaclePrefab;
     [SerializeField] private List<Transform> inkPoints = new List<Transform>();
 
-    [Header("Final Phase")]
     [SerializeField, Min(1f)] private float finalPhaseHealthThreshold = 100f;
     [SerializeField, Min(1)] private int totalTentaclesToDefeat = 8;
     [SerializeField, Min(0f)] private float delayBetweenWaves = 2f;
     [SerializeField] private Transform arenaReturnPoint;
     [SerializeField, Min(0.1f)] private float returnSpeed = 5f;
-    
-    [Header("Octopus Exit")]
     [SerializeField] private Vector3 exitPosition = new Vector3(0f, 12f, 0f);
     [SerializeField, Min(0.1f)] private float exitSpeed = 5f;
 
@@ -42,195 +22,73 @@ public class OctopusManager : MonoBehaviour
 
     private int _defeatedTentacles;
     private int _lastSpawnPointIndex = -1;
-
-    private bool _combatStarted;
-    private bool _combatFinished;
+    
     private bool _finalPhaseActive;
     private bool _finalPhaseCompleted;
     
     private Vector3 _returnPosition;
-    private Coroutine _entryRoutine;
     private Coroutine _returnOctopusRoutine;
     private Coroutine _finalPhaseRoutine;
-
-    public bool CombatStarted => _combatStarted;
-    public bool CombatFinished => _combatFinished;
+    
     private readonly HashSet<GameObject> _spawnedObjects = new HashSet<GameObject>();
 
-    private void Awake()
+    protected override Vector2 CombatDetectionPosition => arenaCenter != null 
+        ? (Vector2)arenaCenter.position : (Vector2)transform.position;
+
+    protected override void OnBossManagerInitialized()
     {
-        if (bossHealth == null && octopusTransform != null)
-            bossHealth = octopusTransform.GetComponent<BossHealth>();
-
-        if (attackController == null && octopusTransform != null)
-        {
-            attackController =
-                octopusTransform.GetComponent<OctopusAttackController>();
-        }
-
-        if (octopusTransform == null && bossHealth != null)
-            octopusTransform = bossHealth.transform;
-
-        if (arenaCenter == null)
-            arenaCenter = transform;
-
-        if (wallAnimator != null)
-            wallAnimator.SetBool(openArenaParameter, false);
-
-        if (attackController != null)
-            attackController.enabled = false;
+        if (octopusTransform == null && Health != null) octopusTransform = Health.transform;
+        if (arenaCenter == null && octopusTransform != transform) arenaCenter = transform;
+        if (turretSpawner == null) turretSpawner = GetComponent<OctopusTurretSpawner>();
     }
 
-    private void Start()
+    protected override void OnBossManagerStarted()
     {
-        if (playerTransform == null)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-            if (player != null)
-                playerTransform = player.transform;
-        }
-
-        if (bossHealth == null ||
-            attackController == null ||
-            octopusTransform == null ||
-            tentaclePrefab == null ||
-            inkPoints == null ||
-            inkPoints.Count < 2)
+        if (Health == null || octopusTransform == null || arenaCenter == null)
         {
             enabled = false;
             return;
         }
+
+        if (tentaclePrefab == null || inkPoints == null || inkPoints.Count < 2)
+        {
+            enabled = false;
+            return;
+        }
+        
         _returnPosition = arenaReturnPoint != null
             ? arenaReturnPoint.position : octopusTransform.position;
-
         octopusTransform.position = exitPosition;
-
-        bossHealth.ConfigureSpecialPhase(
-            finalPhaseHealthThreshold, BeginFinalPhase);
+        Health.ConfigureSpecialPhase(finalPhaseHealthThreshold, BeginFinalPhase);
     }
 
-    private void Update()
+    protected override bool MoveBossIntoArena()
     {
-        if (IsPaused() || _combatFinished)
-            return;
-
-        if (bossHealth.IsDead)
-        {
-            HandleDead();
-            return;
-        }
-
-        if (!_combatStarted)
-            CheckCombatStart();
+        if (octopusTransform == null || EntryPoint == null) return false;
+        Vector3 targetPosition = EntryPoint.position;
+        octopusTransform.position = Vector3.MoveTowards(octopusTransform.position, 
+            targetPosition, EntrySpeed * Time.deltaTime);
+        
+        return Vector3.Distance(octopusTransform.position, targetPosition) <= 0.05f;
     }
 
-    private void CheckCombatStart()
+    protected override void OnEntryMovementCompleted()
     {
-        if (playerTransform == null || arenaCenter == null)
-            return;
-
-        float distance = Vector2.Distance(
-            arenaCenter.position, playerTransform.position);
-
-        if (distance <= combatRadius)
-            StartCombat();
+        if(octopusTransform != null && EntryPoint != null)
+            octopusTransform.position = EntryPoint.position;
     }
 
-    private void StartCombat()
+    protected override void OnFightStarted()
     {
-        if (_combatStarted || _combatFinished)
-            return;
-
-        _combatStarted = true;
-
-        if (wallAnimator != null)
-            wallAnimator.SetBool(openArenaParameter, true);
-
-        _entryRoutine = StartCoroutine(EnterArenaRoutine());
+        if(turretSpawner != null) turretSpawner.StartSpawning();
     }
-
-    private IEnumerator EnterArenaRoutine()
-    {
-        Vector3 targetPosition = entryPoint != null
-            ? entryPoint.position : _returnPosition;
-
-        while (octopusTransform != null && Vector3.Distance(
-                   octopusTransform.position, targetPosition) > 0.05f)
-        {
-            if (_combatFinished)
-                yield break;
-
-            if (!IsPaused())
-            {
-                octopusTransform.position = Vector3.MoveTowards( octopusTransform.position,
-                    targetPosition, entrySpeed * Time.deltaTime);
-            }
-
-            yield return null;
-        }
-
-        if (_combatFinished)
-            yield break;
-
-        if (octopusTransform != null)
-            octopusTransform.position = targetPosition;
-
-        yield return WaitWhilePaused(attackStartDelay);
-
-        if (_combatFinished || bossHealth.IsDead)
-        {
-            _entryRoutine = null;
-            yield break;
-        }
-
-        bossHealth.SetState(BossHealth.BossState.Attacking);
-        BestiaryManager.Instance?.DiscoverEntry(bossBestiaryID);
-
-        if (attackController != null)
-        {
-            attackController.enabled = true;
-            attackController.StartAttacking();
-            turretSpawner.StartSpawning();
-        }
-
-        _entryRoutine = null;
-    }
-
-    private void HandleDead()
-    {
-        if (_combatFinished)
-            return;
-
-        _combatFinished = true;
-
-        if (_entryRoutine != null)
-        {
-            StopCoroutine(_entryRoutine);
-            _entryRoutine = null;
-        }
-
-        if (attackController != null)
-            attackController.enabled = false;
-
-        if (_finalPhaseRoutine != null)
-        {
-            StopCoroutine(_finalPhaseRoutine);
-            _finalPhaseRoutine = null;
-        }
-    }
-
-    public void StopCombat()
-    {
-        HandleDead();
-    }
-
+    
     private void BeginFinalPhase()
     {
-        if (!_combatStarted ||
+        if (!CombatStarted ||
             _finalPhaseActive ||
             _finalPhaseCompleted ||
-            _combatFinished)
+            CombatFinished)
         {
             return;
         }
@@ -238,12 +96,8 @@ public class OctopusManager : MonoBehaviour
         _defeatedTentacles = 0;
         _lastSpawnPointIndex = -1;
 
-        bossHealth.SetDamageBlocked(true);
-        if (attackController != null)
-        {
-            attackController.StopAttacking();
-            attackController.enabled = false;
-        }
+        Health.SetDamageBlocked(true);
+        SetCombatActive(false);
 
         ClearSpawnedObjects();
         _finalPhaseRoutine = StartCoroutine(FinalPhaseRoutine());
@@ -255,7 +109,7 @@ public class OctopusManager : MonoBehaviour
 
         for (int waveIndex = 0; waveIndex < _waveSizes.Length; waveIndex++)
         {
-            if (_finalPhaseCompleted)
+            if (_finalPhaseCompleted || CombatFinished)
                 yield break;
 
             int amountToSpawn = _waveSizes[waveIndex];
@@ -263,8 +117,7 @@ public class OctopusManager : MonoBehaviour
 
             for (int i = 0; i < amountToSpawn; i++)
             {
-                int spawnPointIndex =
-                    GetRandomSpawnPoint(usedPointsThisWave);
+                int spawnPointIndex = GetRandomSpawnPoint(usedPointsThisWave);
 
                 if (spawnPointIndex < 0)
                 {
@@ -277,17 +130,15 @@ public class OctopusManager : MonoBehaviour
 
                 Transform spawnPoint = inkPoints[spawnPointIndex];
 
-                if (spawnPoint == null)
-                    continue;
+                if (spawnPoint == null) continue;
 
-                GameObject tentacleObject = Instantiate( tentaclePrefab,
+                GameObject tentacleObject = Instantiate( tentaclePrefab, 
                     spawnPoint.position, spawnPoint.rotation);
 
                 if (tentacleObject == null)
                     continue;
 
-                OctopusTentacle tentacle =
-                    tentacleObject.GetComponent<OctopusTentacle>();
+                OctopusTentacle tentacle = tentacleObject.GetComponent<OctopusTentacle>();
 
                 if (tentacle == null)
                 {
@@ -307,10 +158,12 @@ public class OctopusManager : MonoBehaviour
 
     private IEnumerator MoveOctopusOffScreen()
     {
-        while (Vector3.Distance(
-            octopusTransform.position,
-            exitPosition) > 0.05f)
+        if(octopusTransform == null) yield break;
+        
+        while (Vector3.Distance(octopusTransform.position, exitPosition) > 0.05f)
         {
+            if(CombatFinished) yield break;
+            
             if (!IsPaused())
             {
                 octopusTransform.position = Vector3.MoveTowards(octopusTransform.position,
@@ -350,18 +203,15 @@ public class OctopusManager : MonoBehaviour
                 availablePoints.Add(i);
             }
         }
-        if (availablePoints.Count == 0)
-            return -1;
+        if (availablePoints.Count == 0) return -1;
         return availablePoints[Random.Range(0, availablePoints.Count)];
     }
 
     public void OnTentacleDefeated(OctopusTentacle tentacle)
     {
-        if (!_finalPhaseActive || _finalPhaseCompleted)
-            return;
+        if (!_finalPhaseActive || _finalPhaseCompleted) return;
         _defeatedTentacles++;
-        if (_defeatedTentacles >= totalTentaclesToDefeat)
-            CompleteFinalPhase();
+        if (_defeatedTentacles >= totalTentaclesToDefeat) CompleteFinalPhase();
     }
 
     private void CompleteFinalPhase()
@@ -376,20 +226,15 @@ public class OctopusManager : MonoBehaviour
             StopCoroutine(_finalPhaseRoutine);
             _finalPhaseRoutine = null;
         }
-        _returnOctopusRoutine = StartCoroutine(
-            ReturnOctopusAndCompleteDefeat());
+        _returnOctopusRoutine = StartCoroutine(ReturnOctopusAndCompleteDefeat());
     }
 
     private IEnumerator ReturnOctopusAndCompleteDefeat()
     {
-        if (attackController != null)
-        {
-            attackController.StopAttacking();
-            attackController.enabled = false;
-        }
         while (octopusTransform != null && Vector3.Distance(
                    octopusTransform.position, _returnPosition) > 0.05f)
         {
+            if(CombatFinished) yield break;
             if (!IsPaused())
             {
                 octopusTransform.position = Vector3.MoveTowards(octopusTransform.position,
@@ -401,45 +246,59 @@ public class OctopusManager : MonoBehaviour
             octopusTransform.position = _returnPosition;
 
         _returnOctopusRoutine = null;
-        turretSpawner.StopSpawning();
-        bossHealth.CompleteSpecialDefeat();
+        turretSpawner?.StopSpawning();
+        Health.CompleteSpecialDefeat();
     }
     
     public void RegisterSpawnedObject(GameObject spawnedObject)
     {
-        if (spawnedObject == null || spawnedObject == gameObject)
-            return;
+        if (spawnedObject == null || spawnedObject == gameObject) return;
         _spawnedObjects.Add(spawnedObject);
     }
 
     public void UnregisterSpawnedObject(GameObject spawnedObject)
     {
-        if (spawnedObject == null)
-            return;
+        if (spawnedObject == null) return;
         _spawnedObjects.Remove(spawnedObject);
     }
 
     private void ClearSpawnedObjects()
     {
-        List<GameObject> objectsToDestroy =
-            new List<GameObject>(_spawnedObjects);
+        List<GameObject> objectsToDestroy = new List<GameObject>(_spawnedObjects);
         _spawnedObjects.Clear();
 
         foreach (GameObject spawnedObject in objectsToDestroy)
         {
-            if (spawnedObject != null)
-                Destroy(spawnedObject);
+            if (spawnedObject != null) Destroy(spawnedObject);
         }
     }
-    
+
+    protected override void OnCombatFinished()
+    {
+        _finalPhaseActive = false;
+        if (_finalPhaseRoutine != null)
+        {
+            StopCoroutine(_finalPhaseRoutine);
+            _finalPhaseRoutine = null;
+        }
+
+        if (_returnOctopusRoutine != null)
+        {
+            StopCoroutine(_returnOctopusRoutine);
+            _returnOctopusRoutine = null;
+        }
+        turretSpawner?.StopSpawning();
+        ClearSpawnedObjects();
+    }
+
     private IEnumerator WaitWhilePaused(float duration)
     {
         float elapsed = 0f;
 
         while (elapsed < duration)
         {
-            if (!IsPaused())
-                elapsed += Time.deltaTime;
+            if(CombatFinished) yield break;
+            if (!IsPaused()) elapsed += Time.deltaTime;
 
             yield return null;
         }
@@ -448,13 +307,5 @@ public class OctopusManager : MonoBehaviour
     private bool IsPaused()
     {
         return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Transform center = arenaCenter != null ? arenaCenter : transform;
-
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(center.position, combatRadius);
     }
 }

@@ -2,9 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 
 public class BossHealth : MonoBehaviour
 {
@@ -21,7 +18,7 @@ public class BossHealth : MonoBehaviour
         Phase1,
         Phase2
     }
-
+    
     [Header("Audio")]
     [SerializeField] private AudioClip bossTheme;
 
@@ -58,8 +55,7 @@ public class BossHealth : MonoBehaviour
 
     public BossPhase CurrentPhase =>
         currentHealth <= maxHealth * phase2HealthThreshold
-            ? BossPhase.Phase2
-            : BossPhase.Phase1;
+            ? BossPhase.Phase2 : BossPhase.Phase1;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
@@ -70,6 +66,10 @@ public class BossHealth : MonoBehaviour
     private bool _specialPhaseTriggered;
     private float _specialPhaseThreshold = -1f;
     private Action _specialPhaseCallback;
+    public event Action<BossPhase> OnPhaseChanged;
+    
+    private BossPhase _lastReportedPhase;
+    private bool _phaseInitialized;
     
     private void Awake()
     {
@@ -91,6 +91,9 @@ public class BossHealth : MonoBehaviour
         currentState = BossState.Idle;
         _accumulatedDamage = 0f;
         _damageWindowTimer = 0f;
+
+        _lastReportedPhase = CurrentPhase;
+        _phaseInitialized = true;
     }
 
     private void Update()
@@ -153,6 +156,7 @@ public class BossHealth : MonoBehaviour
         
         _accumulatedDamage += appliedDamage;
         currentHealth = Mathf.Max(0f, currentHealth - appliedDamage);
+        CheckPhaseChanged();
 
         if (_specialPhaseThreshold >= 0f &&
             !_specialPhaseTriggered &&
@@ -277,6 +281,23 @@ public class BossHealth : MonoBehaviour
             rb.simulated = false;
         }
     }
+
+    private void CheckPhaseChanged()
+    {
+        BossPhase newPhase = CurrentPhase;
+
+        if (!_phaseInitialized)
+        {
+            _lastReportedPhase = newPhase;
+            _phaseInitialized = true;
+            return;
+        }
+        
+        if(newPhase == _lastReportedPhase) return;
+        
+        _lastReportedPhase = newPhase;
+        OnPhaseChanged?.Invoke(newPhase);
+    }
     
     public void BlockDamage()
     {
@@ -294,6 +315,7 @@ public class BossHealth : MonoBehaviour
 
         _damageBlocked = true;
         currentHealth = 0f;
+        CheckPhaseChanged();
         Die();
     }
     

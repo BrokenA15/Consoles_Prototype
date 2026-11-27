@@ -4,38 +4,25 @@ using UnityEngine;
 
 public class EelMovement : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private Transform head;
-
-    [Header("Inside Points")]
+    [SerializeField] private BossManager bossManager;
     [SerializeField]
     private List<Transform> insidePoints = new List<Transform>();
 
-    [Header("Outside Points")]
     [SerializeField]
     private List<Transform> outsidePoints = new List<Transform>();
 
-    [Header("Movement")]
     [Min(0.01f)]
     [SerializeField] private float movementSpeed = 5f;
-
     [Min(1)]
     [SerializeField] private int maxInsidePoints = 2;
-
-    [Header("Wave")]
     [Min(0f)]
     [SerializeField] private float waveAmplitude = 1f;
-
     [Min(0.1f)]
     [SerializeField] private float waveFrequency = 2f;
-
-    [Header("Rotation")]
     [SerializeField] private float rotationOffset = -90f;
-
     [Min(0.01f)]
     [SerializeField] private float rotationSpeed = 720f;
-
-    [Header("Timing")]
     [Min(0f)]
     [SerializeField] private float waitAtInsidePoint = 0f;
     
@@ -44,7 +31,32 @@ public class EelMovement : MonoBehaviour
     public bool IsMoving { get; private set; }
     
     private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
-    public void StartMovement()
+
+    private void Awake()
+    {
+        if(bossManager == null) bossManager = GetComponent<BossManager>();
+    }
+    
+    private void OnEnable()
+    {
+        if (bossManager == null) return;
+        bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+        if (bossManager.IsCombatActive) StartMovement();
+    }
+    
+    private void OnDisable()
+    {
+        if (bossManager != null) bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+        StopMovement();
+    }
+
+    private void HandleCombatStateChanged(bool active)
+    {
+        if(active) StartMovement();
+        else StopMovement();
+    }
+    
+    private void StartMovement()
     {
         if (_movementLocked || _movementCoroutine != null)
             return;
@@ -52,13 +64,9 @@ public class EelMovement : MonoBehaviour
         _movementCoroutine = StartCoroutine(MovementRoutine());
     }
     
-    public void StopMovement()
+    private void StopMovement()
     {
-        if (_movementCoroutine == null)
-            return;
-
-        StopCoroutine(_movementCoroutine);
-
+        if (_movementCoroutine != null) StopCoroutine(_movementCoroutine);
         _movementCoroutine = null;
         IsMoving = false;
     }

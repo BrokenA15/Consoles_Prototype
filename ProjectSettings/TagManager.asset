@@ -16,6 +16,7 @@ TagManager:
   - OctoBullet
   - OctopusCenter
   - OctopusTentacle
+  - CloseWall
   layers:
   - Default
   - TransparentFX

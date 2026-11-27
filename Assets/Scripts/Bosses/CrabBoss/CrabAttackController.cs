@@ -1,20 +1,19 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class CrabAttackController : MonoBehaviour
 {
+    [SerializeField] private BossManager bossManager;
     [SerializeField] private Animator ClawRight;
     [SerializeField] private Animator ClawLeft;
     [SerializeField] private Animator ClawPivotRight;
     [SerializeField] private Animator ClawPivotLeft;
-
-    [Header("References")]
     [SerializeField] private CrabMovement crabMovement;
     [SerializeField] private Transform playerTransform;
 
-    [Header("Attack Settings")]
     [Min(0f)]
     [SerializeField] private float attackCooldown = 3f;
-
     [Min(0f)]
     [SerializeField] private float timeOutsideRangeToAttack = 10f;
 
@@ -22,42 +21,70 @@ public class CrabAttackController : MonoBehaviour
     private float _timeOutsideRange;
     private bool _hasAttackedOutsideRange;
     private bool _isAttacking;
+    private bool _combatActive;
 
     private int _pendingAnimations;
     private int _lastAttackIndex = -1;
     private int _consecutiveAttackCount = 0;
-    
+    private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+
+    private void Awake()
+    {
+        if(bossManager == null) bossManager = GetComponent<BossManager>();
+        if(crabMovement == null) crabMovement = GetComponentInParent<CrabMovement>();
+    }
+
     void Start()
     {
-        if (crabMovement == null)
-        {
-            crabMovement = GetComponent<CrabMovement>();
-        }
-
         if (playerTransform == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-            if (player != null)
-            {
-                playerTransform = player.transform;
-            }
+            if (player != null) playerTransform = player.transform;
         }
         _attackTimer = attackCooldown;
     }
 
+    private void OnEnable()
+    {
+        if (bossManager == null) return;
+        bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+        HandleCombatStateChanged(bossManager.IsCombatActive);
+    }
 
+    private void OnDisable()
+    {
+        if (bossManager != null) bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+        ResetAttackState();
+    }
+
+    private void HandleCombatStateChanged(bool active)
+    {
+        _combatActive = active;
+        if (active)
+        {
+            _attackTimer = attackCooldown;
+            _timeOutsideRange = 0f;
+            _hasAttackedOutsideRange = false;
+            return;
+        }
+        ResetAttackState();
+    }
+
+    private void ResetAttackState()
+    {
+        _isAttacking = false;
+        _pendingAnimations = 0;
+        _attackTimer = 0f;
+        _timeOutsideRange = 0f;
+        _hasAttackedOutsideRange = false;
+    }
+    
     void Update()
     {
-        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
-        {
-            return;
-        }
+        if (!_combatActive || IsPaused) return;
 
-        if (crabMovement == null || playerTransform == null)
-        {
-            return;
-        }
+        if (crabMovement == null || playerTransform == null) return;
+        
 
         float distanceToPlayer = Vector2.Distance(transform.position,playerTransform.position);
 
@@ -68,23 +95,13 @@ public class CrabAttackController : MonoBehaviour
             _timeOutsideRange = 0f;
             _hasAttackedOutsideRange = false;
         }
-        else
-        {
-            _timeOutsideRange += Time.deltaTime;
-        }
-
-        if (_isAttacking)
-            return;
+        else _timeOutsideRange += Time.deltaTime;
+        if (_isAttacking) return;
 
         _attackTimer += Time.deltaTime;
+        if (_attackTimer < attackCooldown) return;
         
-        if (_attackTimer < attackCooldown)
-            return;
-        
-        if (playerInAttackRange)
-        {
-            SelectRandomAttack();
-        }
+        if (playerInAttackRange) SelectRandomAttack();
         else if (_timeOutsideRange >= timeOutsideRangeToAttack && !_hasAttackedOutsideRange)
         {
             SelectRandomAttack();
@@ -116,7 +133,6 @@ public class CrabAttackController : MonoBehaviour
             _lastAttackIndex = attackIndex; 
             _consecutiveAttackCount = 1; 
         }
-        
         _isAttacking = true;
 
         switch (attackIndex)

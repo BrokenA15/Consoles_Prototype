@@ -1169,6 +1169,7 @@ MonoBehaviour:
   playerTransform: {fileID: 81490842}
   arenaCenter: {fileID: 1982761755}
   rotationTarget: {fileID: 1201382416}
+  bossManager: {fileID: 1940627776}
   arenaWidth: 56
   arenaHeight: 28
   wallMargin: 1
@@ -1215,6 +1216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a60389c2cf35ae4dbab825ea8a39c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrabAttackController
+  bossManager: {fileID: 1940627776}
   ClawRight: {fileID: 730300631}
   ClawLeft: {fileID: 601883950}
   ClawPivotRight: {fileID: 1695420859}
@@ -2010,7 +2012,8 @@ MonoBehaviour:
   playerMovement: {fileID: 1503666257}
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
-  playerShoot: {fileID: 0}
+  playerShoot: {fileID: 1299533682}
+  playerAnim: {fileID: 0}
   bossVisualTransform: {fileID: 125336147}
   deathAnim1: {fileID: 1541707524}
   secondBossVisualTransform: {fileID: 0}
@@ -12088,16 +12091,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrabManager
   bossHealth: {fileID: 125336145}
-  crabMovement: {fileID: 125336146}
-  attackController: {fileID: 125336148}
+  eelBossHealth: {fileID: 0}
   wallAnimator: {fileID: 1111013484}
+  openArenaParameter: OpenArena
   playerTransform: {fileID: 81490842}
-  crabAnimator: {fileID: 0}
   bossBestiaryID: CrabBestiary
   combatRadius: 14
-  openArenaParameter: OpenArena
   entryPoint: {fileID: 1875605313}
   entrySpeed: 4
+  entryWaitDuration: 1
+  entryArrivalDistance: 0.05
 --- !u!4 &1940627777
 Transform:
   m_ObjectHideFlags: 0

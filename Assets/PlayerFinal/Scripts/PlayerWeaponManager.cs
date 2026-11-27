@@ -5,14 +5,14 @@ public class PlayerWeaponManager : MonoBehaviour
     [Header("Configuración")]
     [SerializeField] private WeaponData currentWeapon;
 
-    private PlayerShoot playerShoot; 
+    private PlayerShoot playerShoot;
 
     public WeaponData CurrentWeapon => currentWeapon;
     public bool HasWeapon => currentWeapon != null;
 
     private void Awake()
     {
-        playerShoot = GetComponent<PlayerShoot>(); 
+        playerShoot = GetComponent<PlayerShoot>();
     }
 
     private void Start()
@@ -27,7 +27,7 @@ public class PlayerWeaponManager : MonoBehaviour
             {
                 playerShoot.SetWeapon(currentWeapon); 
                 BestiaryManager.Instance?.DiscoverWeapon(currentWeapon);
-                playerShoot.enabled = true; 
+                playerShoot.enabled = true;
             }
         }
     }
@@ -53,13 +53,11 @@ public class PlayerWeaponManager : MonoBehaviour
         WeaponData armaSaliente = currentWeapon;
         currentWeapon = armaEntrante;
 
-        if (playerShoot != null) 
+        if (playerShoot != null)
         {
             playerShoot.enabled = true; 
             playerShoot.SetWeapon(currentWeapon); 
         }
-
-        Debug.Log($"<color=green>[SWAP] En mano: {currentWeapon.name} | Guardada en bolsillo: {(armaSaliente != null ? armaSaliente.name : "Ninguna")}</color>");
         return armaSaliente;
     }
 }

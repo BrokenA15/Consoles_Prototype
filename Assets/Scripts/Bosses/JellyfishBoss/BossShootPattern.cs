@@ -33,8 +33,6 @@ public class BossShootPattern : MonoBehaviour
     public void RotatePattern()
     {
         startingAngle += rotationPerShot;
-
-        // Mantener el ángulo entre 0 y 360
         startingAngle %= 360f;
     }
 }

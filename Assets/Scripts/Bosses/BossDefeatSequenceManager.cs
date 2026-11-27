@@ -40,7 +40,12 @@ public class BossDefeatSequenceManager : MonoBehaviour
         Instance = this;
 
         deathAnim1.SetBool("IsDead", false);
-        playerAnim.SetBool("PlayerWin", false);
+
+        if (playerAnim != null)
+        {
+            playerAnim.SetBool("PlayerWin", false);
+        }
+        
         if (deathAnim2 != null)
         {
             deathAnim2.SetBool("IsDead", false);
@@ -86,7 +91,7 @@ public class BossDefeatSequenceManager : MonoBehaviour
     {
         playerMovement.enabled = false;
         playerShoot.StopShootingPermanently();
-        playerAnim.SetBool("PlayerWin", true);
+        //playerAnim.SetBool("PlayerWin", true);
         
         playerRigidbody.linearVelocity = Vector2.zero;
         playerRigidbody.angularVelocity = 0f;
@@ -162,8 +167,8 @@ public class BossDefeatSequenceManager : MonoBehaviour
             elapsed += Time.deltaTime;
             float remaining = Mathf.Clamp01(1f - elapsed / shakeDuration);
 
-            Vector2 firstOffset = Random.insideUnitCircle * shakeMagnitude * remaining;
-            Vector2 secondOffset = Random.insideUnitCircle * shakeMagnitude * remaining;
+            Vector2 firstOffset = Random.insideUnitCircle * (shakeMagnitude * remaining);
+            Vector2 secondOffset = Random.insideUnitCircle * (shakeMagnitude * remaining);
           
             
             if (bossVisualTransform != null)

@@ -96,30 +96,4 @@ public class BestiaryData : ScriptableObject
             return icon;
         }
     }
-
-    private void OnValidate()
-    {
-        if (string.IsNullOrWhiteSpace(entryID))
-        {
-            Debug.LogWarning(
-                $"El bestiary entry '{name}' no tiene ID.",
-                this);
-        }
-
-        if (category == BestiaryCategory.Weapon &&
-            weaponData == null)
-        {
-            Debug.LogWarning(
-                $"El bestiary entry '{name}' no tiene WeaponData.",
-                this);
-        }
-
-        if (category == BestiaryCategory.Ability &&
-            abilityData == null)
-        {
-            Debug.LogWarning(
-                $"El bestiary entry '{name}' no tiene HabilidadSO.",
-                this);
-        }
-    }
 }

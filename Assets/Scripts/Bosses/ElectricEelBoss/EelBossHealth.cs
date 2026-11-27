@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
+using System;
 using System.Collections.Generic;
 
 public class EelBossHealth : MonoBehaviour
@@ -9,7 +8,6 @@ public class EelBossHealth : MonoBehaviour
     {
         Idle,
         Attacking,
-        Moving,
         Dead
     }
 
@@ -31,14 +29,16 @@ public class EelBossHealth : MonoBehaviour
 
     public BossPhase CurrentPhase =>
         currentHealth <= maxHealth * phase2HealthThreshold
-            ? BossPhase.Phase2
-            : BossPhase.Phase1;
+            ? BossPhase.Phase2 : BossPhase.Phase1;
 
     public float CurrentHealth => currentHealth;
-
     public float MaxHealth => maxHealth;
-
     public bool IsDead => currentState == BossState.Dead;
+    
+    public event Action<BossPhase> OnPhaseChanged;
+
+    private BossPhase _lastReportedPhase;
+    private bool _phaseInitialized;
 
     private void Start()
     {
@@ -49,6 +49,9 @@ public class EelBossHealth : MonoBehaviour
 
         currentHealth = maxHealth;
         currentState = BossState.Idle;
+        
+        _lastReportedPhase = CurrentPhase;
+        _phaseInitialized = true;
     }
 
     public void SetState(BossState newState)
@@ -66,6 +69,7 @@ public class EelBossHealth : MonoBehaviour
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0f);
+        CheckPhaseChanged();
 
         if (currentHealth <= 0f)
         {
@@ -87,6 +91,23 @@ public class EelBossHealth : MonoBehaviour
         {
             BossDefeatSequenceManager.Instance.BeginDefeatSequence(transform);
         }
+    }
+    
+    private void CheckPhaseChanged()
+    {
+        BossPhase newPhase = CurrentPhase;
+
+        if (!_phaseInitialized)
+        {
+            _lastReportedPhase = newPhase;
+            _phaseInitialized = true;
+            return;
+        }
+        
+        if(newPhase == _lastReportedPhase) return;
+        
+        _lastReportedPhase = newPhase;
+        OnPhaseChanged?.Invoke(newPhase);
     }
 
     private void UnlockDefeatAchievements()

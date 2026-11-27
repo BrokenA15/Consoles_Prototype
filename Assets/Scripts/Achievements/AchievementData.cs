@@ -38,12 +38,4 @@ public class AchievementData : ScriptableObject
     public Sprite Icon => icon;
     public AchievementCategory Category => category;
     public bool IsSecret => isSecret;
-    
-    private void OnValidate()
-    {
-        if (string.IsNullOrWhiteSpace(achievementId))
-        {
-            Debug.LogWarning($"El logro '{name}' no tiene un ID asignado.", this);
-        }
-    }
 }
