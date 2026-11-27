@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class LimpiadorDeBalas : MonoBehaviour
 {
-    [Tooltip("Selecciona la capa donde están las balas enemigas")]
+    
     public LayerMask capaBalasEnemigas;
 
     private void OnTriggerEnter2D(Collider2D col)
