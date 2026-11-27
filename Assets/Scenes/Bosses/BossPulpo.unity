@@ -336,6 +336,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1299533693}
   playerShoot: {fileID: 0}
+  playerAnim: {fileID: 0}
   bossVisualTransform: {fileID: 125336147}
   deathAnim1: {fileID: 2095986732}
   secondBossVisualTransform: {fileID: 0}
@@ -9656,7 +9657,7 @@ MonoBehaviour:
   finalPhaseHealthThreshold: 100
   totalTentaclesToDefeat: 8
   delayBetweenWaves: 10
-  arenaReturnPoint: {fileID: 0}
+  arenaReturnPoint: {fileID: 387485902}
   returnSpeed: 5
   exitPosition: {x: -3.4, y: -20, z: 0}
   exitSpeed: 10
