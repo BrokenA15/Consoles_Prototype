@@ -8,11 +8,6 @@ public abstract class BossManager : MonoBehaviour
     public event Action<bool> OnCombatStateChanged;
     public event Action<BossHealth.BossPhase> OnBossPhaseChanged;
     public event Action<EelBossHealth.BossPhase> OnBossEelPhaseChanged;
-
-    protected void NotifyPhaseChanged(BossHealth.BossPhase phase)
-    {
-        OnBossPhaseChanged?.Invoke(phase);
-    }
     
     [SerializeField] BossHealth bossHealth;
     [SerializeField] EelBossHealth eelBossHealth;
@@ -87,17 +82,16 @@ public abstract class BossManager : MonoBehaviour
         if (bossHealth != null) bossHealth.OnPhaseChanged -= HandleBossPhaseChanged;
         if (eelBossHealth != null) eelBossHealth.OnPhaseChanged -= HandleEelBossPhaseChanged;
     }
-
-    private void HandleBossPhaseChanged(BossHealth.BossPhase phase)
-    {
-        OnBossPhaseChanged?.Invoke(phase);    
-    }
-
+    
     private void HandleEelBossPhaseChanged(EelBossHealth.BossPhase phase)
     {
         OnBossEelPhaseChanged?.Invoke(phase);
     }
-
+    
+    private void HandleBossPhaseChanged(BossHealth.BossPhase phase)
+    {
+        OnBossPhaseChanged?.Invoke(phase);    
+    }
     protected void SetCombatActive(bool active)
     {
         if(IsCombatActive == active) return;
@@ -107,14 +101,8 @@ public abstract class BossManager : MonoBehaviour
 
     private void SetBossAttackingState()
     {
-        if (bossHealth != null)
-        {
-            bossHealth.SetState(BossHealth.BossState.Attacking);
-        }
-        else if (eelBossHealth != null)
-        {
-            eelBossHealth.SetState(EelBossHealth.BossState.Attacking);
-        }
+        if (bossHealth != null) bossHealth.SetState(BossHealth.BossState.Attacking);
+        else if (eelBossHealth != null) eelBossHealth.SetState(EelBossHealth.BossState.Attacking);
     }
     
     private void Start()
@@ -242,14 +230,8 @@ public abstract class BossManager : MonoBehaviour
     
     private void PublishCurrentPhase()
     {
-        if (bossHealth != null)
-        {
-            OnBossPhaseChanged?.Invoke(bossHealth.CurrentPhase);
-        }
-        else if (eelBossHealth != null)
-        {
-            OnBossEelPhaseChanged?.Invoke(eelBossHealth.CurrentPhase);
-        }
+        if (bossHealth != null) OnBossPhaseChanged?.Invoke(bossHealth.CurrentPhase);
+        else if (eelBossHealth != null) OnBossEelPhaseChanged?.Invoke(eelBossHealth.CurrentPhase);
     }
 
     private void HandleDead()

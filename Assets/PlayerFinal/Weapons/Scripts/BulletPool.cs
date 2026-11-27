@@ -49,14 +49,11 @@ public class BulletPool : MonoBehaviour
 
     private Bullet CreateBossBullet()
     {
-        GameObject bulletObject = Instantiate(
-            bossBulletPrefab, transform);
-
+        GameObject bulletObject = Instantiate(bossBulletPrefab, transform);
         Bullet bullet = bulletObject.GetComponent<Bullet>();
         bullet.SetPool(this);
         bulletObject.SetActive(false);
         _bossBullets.Add(bullet);
-
         return bullet;
     }
 
@@ -64,13 +61,14 @@ public class BulletPool : MonoBehaviour
     {
         foreach (Bullet bullet in _bossBullets)
         {
-            if (!bullet.gameObject.activeInHierarchy)
-            {
-                return bullet;
-            }
+            if (!bullet.gameObject.activeInHierarchy) return bullet;
         }
-
         return CreateBossBullet();
+    }
+    
+    public void ReturnBullet(Bullet bullet)
+    {
+        bullet.gameObject.SetActive(false);
     }
 
     public void SetWeapon(WeaponData weapon)
@@ -121,9 +119,7 @@ public class BulletPool : MonoBehaviour
     
     private Bullet CreateBullet(WeaponBulletPool pool)
     {
-        GameObject bulletObject = Instantiate(
-            pool.weapon.bulletPrefab, transform);
-
+        GameObject bulletObject = Instantiate(pool.weapon.bulletPrefab, transform);
         Bullet bullet = bulletObject.GetComponent<Bullet>();
 
         bullet.SetPool(this);
@@ -132,8 +128,5 @@ public class BulletPool : MonoBehaviour
         return bullet;
     }
     
-    public void ReturnBullet(Bullet bullet)
-    {
-        bullet.gameObject.SetActive(false);
-    }
+  
 }
