@@ -15071,6 +15071,10 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: currentHealth
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3540598775658674322, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: gameOverPanel
       value: 
       objectReference: {fileID: 1804673588}
@@ -15146,6 +15150,14 @@ PrefabInstance:
       propertyPath: barraCooldownUI
       value: 
       objectReference: {fileID: 6005239536082374328}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: cantidadPociones
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: habilidadEquipada
+      value: 
+      objectReference: {fileID: 11400000, guid: fc33e29fccc5c47469a665cf662ca101, type: 2}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: capaObstaculos.m_Bits
       value: 417

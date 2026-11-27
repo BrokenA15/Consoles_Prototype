@@ -30,7 +30,7 @@ public class ResetControles : MonoBehaviour
 
     private void Update()
     {
-        // Detecta el Gamepad
+       
         if (Gamepad.current != null && (
             Gamepad.current.buttonSouth.wasPressedThisFrame || Gamepad.current.buttonEast.wasPressedThisFrame ||
             Gamepad.current.buttonWest.wasPressedThisFrame || Gamepad.current.buttonNorth.wasPressedThisFrame ||
@@ -43,7 +43,7 @@ public class ResetControles : MonoBehaviour
             }
         }
 
-        // Detecta el Teclado o Mouse
+        
         if ((Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
             (Mouse.current != null && (Mouse.current.delta.ReadValue().sqrMagnitude > 0.05f || Mouse.current.leftButton.wasPressedThisFrame)))
         {
@@ -60,23 +60,22 @@ public class ResetControles : MonoBehaviour
         if (listaTeclado != null) listaTeclado.SetActive(!usandoGamepad);
         if (listaGamepad != null) listaGamepad.SetActive(usandoGamepad);
 
-        // Cada vez que cambiamos de lista, iniciamos la reparación de la navegación
+        
         StartCoroutine(RutinaArreglarNavegacion());
     }
 
     private System.Collections.IEnumerator RutinaArreglarNavegacion()
     {
-        // 1. Esperamos un "frame" para asegurarnos de que Unity ya ocultó los botones viejos
+        
         yield return null;
 
-        // 2. Buscamos el menú principal y le pedimos que vuelva a tejer la red circular
+        
         MainMenuController menuManager = FindAnyObjectByType<MainMenuController>();
         if (menuManager != null && panelDeControles != null)
         {
             menuManager.SetupCircularNavigation(panelDeControles);
 
-            // 3. Forzamos la selección del primer botón visible de la lista actual
-            // para que no te quedes atorado sin poder moverte
+            
             GameObject listaActiva = usandoGamepad ? listaGamepad : listaTeclado;
             if (listaActiva != null && UnityEngine.EventSystems.EventSystem.current != null)
             {

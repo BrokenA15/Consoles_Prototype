@@ -52,7 +52,6 @@ public abstract class HabilidadSO : ScriptableObject
     {
         if (ps == null) return;
 
-        ps.transform.SetParent(null);
         ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         Destroy(ps.gameObject, ps.main.startLifetime.constantMax + 0.5f);
     }

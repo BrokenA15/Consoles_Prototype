@@ -19,7 +19,9 @@ public class MeleeLimpiadorSO : HabilidadSO
         Transform puntoDisparo = j.scriptDisparo.transform.Find("ShootPoint");
         if (puntoDisparo == null) puntoDisparo = j.transform;
 
-        GameObject efecto = Instantiate(prefabEfectoMelee, puntoDisparo.position, Quaternion.identity, j.transform);
+        
+        Quaternion rotInicial = Quaternion.Euler(0, 0, puntoDisparo.eulerAngles.z + 90f + 180f);
+        GameObject efecto = Instantiate(prefabEfectoMelee, puntoDisparo.position, rotInicial, j.transform);
         float tiempo = 0f;
 
         while (tiempo < duracionSwing)
@@ -34,6 +36,26 @@ public class MeleeLimpiadorSO : HabilidadSO
             yield return null;
         }
 
-        if (efecto != null) Destroy(efecto);
+        if (efecto != null)
+        {
+            
+            foreach (TrailRenderer trail in efecto.GetComponentsInChildren<TrailRenderer>())
+            {
+                trail.transform.SetParent(null);
+                trail.emitting = false;
+                Destroy(trail.gameObject, trail.time + 0.1f);
+            }
+
+            
+            foreach (ParticleSystem ps in efecto.GetComponentsInChildren<ParticleSystem>())
+            {
+                ps.transform.SetParent(null);
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                Destroy(ps.gameObject, ps.main.startLifetime.constantMax + 0.5f);
+            }
+
+            
+            Destroy(efecto);
+        }
     }
 }

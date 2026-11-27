@@ -7,6 +7,7 @@ public class IntercambioArmasSO : HabilidadSO
     public override IEnumerator Ejecutar(HabilidadesJugador j)
     {
         j.IntercambiarArma();
+        LanzarParticulas(j.transform, seguirJugador: true);
         yield break;
     }
 }

@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
-using UnityEngine.EventSystems; // ¡IMPORTANTE! Necesario para detectar la selección
+using UnityEngine.EventSystems; 
 
-// Agregamos las interfaces al lado del MonoBehaviour
+
 public class BotonRebind : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public InputActionReference accionAReasignar;
@@ -21,44 +21,42 @@ public class BotonRebind : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoi
     private string rutaAnterior;
     private bool teniaOverride;
 
-    // NUEVA VARIABLE: Guarda el tamaño original del botón
+    
     private Vector3 escalaOriginal;
 
     private void Start()
     {
-        // Guardamos su tamaño al iniciar el juego
+        
         escalaOriginal = transform.localScale;
 
         ActualizarUI();
         if (pantallaDeEspera != null) pantallaDeEspera.SetActive(false);
     }
 
-    // --- ¡LA MAGIA VISUAL AQUÍ! ---
-
-    // 1. Cuando el MANDO (o teclado) selecciona este botón:
+    
     public void OnSelect(BaseEventData eventData)
     {
-        transform.localScale = escalaOriginal * 1.2f; // Crece un 20%
+        transform.localScale = escalaOriginal * 1.2f; 
     }
 
-    // 2. Cuando el MANDO se quita de este botón:
+    
     public void OnDeselect(BaseEventData eventData)
     {
-        transform.localScale = escalaOriginal; // Regresa a la normalidad
+        transform.localScale = escalaOriginal; 
     }
 
-    // 3. Cuando el RATÓN pasa por encima:
+    
     public void OnPointerEnter(PointerEventData eventData)
     {
         transform.localScale = escalaOriginal * 1.2f;
     }
 
-    // 4. Cuando el RATÓN sale del botón:
+    
     public void OnPointerExit(PointerEventData eventData)
     {
         transform.localScale = escalaOriginal;
     }
-    // -------------------------------
+    
 
     public void IniciarRebind()
     {

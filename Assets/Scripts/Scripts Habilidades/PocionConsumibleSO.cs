@@ -10,15 +10,14 @@ public class PocionConsumibleSO : HabilidadSO
     {
         if (j.cantidadPociones > 0 && j.saludJugador != null)
         {
-            // VERIFICAMOS: Si la vida ya está al máximo, cancelamos el uso de la poción.
             if (j.saludJugador.CurrentHealth >= j.saludJugador.MaxHealth)
             {
                 Debug.Log("Vida al máximo. No se gasta la poción.");
                 yield break;
             }
 
-            // Si le falta vida, curamos y restamos 1 poción.
             j.saludJugador.Curar(cura);
+            LanzarParticulas(j.transform, seguirJugador: true);
             j.cantidadPociones--;
             if (j.cantidadPociones <= 0) j.habilidadEquipada = null;
         }

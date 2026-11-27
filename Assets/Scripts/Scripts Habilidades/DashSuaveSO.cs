@@ -27,7 +27,7 @@ public class DashSuaveSO : HabilidadSO
         RaycastHit2D hit = Physics2D.Raycast(posInicial, dirDash.normalized, distanciaTeleport, j.capaObstaculos);
         if (hit.collider != null) posDestino = hit.point - (dirDash.normalized * 0.3f);
 
-        // Bomba de humo en la posición de salida
+        
         LanzarParticulasEnPosicion(new Vector3(posInicial.x, posInicial.y, zJugador));
 
         float tiempo = 0f;
@@ -51,7 +51,7 @@ public class DashSuaveSO : HabilidadSO
         if (j.rb != null) j.rb.MovePosition(posDestino);
         else j.transform.position = posDestino;
 
-        // Bomba de humo en la posición de llegada
+        
         LanzarParticulasEnPosicion(new Vector3(posDestino.x, posDestino.y, zJugador));
 
         yield return new WaitForSeconds(0.05f);
