@@ -1,15 +1,14 @@
-
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class CrabMovement : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Transform arenaCenter;
     [SerializeField] private Transform rotationTarget;
-
-    [Header("Arena")]
+    [SerializeField] private BossManager bossManager;
     [Min(1f)]
     [SerializeField] private float arenaWidth = 20f;
     [Min(1f)]
@@ -19,15 +18,13 @@ public class CrabMovement : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float cornerRadius = 2f;
 
-    [Header("Movement")]
     [Min(0f)]
     [SerializeField] private float movementSpeed = 3f;
     [SerializeField] private float slowMovementSpeed = 0.75f;
     [Min(0f)]
     [SerializeField] private float wallDetectionDistance = 2f;
-    [SerializeField] private bool movementEnabled = true;
+    [SerializeField] private bool movementEnabled;
     
-    [Header("Chase Delay")]
     [SerializeField, Min(0f)] private float chaseDelay = 1f;
     [SerializeField, Min(0f)] private float centerTolerance = 0.5f;
     [Min(0f)]
@@ -35,46 +32,79 @@ public class CrabMovement : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float maximumChaseDelay = 4f;
     
-    [Header("Attack Range")]
     [Min(0f)]
     [SerializeField] private float attackRange = 5f;
 
-    [Header("Rotation")]
     [Min(0f)]
     [SerializeField] private float rotationSpeed = 360f;
     [SerializeField] private float rotationOffset = -90f;
 
-    [Header("Path Precision")]
     [Range(4, 32)]
     [SerializeField] private int cornerSegments = 16;
 
-    private readonly List<Vector2> pathPoints = new();
-    private readonly List<float> cumulativeDistances = new();
+    private readonly List<Vector2> _pathPoints = new();
+    private readonly List<float> _cumulativeDistances = new();
 
-    private float totalPathLength;
-    private float pathDistance;
+    private float _totalPathLength;
+    private float _pathDistance;
     
-    private bool waitingToFollowPlayer;
-    private float followDelayTimer;
+    private bool _waitingToFollowPlayer;
+    private float _followDelayTimer;
     
-    private bool wasPlayerInAttackRange;
-    private bool waitingToResumeChase;
-    private float chaseDelayTimer;
-    private float currentChaseDelay;
-    private bool hasCenteredPlayer;
+    private bool _wasPlayerInAttackRange;
+    private bool _waitingToResumeChase;
+    private float _chaseDelayTimer;
+    private float _currentChaseDelay;
+    private bool _hasCenteredPlayer;
     public bool MovementEnabled => movementEnabled;
     public float AttackRange => attackRange;
 
     private void Awake()
     {
-        if (rotationTarget == null)
-        {
-            rotationTarget = transform;
-        }
+        if (rotationTarget == null) rotationTarget = transform;
+        if(bossManager == null) bossManager = GetComponent<BossManager>();
 
         BuildPath();
     }
 
+    private void OnEnable()
+    {
+        if(bossManager == null) return;
+        bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+        HandleCombatStateChanged(bossManager.IsCombatActive);
+    }
+
+    private void OnDisable()
+    {
+        if (bossManager != null) bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+        SetMovementEnabled(false);
+    }
+
+    private void HandleCombatStateChanged(bool active)
+    {
+        if (!active)
+        {
+            SetMovementEnabled(false);
+            _waitingToFollowPlayer = false;
+            _followDelayTimer = 0f;
+            _wasPlayerInAttackRange = false;
+            _waitingToResumeChase = false;
+            _chaseDelayTimer = 0f;
+            _hasCenteredPlayer = false;
+            return;
+        }
+
+        RefreshPathPosition();
+        SetMovementEnabled(true);
+    }
+
+    public void RefreshPathPosition()
+    {
+        if (_totalPathLength <= 0f) return;
+        _pathDistance = GetClosestPathDistance(transform.position);
+        UpdatePosition();
+    }
+    
     private void Start()
     {
         if (playerTransform == null)
@@ -86,81 +116,65 @@ public class CrabMovement : MonoBehaviour
                 playerTransform = player.transform;
             }
         }
-
-        if (totalPathLength > 0f)
-        {
-            pathDistance = GetClosestPathDistance(
-                transform.position
-            );
-
-            UpdatePosition();
-        }
+        if (movementEnabled) RefreshPathPosition();
     }
 
     private void Update()
     {
-        if (!movementEnabled)
-        {
-            return;
-        }
+        if (!movementEnabled) return;
+        
     
-        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
-        {
-            return;
-        }
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused) return;
+        
     
-        if (playerTransform == null || totalPathLength <= 0f)
-        {
-            return;
-        }
+        if (playerTransform == null || _totalPathLength <= 0f) return;
+        
     
         Vector2 playerPosition = playerTransform.position;
-    
         float distanceToPlayer = Vector2.Distance(transform.position,playerPosition);
-    
         bool playerInAttackRange = distanceToPlayer <= attackRange;
     
         if (playerInAttackRange)
         {
-            wasPlayerInAttackRange = true;
-            waitingToResumeChase = false;
-            chaseDelayTimer = 0f;
+            _wasPlayerInAttackRange = true;
+            _waitingToResumeChase = false;
+            _chaseDelayTimer = 0f;
     
             float targetDistance = GetCenteredTargetDistance(playerPosition);
-            float distanceDifference = targetDistance - pathDistance;
+            float distanceDifference = targetDistance - _pathDistance;
 
-            if (distanceDifference > totalPathLength * 0.5f)
+            if (distanceDifference > _totalPathLength * 0.5f)
             {
-                distanceDifference -= totalPathLength;
+                distanceDifference -= _totalPathLength;
             }
-            else if (distanceDifference < -totalPathLength * 0.5f)
+            else if (distanceDifference < -_totalPathLength * 0.5f)
             {
-                distanceDifference += totalPathLength;
+                distanceDifference += _totalPathLength;
             }
             
             if (Mathf.Abs(distanceDifference) <= centerTolerance)
             {
-                hasCenteredPlayer = true;
-                waitingToFollowPlayer = false;
-                followDelayTimer = 0f;
+                _hasCenteredPlayer = true;
+                _waitingToFollowPlayer = false;
+                _followDelayTimer = 0f;
             }
             else
             {
-                if (!hasCenteredPlayer)
+                if (!_hasCenteredPlayer)
                 {
                     MoveAlongPath(targetDistance, slowMovementSpeed);
                 }
                 else
                 {
-                    if (!waitingToFollowPlayer)
+                    if (!_waitingToFollowPlayer)
                     {
-                        waitingToFollowPlayer = true;
-                        followDelayTimer = 0f;
+                        _waitingToFollowPlayer = true;
+                        _followDelayTimer = 0f;
                     }
 
-                    followDelayTimer += Time.deltaTime;
+                    _followDelayTimer += Time.deltaTime;
 
-                    if (followDelayTimer >= chaseDelay)
+                    if (_followDelayTimer >= chaseDelay)
                     {
                         MoveAlongPath(targetDistance, slowMovementSpeed);
                     }
@@ -169,59 +183,48 @@ public class CrabMovement : MonoBehaviour
 
             return;
         }
-        waitingToFollowPlayer = false;
-        followDelayTimer = 0f;
-        hasCenteredPlayer = false;
+        _waitingToFollowPlayer = false;
+        _followDelayTimer = 0f;
+        _hasCenteredPlayer = false;
     
-        if (wasPlayerInAttackRange && !waitingToResumeChase)
+        if (_wasPlayerInAttackRange && !_waitingToResumeChase)
         {
-            wasPlayerInAttackRange = false;
-            waitingToResumeChase = true;
+            _wasPlayerInAttackRange = false;
+            _waitingToResumeChase = true;
     
             float minDelay = Mathf.Min(minimumChaseDelay,maximumChaseDelay);
     
             float maxDelay = Mathf.Max(minimumChaseDelay, maximumChaseDelay);
     
-            currentChaseDelay = Random.Range(minDelay, maxDelay);
-            chaseDelayTimer = 0f;
+            _currentChaseDelay = Random.Range(minDelay, maxDelay);
+            _chaseDelayTimer = 0f;
         }
     
-        if (waitingToResumeChase)
+        if (_waitingToResumeChase)
         {
-            chaseDelayTimer += Time.deltaTime;
-            if (chaseDelayTimer < currentChaseDelay)
-            {
-                return;
-            }
-    
-            waitingToResumeChase = false;
+            _chaseDelayTimer += Time.deltaTime;
+            if (_chaseDelayTimer < _currentChaseDelay) return;
+            _waitingToResumeChase = false;
         }
     
         float chaseTargetDistance;
-    
-        if (TryGetWallTarget(playerPosition, out float wallTarget))
-        {
-            chaseTargetDistance = wallTarget;
-        }
-        else
-        {
-            chaseTargetDistance = GetClosestPathDistance(playerPosition);
-        }
-    
+        if (TryGetWallTarget(playerPosition, out float wallTarget)) chaseTargetDistance = wallTarget;
+        else chaseTargetDistance = GetClosestPathDistance(playerPosition);
+        
         MoveAlongPath(chaseTargetDistance, movementSpeed);
     }
 
     private void MoveAlongPath(float targetDistance, float speed)
     {
-        float distanceDifference = targetDistance - pathDistance;
+        float distanceDifference = targetDistance - _pathDistance;
     
-        if (distanceDifference > totalPathLength * 0.5f)
+        if (distanceDifference > _totalPathLength * 0.5f)
         {
-            distanceDifference -= totalPathLength;
+            distanceDifference -= _totalPathLength;
         }
-        else if (distanceDifference < -totalPathLength * 0.5f)
+        else if (distanceDifference < -_totalPathLength * 0.5f)
         {
-            distanceDifference += totalPathLength;
+            distanceDifference += _totalPathLength;
         }
     
         if (Mathf.Abs(distanceDifference) <= 0.001f)
@@ -233,7 +236,7 @@ public class CrabMovement : MonoBehaviour
     
         float movement = Mathf.Min(speed * Time.deltaTime,Mathf.Abs(distanceDifference));
     
-        pathDistance = Mathf.Repeat(pathDistance + movement * direction,totalPathLength);
+        _pathDistance = Mathf.Repeat(_pathDistance + movement * direction,_totalPathLength);
     
         UpdatePosition();
         UpdateRotation(direction);
@@ -241,8 +244,8 @@ public class CrabMovement : MonoBehaviour
 
     private void BuildPath()
     {
-        pathPoints.Clear();
-        cumulativeDistances.Clear();
+        _pathPoints.Clear();
+        _cumulativeDistances.Clear();
 
         float halfWidth = Mathf.Max(
             0.1f,
@@ -294,7 +297,7 @@ public class CrabMovement : MonoBehaviour
 
     private bool TryGetWallTarget(Vector2 playerPosition, out float targetDistance)
     {
-        targetDistance = pathDistance;
+        targetDistance = _pathDistance;
 
         Vector2 center = arenaCenter != null ? arenaCenter.position : Vector2.zero;
 
@@ -387,13 +390,13 @@ public class CrabMovement : MonoBehaviour
     
     private void AddPoint(Vector2 point)
     {
-        if (pathPoints.Count > 0 &&
-            Vector2.Distance(pathPoints[^1], point) < 0.001f)
+        if (_pathPoints.Count > 0 &&
+            Vector2.Distance(_pathPoints[^1], point) < 0.001f)
         {
             return;
         }
 
-        pathPoints.Add(point);
+        _pathPoints.Add(point);
     }
 
     private void AddArc(
@@ -420,17 +423,17 @@ public class CrabMovement : MonoBehaviour
 
     private void CalculatePathDistances()
     {
-        cumulativeDistances.Clear();
-        cumulativeDistances.Add(0f);
-        totalPathLength = 0f;
+        _cumulativeDistances.Clear();
+        _cumulativeDistances.Add(0f);
+        _totalPathLength = 0f;
 
-        for (int i = 0; i < pathPoints.Count; i++)
+        for (int i = 0; i < _pathPoints.Count; i++)
         {
-            Vector2 a = pathPoints[i];
-            Vector2 b = pathPoints[(i + 1) % pathPoints.Count];
+            Vector2 a = _pathPoints[i];
+            Vector2 b = _pathPoints[(i + 1) % _pathPoints.Count];
 
-            totalPathLength += Vector2.Distance(a, b);
-            cumulativeDistances.Add(totalPathLength);
+            _totalPathLength += Vector2.Distance(a, b);
+            _cumulativeDistances.Add(_totalPathLength);
         }
     }
 
@@ -453,11 +456,11 @@ public class CrabMovement : MonoBehaviour
 
         Vector2 queryPosition = worldPosition;
 
-        for (int i = 0; i < pathPoints.Count; i++)
+        for (int i = 0; i < _pathPoints.Count; i++)
         {
-            Vector2 a = GetWorldPathPoint(pathPoints[i]);
+            Vector2 a = GetWorldPathPoint(_pathPoints[i]);
             Vector2 b = GetWorldPathPoint(
-                pathPoints[(i + 1) % pathPoints.Count]
+                _pathPoints[(i + 1) % _pathPoints.Count]
             );
 
             Vector2 closestPoint = GetClosestPointOnSegment(
@@ -476,12 +479,12 @@ public class CrabMovement : MonoBehaviour
                     ? Vector2.Distance(a, closestPoint) / segmentLength
                     : 0f;
 
-                closestDistance = cumulativeDistances[i]
+                closestDistance = _cumulativeDistances[i]
                     + segmentLength * segmentProgress;
             }
         }
 
-        return Mathf.Repeat(closestDistance, totalPathLength);
+        return Mathf.Repeat(closestDistance, _totalPathLength);
     }
 
     private Vector2 GetClosestPointOnSegment(
@@ -508,34 +511,34 @@ public class CrabMovement : MonoBehaviour
 
     private void UpdatePosition()
     {
-        if (pathPoints.Count < 2)
+        if (_pathPoints.Count < 2)
         {
             return;
         }
 
         int segmentIndex = 0;
 
-        for (int i = 0; i < pathPoints.Count; i++)
+        for (int i = 0; i < _pathPoints.Count; i++)
         {
-            if (pathDistance <= cumulativeDistances[i + 1])
+            if (_pathDistance <= _cumulativeDistances[i + 1])
             {
                 segmentIndex = i;
                 break;
             }
         }
 
-        Vector2 a = GetWorldPathPoint(pathPoints[segmentIndex]);
+        Vector2 a = GetWorldPathPoint(_pathPoints[segmentIndex]);
 
         Vector2 b = GetWorldPathPoint(
-            pathPoints[(segmentIndex + 1) % pathPoints.Count]
+            _pathPoints[(segmentIndex + 1) % _pathPoints.Count]
         );
 
         float segmentLength =
-            cumulativeDistances[segmentIndex + 1]
-            - cumulativeDistances[segmentIndex];
+            _cumulativeDistances[segmentIndex + 1]
+            - _cumulativeDistances[segmentIndex];
 
         float progress = segmentLength > 0f
-            ? (pathDistance - cumulativeDistances[segmentIndex])
+            ? (_pathDistance - _cumulativeDistances[segmentIndex])
                 / segmentLength
             : 0f;
 
@@ -550,16 +553,16 @@ public class CrabMovement : MonoBehaviour
 
     private void UpdateRotation(float direction)
     {
-        if (pathPoints.Count < 2 || rotationTarget == null)
+        if (_pathPoints.Count < 2 || rotationTarget == null)
         {
             return;
         }
 
         int segmentIndex = 0;
 
-        for (int i = 0; i < pathPoints.Count; i++)
+        for (int i = 0; i < _pathPoints.Count; i++)
         {
-            if (pathDistance <= cumulativeDistances[i + 1])
+            if (_pathDistance <= _cumulativeDistances[i + 1])
             {
                 segmentIndex = i;
                 break;
@@ -567,8 +570,8 @@ public class CrabMovement : MonoBehaviour
         }
 
         Vector2 tangent = GetWorldPathPoint(
-            pathPoints[(segmentIndex + 1) % pathPoints.Count]
-        ) - GetWorldPathPoint(pathPoints[segmentIndex]);
+            _pathPoints[(segmentIndex + 1) % _pathPoints.Count]
+        ) - GetWorldPathPoint(_pathPoints[segmentIndex]);
         
         if (tangent.sqrMagnitude <= 0.0001f)
         {

@@ -3,23 +3,53 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class SharkMovement : MonoBehaviour
 {
-    [Header("Arena")]
     [SerializeField] private Vector2 arenaMinBounds = new Vector2(-10f, -5f);
     [SerializeField] private Vector2 arenaMaxBounds = new Vector2(10f, 5f);
 
-    [Header("Outside Arena")]
     [SerializeField] private float outsideDistance = 3f;
-    
-    [Header("Components")]
     [SerializeField] private SpriteRenderer sharkRenderer;
     [SerializeField] private Collider2D sharkCollider;
     [SerializeField] private Collider2D contactHitbox;
 
-    private Rigidbody2D rb;
-
+    private Rigidbody2D _rb;
+    private bool _isMovingToEntry;
+    private Vector2 _entryTargetPosition;
+    private float _entryMovementSpeed;
+    public bool IsMovingToEntry => _isMovingToEntry;
+    
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void FixedUpdate()
+    {
+        if(!_isMovingToEntry) return;
+        if (IsPaused())
+        {
+            _rb.linearVelocity = Vector2.zero;
+            return;
+        }
+        
+        Vector2 newPosition = Vector2.MoveTowards(_rb.position, 
+            _entryTargetPosition, _entryMovementSpeed * Time.fixedDeltaTime);
+
+        if (Vector2.Distance(newPosition, _entryTargetPosition) <= 0.01f)
+        {
+            _rb.position = _entryTargetPosition;
+            _rb.linearVelocity = Vector2.zero;
+            _isMovingToEntry = false;
+            return;
+        }
+        _rb.MovePosition(newPosition);
+    }
+
+    public void StartEntryMovement(Vector2 targetPosition, float speed)
+    {
+        _entryTargetPosition = targetPosition;
+        _entryMovementSpeed = Mathf.Max(0.01f, speed);
+        _isMovingToEntry = true;
+        _rb.linearVelocity  = Vector2.zero;
     }
     
     private bool IsPaused()
@@ -31,31 +61,33 @@ public class SharkMovement : MonoBehaviour
     {
         if (IsPaused())
         {
-            rb.linearVelocity = Vector2.zero;
+            _rb.linearVelocity = Vector2.zero;
             return;
         }
         Vector2 newPosition = Vector2.MoveTowards(
-            rb.position,
+            _rb.position,
             targetPosition,
             speed * Time.fixedDeltaTime
         );
-        rb.MovePosition(newPosition);
+        _rb.MovePosition(newPosition);
     }
 
     public bool HasReached(Vector2 targetPosition, float distance = 0.1f)
     {
         return Vector2.Distance(
-            rb.position,
+            _rb.position,
             targetPosition
         ) <= distance;
     }
 
     public void SetPosition(Vector2 position)
     {
-        if (IsPaused())
-            return;
+        if (IsPaused()) return;
+
+        _isMovingToEntry = false;
         
-        rb.position = position;
+        _rb.linearVelocity = Vector2.zero;
+        _rb.position = position; 
         transform.position = position;
     }
     
@@ -76,7 +108,7 @@ public class SharkMovement : MonoBehaviour
 
     public Vector2 GetOutsidePosition(Vector2 direction)
     {
-        Vector2 position = rb.position;
+        Vector2 position = _rb.position;
 
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {

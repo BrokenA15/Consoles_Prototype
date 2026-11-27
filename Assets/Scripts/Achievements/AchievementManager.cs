@@ -7,8 +7,7 @@ public class AchievementManager : MonoBehaviour
      public static AchievementManager Instance { get; private set; }
 
     private const string SaveKeyPrefix = "Achievement_";
-
-    [Header("Achievement Database")]
+    
     [SerializeField] private List<AchievementData> achievements = new();
 
     public event Action<AchievementData> OnAchievementUnlocked;
@@ -161,17 +160,6 @@ public class AchievementManager : MonoBehaviour
             }
 
             string id = achievement.AchievementId;
-
-            if (string.IsNullOrWhiteSpace(id))
-            {
-                Debug.LogWarning($"El asset '{achievement.name}' no tiene un ID.", achievement);
-                continue;
-            }
-
-            if (!registeredIds.Add(id))
-            {
-                Debug.LogWarning($"ID de logro duplicado en el catálogo: '{id}'.", achievement);
-            }
         }
     }
 
@@ -190,10 +178,6 @@ public class AchievementManager : MonoBehaviour
         }
 
         PlayerPrefs.Save();
-        Debug.Log(
-            $"Logros reiniciados. Logro de prueba bloqueado: " +
-            $"{!IsAchievementUnlocked("ID_DE_TU_LOGRO")}"
-        );
         OnAchievementsReset?.Invoke();
 
 

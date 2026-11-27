@@ -574,6 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 182c64b845dd5c843b0defeadc8973b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusAttackController
+  bossManager: {fileID: 1940627778}
   bossHealth: {fileID: 125336145}
   playerTransform: {fileID: 81490842}
   bulletPool: {fileID: 415079232}
@@ -2056,7 +2057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
   bossBulletPrefab: {fileID: 8465019526094802961, guid: 8f9eeb5a005379c488c39c84d21e0960, type: 3}
-  bossInitialPoolSize: 20
+  bossInitialPoolSize: 75
 --- !u!4 &415079233
 Transform:
   m_ObjectHideFlags: 0
@@ -9630,18 +9631,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OctopusManager
   bossHealth: {fileID: 125336145}
-  attackController: {fileID: 125336149}
-  octopusTransform: {fileID: 125336147}
-  playerTransform: {fileID: 81490842}
+  eelBossHealth: {fileID: 0}
   wallAnimator: {fileID: 1803949678}
-  turretSpawner: {fileID: 2069275851}
-  bossBestiaryID: OctopusBestiary
-  arenaCenter: {fileID: 1982761755}
-  combatRadius: 17.7
   openArenaParameter: OpenArena
+  playerTransform: {fileID: 81490842}
+  bossBestiaryID: OctopusBestiary
+  combatRadius: 17.7
   entryPoint: {fileID: 387485902}
   entrySpeed: 5
-  attackStartDelay: 1
+  entryWaitDuration: 1
+  entryArrivalDistance: 0.05
+  octopusTransform: {fileID: 125336147}
+  turretSpawner: {fileID: 2069275851}
+  arenaCenter: {fileID: 1982761755}
   tentaclePrefab: {fileID: 803407464155886278, guid: f155ff180c7a18f42851807c4a72a825, type: 3}
   inkPoints:
   - {fileID: 48367523}

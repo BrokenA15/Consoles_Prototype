@@ -4,23 +4,19 @@ using System.Collections.Generic;
 
 public class OctopusAttackController : MonoBehaviour
 {
-     [Header("References")]
+    [SerializeField] private BossManager bossManager;
     [SerializeField] private BossHealth bossHealth;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private BulletPool bulletPool;
 
-    [Header("Attacks")]
     [SerializeField] private List<OctopusAttackData> attacks =
         new List<OctopusAttackData>();
 
-    [Header("Attack Timing")]
     [SerializeField, Min(0f)] private float initialAttackCooldown = 4f;
     [SerializeField, Min(0f)] private float attackCooldown = 2f;
 
-    [Header("Ink Bomb Pool")]
     [SerializeField] private InkBombPool inkBombPool;
 
-    [Header("Ink Attack References")]
     [SerializeField] private List<Transform> inkPoints = new List<Transform>();
     [SerializeField] private OctopusEnemySpawner enemySpawner;
     [SerializeField] private string centerPointTag = "OctopusCenter";
@@ -51,6 +47,7 @@ public class OctopusAttackController : MonoBehaviour
                 bossHealth = GetComponent<BossHealth>();
         }
 
+        if(bossManager == null) bossManager = GetComponent<BossManager>();
         if (playerTransform == null)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -74,21 +71,33 @@ public class OctopusAttackController : MonoBehaviour
             inkBombPool = FindFirstObjectByType<InkBombPool>();
     }
 
+    private void OnEnable()
+    {
+        if (bossManager == null) return;
+
+        bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+
+        if (bossManager.IsCombatActive) HandleCombatStateChanged(true);
+    }
+
+    private void OnDisable()
+    {
+        if (bossManager != null) bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+        StopAttacking();
+    }
+    
+    private void HandleCombatStateChanged(bool active)
+    {
+        if (active) StartAttacking();
+        else StopAttacking();
+    }
+
     public void StartAttacking()
     {
-        if (IsAttacking)
-            return;
-
-        if (bossHealth == null)
-        {
-            return;
-        }
-
-        if (attacks == null || attacks.Count == 0)
-        {
-            return;
-        }
-
+        if (IsAttacking || bossHealth == null || bossHealth.IsDead) return;
+        
+        if (attacks == null || attacks.Count == 0) return;
+        
         IsAttacking = true;
         _attackRoutine = StartCoroutine(AttackRoutine());
     }
@@ -202,10 +211,5 @@ public class OctopusAttackController : MonoBehaviour
     private bool IsPaused()
     {
         return PauseManager.Instance != null && PauseManager.Instance.IsPaused;
-    }
-
-    private void OnDisable()
-    {
-        StopAttacking();
     }
 }

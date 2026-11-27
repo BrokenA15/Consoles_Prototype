@@ -32,8 +32,6 @@ public class BestiaryManager : MonoBehaviour
 
         if (entry == null)
         {
-            Debug.LogWarning($"No existe una ficha de bestiario con ID: {entryID}");
-
             return false;
         }
 
@@ -56,9 +54,6 @@ public class BestiaryManager : MonoBehaviour
             if (entry.Weapon == weapon)
                 return RegisterEntry(entry);
         }
-
-        Debug.LogWarning($"El arma '{weapon.name}' no tiene ficha en el bestiario.");
-
         return false;
     }
 
@@ -78,10 +73,6 @@ public class BestiaryManager : MonoBehaviour
             if (entry.Ability == ability)
                 return RegisterEntry(entry);
         }
-
-        Debug.LogWarning(
-            $"La habilidad '{ability.name}' no tiene ficha en el bestiario.");
-
         return false;
     }
 

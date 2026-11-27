@@ -169,16 +169,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkManager
   bossHealth: {fileID: 697420845}
-  sharkAttackController: {fileID: 697420848}
-  wallClose: {fileID: 1665281515}
-  player: {fileID: 81490842}
-  sharkTransform: {fileID: 697420840}
+  eelBossHealth: {fileID: 0}
+  wallAnimator: {fileID: 1665281515}
+  openArenaParameter: OpenArena
+  playerTransform: {fileID: 81490842}
   bossBestiaryID: SharkBestiary
   combatRadius: 15.5
   entryPoint: {fileID: 994382929}
-  exitPosition: {x: 16.1, y: 9.9, z: 0}
   entrySpeed: 5
-  attackStartDelay: 1
+  entryWaitDuration: 1
+  entryArrivalDistance: 0.05
+  sharkMovement: {fileID: 697420846}
+  exitPosition: {x: 16.1, y: 9.9, z: 0}
 --- !u!114 &17803256 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -2743,6 +2745,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800a643d89841654aa035eccc3a647d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SharkAttackController
+  bossManager: {fileID: 11656288}
   sharkMovement: {fileID: 697420846}
   sharkTransform: {fileID: 697420840}
   playerTransform: {fileID: 81490842}
@@ -7608,6 +7611,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
   playerShoot: {fileID: 1299533682}
+  playerAnim: {fileID: 0}
   bossVisualTransform: {fileID: 697420840}
   deathAnim1: {fileID: 1084041346}
   secondBossVisualTransform: {fileID: 0}

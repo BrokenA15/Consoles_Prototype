@@ -1306,6 +1306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelMovement
   head: {fileID: 923399904}
+  bossManager: {fileID: 2040451483}
   insidePoints:
   - {fileID: 2085092926}
   - {fileID: 1484471257}
@@ -2860,6 +2861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelMovement
   head: {fileID: 697420840}
+  bossManager: {fileID: 2040451483}
   insidePoints:
   - {fileID: 2085092926}
   - {fileID: 1484471257}
@@ -7164,6 +7166,7 @@ MonoBehaviour:
   bossHealth: {fileID: 2040451485}
   playerTransform: {fileID: 447166456}
   bulletPool: {fileID: 415079232}
+  bossManager: {fileID: 2040451483}
   attacks:
   - {fileID: 11400000, guid: 4df7c189d990b4d4093ee9e63788f9a2, type: 2}
   - {fileID: 11400000, guid: 710b2292b2a0c4f43a3f23c517416496, type: 2}
@@ -11318,6 +11321,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1564989058}
   playerRigidbody: {fileID: 1544199686}
   playerShoot: {fileID: 0}
+  playerAnim: {fileID: 0}
   bossVisualTransform: {fileID: 276397768}
   deathAnim1: {fileID: 869211578}
   secondBossVisualTransform: {fileID: 143364964}
@@ -19367,16 +19371,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a1a6cdc06d8e704abbcc61a3ed9cc13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelManager
-  bossHealth: {fileID: 2040451485}
-  attackController: {fileID: 690426870}
-  wallClose: {fileID: 1316020315}
+  bossHealth: {fileID: 0}
+  eelBossHealth: {fileID: 2040451485}
+  wallAnimator: {fileID: 1316020315}
+  openArenaParameter: OpenArena
   playerTransform: {fileID: 447166456}
+  bossBestiaryID: EelsBestiary
+  combatRadius: 19
+  entryPoint: {fileID: 0}
+  entrySpeed: 4
+  entryWaitDuration: 1
+  entryArrivalDistance: 0.05
   eelMovements:
   - {fileID: 276397770}
   - {fileID: 143364963}
-  bossBestiaryID: EelsBestiary
-  combatRadius: 19
-  openArenaParameter: OpenArena
   bulletPool: {fileID: 859175337}
 --- !u!4 &2040451484
 Transform:

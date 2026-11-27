@@ -4,32 +4,28 @@ using UnityEngine;
 
 public class EelAttackController : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private EelBossHealth bossHealth;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private BulletPool bulletPool;
-    
-    [Header("Attacks")]
+    [SerializeField] private BossManager bossManager;
     [SerializeField]
     private List<EelAttackData> attacks = new List<EelAttackData>();
 
     [Min(0f)]
     [SerializeField] private float attackCooldown = 2f;
     [SerializeField] private float initialAttackCooldown = 4f;
-    [Header("Electric Attack")]
     [SerializeField]
     private List<Transform> electricWarningPatterns =
     new List<Transform>();
 
     public bool IsAttacking { get; private set; }
-
+    private EelBossHealth.BossPhase _currentPhase = EelBossHealth.BossPhase.Phase1;
+    public EelBossHealth.BossPhase CurrentPhase => _currentPhase;
+    
     public EelBossHealth BossHealth => bossHealth;
     public Transform PlayerTransform => playerTransform;
     public BulletPool BulletPool => bulletPool;
-    
-    [Header("Passive Bullet Burst")]
-    [SerializeField]
-    private EelBulletBurstAttack passiveBulletBurstAttack;
+    [SerializeField] private EelBulletBurstAttack passiveBulletBurstAttack;
     private Coroutine _attackCoroutine;
     private Coroutine _passiveBulletBurstCoroutine;
     private bool _combatActive;
@@ -38,6 +34,46 @@ public class EelAttackController : MonoBehaviour
     private bool _attacksLocked;
     public IReadOnlyList<Transform> ElectricWarningPatterns => electricWarningPatterns;
 
+    private void Awake()
+    {
+        if(bossManager == null) bossManager = GetComponent<BossManager>();
+        if(bossHealth == null) bossHealth = GetComponentInParent<EelBossHealth>();
+    }
+
+    private void OnEnable()
+    {
+        if (bossManager == null) return;
+
+        bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+        bossManager.OnBossEelPhaseChanged += HandlePhaseChanged;
+
+        if (bossManager.IsCombatActive)
+        {
+            if(bossHealth != null) _currentPhase = bossHealth.CurrentPhase;
+            HandleCombatStateChanged(true);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (bossManager != null)
+        {
+            bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+            bossManager.OnBossEelPhaseChanged -= HandlePhaseChanged;
+        }
+        StopAttacking();
+    }
+
+    private void HandleCombatStateChanged(bool active)
+    {
+        if(active) StartAttacking();
+        else StopAttacking();
+    }
+
+    private void HandlePhaseChanged(EelBossHealth.BossPhase phase)
+    {
+        _currentPhase = phase;
+    }
     private void Start()
     {
         if (playerTransform == null)

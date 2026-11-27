@@ -2046,17 +2046,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossManager
   bossHealth: {fileID: 1681140687}
-  bossShoot: {fileID: 1681140686}
-  bossMovement: {fileID: 1681140685}
-  wallClose: {fileID: 626651360}
+  eelBossHealth: {fileID: 0}
+  wallAnimator: {fileID: 626651360}
+  openArenaParameter: OpenArena
+  playerTransform: {fileID: 2113475238}
   bossBestiaryID: JellyFishBestiary
   combatRadius: 17.1
-  minPatternsPerCycle: 1
-  maxPatternsPerCycle: 3
-  phase1PatternDelay: 4
-  phase2PatternDelay: 2
   entryPoint: {fileID: 776400948}
-  entryWaitTime: 1
+  entrySpeed: 4
+  entryWaitDuration: 1
+  entryArrivalDistance: 0.05
+  bossMovement: {fileID: 1681140685}
 --- !u!4 &427905847
 Transform:
   m_ObjectHideFlags: 0
@@ -9807,7 +9807,7 @@ MonoBehaviour:
   fadeDuration: 2
   targetSceneName: BossSelector
   bossBehavioursToStop:
-  - {fileID: 1681140687}
+  - {fileID: 1681140685}
   eelMovementsToStop: []
   eelAttackControllersToStop: []
 --- !u!4 &1238129510
@@ -13405,8 +13405,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1681140691}
-  - component: {fileID: 1681140687}
   - component: {fileID: 1681140685}
+  - component: {fileID: 1681140687}
+  - component: {fileID: 1681140692}
   - component: {fileID: 1681140686}
   - component: {fileID: 1681140689}
   - component: {fileID: 1681140688}
@@ -13670,6 +13671,26 @@ Transform:
   - {fileID: 1471614293}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1681140692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681140684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fed046b74935184a8f258778f328eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JellyfishAttackController
+  bossManager: {fileID: 427905846}
+  bossHealth: {fileID: 1681140687}
+  bossShoot: {fileID: 1681140686}
+  bossMovement: {fileID: 1681140685}
+  minPatternsPerCycle: 1
+  maxPatternsPerCycle: 3
+  phase1PatternDelay: 2
+  phase2PatternDelay: 0.5
 --- !u!1 &1699619115 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5399734777672931420, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -14044,7 +14065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
   bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
-  bossInitialPoolSize: 40
+  bossInitialPoolSize: 200
 --- !u!4 &1873187226
 Transform:
   m_ObjectHideFlags: 0
@@ -14979,7 +15000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 837249790218372265, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -62.5
+      value: -57.3
       objectReference: {fileID: 0}
     - target: {fileID: 837249790218372265, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: m_LocalPosition.z

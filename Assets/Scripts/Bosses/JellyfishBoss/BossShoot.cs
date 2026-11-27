@@ -8,7 +8,6 @@ public class BossShoot : MonoBehaviour
     {
         Circular,
         Spiral,
-
         Flower
     }
 
@@ -42,17 +41,18 @@ public class BossShoot : MonoBehaviour
     
     [Header("Pattern")]
     [SerializeField] private List<AttackPattern> patterns = new List<AttackPattern>();
-    private float bulletDamage = 10f;
-    private int currentPatternIndex = -1;
-    private float nextShootTime;
-    private float patternEndTime;
-    private float currentAngle;
+    private float _bulletDamage = 10f;
+    private int _currentPatternIndex = -1;
+    private float _nextShootTime;
+    private float _patternEndTime;
+    private float _currentAngle;
+    private float _activeTime;
+    
+    private bool _isAttacking = false;
+    private bool _patternFinished = false;
 
-    private bool isAttacking = false;
-    private bool patternFinished = false;
-
-    public bool IsAttacking => isAttacking;
-    public bool IsPatternFinished => patternFinished;
+    public bool IsAttacking => _isAttacking;
+    public bool IsPatternFinished => _patternFinished;
 
     public int PatternCount => patterns.Count;
 
@@ -72,7 +72,7 @@ public class BossShoot : MonoBehaviour
             return;
         }
         
-        if (!isAttacking)
+        if (!_isAttacking)
             return;
         
         if (patterns.Count == 0)
@@ -81,14 +81,16 @@ public class BossShoot : MonoBehaviour
         if (IsPaused())
             return;
         
-        if (Time.time >= patternEndTime)
+        _activeTime += Time.deltaTime; 
+        
+        if (_activeTime >= _patternEndTime)
         {
-            patternFinished = true;
-            isAttacking = false;
+            _patternFinished = true;
+            _isAttacking = false;
             return;
         }
         
-        if (Time.time >= nextShootTime)
+        if (_activeTime >= _nextShootTime)
         {
             ShootCurrentPattern();
         }
@@ -104,57 +106,42 @@ public class BossShoot : MonoBehaviour
 
         if (patterns.Count == 0)
         {
-
             return;
         }
 
-        if (isAttacking)
+        if (_isAttacking)
             return;
 
-        isAttacking = true;
-
-        patternFinished = false;
-
-
+        _isAttacking = true;
+        _patternFinished = false;
     }
 
     public void StopAttacking()
     {
-        if (!isAttacking)
-            return;
+        _isAttacking = false;
+        _patternFinished = false;
+        _currentPatternIndex = -1;
 
-        isAttacking = false;
-
-        currentPatternIndex = -1;
-
-        nextShootTime = 0f;
-        patternEndTime = 0f;
-
-        
+        _nextShootTime = 0f;
+        _patternEndTime = 0f;
     }
 
     public void StartPattern(int patternIndex)
     {
-        if (patternIndex < 0 ||
-            patternIndex >= patterns.Count)
+        if (patternIndex < 0 || patternIndex >= patterns.Count)
         {
             return;
         }
 
-        currentPatternIndex = patternIndex;
+        _currentPatternIndex = patternIndex;
+        AttackPattern pattern = patterns[_currentPatternIndex];
 
-        AttackPattern pattern =
-            patterns[currentPatternIndex];
+        _currentAngle = pattern.startingAngle;
+        _patternEndTime = _activeTime + pattern.duration;
+        _nextShootTime = _activeTime;
 
-        currentAngle = pattern.startingAngle;
-
-        patternEndTime =
-            Time.time + pattern.duration;
-
-        nextShootTime = Time.time;
-
-        patternFinished = false;
-        isAttacking = true;
+        _patternFinished = false;
+        _isAttacking = true;
     }
 
 
@@ -176,7 +163,7 @@ public class BossShoot : MonoBehaviour
             if (currentWeight <= 0f)
                 continue;
 
-            if (i == currentPatternIndex)
+            if (i == _currentPatternIndex)
                 continue;
 
             validPatternCount++;
@@ -236,7 +223,7 @@ public class BossShoot : MonoBehaviour
             if (currentWeight <= 0f)
                 continue;
             
-            if (i == currentPatternIndex)
+            if (i == _currentPatternIndex)
                 continue;
 
             if (weightedRandomValue < currentWeight)
@@ -254,12 +241,12 @@ public class BossShoot : MonoBehaviour
         if (IsPaused())
             return;
         
-        if (currentPatternIndex < 0 || currentPatternIndex >= patterns.Count)
+        if (_currentPatternIndex < 0 || _currentPatternIndex >= patterns.Count)
         {
             return;
         }
         
-        AttackPattern pattern = patterns[currentPatternIndex];
+        AttackPattern pattern = patterns[_currentPatternIndex];
 
         switch (pattern.attackType)
         {
@@ -282,7 +269,7 @@ public class BossShoot : MonoBehaviour
                 }
         }
 
-        nextShootTime = Time.time + pattern.fireRate;
+        _nextShootTime = _activeTime + pattern.fireRate;
     }
     
     private void ShootCircular(AttackPattern pattern)
@@ -296,26 +283,26 @@ public class BossShoot : MonoBehaviour
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float angle = currentAngle + actualAngle * i;
+            float angle = _currentAngle + actualAngle * i;
 
             ShootBullet(angle, pattern.bulletSpeed);
         }
 
-        currentAngle += pattern.rotationPerShot;
-        currentAngle %= 360f;
+        _currentAngle += pattern.rotationPerShot;
+        _currentAngle %= 360f;
     }
 
     private void ShootSpiral(AttackPattern pattern)
     {
         for (int i = 0; i < pattern.bulletCount; i++)
         {
-            float angle = currentAngle + pattern.rotationPerShot * i;
+            float angle = _currentAngle + pattern.rotationPerShot * i;
 
             ShootBullet(angle, pattern.bulletSpeed);
         }
 
-        currentAngle += pattern.rotationPerShot;
-        currentAngle %= 360f;
+        _currentAngle += pattern.rotationPerShot;
+        _currentAngle %= 360f;
     }
 
     private void ShootFlower(AttackPattern pattern)
@@ -329,19 +316,19 @@ public class BossShoot : MonoBehaviour
 
         for (int i = 0; i < bulletCount; i++)
         {
-            float angle = currentAngle + actualAngle * i;
+            float angle = _currentAngle + actualAngle * i;
 
             ShootBullet(angle, pattern.bulletSpeed);
         }
 
         for (int i = 1; i < bulletCount; i++)
         {
-            float angle = currentAngle - actualAngle * i;
+            float angle = _currentAngle - actualAngle * i;
             ShootBullet(angle, pattern.bulletSpeed);
         }
 
-        currentAngle += pattern.rotationPerShot;
-        currentAngle %= 360f;
+        _currentAngle += pattern.rotationPerShot;
+        _currentAngle %= 360f;
 
     }
     
@@ -361,7 +348,7 @@ public class BossShoot : MonoBehaviour
             bullet.transform.position = transform.position;
             bullet.transform.rotation = Quaternion.identity;
 
-            bullet.InitializeBoss(direction, speed, bulletDamage);
+            bullet.InitializeBoss(direction, speed, _bulletDamage);
         }
     }
 
@@ -371,11 +358,7 @@ public class BossShoot : MonoBehaviour
         {
             pattern.fireRate = Mathf.Max(0.01f, pattern.fireRate);
             pattern.bulletSpeed = Mathf.Max(0f, pattern.bulletSpeed);
-            pattern.angleBetweenBullets = Mathf.Clamp(
-                pattern.angleBetweenBullets,
-                1f,
-                360f
-            );
+            pattern.angleBetweenBullets = Mathf.Clamp(pattern.angleBetweenBullets, 1f, 360f);
             pattern.bulletCount = Mathf.Max(1, pattern.bulletCount);
         }
     }
