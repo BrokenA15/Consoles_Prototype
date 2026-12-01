@@ -6,11 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="8d1bf398-52cf-4870-a80c-ce9cd8ea6050" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Consoles_Prototype/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/NotoSansUsed.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/variables/NotoSansJP-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Scripts/BulletPool.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/PlayerFinal/Weapons/Scripts/BulletPool.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/BossManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/ElectricEelBoss/EelManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Bullets/SeahorseBullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Bullets/SeahorseBullet.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCaballito.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Bosses/BossCaballito.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseAttackController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseAttackController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseMovement.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +35,8 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusScreamAttack/OctopusScreamBurstAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/OctopusBoss/OctopusSlamAttack/OctopusTentacleSlamAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseAttackController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseAttackData.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Bosses/SeahorseBoss/SeahorseConeAttack/SeahorseConeSweepAttack.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.ugui@1890c14c96ff/Editor/TMP/TMP_BaseEditorPanel.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -179,6 +182,8 @@
       <workItem from="1795760789528" duration="54000" />
       <workItem from="1795760971576" duration="6297000" />
       <workItem from="1795794845452" duration="22950000" />
+      <workItem from="1796111230712" duration="6862000" />
+      <workItem from="1796152217693" duration="728000" />
     </task>
     <servers />
   </component>

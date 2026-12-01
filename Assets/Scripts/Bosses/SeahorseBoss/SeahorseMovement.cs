@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
+using UnityEngine.Serialization;
 
     
 public class SeahorseMovement : MonoBehaviour
@@ -11,7 +12,7 @@ public class SeahorseMovement : MonoBehaviour
         Entering,
         WaitingAtPoint,
         PreparationShake,
-        ArrowWarning,
+        FinalPreparation,
         Moving
     }
     
@@ -25,12 +26,8 @@ public class SeahorseMovement : MonoBehaviour
     [SerializeField] private float shakeMagnitude = 0.12f;
     [SerializeField] private float phase1PreparationDuration = 1f;
     [SerializeField] private float phase2PreparationDuration = 0.5f;
-    [SerializeField] private float arrowWarningDuration = 1f;
-
+    [SerializeField] private float finalPreparationDuration = 1f;
     [SerializeField] private BossHealth bossHealth;
-    [SerializeField] private GameObject nextPointArrow;
-    [SerializeField] private GameObject arrowPivot;
-    [SerializeField] private float arrowRotationOffset;
     
     private Rigidbody2D _rb;
 
@@ -50,25 +47,21 @@ public class SeahorseMovement : MonoBehaviour
     private float _movementDuration;
 
     private Vector3 _visualOriginalLocalPosition;
-
-    private bool _arrowIsVisible;
-
+    
     public bool IsEntering => _currentState == MovementState.Entering;
-
     public bool IsMoving => _currentState == MovementState.Moving ||
                             _currentState == MovementState.Entering;
 
     public bool IsPreparing => _currentState == MovementState.PreparationShake ||
-                               _currentState == MovementState.ArrowWarning;
+                               _currentState == MovementState.FinalPreparation;
 
     private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        bossHealth = GetComponent<BossHealth>();
+        bossHealth = GetComponentInParent<BossHealth>();
         _visualOriginalLocalPosition = visualTransform.localPosition;
-        SetArrowVisible(false);
     }
 
     private void OnValidate()
@@ -78,7 +71,6 @@ public class SeahorseMovement : MonoBehaviour
         pointReachDistance = Mathf.Max(0.01f, pointReachDistance);
         
         pointWaitDuration = Mathf.Max(0f, pointWaitDuration);
-        arrowWarningDuration = Mathf.Max(0f, arrowWarningDuration);
     }
     
     private void Update()
@@ -95,8 +87,8 @@ public class SeahorseMovement : MonoBehaviour
                 UpdatePreparationShake();
                 break;
             
-            case MovementState.ArrowWarning:
-                UpdateArrowWarning();
+            case MovementState.FinalPreparation:
+                UpdateFinalPreparation();
                 break;
             
         }
@@ -138,7 +130,7 @@ public class SeahorseMovement : MonoBehaviour
             
             case MovementState.WaitingAtPoint:
             case MovementState.PreparationShake:
-            case MovementState.ArrowWarning:  
+            case MovementState.FinalPreparation:  
                 _rb.linearVelocity = Vector2.zero;
                 break;
         }
@@ -153,7 +145,6 @@ public class SeahorseMovement : MonoBehaviour
 
         _currentMovementPoint = null;
         RestoreVisualPosition();
-        SetArrowVisible(false);
         _currentState = MovementState.Entering;
     }
     
@@ -167,7 +158,6 @@ public class SeahorseMovement : MonoBehaviour
         }
 
         _stateElapsed = 0f;
-        SetArrowVisible(false);
         _currentState = MovementState.WaitingAtPoint;
 
         if (pointWaitDuration <= 0f) BeginPreparationShake();
@@ -240,11 +230,9 @@ public class SeahorseMovement : MonoBehaviour
             _currentPreparationDuration = phase2PreparationDuration;
 
         if (visualTransform != null) _visualOriginalLocalPosition = visualTransform.localPosition;
-        SetArrowVisible(false);
-        
         _currentState = MovementState.PreparationShake;
 
-        if (_currentPreparationDuration <= 0f) BeginArrowWarning();
+        if (_currentPreparationDuration <= 0f) BeginFinalPreparation();
     }
 
     private void UpdatePreparationShake()
@@ -252,10 +240,10 @@ public class SeahorseMovement : MonoBehaviour
         UpdateVisualShake();
         _stateElapsed += Time.deltaTime;
         
-        if(_stateElapsed >= _currentPreparationDuration) BeginArrowWarning();
+        if(_stateElapsed >= _currentPreparationDuration) BeginFinalPreparation();
     }
 
-    private void BeginArrowWarning()
+    private void BeginFinalPreparation()
     {
         if (_currentMovementPoint == null)
         {
@@ -264,22 +252,17 @@ public class SeahorseMovement : MonoBehaviour
             return;
         }
         _stateElapsed = 0f;
-
-        _currentState = MovementState.ArrowWarning;
-        SetArrowVisible(true);
-        UpdateNextPointArrow();
+        _currentState = MovementState.FinalPreparation;
         
-        if (arrowWarningDuration <= 0f)
+        if (finalPreparationDuration <= 0f)
             BeginPointMovement();
     }
 
-    private void UpdateArrowWarning()
+    private void UpdateFinalPreparation()
     {
         UpdateVisualShake();
         _stateElapsed += Time.deltaTime;
-        
-        UpdateNextPointArrow();
-        if(_stateElapsed >= arrowWarningDuration) BeginPointMovement();
+        if(_stateElapsed >= finalPreparationDuration) BeginPointMovement();
     }
 
     private void UpdateVisualShake()
@@ -301,8 +284,6 @@ public class SeahorseMovement : MonoBehaviour
             return;
         }
         RestoreVisualPosition();
-        SetArrowVisible(false);
-        
         _movementStartPosition = _rb.position;
         _movementTargetPosition = _currentMovementPoint.position;
         
@@ -352,48 +333,14 @@ public class SeahorseMovement : MonoBehaviour
     {
         Vector2 newPosition = Vector2.MoveTowards(_rb.position,
             _entryTargetPosition, entryMovementSpeed * Time.fixedDeltaTime);
-
         _rb.MovePosition(newPosition);
 
         if (Vector2.Distance(newPosition, _entryTargetPosition) <= 0.01f)
         {
             _rb.position = _entryTargetPosition;
             RestoreVisualPosition();
-            SetArrowVisible(false);
             _currentState = MovementState.Disabled;
         }
-    }
-
-    private void UpdateNextPointArrow()
-    {
-        if (_currentState != MovementState.ArrowWarning || 
-            _currentMovementPoint == null || arrowPivot == null) return;
-        
-        Vector3 seahorsePosition= _rb.position;
-        Vector3 targetPosition = _currentMovementPoint.position;
-        Vector3 midpoint = Vector3.Lerp(seahorsePosition, targetPosition, 0.5f);
-        
-        midpoint.z = arrowPivot.transform.position.z;
-        arrowPivot.transform.position = midpoint;
-        
-        Vector2 direction= targetPosition - seahorsePosition;
-
-        if (direction.sqrMagnitude < 0.001f) return;
-        
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        arrowPivot.transform.rotation = Quaternion.Euler(0f, 0f, angle + arrowRotationOffset);
-    }
-
-    private void SetArrowVisible(bool visible)
-    {
-        if (nextPointArrow == null)
-            return;
-
-        if (_arrowIsVisible == visible)
-            return;
-
-        _arrowIsVisible = visible;
-        nextPointArrow.SetActive(visible);
     }
 
     public void StopMovement()
@@ -401,17 +348,14 @@ public class SeahorseMovement : MonoBehaviour
         _currentState = MovementState.Disabled;
         _currentMovementPoint = null;
         if (_rb != null) _rb.linearVelocity = Vector2.zero;
-        
         RestoreVisualPosition();
-        SetArrowVisible(false);
     }
 
     private void OnDrawGizmosSelected()
     {
         foreach (Transform point in movementPoints) 
         {
-            if (point == null)
-                continue;
+            if (point == null) continue;
             Gizmos.DrawWireSphere(point.position, 0.3f);
         }
     }
