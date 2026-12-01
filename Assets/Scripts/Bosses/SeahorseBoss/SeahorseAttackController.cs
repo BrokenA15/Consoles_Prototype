@@ -18,6 +18,13 @@ public class SeahorseAttackController : MonoBehaviour
     [SerializeField] private WarningDirectionAxis warningDirectionAxis = WarningDirectionAxis.Up;
     [SerializeField] private List<SeahorseAttackData> attacks = new List<SeahorseAttackData>();
 
+    [Header("Radial Attack")]
+    [SerializeField] private GameObject radialWarning;
+
+    private BossHealth.BossPhase _currentPhase = BossHealth.BossPhase.Phase1;
+
+    public BossHealth.BossPhase CurrentPhase => _currentPhase;
+
     private Coroutine _attackCoroutine;
     private bool _combatActive;
     private SeahorseAttackData _currentAttack;
@@ -31,18 +38,27 @@ public class SeahorseAttackController : MonoBehaviour
     private void Awake()
     {
         HideAllWarnings();
+        SetRadialWarningActive(false);
+
     }
 
     private void OnEnable()
     {
         bossManager.OnCombatStateChanged += HandleCombatStateChanged;
+        bossManager.OnBossPhaseChanged += HandleBossPhaseChanged;
         if (bossManager.IsCombatActive) HandleCombatStateChanged(true);
     }
     
     private void OnDisable()
     {
         bossManager.OnCombatStateChanged -= HandleCombatStateChanged;
+        bossManager.OnBossPhaseChanged -= HandleBossPhaseChanged;
         StopAttacking();
+    }
+
+    private void HandleBossPhaseChanged(BossHealth.BossPhase phase)
+    {
+        _currentPhase = phase;
     }
 
     private void HandleCombatStateChanged(bool active)
@@ -156,6 +172,46 @@ public class SeahorseAttackController : MonoBehaviour
                                  * (Vector3)forward).normalized;
             Bullet bullet = bulletPool.GetBossBullet();
             if (bullet == null) continue;
+            bullet.transform.position = origin.position;
+            bullet.InitializeBoss(direction, bulletSpeed, bulletDamage);
+        }
+    }
+
+    public void SetRadialWarningActive(bool active)
+    {
+        if (radialWarning != null)
+            radialWarning.SetActive(active);
+    }
+
+    public void SpawnRadialBurst(
+    int bulletCount,
+    float rotationOffset,
+    float bulletSpeed,
+    float bulletDamage)
+    {
+       
+
+        Transform origin = AttackOrigin;
+
+        bulletCount = Mathf.Max(1, bulletCount);
+
+        float angleStep = 360f / bulletCount;
+
+        for (int i = 0; i < bulletCount; i++)
+        {
+            float angle = angleStep * i + rotationOffset;
+            float radians = angle * Mathf.Deg2Rad;
+
+            Vector2 direction = new Vector2(
+                Mathf.Cos(radians),
+                Mathf.Sin(radians)
+            ).normalized;
+
+            Bullet bullet = bulletPool.GetBossBullet();
+
+            if (bullet == null)
+                continue;
+
             bullet.transform.position = origin.position;
             bullet.InitializeBoss(direction, bulletSpeed, bulletDamage);
         }

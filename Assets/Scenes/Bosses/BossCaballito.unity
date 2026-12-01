@@ -4918,7 +4918,7 @@ MonoBehaviour:
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 000000008504f32fc575ffce63281fd3
-  m_LightCookieSprite: {fileID: 6256678742260173046, guid: cec4bcab4fab3fc43b6b1d213250c555, type: 3}
+  m_LightCookieSprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 1
   m_AlphaBlendOnOverlap: 0
@@ -4942,10 +4942,10 @@ MonoBehaviour:
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffSize: 0.59
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
-  - {x: 0.5, y: 0, z: 0}
+  - {x: 2.5653024, y: -0.010927106, z: 0}
   - {x: 0.49039263, y: 0.09754516, z: 0}
   - {x: 0.46193975, y: 0.19134173, z: 0}
   - {x: 0.4157348, y: 0.27778512, z: 0}
@@ -4957,7 +4957,7 @@ MonoBehaviour:
   - {x: -0.09754516, y: 0.49039263, z: 0}
   - {x: -0.19134176, y: 0.46193975, z: 0}
   - {x: -0.27778518, y: 0.41573477, z: 0}
-  - {x: -0.35355338, y: 0.35355338, z: 0}
+  - {x: -1.260538, y: 1.1840448, z: 0}
   - {x: -0.41573483, y: 0.2777851, z: 0}
   - {x: -0.4619398, y: 0.19134164, z: 0}
   - {x: -0.49039266, y: 0.097545154, z: 0}
@@ -4973,10 +4973,10 @@ MonoBehaviour:
   - {x: 0.09754521, y: -0.49039263, z: 0}
   - {x: 0.1913418, y: -0.46193972, z: 0}
   - {x: 0.2777852, y: -0.41573474, z: 0}
-  - {x: 0.3535535, y: -0.35355327, z: 0}
-  - {x: 0.4157348, y: -0.27778515, z: 0}
-  - {x: 0.46193978, y: -0.19134171, z: 0}
-  - {x: 0.49039266, y: -0.09754512, z: 0}
+  - {x: 0.29892182, y: -0.9654937, z: 0}
+  - {x: 0.4703734, y: -0.85694313, z: 0}
+  - {x: 0.6586364, y: -0.59565926, z: 0}
+  - {x: 1.3973755, y: -0.3925876, z: 0}
 --- !u!95 &509024697
 Animator:
   serializedVersion: 7
@@ -5766,6 +5766,7 @@ MonoBehaviour:
   warningDirectionAxis: 0
   attacks:
   - {fileID: 11400000, guid: c3265ce0397ca0b439910f8e0a6c9b3f, type: 2}
+  radialWarning: {fileID: 0}
 --- !u!61 &697420857
 BoxCollider2D:
   m_ObjectHideFlags: 0
