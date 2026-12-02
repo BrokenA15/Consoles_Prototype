@@ -472,7 +472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 8300000, guid: 75da950235f897e4685015d0a43b96b2, type: 3}
-  maxHealth: 1200
+  maxHealth: 7500
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200

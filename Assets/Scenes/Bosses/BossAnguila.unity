@@ -19382,9 +19382,6 @@ MonoBehaviour:
   entrySpeed: 4
   entryWaitDuration: 1
   entryArrivalDistance: 0.05
-  eelMovements:
-  - {fileID: 276397770}
-  - {fileID: 143364963}
   bulletPool: {fileID: 859175337}
 --- !u!4 &2040451484
 Transform:
@@ -19414,7 +19411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EelBossHealth
   bossTheme: {fileID: 8300000, guid: b9b80217ea9a8c644a5a1d68dd390d6b, type: 3}
-  maxHealth: 7500
+  maxHealth: 8000
   currentHealth: 0
   phase2HealthThreshold: 0.5
   currentState: 0
