@@ -5,8 +5,10 @@ using System.Collections;
     menuName = "Seahorse/Attacks/Cone Sweep" )]
 public class SeahorseConeSweepAttack : SeahorseAttackData
 {
-    [SerializeField] private int fullCircleRepetitions = 1;
-    [SerializeField] private int bulletsPerVolley = 5;
+    [SerializeField] private int fullCircleRepetitionsPhase1 = 1;
+    [SerializeField] private int fullCircleRepetitionsPhase2 = 2;
+    [SerializeField] private int bulletsPerVolleyPhase1 = 5;
+    [SerializeField] private int bulletsPerVolleyPhase2 = 8;
     [SerializeField] private int volleyRepetitions = 2;
     [SerializeField] private float warningDuration = 1f;
     [SerializeField] private float spreadAngle = 35f;
@@ -15,7 +17,15 @@ public class SeahorseConeSweepAttack : SeahorseAttackData
 
     public override IEnumerator Execute(SeahorseAttackController controller)
     {
-        int warningCount = controller.WarningCount;
+        bool isPhaseTwo = controller.CurrentPhase == BossHealth.BossPhase.Phase2;
+        
+        int fullCircleRepetitions = isPhaseTwo ? fullCircleRepetitionsPhase2 : fullCircleRepetitionsPhase1;
+        int bulletsPerVolley = isPhaseTwo ? bulletsPerVolleyPhase2 : bulletsPerVolleyPhase1;
+        int warningCount = controller.WarningCount; 
+        fullCircleRepetitions = Mathf.Max(1, fullCircleRepetitions);
+        bulletsPerVolley = Mathf.Max(1, bulletsPerVolley);
+        volleyRepetitions = Mathf.Max(1, volleyRepetitions);
+        
         int totalDirections = warningCount * fullCircleRepetitions;
         int lastTick = totalDirections + volleyRepetitions - 1;
 

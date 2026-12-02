@@ -44,6 +44,8 @@ public abstract class BossManager : MonoBehaviour
     private bool HasValidHealthReferences => (bossHealth != null) != (eelBossHealth != null);
     private bool IsBossDead => bossHealth != null 
         ? bossHealth.IsDead : eelBossHealth != null && eelBossHealth.IsDead;
+    public BossHealth.BossPhase CurrentBossPhase => bossHealth != null ? 
+        bossHealth.CurrentPhase : BossHealth.BossPhase.Phase1;
     
     private void Awake()
     {

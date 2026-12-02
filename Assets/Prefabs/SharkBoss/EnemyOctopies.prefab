@@ -183,6 +183,62 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 2.21
       objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].x
+      value: 0.27040592
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].y
+      value: 0.9877996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].x
+      value: -0.31438938
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].y
+      value: 0.99219203
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].x
+      value: -1.2041945
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].y
+      value: 0.15904045
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].x
+      value: -0.9077279
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].y
+      value: -0.61165035
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[4].x
+      value: -0.021934837
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[4].y
+      value: -0.9545126
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[5].x
+      value: 1.0892746
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[5].y
+      value: -0.4525387
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[6].x
+      value: 1.1289214
+      objectReference: {fileID: 0}
+    - target: {fileID: 4776819080692643695, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
+      propertyPath: m_Points.m_Paths.Array.data[0].Array.data[6].y
+      value: 0.34963843
+      objectReference: {fileID: 0}
     - target: {fileID: 5406470364151186096, guid: 839ca0deeb9e4c64e935805650b97f4d, type: 3}
       propertyPath: m_Sprite
       value: 

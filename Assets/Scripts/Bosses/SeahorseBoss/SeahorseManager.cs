@@ -15,11 +15,13 @@ public class SeahorseManager : BossManager
         if (seahorseMovement == null) enabled = false;
     }
 
-    protected void OnEntryStarted()
+    /*
+     protected override void OnEntryStarted()
     {
         seahorseMovement.StartEntryMovement(EntryPoint);
     }
-
+    */
+    
     protected override bool MoveBossIntoArena()
     {
         return !seahorseMovement.IsEntering;

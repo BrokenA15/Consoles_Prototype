@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Bosses/BossCangrejo.unity
     guid: 2d001aade168b3741a310885314b56c6
   - enabled: 1
+    path: Assets/Scenes/Bosses/BossCaballito.unity
+    guid: 5e23aa5ed22408f4f94f8909ea97cef2
+  - enabled: 1
     path: Assets/Scenes/Bosses/BossPulpo.unity
     guid: 0b19ac59021d95a4f924dc5db12b654b
   m_configObjects:
