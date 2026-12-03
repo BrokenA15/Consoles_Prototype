@@ -8,7 +8,6 @@ public class OctopusAttackController : MonoBehaviour
     [SerializeField] private BossHealth bossHealth;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private BulletPool bulletPool;
-
     [SerializeField] private List<OctopusAttackData> attacks =
         new List<OctopusAttackData>();
 
@@ -30,7 +29,7 @@ public class OctopusAttackController : MonoBehaviour
     private Coroutine _attackRoutine;
     private OctopusAttackData _lastAttack;
     private int _consecutiveAttackCount;
-
+    private bool _attacksLocked;
     public BossHealth BossHealth => bossHealth;
     public Transform PlayerTransform => playerTransform;
     public BulletPool BulletPool => bulletPool;
@@ -94,7 +93,7 @@ public class OctopusAttackController : MonoBehaviour
 
     public void StartAttacking()
     {
-        if (IsAttacking || bossHealth == null || bossHealth.IsDead) return;
+        if (_attacksLocked || IsAttacking || bossHealth == null || bossHealth.IsDead) return;
         
         if (attacks == null || attacks.Count == 0) return;
         
@@ -114,12 +113,20 @@ public class OctopusAttackController : MonoBehaviour
 
         StopAllCoroutines();
     }
+    
+    public void LockAttacks()
+    {
+        _attacksLocked = true;
+        StopAttacking();
+
+        Debug.Log("[Octopus] Ataques normales bloqueados. Inicia fase especial.");
+    }
 
     private IEnumerator AttackRoutine()
     {
         yield return PauseUtility.WaitForSecondsPausable(initialAttackCooldown);
 
-        while (IsAttacking)
+        while (IsAttacking && !_attacksLocked)
         {
             if (IsPaused())
             {

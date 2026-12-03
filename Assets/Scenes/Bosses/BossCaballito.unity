@@ -13143,7 +13143,7 @@ MonoBehaviour:
   playerHealth: {fileID: 1299533687}
   playerRigidbody: {fileID: 1503666258}
   playerShoot: {fileID: 1299533682}
-  playerAnim: {fileID: 1868447122}
+  playerWin: {fileID: 1503666259}
   bossVisualTransform: {fileID: 697420840}
   deathAnim1: {fileID: 874837349}
   secondBossVisualTransform: {fileID: 0}
@@ -14744,15 +14744,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1629.8934
+      value: 313.4961
       objectReference: {fileID: 0}
     - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 814.94666
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -487.52905
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7391266168833820950, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -15133,6 +15133,11 @@ MonoBehaviour:
 --- !u!50 &1503666258 stripped
 Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 5516148570085498252, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 1503666256}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &1503666259 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 9142667870364782781, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
   m_PrefabInstance: {fileID: 1503666256}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1507799738
@@ -18569,11 +18574,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &1868447122 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 781017840066455824, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
-  m_PrefabInstance: {fileID: 1503666256}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1885854048
 GameObject:
   m_ObjectHideFlags: 0

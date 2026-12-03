@@ -9812,7 +9812,7 @@ MonoBehaviour:
   playerHealth: {fileID: 2113475246}
   playerRigidbody: {fileID: 2205456401673816262}
   playerShoot: {fileID: 2113475239}
-  playerAnim: {fileID: 0}
+  playerWin: {fileID: 2205456401673816263}
   bossVisualTransform: {fileID: 1681140691}
   deathAnim1: {fileID: 1471614295}
   secondBossVisualTransform: {fileID: 0}
@@ -15448,6 +15448,11 @@ Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 5516148570085498252, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
   m_PrefabInstance: {fileID: 2205456401673816261}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &2205456401673816263 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 9142667870364782781, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+  m_PrefabInstance: {fileID: 2205456401673816261}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3455756380480703597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15920,8 +15925,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6434676667430408472, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -487.52905
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7391266168833820950, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
       propertyPath: m_AnchorMax.y

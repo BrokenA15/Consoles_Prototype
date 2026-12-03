@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class OctopusManager : BossManager
 {
+    [SerializeField] private OctopusAttackController attackController;
     [SerializeField] private Transform octopusTransform;
     [SerializeField] private OctopusTurretSpawner turretSpawner;
     [SerializeField] private Transform arenaCenter;
@@ -85,20 +86,17 @@ public class OctopusManager : BossManager
     
     private void BeginFinalPhase()
     {
-        if (!CombatStarted ||
-            _finalPhaseActive ||
-            _finalPhaseCompleted ||
-            CombatFinished)
+        if (!CombatStarted || _finalPhaseActive || _finalPhaseCompleted || CombatFinished)
         {
             return;
         }
         _finalPhaseActive = true;
         _defeatedTentacles = 0;
         _lastSpawnPointIndex = -1;
-
         Health.SetDamageBlocked(true);
+        if (attackController != null) attackController.StopAttacking();
+        attackController?.LockAttacks();
         SetCombatActive(false);
-
         ClearSpawnedObjects();
         _finalPhaseRoutine = StartCoroutine(FinalPhaseRoutine());
     }

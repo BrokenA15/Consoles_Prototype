@@ -10,7 +10,7 @@ public class BossDefeatSequenceManager : MonoBehaviour
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private Rigidbody2D playerRigidbody;
     [SerializeField] private PlayerShoot playerShoot;
-    [SerializeField] private Animator playerAnim;
+    [SerializeField] private ParticleSystem playerWin;
     
     [SerializeField] private Transform bossVisualTransform;
     [SerializeField] private Animator deathAnim1;
@@ -41,9 +41,9 @@ public class BossDefeatSequenceManager : MonoBehaviour
 
         deathAnim1.SetBool("IsDead", false);
 
-        if (playerAnim != null)
+        if (playerWin != null)
         {
-            playerAnim.SetBool("PlayerWin", false);
+            playerWin.Stop();
         }
         
         if (deathAnim2 != null)
@@ -91,7 +91,7 @@ public class BossDefeatSequenceManager : MonoBehaviour
     {
         playerMovement.enabled = false;
         playerShoot.StopShootingPermanently();
-        //playerAnim.SetBool("PlayerWin", true);
+        playerWin.Play();
         
         playerRigidbody.linearVelocity = Vector2.zero;
         playerRigidbody.angularVelocity = 0f;
