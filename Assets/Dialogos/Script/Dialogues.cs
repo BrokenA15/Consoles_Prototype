@@ -12,8 +12,12 @@ public class Dialogues : MonoBehaviour
     public string[] lines;
     public float textSpeed;
 
+    [Header("Tutorial")]
+    
+    public bool esSoloTutorial = false;
+
     [Header("Controles")]
-    [Tooltip("Arrastra aquí tu Action de saltar diálogo")]
+    
     public InputActionReference saltarDialogoAction;
 
     [Header("1. Botones de Saltar")]
@@ -26,11 +30,9 @@ public class Dialogues : MonoBehaviour
     public GameObject iconoTutorialControl;
     public int lineaMostrarTutorial = 3;
 
-    
     [Header("3. HUD para Ocultar (Vida, Armas)")]
-    [Tooltip("Arrastra aquí los recuadros de armas, habilidades y la barra de vida")]
+   
     public GameObject[] elementosHUD;
-    
 
     private static bool usandoControl = false;
 
@@ -126,7 +128,6 @@ public class Dialogues : MonoBehaviour
 
     private void ActualizarIconos()
     {
-        
         if (usandoControl)
         {
             if (iconoSaltarTeclado != null && iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(false);
@@ -138,7 +139,6 @@ public class Dialogues : MonoBehaviour
             if (iconoSaltarTeclado != null && !iconoSaltarTeclado.activeSelf) iconoSaltarTeclado.SetActive(true);
         }
 
-       
         bool yaPasoLinea = index > lineaMostrarTutorial;
         bool terminoDeEscribirLineaActual = index == lineaMostrarTutorial && textComponent.text == textoTraducidoActual;
         bool debeMostrarTutorial = yaPasoLinea || terminoDeEscribirLineaActual;
@@ -148,25 +148,20 @@ public class Dialogues : MonoBehaviour
             if (usandoControl)
             {
                 if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
-               
                 if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
-
                 if (iconoTutorialControl != null && !iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(true);
             }
             else
             {
                 if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
                 if (iconoTutorialTeclado != null && !iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(true);
-                
                 if (iconoTutorialTeclado2 != null && !iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(true);
             }
         }
         else
         {
             if (iconoTutorialTeclado != null && iconoTutorialTeclado.activeSelf) iconoTutorialTeclado.SetActive(false);
-            
             if (iconoTutorialTeclado2 != null && iconoTutorialTeclado2.activeSelf) iconoTutorialTeclado2.SetActive(false);
-
             if (iconoTutorialControl != null && iconoTutorialControl.activeSelf) iconoTutorialControl.SetActive(false);
         }
     }
@@ -189,7 +184,20 @@ public class Dialogues : MonoBehaviour
 
     public void ActivarDialogo(MovimientoJugador jugador)
     {
+        if (esSoloTutorial && SaveManager.TutorialCompletado())
+        {
+            return;
+        }
+
         gameObject.SetActive(true);
+
+        
+        if (!gameObject.activeInHierarchy)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         jugadorBloqueado = jugador;
 
         if (jugadorBloqueado != null)
@@ -201,7 +209,6 @@ public class Dialogues : MonoBehaviour
             if (disparo != null) disparo.enabled = false;
         }
 
-        
         if (elementosHUD != null)
         {
             foreach (GameObject obj in elementosHUD)
@@ -246,7 +253,6 @@ public class Dialogues : MonoBehaviour
                 if (disparo != null) disparo.enabled = true;
             }
 
-            
             if (elementosHUD != null)
             {
                 foreach (GameObject obj in elementosHUD)
