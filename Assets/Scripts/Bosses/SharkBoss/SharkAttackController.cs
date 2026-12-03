@@ -14,6 +14,7 @@ public class SharkAttackController : MonoBehaviour
     [SerializeField] private SharkWarning sharkWarning;
     [SerializeField] private SharkBiteWarning sharkBiteWarning;
     [SerializeField] private BossHealth bossHealth;
+    [SerializeField] private SpriteRenderer sharkSpriteRenderer;
     [SerializeField] private SharkEnemySpawner sharkEnemySpawner;
     [SerializeField] private SharkTrailBloodPool sharkTrailBloodPool;
 
@@ -25,7 +26,7 @@ public class SharkAttackController : MonoBehaviour
     
     private bool _isAttacking;
     private bool _canAttack;
-
+    private float facingDirectionThreshold = 0.0001f;
     public SharkMovement SharkMovement => sharkMovement;
     public Transform SharkTransform => sharkTransform;
     public SharkWarning SharkWarning => sharkWarning;
@@ -156,5 +157,17 @@ public class SharkAttackController : MonoBehaviour
             if (randomValue <= 0f) return attack;
         }
         return null;
+    }
+    
+    public void SetSharkFacing(bool movingRight)
+    {
+        sharkSpriteRenderer.flipX = movingRight;
+    }
+    
+    public void SetSharkFacingTowards(Vector2 targetPosition)
+    {
+        float horizontalDirection = targetPosition.x - SharkTransform.position.x;
+        if (Mathf.Abs(horizontalDirection) <= facingDirectionThreshold) return;
+        SetSharkFacing(horizontalDirection > 0f);
     }
 }

@@ -8,10 +8,8 @@ public class SharkBiteAttack : SharkAttack
     private float biteRotationAngle;
 
     
-    public SharkBiteAttack(
-        SharkAttackController controller,
-        SharkBiteAttackData data
-    ) : base(controller)
+    public SharkBiteAttack(SharkAttackController controller,
+        SharkBiteAttackData data) : base(controller)
     {
         this.data = data;
     }
@@ -19,42 +17,25 @@ public class SharkBiteAttack : SharkAttack
     public override IEnumerator Execute()
     {
         yield return PauseUtility.WaitForSecondsPausable(data.preparationTime);
-
-        Vector2 originalPosition =
-            controller.SharkTransform.position;
-        Vector2 outsidePosition =
-            controller.SharkMovement.GetOutsidePosition(
-                Vector2.left
-            );
-
-        while (!controller.SharkMovement.HasReached(
-            outsidePosition))
+        Vector2 originalPosition = controller.SharkTransform.position;
+        Vector2 outsidePosition = controller.SharkMovement.GetOutsidePosition(Vector2.left);
+        controller.SetSharkFacingTowards(outsidePosition);
+        
+        while (!controller.SharkMovement.HasReached(outsidePosition))
         {
-            controller.SharkMovement.MoveTo(
-                outsidePosition,
-                data.exitSpeed
-            );
-
+            controller.SharkMovement.MoveTo(outsidePosition, data.exitSpeed);
             yield return new WaitForFixedUpdate();
         }
 
-        controller.SharkMovement.SetPosition(
-            outsidePosition
-        );
-        
+        controller.SharkMovement.SetPosition(outsidePosition);
         controller.SharkMovement.SetSharkVisible(false);
         controller.SharkMovement.SetContactHitbox(false);
 
-        Vector2 targetPosition =
-            controller.PlayerTransform.position;
+        Vector2 targetPosition = controller.PlayerTransform.position;
         
-        ShowWarning(
-            targetPosition,
-            data.warningStartSize
-        );
+        ShowWarning(targetPosition, data.warningStartSize);
 
         float elapsedTime = 0f;
-
         while (elapsedTime < data.warningDuration)
         {
             if (PauseManager.Instance != null && PauseManager.Instance.IsPaused)
@@ -66,42 +47,24 @@ public class SharkBiteAttack : SharkAttack
             
             elapsedTime += deltaTime;
             
-            Vector2 playerPosition =
-                controller.PlayerTransform.position;
+            Vector2 playerPosition = controller.PlayerTransform.position;
 
-            Vector2 currentWarningPosition =
-                controller.SharkBiteWarning.transform.position;
+            Vector2 currentWarningPosition = controller.SharkBiteWarning.transform.position;
 
-            Vector2 newWarningPosition =
-                Vector2.MoveTowards(
-                    currentWarningPosition,
-                    playerPosition,
-                    data.warningFollowSpeed *
-                    Time.deltaTime
-                );
+            Vector2 newWarningPosition = Vector2.MoveTowards(
+                    currentWarningPosition, playerPosition,
+                    data.warningFollowSpeed * Time.deltaTime);
 
-            controller.SharkBiteWarning.SetPosition(
-                newWarningPosition
-            );
+            controller.SharkBiteWarning.SetPosition(newWarningPosition);
             
-            float progress =
-                Mathf.Clamp01(
-                    elapsedTime /
-                    data.warningDuration
-                );
-
-            float currentSize =
-                Mathf.Lerp(
-                    data.warningStartSize,
-                    data.warningEndSize,
-                    progress
-                );
-
+            float progress = Mathf.Clamp01(elapsedTime / data.warningDuration);
+            float currentSize = Mathf.Lerp(data.warningStartSize, data.warningEndSize, progress);
             SetWarningSize(currentSize);
             yield return null;
         }
         
         Vector2 bitePosition = controller.SharkWarning.transform.position;
+        controller.SetSharkFacingTowards(controller.PlayerTransform.position);
         
         controller.SharkMovement.SetPosition(bitePosition);
         controller.SharkBiteWarning.Hide();
@@ -116,6 +79,7 @@ public class SharkBiteAttack : SharkAttack
         controller.SharkMovement.SetContactHitbox(false);
 
         controller.SharkMovement.SetPosition(outsidePosition);
+        controller.SetSharkFacingTowards(originalPosition);
         
         while (!controller.SharkMovement.HasReached(originalPosition))
         {

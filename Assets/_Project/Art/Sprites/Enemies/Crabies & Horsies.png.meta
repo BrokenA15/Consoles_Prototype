@@ -360,72 +360,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Crabies & Horsies_11
-      rect:
-        serializedVersion: 2
-        x: 592
-        y: 601
-        width: 180
-        height: 122
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8d02f0ca8a5e12c44ad7b85f00502609
-      internalID: 698781732
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crabies & Horsies_12
-      rect:
-        serializedVersion: 2
-        x: 785
-        y: 601
-        width: 177
-        height: 122
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 03d3287f32442934f9c687411bb45230
-      internalID: 574202553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crabies & Horsies_13
-      rect:
-        serializedVersion: 2
-        x: 974
-        y: 601
-        width: 179
-        height: 122
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2210550561e7a0a46b9fd9988e909baa
-      internalID: 2047150698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Crabies & Horsies_16
       rect:
         serializedVersion: 2
@@ -487,50 +421,6 @@ TextureImporter:
       bones: []
       spriteID: 50f9eae712cc3804980a2eafc282a035
       internalID: -560134535
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crabies & Horsies_19
-      rect:
-        serializedVersion: 2
-        x: 616
-        y: 244
-        width: 160
-        height: 227
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e94d63673d52264e92926092abe75d2
-      internalID: 1803344427
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crabies & Horsies_20
-      rect:
-        serializedVersion: 2
-        x: 808
-        y: 244
-        width: 163
-        height: 227
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f18213dfa9da61d45b694750d4aa4996
-      internalID: 1446193805
       vertices: []
       indices: 
       edges: []

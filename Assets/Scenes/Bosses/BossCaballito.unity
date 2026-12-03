@@ -1658,7 +1658,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.04616353, y: -0.0961737}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1668,7 +1668,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 1.2}
+  m_Size: {x: 0.83069235, y: 3.1157827}
   m_EdgeRadius: 0
 --- !u!1 &141530980
 GameObject:
@@ -7751,7 +7751,7 @@ MonoBehaviour:
   maxAccumulatedDamage: 200
   damageWindowDuration: 0.2
   spriteRenderer: {fileID: 738012178}
-  damageFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  damageFlashColor: {r: 0.11726241, g: 0.6132076, b: 0, a: 1}
   damageFlashDuration: 0.12
   phase2HealthThreshold: 0.5
   currentState: 0
@@ -7895,7 +7895,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.1598137}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -7905,7 +7905,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 3.0630493}
   m_EdgeRadius: 0
 --- !u!1 &704227117
 GameObject:
@@ -8099,6 +8099,7 @@ GameObject:
   m_Component:
   - component: {fileID: 738012177}
   - component: {fileID: 738012178}
+  - component: {fileID: 738012179}
   m_Layer: 8
   m_Name: VisualSeaHorse
   m_TagString: Untagged
@@ -8116,7 +8117,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.0056, z: 0}
-  m_LocalScale: {x: 1, y: 1.0079386, z: 0.61795187}
+  m_LocalScale: {x: 0.6, y: 0.6047632, z: 0.37077114}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 697420840}
@@ -8170,9 +8171,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.376984, g: 1, b: 0.25, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: -5670970505598084694, guid: 51be6600085cc604d9caaecc1076a2a2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -8180,6 +8181,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &738012179
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738012176}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7382e94710534d74aa247d0cce8f80e1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &758616210 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4935048741466008184, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}

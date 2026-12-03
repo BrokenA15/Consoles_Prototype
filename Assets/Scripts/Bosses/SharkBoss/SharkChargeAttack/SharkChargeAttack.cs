@@ -20,9 +20,9 @@ public class SharkChargeAttack : SharkAttack
         bool firstChargeFromLeft = true;
         
         Vector2 firstLane = GetPlayerLane();
-        Vector2 firstOutsidePosition =
-            GetOutsidePosition(firstLane.y, firstChargeFromLeft);
-
+        Vector2 firstOutsidePosition = GetOutsidePosition(firstLane.y, firstChargeFromLeft);
+        controller.SetSharkFacingTowards(firstOutsidePosition);
+        
         while (!controller.SharkMovement.HasReached(firstOutsidePosition))
         {
             controller.SharkMovement.MoveTo(firstOutsidePosition, data.exitSpeed);
@@ -49,9 +49,9 @@ public class SharkChargeAttack : SharkAttack
 
             Vector2 startPosition = GetOutsidePosition(lane.y, chargeFromLeft);
             Vector2 endPosition = GetOppositeOutsidePosition(lane.y, chargeFromLeft);
+            controller.SetSharkFacing(chargeFromLeft);
             controller.SharkMovement.SetPosition(startPosition);
-
-         
+            
             controller.SharkWarning.ShowHorizontalWarning(lane.y,
                 controller.SharkMovement.GetArenaMinBounds().x,
                 controller.SharkMovement.GetArenaMaxBounds().x);
@@ -74,10 +74,10 @@ public class SharkChargeAttack : SharkAttack
                 yield return PauseUtility.WaitForSecondsPausable(data.timeBetweenCharges);
             }
         }
-        
         Vector2 leftOutsidePosition = GetOutsidePosition(originalPosition.y, true);
         controller.SharkMovement.SetPosition(leftOutsidePosition);
-
+        controller.SetSharkFacingTowards(originalPosition);
+        
         while (!controller.SharkMovement.HasReached(originalPosition))
         {
             controller.SharkMovement.MoveTo(originalPosition, data.returnSpeed);

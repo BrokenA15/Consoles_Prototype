@@ -183,101 +183,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_0"
-      rect:
-        serializedVersion: 2
-        x: 106
-        y: 793
-        width: 323
-        height: 190
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab3ece4250dff5e00800000000000000
-      internalID: 1035824637854671802
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_1"
-      rect:
-        serializedVersion: 2
-        x: 452
-        y: 788
-        width: 316
-        height: 194
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: accbe427c0c097070800000000000000
-      internalID: 8104522252026821834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_2"
-      rect:
-        serializedVersion: 2
-        x: 797
-        y: 794
-        width: 311
-        height: 198
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 810abb9dfa5633f70800000000000000
-      internalID: 9165781472575725592
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_3"
-      rect:
-        serializedVersion: 2
-        x: 1137
-        y: 806
-        width: 299
-        height: 176
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 78bac0cb3d7acc930800000000000000
-      internalID: 4164888283245751175
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: "Hoja de sprites_ tibur\xF3n y pulpo_5"
       rect:
         serializedVersion: 2
-        x: 106
-        y: 574
-        width: 323
-        height: 180
+        x: 168
+        y: 559
+        width: 233
+        height: 136
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -296,10 +208,10 @@ TextureImporter:
       name: "Hoja de sprites_ tibur\xF3n y pulpo_6"
       rect:
         serializedVersion: 2
-        x: 124
-        y: 302
-        width: 253
-        height: 221
+        x: 179
+        y: 404
+        width: 210
+        height: 126
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -318,10 +230,10 @@ TextureImporter:
       name: "Hoja de sprites_ tibur\xF3n y pulpo_8"
       rect:
         serializedVersion: 2
-        x: 449
-        y: 576
-        width: 312
-        height: 179
+        x: 413
+        y: 557
+        width: 222
+        height: 133
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -340,10 +252,10 @@ TextureImporter:
       name: "Hoja de sprites_ tibur\xF3n y pulpo_9"
       rect:
         serializedVersion: 2
-        x: 477
-        y: 311
-        width: 243
-        height: 217
+        x: 435
+        y: 218
+        width: 173
+        height: 148
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -359,101 +271,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_10"
-      rect:
-        serializedVersion: 2
-        x: 793
-        y: 573
-        width: 315
-        height: 190
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7cdeae1bf284b0dc0800000000000000
-      internalID: -3671761701504881209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_11"
-      rect:
-        serializedVersion: 2
-        x: 819
-        y: 309
-        width: 252
-        height: 217
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9a75f514e395734a0800000000000000
-      internalID: -6613719403850672215
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_13"
-      rect:
-        serializedVersion: 2
-        x: 1181
-        y: 309
-        width: 241
-        height: 213
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dfeb0423dd83b77c0800000000000000
-      internalID: -4072598915344449795
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_14"
-      rect:
-        serializedVersion: 2
-        x: 1140
-        y: 575
-        width: 313
-        height: 184
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a367b4c10cb705ad0800000000000000
-      internalID: -2715534510265764294
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: "Hoja de sprites_ tibur\xF3n y pulpo_15"
       rect:
         serializedVersion: 2
-        x: 117
-        y: 57
-        width: 256
-        height: 218
+        x: 187
+        y: 218
+        width: 177
+        height: 149
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -472,10 +296,10 @@ TextureImporter:
       name: "Hoja de sprites_ tibur\xF3n y pulpo_16"
       rect:
         serializedVersion: 2
-        x: 472
-        y: 56
-        width: 251
-        height: 217
+        x: 185
+        y: 43
+        width: 181
+        height: 148
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -486,50 +310,6 @@ TextureImporter:
       bones: []
       spriteID: a0eb3a984c8348ed0800000000000000
       internalID: -2412741083589788150
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_17"
-      rect:
-        serializedVersion: 2
-        x: 826
-        y: 57
-        width: 242
-        height: 215
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b8379cd5df61a1d0800000000000000
-      internalID: -3341266484212582216
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Hoja de sprites_ tibur\xF3n y pulpo_18"
-      rect:
-        serializedVersion: 2
-        x: 1178
-        y: 52
-        width: 246
-        height: 218
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7b883f9678e388340800000000000000
-      internalID: 4866208148692895927
       vertices: []
       indices: 
       edges: []
@@ -568,6 +348,7 @@ TextureImporter:
       "Hoja de sprites_ tibur\xF3n y pulpo_7": -1843454483336201189
       "Hoja de sprites_ tibur\xF3n y pulpo_8": -6697364120773077875
       "Hoja de sprites_ tibur\xF3n y pulpo_9": 348568943511143435
+      Sharkies & Octopies_0: 1060156596
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

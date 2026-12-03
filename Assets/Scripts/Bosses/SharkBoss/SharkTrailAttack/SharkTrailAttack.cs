@@ -26,6 +26,7 @@ public class SharkTrailAttack : SharkAttack
         Vector2 originalPosition = controller.SharkTransform.position;
 
         Vector2 outsidePosition = controller.SharkMovement.GetOutsidePosition(Vector2.left);
+        controller.SetSharkFacingTowards(outsidePosition);
         
         while (!controller.SharkMovement.HasReached(outsidePosition))
         {
@@ -68,27 +69,20 @@ public class SharkTrailAttack : SharkAttack
             Object.Destroy(bait);
             yield break;
         }
-
         yield return follower.FollowPatternAndWait(pattern, data.BaitSpeed);
-        
         Object.Destroy(bait);
 
         controller.SharkMovement.SetPosition(startPosition);
-
         controller.SharkMovement.SetSharkVisible(true);
-
         yield return null;
-
         yield return FollowSharkPattern(pattern);
-        
         controller.SharkMovement.SetSharkVisible(false);
-
         controller.SharkMovement.SetPosition(outsidePosition);
+        controller.SetSharkFacingTowards(originalPosition);
 
         while (!controller.SharkMovement.HasReached(originalPosition))
         {
             controller.SharkMovement.MoveTo(originalPosition, data.SharkReturnSpeed);
-
             yield return new WaitForFixedUpdate();
         }
         controller.SharkMovement.SetPosition(originalPosition);
@@ -104,27 +98,15 @@ public class SharkTrailAttack : SharkAttack
             if (points[i] == null)
                 continue;
 
-            Vector2 targetPosition =
-                points[i].transform.position;
+            Vector2 targetPosition = points[i].transform.position;
+            controller.SetSharkFacingTowards(targetPosition);
 
-            while (
-                !controller.SharkMovement.HasReached(
-                    targetPosition,
-                    data.PointTolerance
-                )
-            )
+            while (!controller.SharkMovement.HasReached(targetPosition, data.PointTolerance))
             {
-                controller.SharkMovement.MoveTo(
-                    targetPosition,
-                    data.SharkTrailSpeed
-                );
-
+                controller.SharkMovement.MoveTo(targetPosition, data.SharkTrailSpeed);
                 yield return new WaitForFixedUpdate();
             }
-
-            controller.SharkMovement.SetPosition(
-                targetPosition
-            );
+            controller.SharkMovement.SetPosition(targetPosition);
         }
     }
 

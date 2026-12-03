@@ -16,31 +16,19 @@ public class BaitFishFacing : MonoBehaviour
 
     private void Awake()
     {
-        if (movementRoot == null)
-            movementRoot = transform;
-
-        if (spriteRenderer == null)
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
+        if (movementRoot == null) movementRoot = transform;
+        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _previousPosition = movementRoot.position;
     }
 
     private void LateUpdate()
     {
-        if (movementRoot == null || spriteRenderer == null)
-            return;
-
+        if (movementRoot == null || spriteRenderer == null) return;
         Vector3 currentPosition = movementRoot.position;
         Vector3 movementDirection = currentPosition - _previousPosition;
-
         _previousPosition = currentPosition;
-
-        if (Mathf.Abs(movementDirection.x) <= movementThreshold)
-            return;
-
+        if (Mathf.Abs(movementDirection.x) <= movementThreshold) return;
         bool movingRight = movementDirection.x > 0f;
-
-        spriteRenderer.flipX = spriteFacesRightByDefault
-            ? !movingRight : movingRight;
+        spriteRenderer.flipX = spriteFacesRightByDefault ? !movingRight : movingRight;
     }
 }
