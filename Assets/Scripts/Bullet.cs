@@ -128,25 +128,35 @@ public class Bullet : MonoBehaviour
     {
         if (!_hasWave) return;
 
-       _waveTweenElapsed += Time.deltaTime;
+        if (_waveTweenDuration <= 0f)
+        {
+            ResetWave();
+            return;
+        }
+        _waveTweenElapsed += Time.deltaTime;
+        int completedCycles = Mathf.FloorToInt(_waveTweenElapsed / _waveTweenDuration);
 
-       while (_waveTweenElapsed >= _waveTweenDuration)
-       {
-           _waveTweenElapsed -= _waveTweenDuration;
-           _waveStartOffset = _waveTargetOffset;
-           
-           _waveTargetOffset = _waveTargetOffset > 0f ? -_waveAmplitude : _waveAmplitude;
-       }
-       
-       float progress = Mathf.Clamp01(_waveTweenElapsed / _waveTweenDuration);
-       float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
+        if (completedCycles > 0)
+        {
+            _waveTweenElapsed -= completedCycles * _waveTweenDuration;
+                  
+            if (completedCycles % 2 != 0)
+            {
+                float previousStart = _waveStartOffset;
+                _waveStartOffset = _waveTargetOffset;
+                _waveTargetOffset = previousStart;
+            }
+        }
 
-       float waveOffset = Mathf.Lerp(_waveStartOffset, _waveTargetOffset, easedProgress);
-       float waveDelta = waveOffset - _previousWaveOffset;
-       transform.position += (Vector3)(_wavePerpendicular * waveDelta);
-       _previousWaveOffset = waveOffset;
+        float progress = Mathf.Clamp01(_waveTweenElapsed / _waveTweenDuration);
+        float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
+        float waveOffset = Mathf.Lerp( _waveStartOffset,
+            _waveTargetOffset, easedProgress);
+
+        float waveDelta = waveOffset - _previousWaveOffset;
+        transform.position += (Vector3)(_wavePerpendicular * waveDelta);
+        _previousWaveOffset = waveOffset;
     }
-
 
     private void UpdateSpeed()
     {

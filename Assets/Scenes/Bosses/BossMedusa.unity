@@ -13479,7 +13479,7 @@ MonoBehaviour:
     attackType: 0
     weight: 0
     phase2Weight: 50
-    duration: 8
+    duration: 6
     fireRate: 0.5
     bulletSpeed: 5
     rotationPerShot: 5.3
@@ -13501,7 +13501,7 @@ MonoBehaviour:
     attackType: 1
     weight: 0
     phase2Weight: 50
-    duration: 7
+    duration: 5
     fireRate: 0.01
     bulletSpeed: 5
     rotationPerShot: 115.3
@@ -13512,7 +13512,7 @@ MonoBehaviour:
     attackType: 0
     weight: 50
     phase2Weight: 0
-    duration: 7
+    duration: 5
     fireRate: 1
     bulletSpeed: 5
     rotationPerShot: 115.3
@@ -13523,7 +13523,7 @@ MonoBehaviour:
     attackType: 1
     weight: 50
     phase2Weight: 0
-    duration: 7
+    duration: 5
     fireRate: 0.04
     bulletSpeed: 5
     rotationPerShot: 115.3
@@ -13534,7 +13534,7 @@ MonoBehaviour:
     attackType: 1
     weight: 50
     phase2Weight: 0
-    duration: 7
+    duration: 6
     fireRate: 0.04
     bulletSpeed: 5
     rotationPerShot: -115.3
@@ -13545,7 +13545,7 @@ MonoBehaviour:
     attackType: 2
     weight: 50
     phase2Weight: 0
-    duration: 7
+    duration: 5
     fireRate: 0.33
     bulletSpeed: 5
     rotationPerShot: -90.3
@@ -13565,7 +13565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 8300000, guid: a4b5d4fd49470d94c8d54a17ea34bacc, type: 3}
-  maxHealth: 4500
+  maxHealth: 4250
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -14065,7 +14065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
   bossBulletPrefab: {fileID: 8465019526094802961, guid: cc0c95c728fe1694d9e0f9f026d407d2, type: 3}
-  bossInitialPoolSize: 200
+  bossInitialPoolSize: 650
 --- !u!4 &1873187226
 Transform:
   m_ObjectHideFlags: 0

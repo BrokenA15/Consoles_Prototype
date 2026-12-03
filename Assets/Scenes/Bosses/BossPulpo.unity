@@ -472,7 +472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 8300000, guid: 75da950235f897e4685015d0a43b96b2, type: 3}
-  maxHealth: 7500
+  maxHealth: 6250
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200
@@ -2057,7 +2057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   initialPoolSize: 10
   bossBulletPrefab: {fileID: 8465019526094802961, guid: 8f9eeb5a005379c488c39c84d21e0960, type: 3}
-  bossInitialPoolSize: 75
+  bossInitialPoolSize: 200
 --- !u!4 &415079233
 Transform:
   m_ObjectHideFlags: 0
