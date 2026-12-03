@@ -138,12 +138,12 @@ TextureImporter:
       name: Explosion_3_1_0
       rect:
         serializedVersion: 2
-        x: 22
+        x: 7
         y: 41
-        width: 107
-        height: 59
+        width: 140
+        height: 68
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,77 +156,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Explosion_3_1_1
-      rect:
-        serializedVersion: 2
-        x: 37
-        y: 90
-        width: 17
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d52b91bec974ef20800000000000000
-      internalID: 3451017143122601428
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_1_2
-      rect:
-        serializedVersion: 2
-        x: 133
-        y: 75
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cec037d9e4a2e3db0800000000000000
-      internalID: -4810360834847732500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_1_3
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 49
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 465eeb562cd01f670800000000000000
-      internalID: 8570646694444590436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6c09db9ca5f2fe14ea807ace43bacb44
     internalID: 0
     vertices: []
     indices: 
