@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -12,47 +12,50 @@ public class ControlResolucion : MonoBehaviour
     {
         new Vector2Int(1920, 1080),
         new Vector2Int(1280, 720),
-        
     };
 
     [SerializeField] private ControlCalidadURP controlCalidad;
 
     private const string PREF_RESOLUCION = "ResolucionSeleccionada";
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void AplicarResolucionInicialBuild()
+    {
+        int indiceGuardado = PlayerPrefs.GetInt(PREF_RESOLUCION, 0);
+        int ancho = indiceGuardado == 1 ? 1280 : 1920;
+        int alto = indiceGuardado == 1 ? 720 : 1080;
+
+        FullScreenMode modo = Screen.fullScreen
+            ? FullScreenMode.ExclusiveFullScreen
+            : FullScreenMode.Windowed;
+
+        Screen.SetResolution(ancho, alto, modo);
+    }
+
     private void Start()
     {
-        // Comprobar que exista el Dropdown
         if (dropdownResolucion == null)
         {
             Debug.LogError("No se asigno el Dropdown de resolucion.");
             return;
         }
 
-        // Configurar opciones
         dropdownResolucion.ClearOptions();
 
         dropdownResolucion.AddOptions(new System.Collections.Generic.List<string>
         {
             "1920 x 1080",
             "1280 x 720",
-            
         });
 
-        // Recuperar la configuracion guardada
         int indiceGuardado = PlayerPrefs.GetInt(PREF_RESOLUCION, 0);
+        indiceGuardado = Mathf.Clamp(indiceGuardado, 0, resoluciones.Length - 1);
 
-        indiceGuardado = Mathf.Clamp(
-            indiceGuardado, 0, resoluciones.Length - 1
-        );
-
-        // Mostrar la seleccion guardada
         dropdownResolucion.SetValueWithoutNotify(indiceGuardado);
         dropdownResolucion.RefreshShownValue();
 
-        // Aplicar resolucion inicial
         AplicarResolucion(indiceGuardado);
 
-        // Escuchar cambios
         dropdownResolucion.onValueChanged.AddListener(CambiarResolucion);
     }
 
@@ -71,16 +74,16 @@ public class ControlResolucion : MonoBehaviour
 
         Vector2Int resolucion = resoluciones[indice];
 
-        Screen.SetResolution(
-            resolucion.x,
-            resolucion.y,
-            Screen.fullScreenMode
-        );
+        FullScreenMode modo = Screen.fullScreen
+            ? FullScreenMode.ExclusiveFullScreen
+            : FullScreenMode.Windowed;
 
-        Debug.Log(
-            "Resolucion aplicada: " +
-            resolucion.x + " x " + resolucion.y
-        );
+        Screen.SetResolution(resolucion.x, resolucion.y, modo);
+
+        if (gameObject.activeInHierarchy)
+        {
+            StartCoroutine(ReconstruirCanvasAlSiguienteFrame());
+        }
 
         if (controlCalidad != null)
         {
@@ -88,13 +91,23 @@ public class ControlResolucion : MonoBehaviour
         }
     }
 
+    private IEnumerator ReconstruirCanvasAlSiguienteFrame()
+    {
+        yield return null;
+
+        if (Camera.main != null)
+        {
+            Camera.main.ResetAspect();
+        }
+
+        Canvas.ForceUpdateCanvases();
+    }
+
     private void OnDestroy()
     {
         if (dropdownResolucion != null)
         {
-            dropdownResolucion.onValueChanged.RemoveListener(
-                CambiarResolucion
-            );
+            dropdownResolucion.onValueChanged.RemoveListener(CambiarResolucion);
         }
     }
 }

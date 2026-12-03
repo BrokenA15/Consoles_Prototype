@@ -481,6 +481,14 @@ MonoBehaviour:
     m_Localized: "Atlamak i\xE7in BO\u015ELUK tu\u015Funa bas\u0131n"
     m_Metadata:
       m_Items: []
+  - m_Id: 21107501034889216
+    m_Localized: "Ge\xE7mek i\xE7in BO\u015ELUK tu\u015Funa bas\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21108503968473088
+    m_Localized: "Ge\xE7mek i\xE7in A tu\u015Funa bas\u0131n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

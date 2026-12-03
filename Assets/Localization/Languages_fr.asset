@@ -478,6 +478,14 @@ MonoBehaviour:
     m_Localized: Appuyez sur ESPACE pour passer
     m_Metadata:
       m_Items: []
+  - m_Id: 21107501034889216
+    m_Localized: Appuyez sur ESPACE pour passer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21108503968473088
+    m_Localized: Appuyez sur A pour passer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

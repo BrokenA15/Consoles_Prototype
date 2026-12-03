@@ -2,6 +2,7 @@ Shader "Custom/BalatroBackground"
 {
     Properties
     {
+        [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _SpinRotation ("Spin Rotation", Float) = -2.0
         _SpinSpeed ("Spin Speed", Float) = 7.0
         _Offset ("Offset", Vector) = (0,0,0,0)
@@ -18,7 +19,21 @@ Shader "Custom/BalatroBackground"
 
     SubShader
     {
-        Tags { "RenderType"="Opaque" "Queue"="Background" }
+        Tags 
+        { 
+            "Queue"="Transparent" 
+            "IgnoreProjector"="True" 
+            "RenderType"="Transparent" 
+            "PreviewType"="Plane"
+            "CanUseSpriteAtlas"="True"
+        }
+
+        Cull Off
+        Lighting Off
+        ZWrite Off
+        ZTest [unity_GUIZTestMode]
+        Blend SrcAlpha OneMinusSrcAlpha
+
         Pass
         {
             CGPROGRAM
@@ -27,6 +42,7 @@ Shader "Custom/BalatroBackground"
 
             #include "UnityCG.cginc"
 
+            sampler2D _MainTex;
             float _SpinRotation;
             float _SpinSpeed;
             float2 _Offset;
@@ -43,12 +59,14 @@ Shader "Custom/BalatroBackground"
             struct appdata
             {
                 float4 vertex : POSITION;
+                float4 color : COLOR;
                 float2 uv : TEXCOORD0;
             };
 
             struct v2f
             {
                 float4 vertex : SV_POSITION;
+                fixed4 color : COLOR;
                 float2 uv : TEXCOORD0;
                 float2 screenPos : TEXCOORD1;
             };
@@ -57,6 +75,7 @@ Shader "Custom/BalatroBackground"
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
+                o.color = v.color;
                 o.uv = v.uv;
                 o.screenPos = v.uv * _ScreenParams.xy;
                 return o;
@@ -114,7 +133,10 @@ Shader "Custom/BalatroBackground"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                return effect(_ScreenParams.xy, i.screenPos);
+                fixed4 col = effect(_ScreenParams.xy, i.screenPos);
+                col.rgb *= i.color.rgb;
+                col.a = saturate(col.a) * i.color.a;
+                return col;
             }
             ENDCG
         }

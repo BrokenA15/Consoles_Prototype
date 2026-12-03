@@ -6997,7 +6997,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'JACOB COLMENEROS
 
-    GEMINI GOD'
+
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}
   m_sharedMaterial: {fileID: 1732076152931986513, guid: 97101bf44d27f7145a337ecb6e68ac40, type: 2}

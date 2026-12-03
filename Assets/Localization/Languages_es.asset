@@ -458,6 +458,14 @@ MonoBehaviour:
     m_Localized: Pulsa ESPACIO para omitir
     m_Metadata:
       m_Items: []
+  - m_Id: 21107501034889216
+    m_Localized: Presiona ESPACIO para saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21108503968473088
+    m_Localized: Presiona A para saltar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

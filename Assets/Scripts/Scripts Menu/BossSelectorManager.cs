@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
@@ -11,11 +12,15 @@ public class BossSelectorManager : MonoBehaviour
     [SerializeField] private Button firstSelectedBossButton;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
+    [Header("Security Settings")]
+    [SerializeField] private float inputDelayOnStart = 0.5f;
+
     private Selectable _currentActiveDefaultButton;
     private bool _gamepadActivityDetected = false;
     private System.IDisposable _buttonPressSubscription;
     private GameObject _lastSelectedObject;
-    private bool _isReturningToMenu = false; 
+    private bool _isReturningToMenu = false;
+    private bool _isInputBlocked = true;
 
     private void OnEnable()
     {
@@ -45,17 +50,40 @@ public class BossSelectorManager : MonoBehaviour
         if (firstSelectedBossButton != null)
         {
             _currentActiveDefaultButton = firstSelectedBossButton;
-            if (EventSystem.current != null)
-            {
-                EventSystem.current.SetSelectedGameObject(null);
-                EventSystem.current.SetSelectedGameObject(firstSelectedBossButton.gameObject);
-                _lastSelectedObject = firstSelectedBossButton.gameObject;
-            }
+        }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = false;
+        }
+
+        StartCoroutine(EnableInputAfterDelay());
+    }
+
+    private IEnumerator EnableInputAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(inputDelayOnStart);
+
+        _isInputBlocked = false;
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = true;
+        }
+
+        if (firstSelectedBossButton != null)
+        {
+            StartCoroutine(SetSelectedSelectableDelayed(firstSelectedBossButton));
         }
     }
 
     private void Update()
     {
+        if (_isInputBlocked || (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning))
+        {
+            return;
+        }
+
         CheckInputDeviceSwitch();
         EnsureEventSystemHasSelection();
         CheckForSelectionChange();
@@ -64,7 +92,7 @@ public class BossSelectorManager : MonoBehaviour
 
     private void ProcessBackNavigation()
     {
-        if (_isReturningToMenu || (LoadSceneManager.Source != null && LoadSceneManager.Source.IsLoading))
+        if (_isInputBlocked || _isReturningToMenu || (LoadSceneManager.Source != null && LoadSceneManager.Source.IsLoading))
         {
             return;
         }
@@ -74,24 +102,23 @@ public class BossSelectorManager : MonoBehaviour
 
         if (backPressed)
         {
+            LockInputsPermanently();
             _isReturningToMenu = true;
+
             if (LoadSceneManager.Source != null)
             {
                 LoadSceneManager.Source.LoadScene(mainMenuSceneName);
             }
-            else
+            else if (TransitionManager.Instance != null)
             {
-                if (TransitionManager.Instance != null)
-                {
-                    TransitionManager.Instance.PlayTransition(() =>
-                    {
-                        SceneManager.LoadScene(mainMenuSceneName);
-                    });
-                }
-                else
+                TransitionManager.Instance.PlayTransition(() =>
                 {
                     SceneManager.LoadScene(mainMenuSceneName);
-                }
+                });
+            }
+            else
+            {
+                SceneManager.LoadScene(mainMenuSceneName);
             }
         }
     }
@@ -175,26 +202,52 @@ public class BossSelectorManager : MonoBehaviour
 
     public void SelectBoss(string sceneName)
     {
+        if (_isInputBlocked || _isReturningToMenu || (LoadSceneManager.Source != null && LoadSceneManager.Source.IsLoading))
+        {
+            return;
+        }
+
         if (!string.IsNullOrEmpty(sceneName))
         {
+            LockInputsPermanently();
+
             if (LoadSceneManager.Source != null)
             {
                 LoadSceneManager.Source.LoadScene(sceneName);
             }
-            else
+            else if (TransitionManager.Instance != null)
             {
-                if (TransitionManager.Instance != null)
-                {
-                    TransitionManager.Instance.PlayTransition(() =>
-                    {
-                        SceneManager.LoadScene(sceneName);
-                    });
-                }
-                else
+                TransitionManager.Instance.PlayTransition(() =>
                 {
                     SceneManager.LoadScene(sceneName);
-                }
+                });
             }
+            else
+            {
+                SceneManager.LoadScene(sceneName);
+            }
+        }
+    }
+
+    private void LockInputsPermanently()
+    {
+        _isInputBlocked = true;
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = false;
+        }
+    }
+
+    private IEnumerator SetSelectedSelectableDelayed(Selectable targetSelectable)
+    {
+        yield return null;
+
+        if (targetSelectable != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(targetSelectable.gameObject);
+            _lastSelectedObject = targetSelectable.gameObject;
         }
     }
 }
