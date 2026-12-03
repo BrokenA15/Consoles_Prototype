@@ -90,7 +90,6 @@ public class SaveManager : MonoBehaviour
             creandoNuevaPartida = true;
             if (controladorMenu != null)
             {
-                // Dejamos que tu MainMenuController haga su animación y apague el menú de fondo
                 controladorMenu.OpenLoadGame();
             }
         }
@@ -99,7 +98,6 @@ public class SaveManager : MonoBehaviour
     public void BotonCargarPartidaPresionado()
     {
         creandoNuevaPartida = false;
-        // Aquí no llamamos a OpenLoadGame porque el botón de Cargar en el Inspector ya lo hace por su cuenta.
     }
 
     public void SeleccionarSlot(int numeroDeSlot)
@@ -116,7 +114,6 @@ public class SaveManager : MonoBehaviour
                     panelConfirmacion.SetActive(true);
                     BloquearFondo(true);
 
-                    // Le avisamos a tu MainMenuController que el nuevo botón a vigilar es el de "No"
                     if (controladorMenu != null && primerBotonConfirmacion != null)
                     {
                         controladorMenu.CambiarBotonPorDefecto(primerBotonConfirmacion.GetComponent<Selectable>());
@@ -155,7 +152,6 @@ public class SaveManager : MonoBehaviour
             panelConfirmacion.SetActive(false);
             BloquearFondo(false);
 
-            // Regresamos el foco de vigilancia al botón de la Partida 1
             if (controladorMenu != null && primerBotonPantallaSlots != null)
             {
                 controladorMenu.CambiarBotonPorDefecto(primerBotonPantallaSlots.GetComponent<Selectable>());
@@ -171,6 +167,7 @@ public class SaveManager : MonoBehaviour
         CleanBestiary(slotActual);
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Arma");
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Habilidad");
+        PlayerPrefs.DeleteKey(GetTutorialKey(slotActual)); 
 
         PlayerPrefs.SetInt("Slot" + slotActual + "_Ocupado", 1);
         PlayerPrefs.Save();
@@ -185,6 +182,7 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.SetInt("Slot" + numeroDeSlot + "_Ocupado", 0);
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Arma");
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
+        PlayerPrefs.DeleteKey(GetTutorialKey(numeroDeSlot)); 
 
         LimpiarDerrotasJefes(numeroDeSlot);
         CleanBestiary(numeroDeSlot);
@@ -244,6 +242,13 @@ public class SaveManager : MonoBehaviour
         if (string.IsNullOrEmpty(bossID)) return;
         string key = $"Slot{slotActual}_{bossID}_Defeated";
         PlayerPrefs.SetInt(key, 1);
+
+        
+        if (bossID == "BossJellyFish")
+        {
+            PlayerPrefs.SetInt(GetTutorialKey(slotActual), 1);
+        }
+
         PlayerPrefs.Save();
     }
 
@@ -255,6 +260,22 @@ public class SaveManager : MonoBehaviour
         return PlayerPrefs.GetInt(key, 0) == 1;
     }
 
+    
+    private static string GetTutorialKey(int slot) => $"Slot{slot}_TutorialCompletado";
+
+    public static void MarcarTutorialCompletado()
+    {
+        if (slotActual < 1 || slotActual > 3) return;
+        PlayerPrefs.SetInt(GetTutorialKey(slotActual), 1);
+        PlayerPrefs.Save();
+    }
+
+    public static bool TutorialCompletado()
+    {
+        if (slotActual < 1 || slotActual > 3) return false;
+        return PlayerPrefs.GetInt(GetTutorialKey(slotActual), 0) == 1 || JefeDerrotado("BossJellyFish");
+    }
+    
     private static string GetBestiarySaveKey(int slot) { return $"Slot{slot}_Bestiary"; }
 
     private static BestiarySaveData LoadBestiaryData(int slot)

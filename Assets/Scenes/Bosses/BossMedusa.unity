@@ -674,6 +674,22 @@ PrefabInstance:
       propertyPath: cajaPresentacionCofreHabilidad
       value: 
       objectReference: {fileID: 691979028}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: objetosSoloTutorial.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: 'objetosSoloTutorial.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1278565519}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: 'objetosSoloTutorial.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1987173350}
+    - target: {fileID: 4405523855130220529, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
+      propertyPath: 'objetosSoloTutorial.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2045909377}
     - target: {fileID: 4646010027092356913, guid: 8478a08ff9cb08f4bb1d5945df53de55, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -10039,6 +10055,10 @@ PrefabInstance:
       value: -102
       objectReference: {fileID: 0}
     - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 557934869688816306, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 1082530710}
@@ -10183,6 +10203,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1480611542018065293, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 1082530710}
@@ -10239,6 +10263,10 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
@@ -10281,6 +10309,10 @@ PrefabInstance:
     - target: {fileID: 1500912601007984712, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: eventoAlTerminar.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1549051860233881268, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -10499,6 +10531,10 @@ PrefabInstance:
       value: -28
       objectReference: {fileID: 0}
     - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3451282066131914416, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 2023877501}
@@ -10553,6 +10589,10 @@ PrefabInstance:
     - target: {fileID: 3633883030544284658, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -28
+      objectReference: {fileID: 0}
+    - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3657679776436757722, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -10617,6 +10657,10 @@ PrefabInstance:
     - target: {fileID: 3751682931679560283, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -74
+      objectReference: {fileID: 0}
+    - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3803606270161204754, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -10715,6 +10759,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4247608141944023662, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: 'lines.Array.data[0]'
       value: What? Where am I?
       objectReference: {fileID: 0}
@@ -10765,6 +10813,10 @@ PrefabInstance:
     - target: {fileID: 4425363842782291438, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -74
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4459304236904835991, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -10869,6 +10921,10 @@ PrefabInstance:
     - target: {fileID: 5123508537675517022, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5138502937736045311, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
@@ -11199,6 +11255,10 @@ PrefabInstance:
       value: -75
       objectReference: {fileID: 0}
     - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+      propertyPath: esSoloTutorial
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019121897458596811, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
       propertyPath: saltarDialogoAction
       value: 
       objectReference: {fileID: 560218963}
@@ -11464,6 +11524,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+--- !u!1 &1278565519 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 740376298076906164, guid: 5c869da89284efe47ad43fd4812647f8, type: 3}
+  m_PrefabInstance: {fileID: 1278565518}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1308147934
 GameObject:
   m_ObjectHideFlags: 0
@@ -14356,6 +14421,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3730482726afcc4dad78f85dcc7d493, type: 3}
+--- !u!1 &1987173350 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5228651549469999991, guid: f3730482726afcc4dad78f85dcc7d493, type: 3}
+  m_PrefabInstance: {fileID: 1987173349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1988523885 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 655902972467375716, guid: c90d7b8abb4166041a3ea33007341e9e, type: 3}
@@ -15157,19 +15227,23 @@ PrefabInstance:
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: habilidadEquipada
       value: 
-      objectReference: {fileID: 11400000, guid: fc33e29fccc5c47469a665cf662ca101, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: capaObstaculos.m_Bits
       value: 417
       objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: armasPosibles.Array.size
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
       propertyPath: 'armasPosibles.Array.data[5]'
       value: 
-      objectReference: {fileID: 11400000, guid: 4f5ca7fc1f6b2994591f52c95fe40855, type: 2}
+      objectReference: {fileID: 11400000, guid: 32f36d17e8301fb4f8a9581e30030e3f, type: 2}
+    - target: {fileID: 8797457216971902337, guid: 71cb1eae982170d4b874fe03b53731ef, type: 3}
+      propertyPath: 'armasPosibles.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8e2c7e2836964de44b94eb7fdfd92593, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

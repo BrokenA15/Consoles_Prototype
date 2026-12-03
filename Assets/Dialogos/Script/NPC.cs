@@ -5,6 +5,10 @@ public class NPC : MonoBehaviour
 {
     public static NPC InstanciaActual;
 
+    [Header("Control de Tutorial Único")]
+    public bool ocultarVisualNPCAlCompletar = true;
+    public GameObject[] objetosSoloTutorial;
+
     [Header("Referencias")]
     public Transform jugadorTransform;
     public MovimientoJugador scriptJugador;
@@ -58,25 +62,94 @@ public class NPC : MonoBehaviour
     private Estado estadoActual = Estado.Quieto;
     private Estado estadoAntesDeInterrupcion;
     private Coroutine rutinaActual;
+    private bool tutorialCompletado = false;
 
     private void Awake()
     {
         InstanciaActual = this;
+        tutorialCompletado = SaveManager.TutorialCompletado();
+
+        if (tutorialCompletado)
+        {
+            DesactivarTutorial();
+        }
     }
 
     private void Start()
     {
+        if (tutorialCompletado)
+        {
+            if (MemoriaTutoriales.Instancia != null)
+            {
+                MemoriaTutoriales.Instancia.yaMostroArma = true;
+                MemoriaTutoriales.Instancia.yaMostroHabilidad = true;
+            }
+
+            DesbloquearJugador();
+            return;
+        }
+
         BloquearJugador();
+    }
+
+    private void DesactivarTutorial()
+    {
+        estadoActual = Estado.Terminado;
+
+        ApagarDialogo(cajaDialogoNPC);
+        ApagarDialogo(cajaDialogoFinal);
+        ApagarDialogo(cajaPresentacionCofreHabilidad);
+        ApagarDialogo(cajaPresentacionCofreArma);
+        ApagarDialogo(cajaDialogoPuertaJefe);
+        ApagarDialogo(dialogoExplicacionArma);
+        ApagarDialogo(dialogoExplicacionHabilidad);
+        ApagarDialogo(dialogoTeAlejaste);
+        ApagarDialogo(dialogoSecuenciaAdelantada);
+        ApagarDialogo(dialogoFaltaArmaYHabilidad);
+
+        if (iconoMovimientoTutorial != null)
+        {
+            iconoMovimientoTutorial.SetActive(false);
+        }
+
+        if (objetosSoloTutorial != null)
+        {
+            foreach (GameObject obj in objetosSoloTutorial)
+            {
+                if (obj != null) obj.SetActive(false);
+            }
+        }
+
+        if (ocultarVisualNPCAlCompletar)
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+            {
+                r.enabled = false;
+            }
+            foreach (Collider2D c in GetComponentsInChildren<Collider2D>(true))
+            {
+                c.enabled = false;
+            }
+        }
+    }
+
+    private void ApagarDialogo(Dialogues dialogo)
+    {
+        if (dialogo != null) dialogo.gameObject.SetActive(false);
     }
 
     public void IniciarAcercamiento()
     {
+        if (tutorialCompletado) return;
+
         BloquearJugador();
         CambiarEstado(Estado.Acercandose);
     }
 
     private void CambiarEstado(Estado nuevoEstado)
     {
+        if (tutorialCompletado) return;
+
         if (rutinaActual != null)
         {
             StopCoroutine(rutinaActual);
@@ -222,7 +295,6 @@ public class NPC : MonoBehaviour
             yield break;
         }
 
-        
         while (!TieneArmaYHabilidadEquipada())
         {
             if (VerificarBloqueoPuertaJefe(Estado.Terminado))
@@ -284,6 +356,16 @@ public class NPC : MonoBehaviour
         }
     }
 
+    private void DesbloquearJugador()
+    {
+        if (scriptJugador != null)
+        {
+            scriptJugador.puedeMoverse = true;
+            PlayerShoot disparo = scriptJugador.GetComponent<PlayerShoot>();
+            if (disparo != null) disparo.enabled = true;
+        }
+    }
+
     private void EmpujarJugadorAtras(Vector3 puntoAtraccion)
     {
         BloquearJugador();
@@ -293,20 +375,20 @@ public class NPC : MonoBehaviour
         }
     }
 
-    public void IniciarHuida() { CambiarEstado(Estado.Yendose); MostrarIcono(); }
-    public void IrACofreHabilidad() { CambiarEstado(Estado.YendoseCofreHabilidad); MostrarIcono(); }
-    public void IrACofreArma() { CambiarEstado(Estado.YendoseCofreArma); MostrarIcono(); }
-    public void IrAlPuntoIntermedio() { CambiarEstado(Estado.YendoseIntermedio); MostrarIcono(); }
-    public void IrAPuertaDelJefe() { CambiarEstado(Estado.YendosePuertaJefe); MostrarIcono(); }
+    public void IniciarHuida() { if (tutorialCompletado) return; CambiarEstado(Estado.Yendose); MostrarIcono(); }
+    public void IrACofreHabilidad() { if (tutorialCompletado) return; CambiarEstado(Estado.YendoseCofreHabilidad); MostrarIcono(); }
+    public void IrACofreArma() { if (tutorialCompletado) return; CambiarEstado(Estado.YendoseCofreArma); MostrarIcono(); }
+    public void IrAlPuntoIntermedio() { if (tutorialCompletado) return; CambiarEstado(Estado.YendoseIntermedio); MostrarIcono(); }
+    public void IrAPuertaDelJefe() { if (tutorialCompletado) return; CambiarEstado(Estado.YendosePuertaJefe); MostrarIcono(); }
 
     public void DescartarCofreYContinuar()
     {
+        if (tutorialCompletado) return;
         StartCoroutine(RutinaDescartarYExplicar());
     }
 
     private IEnumerator RutinaDescartarYExplicar()
     {
-        
         yield return null;
 
         float distanciaAHabilidad = DistanciaA(puntoCofreHabilidad);
@@ -324,11 +406,13 @@ public class NPC : MonoBehaviour
 
     public void ReanudarEstadoAnterior()
     {
+        if (tutorialCompletado) return;
         CambiarEstado(estadoAntesDeInterrupcion);
     }
 
     public void JugadorSeAdelantoAlArma()
     {
+        if (tutorialCompletado) return;
         CambiarEstado(Estado.Hablando);
         if (dialogoSecuenciaAdelantada != null) dialogoSecuenciaAdelantada.ActivarDialogo(scriptJugador);
     }
@@ -359,6 +443,8 @@ public class NPC : MonoBehaviour
 
     public void ExplicarArma(MovimientoJugador jugador)
     {
+        if (tutorialCompletado) return;
+
         if (MemoriaTutoriales.Instancia != null)
         {
             MemoriaTutoriales.Instancia.yaMostroArma = true;
@@ -375,6 +461,8 @@ public class NPC : MonoBehaviour
 
     public void ExplicarHabilidad(MovimientoJugador jugador)
     {
+        if (tutorialCompletado) return;
+
         if (MemoriaTutoriales.Instancia != null)
         {
             MemoriaTutoriales.Instancia.yaMostroHabilidad = true;
