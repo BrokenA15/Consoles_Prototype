@@ -615,6 +615,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossSelectorManager
   firstSelectedBossButton: {fileID: 2134784219}
   mainMenuSceneName: MainMenu
+  inputDelayOnStart: 1
 --- !u!4 &153309587
 Transform:
   m_ObjectHideFlags: 0
