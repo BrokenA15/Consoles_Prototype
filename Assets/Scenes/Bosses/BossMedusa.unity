@@ -13534,7 +13534,7 @@ MonoBehaviour:
     weight: 0
     phase2Weight: 50
     duration: 5
-    fireRate: 0.2
+    fireRate: 0.5
     bulletSpeed: 5
     rotationPerShot: 120.3
     angleBetweenBullets: 25
@@ -13545,7 +13545,7 @@ MonoBehaviour:
     weight: 0
     phase2Weight: 50
     duration: 6
-    fireRate: 0.5
+    fireRate: 0.8
     bulletSpeed: 5
     rotationPerShot: 5.3
     angleBetweenBullets: 10
@@ -13556,7 +13556,7 @@ MonoBehaviour:
     weight: 0
     phase2Weight: 50
     duration: 5
-    fireRate: 0.21
+    fireRate: 0.5
     bulletSpeed: 5
     rotationPerShot: -120.3
     angleBetweenBullets: 25
@@ -13567,7 +13567,7 @@ MonoBehaviour:
     weight: 0
     phase2Weight: 50
     duration: 5
-    fireRate: 0.01
+    fireRate: 0.05
     bulletSpeed: 5
     rotationPerShot: 115.3
     angleBetweenBullets: 25
@@ -13589,7 +13589,7 @@ MonoBehaviour:
     weight: 50
     phase2Weight: 0
     duration: 5
-    fireRate: 0.04
+    fireRate: 0.07
     bulletSpeed: 5
     rotationPerShot: 115.3
     angleBetweenBullets: 25
@@ -13600,7 +13600,7 @@ MonoBehaviour:
     weight: 50
     phase2Weight: 0
     duration: 6
-    fireRate: 0.04
+    fireRate: 0.07
     bulletSpeed: 5
     rotationPerShot: -115.3
     angleBetweenBullets: 25
@@ -13611,7 +13611,7 @@ MonoBehaviour:
     weight: 50
     phase2Weight: 0
     duration: 5
-    fireRate: 0.33
+    fireRate: 1
     bulletSpeed: 5
     rotationPerShot: -90.3
     angleBetweenBullets: 25
@@ -13630,7 +13630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   bossTheme: {fileID: 8300000, guid: a4b5d4fd49470d94c8d54a17ea34bacc, type: 3}
-  maxHealth: 4250
+  maxHealth: 3500
   currentHealth: 0
   maxDamagePerHit: 200
   maxAccumulatedDamage: 200

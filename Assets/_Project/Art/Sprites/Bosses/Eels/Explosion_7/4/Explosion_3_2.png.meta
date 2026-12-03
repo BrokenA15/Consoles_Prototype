@@ -144,12 +144,12 @@ TextureImporter:
       name: Explosion_3_2_0
       rect:
         serializedVersion: 2
-        x: 33
+        x: 20
         y: 35
-        width: 89
-        height: 58
+        width: 118
+        height: 73
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -162,121 +162,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Explosion_3_2_1
-      rect:
-        serializedVersion: 2
-        x: 57
-        y: 93
-        width: 12
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 300e370ba6f749d50800000000000000
-      internalID: 6743154638284120067
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_2_2
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 81
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bd5afcce3260c3df0800000000000000
-      internalID: -199277532144491045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_2_3
-      rect:
-        serializedVersion: 2
-        x: 19
-        y: 56
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5ce925e1b90ea75c0800000000000000
-      internalID: -4216811144245764411
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_2_4
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 60
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d386887ea1d5e7a40800000000000000
-      internalID: 5367830176007219261
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Explosion_3_2_5
-      rect:
-        serializedVersion: 2
-        x: 22
-        y: 37
-        width: 35
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b71cab4aa0cdd8440800000000000000
-      internalID: 4939846304566788475
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3f0e118f4fea925409fb0a4af390e5b2
     internalID: 0
     vertices: []
     indices: 
