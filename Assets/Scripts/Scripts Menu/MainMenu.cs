@@ -152,6 +152,8 @@ public class MainMenuController : MonoBehaviour
 
     private void ProcessBackNavigation()
     {
+        if (SaveManager.PanelConfirmacionAbierto || SaveManager.BloquearBackMenu) return;
+
         bool backPressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
                            (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
 

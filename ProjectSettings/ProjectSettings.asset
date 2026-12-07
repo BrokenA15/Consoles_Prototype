@@ -435,6 +435,9 @@ PlayerSettings:
   - m_BuildTarget: Standalone
     m_StaticBatching: 1
     m_DynamicBatching: 0
+  - m_BuildTarget: Windows Store Apps
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
   m_BuildTargetShaderSettings: []
   m_BuildTargetGraphicsJobs: []
   m_BuildTargetGraphicsJobMode: []
@@ -760,14 +763,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: Myproject
+  metroPackageName: GlopblipAdventure
   metroPackageVersion: 1.0.0.0
-  metroCertificatePath: 
+  metroCertificatePath: Assets/WSATestCertificate.pfx
   metroCertificatePassword: 
-  metroCertificateSubject: 
-  metroCertificateIssuer: 
-  metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: My project
+  metroCertificateSubject: ChipiGames
+  metroCertificateIssuer: ChipiGames
+  metroCertificateNotAfter: 004645cb66a3de01
+  metroApplicationDescription: Glopblip Adventure
   wsaImages:
     2162788: Assets/_Project/Art/Logo/150x150.png
     2162813: Assets/_Project/Art/Logo/188x188.png

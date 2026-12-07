@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using TMPro;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -8,8 +9,13 @@ using UnityEngine.UI;
 
 public class SaveManager : MonoBehaviour
 {
+    public static SaveManager Instance { get; private set; }
     public static int slotActual = -1;
     public static bool creandoNuevaPartida = false;
+    public static bool BloquearBackMenu { get; private set; }
+
+    public static bool PanelConfirmacionAbierto =>
+        Instance != null && Instance.panelConfirmacion != null && Instance.panelConfirmacion.activeInHierarchy;
 
     private int slotPendiente = -1;
 
@@ -38,6 +44,11 @@ public class SaveManager : MonoBehaviour
         public List<string> discoveredIDs = new List<string>();
     }
 
+    private void Awake()
+    {
+        Instance = this;
+    }
+
     private void OnEnable()
     {
         LocalizationSettings.SelectedLocaleChanged += OnLanguageChanged;
@@ -47,6 +58,7 @@ public class SaveManager : MonoBehaviour
     private void OnDisable()
     {
         LocalizationSettings.SelectedLocaleChanged -= OnLanguageChanged;
+        BloquearBackMenu = false;
     }
 
     private void OnLanguageChanged(Locale locale)
@@ -58,6 +70,29 @@ public class SaveManager : MonoBehaviour
     {
         ActualizarTextosMenuCarga();
         if (panelConfirmacion != null) panelConfirmacion.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (panelConfirmacion != null && panelConfirmacion.activeInHierarchy)
+        {
+            bool backPressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
+                               (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+
+            if (backPressed)
+            {
+                BloquearBackMenu = true;
+                CancelarSobreescritura();
+            }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (BloquearBackMenu)
+        {
+            BloquearBackMenu = false;
+        }
     }
 
     private void BloquearFondo(bool bloquear)
@@ -167,7 +202,7 @@ public class SaveManager : MonoBehaviour
         CleanBestiary(slotActual);
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Arma");
         PlayerPrefs.DeleteKey($"Slot{slotActual}_Habilidad");
-        PlayerPrefs.DeleteKey(GetTutorialKey(slotActual)); 
+        PlayerPrefs.DeleteKey(GetTutorialKey(slotActual));
 
         PlayerPrefs.SetInt("Slot" + slotActual + "_Ocupado", 1);
         PlayerPrefs.Save();
@@ -182,7 +217,7 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.SetInt("Slot" + numeroDeSlot + "_Ocupado", 0);
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Arma");
         PlayerPrefs.DeleteKey("Slot" + numeroDeSlot + "_Habilidad");
-        PlayerPrefs.DeleteKey(GetTutorialKey(numeroDeSlot)); 
+        PlayerPrefs.DeleteKey(GetTutorialKey(numeroDeSlot));
 
         LimpiarDerrotasJefes(numeroDeSlot);
         CleanBestiary(numeroDeSlot);
@@ -243,7 +278,6 @@ public class SaveManager : MonoBehaviour
         string key = $"Slot{slotActual}_{bossID}_Defeated";
         PlayerPrefs.SetInt(key, 1);
 
-        
         if (bossID == "BossJellyFish")
         {
             PlayerPrefs.SetInt(GetTutorialKey(slotActual), 1);
@@ -260,7 +294,6 @@ public class SaveManager : MonoBehaviour
         return PlayerPrefs.GetInt(key, 0) == 1;
     }
 
-    
     private static string GetTutorialKey(int slot) => $"Slot{slot}_TutorialCompletado";
 
     public static void MarcarTutorialCompletado()
@@ -275,7 +308,7 @@ public class SaveManager : MonoBehaviour
         if (slotActual < 1 || slotActual > 3) return false;
         return PlayerPrefs.GetInt(GetTutorialKey(slotActual), 0) == 1 || JefeDerrotado("BossJellyFish");
     }
-    
+
     private static string GetBestiarySaveKey(int slot) { return $"Slot{slot}_Bestiary"; }
 
     private static BestiarySaveData LoadBestiaryData(int slot)
