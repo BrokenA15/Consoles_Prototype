@@ -70,25 +70,25 @@ public class MainMenuController : MonoBehaviour
         SetupCircularNavigation(ColorBlindnessPanel);
         SetupCircularNavigation(AchievementsPanel);
         SetupCircularNavigation(ControlRebindingPanel);
-        SetupCircularNavigation(CreditsPanel); // Configuración del nuevo panel
+        SetupCircularNavigation(CreditsPanel);
 
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (LoadGamePanel != null) LoadGamePanel.SetActive(false);
         if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
         if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
         if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
-        if (CreditsPanel != null) CreditsPanel.SetActive(false); // Apagar al inicio
+        if (CreditsPanel != null) CreditsPanel.SetActive(false); 
 
         if (MainMenuPanel != null)
         {
             MainMenuPanel.SetActive(true);
             _currentActiveDefaultButton = FirstSelectedMainMenuButton;
-            // No seleccionamos el botón inmediatamente. Lo haremos después del retraso.
+            
         }
 
         if (EventSystem.current != null)
         {
-            EventSystem.current.sendNavigationEvents = false; // Desactivar navegación momentáneamente
+            EventSystem.current.sendNavigationEvents = false; 
         }
 
         StartCoroutine(EnableInputAfterDelay());
@@ -102,16 +102,16 @@ public class MainMenuController : MonoBehaviour
 
         if (EventSystem.current != null)
         {
-            EventSystem.current.sendNavigationEvents = true; // Reactivar navegación
+            EventSystem.current.sendNavigationEvents = true; 
         }
 
-        // Ahora sí, seleccionamos el botón inicial de forma segura
+        
         StartCoroutine(SetSelectedSelectableDelayed(FirstSelectedMainMenuButton));
     }
 
     private void Update()
     {
-        // Si estamos bloqueados o en transición, no procesamos nada
+        
         if (_isInputBlocked || (TransitionManager.Instance != null && TransitionManager.Instance.IsTransitioning)) return;
 
         CheckInputDeviceSwitch();
@@ -127,7 +127,7 @@ public class MainMenuController : MonoBehaviour
         {
             btn.onClick.AddListener(() =>
             {
-                if (AudioManager.instance != null && !_isInputBlocked) // Prevenir clics fantasmas
+                if (AudioManager.instance != null && !_isInputBlocked) 
                 {
                     AudioManager.instance.PlayUiClick();
                 }
@@ -167,7 +167,7 @@ public class MainMenuController : MonoBehaviour
             else if ((SettingsPanel != null && SettingsPanel.activeInHierarchy) ||
                      (LoadGamePanel != null && LoadGamePanel.activeInHierarchy) ||
                      (AchievementsPanel != null && AchievementsPanel.activeInHierarchy) ||
-                     (CreditsPanel != null && CreditsPanel.activeInHierarchy)) // Agregado para retroceder desde Créditos
+                     (CreditsPanel != null && CreditsPanel.activeInHierarchy)) 
             {
                 BackToMainMenu();
             }
@@ -416,7 +416,7 @@ public class MainMenuController : MonoBehaviour
                 if (AchievementsPanel != null) AchievementsPanel.SetActive(false);
                 if (ColorBlindnessPanel != null) ColorBlindnessPanel.SetActive(false);
                 if (ControlRebindingPanel != null) ControlRebindingPanel.SetActive(false);
-                if (CreditsPanel != null) CreditsPanel.SetActive(false); // Apagamos Créditos también
+                if (CreditsPanel != null) CreditsPanel.SetActive(false); 
 
                 if (MainMenuPanel != null) MainMenuPanel.SetActive(true);
             },
